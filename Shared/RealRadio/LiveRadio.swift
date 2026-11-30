@@ -117,6 +117,12 @@ final class LiveRadio: ObservableObject {
     /// Una segnalazione su un canale POC: server e motivo, per chi gestisce Talky.
     /// Ogni app la manda dove legge le sue statistiche.
     var onReport: (_ server: String, _ reason: String) -> Void = { _, _ in }
+    /// Un ascolto andato bene: `solidListenSeconds` di fila in linea sullo
+    /// stesso collegamento, una volta per collegamento. Ogni app lo passa alla
+    /// sua richiesta di recensione: da Talky 4 il CB dal vivo e' quello che
+    /// la gente usa di piu', e chi lo usa da solo non arrivava mai al voto.
+    var onSolidListen: () -> Void = {}
+    static let solidListenSeconds = 90
     /// Chiude il passaggio di Push to Talk di sistema (iPhone): quando Talky
     /// smette di parlare da sola, iOS non deve restare "in trasmissione".
     var endSystemTransmission: () -> Void = {}
@@ -524,10 +530,18 @@ final class LiveRadio: ObservableObject {
     private func startListeningClock() {
         guard listenTask == nil else { return }
         listenTask = Task { [weak self] in
+            var heard = 0
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(5))
-                guard let self, !Task.isCancelled, self.state == .online else { continue }
+                guard let self, !Task.isCancelled else { continue }
+                guard self.state == .online else { heard = 0; continue }
                 self.spendFreeTime(5)
+                heard += 5
+                // Solo se l'ascolto e' ancora aperto: chi e' appena stato
+                // fermato dai minuti gratuiti non ha avuto un ascolto riuscito.
+                if heard == Self.solidListenSeconds, !self.isOutOfFreeTime, self.proPrompt == nil {
+                    self.onSolidListen()
+                }
             }
         }
     }

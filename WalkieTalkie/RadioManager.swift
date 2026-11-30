@@ -1235,7 +1235,7 @@ class RadioManager: NSObject, ObservableObject {
         listenCheck?.cancel()
         let check = DispatchWorkItem { [weak self] in
             guard let self, self.isPlaying, self.currentStation?.id == stationID else { return }
-            ReviewPromptManager.shared.recordRadioListening()
+            ReviewPromptManager.shared.recordListening()
         }
         listenCheck = check
         DispatchQueue.main.asyncAfter(deadline: .now() + ReviewPromptManager.radioListenSeconds, execute: check)

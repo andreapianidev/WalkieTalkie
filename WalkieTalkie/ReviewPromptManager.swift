@@ -50,12 +50,19 @@ final class ReviewPromptManager {
         static let lastPromptVersion = "review_last_prompt_version"
         static let radioListens = "review_radio_listens"
         static let radioListenDays = "review_radio_listen_days"
+        static let paywallClosedAt = "review_paywall_closed_at"
     }
+
+    /// Dopo un paywall chiuso si aspetta: chi ha appena detto no a un acquisto
+    /// e' il momento peggiore per chiedere un voto.
+    private let quietAfterPaywall: TimeInterval = 10 * 60
 
     /// La radio la usa la maggior parte di chi installa, e il walkie solo chi
     /// ha un secondo Talky vicino: contando solo le trasmissioni la richiesta
     /// non arrivava quasi a nessuno. Anche qui solo dopo che ha funzionato:
     /// tre ascolti veri (`radioListenSeconds` di fila) in almeno due giorni.
+    /// Contano insieme la radio via internet e CB, HF e POC dal vivo: dalla 4.0
+    /// il dal vivo e' l'uso principale, e fino alla 4.2 non contava.
     private let minimumRadioListens = 3
     private let minimumRadioDays = 2
     static let radioListenSeconds: TimeInterval = 90
@@ -81,8 +88,10 @@ final class ReviewPromptManager {
         requestReviewIfAppropriate()
     }
 
-    /// Da chiamare quando una stazione ha suonato `radioListenSeconds` di fila.
-    func recordRadioListening() {
+    /// Da chiamare quando una stazione ha suonato `radioListenSeconds` di fila,
+    /// o quando il ricevitore dal vivo e' rimasto in linea per
+    /// `LiveRadio.solidListenSeconds`.
+    func recordListening() {
         let count = defaults.integer(forKey: Keys.radioListens) + 1
         defaults.set(count, forKey: Keys.radioListens)
         var days = Set(defaults.stringArray(forKey: Keys.radioListenDays) ?? [])
@@ -109,8 +118,31 @@ final class ReviewPromptManager {
 
     // MARK: - Decisione
 
+    /// Da chiamare quando il paywall si chiude, con o senza acquisto.
+    func paywallClosed() {
+        defaults.set(Date(), forKey: Keys.paywallClosedAt)
+    }
+
+    /// Niente richiesta sopra un paywall o un annuncio a tutto schermo, ne'
+    /// nei minuti dopo un paywall chiuso. Non segna niente: l'ascolto o la
+    /// trasmissione successiva riprova.
+    private var screenIsQuiet: Bool {
+        let ads = AdManager.shared
+        guard !ads.isPaywallVisible, !ads.appOpen.isPresenting else { return false }
+        if let closed = defaults.object(forKey: Keys.paywallClosedAt) as? Date,
+           Date().timeIntervalSince(closed) < quietAfterPaywall {
+            return false
+        }
+        if #available(iOS 16.0, *) {
+            let live = LiveRadio.shared
+            guard !live.isOutOfFreeTime, live.proPrompt == nil else { return false }
+        }
+        return true
+    }
+
     private var isAppropriate: Bool {
         guard walkieWorked || radioWorked else { return false }
+        guard screenIsQuiet else { return false }
         // Mai due volte sulla stessa versione: se l'utente ha già visto il
         // prompt e non ha recensito, riproporglielo sulla stessa build è solo
         // fastidio.

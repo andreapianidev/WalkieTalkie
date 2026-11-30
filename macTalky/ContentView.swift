@@ -133,8 +133,9 @@ struct ContentView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }
-        .sheet(isPresented: $showPaywall) {
+        .sheet(isPresented: $showPaywall, onDismiss: { ReviewPrompt.shared.paywallClosed() }) {
             PaywallView()
+                .onAppear { ReviewPrompt.shared.paywallOnScreen = true }
         }
         .sheet(isPresented: $showOnboarding) {
             OnboardingView {

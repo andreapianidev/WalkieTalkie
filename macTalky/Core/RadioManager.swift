@@ -108,6 +108,7 @@ class RadioManager: NSObject, ObservableObject {
     
     private var radioPlayer: AVPlayer?
     private let logger = Logger.shared
+    private var listenCheck: DispatchWorkItem?
     
     @Published var isPlaying = false
     @Published var currentStation: RadioStation?
@@ -717,6 +718,18 @@ class RadioManager: NSObject, ObservableObject {
         UserDefaults.standard.set(rec, forKey: recentsKey)
     }
     
+    /// Un ascolto conta per la recensione solo se la stessa stazione suona
+    /// ancora dopo `ReviewPrompt.radioListenSeconds`.
+    private func scheduleListenCheck(stationID: Int) {
+        listenCheck?.cancel()
+        let check = DispatchWorkItem { [weak self] in
+            guard let self, self.isPlaying, self.currentStation?.id == stationID else { return }
+            ReviewPrompt.shared.recordListening()
+        }
+        listenCheck = check
+        DispatchQueue.main.asyncAfter(deadline: .now() + ReviewPrompt.radioListenSeconds, execute: check)
+    }
+
     func stopRadio(resyncWalkieAfter: Bool = true) {
         teardownPlayer()
         RadioScope.shared.detach()
@@ -1075,7 +1088,10 @@ class RadioManager: NSObject, ObservableObject {
                 case .playing:
                     self.isBuffering = false
                     self.isPlaying = true
-                    if let id = self.currentStation?.id { StationHealth.shared.played(id) }
+                    if let id = self.currentStation?.id {
+                        StationHealth.shared.played(id)
+                        self.scheduleListenCheck(stationID: id)
+                    }
                     self.lastError = nil
                     if let station = self.currentStation {
                         self.startOrUpdateLiveActivity(for: station)

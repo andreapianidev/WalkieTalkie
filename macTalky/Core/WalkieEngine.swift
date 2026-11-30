@@ -408,6 +408,7 @@ final class WalkieEngine: NSObject, ObservableObject {
             // Se ci torna indietro da un ponte non va suonato a chi l'ha detto.
             self.ponte.segna(trasmissione.id)
             self.manda(pcm16, trasmissione: trasmissione, a: Array(self.connections.values))
+            Task { @MainActor in ReviewPrompt.shared.recordTransmission() }
 
             self.logger.logAudioInfo("TALKY1 audio inviato: \(pcm16.count) bytes a \(self.connections.count) peer")
         }

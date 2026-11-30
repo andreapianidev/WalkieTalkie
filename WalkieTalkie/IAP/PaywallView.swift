@@ -261,6 +261,7 @@ struct PaywallView: View {
         }
         .onDisappear {
             adManager.isPaywallVisible = false
+            ReviewPromptManager.shared.paywallClosed()
             PaywallFlowLog.log("paywall chiuso (trigger=\(trigger))")
             Analytics.logEvent("paywall_dismissed", parameters: ["trigger": trigger])
             // Chiuso senza comprare: si registra anche QUALE prodotto era
