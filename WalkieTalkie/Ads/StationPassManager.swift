@@ -12,11 +12,11 @@ import Combine
 /// davvero. Fino a qui l'unico premio era "un'ora senza pubblicita'", che si
 /// offre a chi la pubblicita' ha appena finito di vederla: il risultato sono
 /// 589 impression al mese su un formato che rende 15,97 EUR ogni mille, il
-/// triplo di qualunque altro formato dell'app. Sbloccare per 24 ore la
+/// triplo di qualunque altro formato dell'app. Sbloccare per 3 ore la
 /// stazione che l'utente ha appena provato ad aprire e' invece un premio
 /// chiesto nel momento esatto in cui serve.
 ///
-/// Non e' un aggiramento del paywall: il pass dura 24 ore, vale una stazione
+/// Non e' un aggiramento del paywall: il pass dura 3 ore, vale una stazione
 /// sola e non tocca nessuna delle altre funzioni Pro (registrazione, temi,
 /// sleep timer, canali privati).
 ///
@@ -32,7 +32,9 @@ final class StationPassManager: ObservableObject {
     /// Durata di un pass. Ventiquattro ore e non un'ora: il pass deve valere
     /// abbastanza da far guardare il video, e una stazione radio si riascolta
     /// il giorno dopo, non entro l'ora.
-    static let passDuration: TimeInterval = 24 * 3600
+    /// Tre ore e non piu' un giorno (dalla 4.2.1): un giorno intero per un
+    /// video valeva quasi quanto il Pro e toglieva il motivo di comprarlo.
+    static let passDuration: TimeInterval = 3 * 3600
 
     /// `[stationID come stringa: scadenza in epoch]`.
     private static let storageKey = "fastboot_stationPasses"
@@ -81,7 +83,7 @@ final class StationPassManager: ObservableObject {
 
     // MARK: - Scrittura
 
-    /// Concede 24 ore sulla stazione. Se un pass c'e' gia' e non e' scaduto la
+    /// Concede 3 ore sulla stazione. Se un pass c'e' gia' e non e' scaduto la
     /// scadenza viene estesa a partire da adesso, non sommata: guardare due
     /// video di fila non deve poter accumulare giorni.
     func grantPass(for stationID: Int) {

@@ -446,8 +446,8 @@
 /* Pass stazione a 24 ore (rewarded) e chiarimento sullo streaming */
 "radio.streaming_disclaimer" = "電台透過網際網路播放：iPhone 沒有 FM 接收器。";
 "radio.now_playing_album" = "Talky · 網路電台";
-"station_locked.message" = "此電台屬於 Talky Pro。觀看一段短影片也可收聽 24 小時。";
-"station_locked.watch_video" = "看影片，收聽 24 小時";
+"station_locked.message" = "此電台屬於 Talky Pro。觀看一段短影片也可收聽 3 小時。";
+"station_locked.watch_video" = "看影片，收聽 3 小時";
 "station_locked.go_pro" = "用 Pro 解鎖全部";
 
 /* Ascolto dal vivo HF e POC (3.0) */
@@ -484,10 +484,10 @@
 "live_hf_footer" = "你透過公共KiwiSDR接收機收聽，這些接收機由世界各地的業餘無線電愛好者免費分享。Talky會選擇離電台較近的接收機。";
 "live_poc_footer" = "現在有人在線的公共Mumble頻道。按住按鈕即可和他們通話。";
 "live_pro_title" = "Talky Pro 功能";
-"live_pro_scan_message" = "自動掃描屬於 Talky Pro。觀看一段短片即可免費試用24小時。";
-"live_pro_background_message" = "離開 Talky 後，HF、CB 和 POC 收聽已停止。使用 Talky Pro，關閉螢幕後也能繼續收聽。觀看一段短片即可免費試用24小時。";
+"live_pro_scan_message" = "自動掃描屬於 Talky Pro。觀看一段短片即可免費試用3小時。";
+"live_pro_background_message" = "離開 Talky 後，HF、CB 和 POC 收聽已停止。使用 Talky Pro，關閉螢幕後也能繼續收聽。觀看一段短片即可免費試用3小時。";
 "live_pro_discover" = "了解 Talky Pro";
-"live_pro_video" = "看短片：免費24小時";
+"live_pro_video" = "看短片：免費3小時";
 // CB 27 MHz (3.1)
 "live_cb_section" = "在頻道與 DX 之間切換";
 "live_cb_mode" = "接收模式：AM、FM、LSB 或 USB";
@@ -506,7 +506,7 @@
 "live_pan_waiting" = "正在等待頻譜";
 "live_free_time_up" = "今天的免費時間已用完。輕點繼續收聽。";
 "live_free_left" = "今日免費 %@";
-"live_pro_free_message" = "你已用完今天 %d 分鐘的免費直播電台。使用 Talky Pro 可無限收聽，或觀看一段短影片獲得 24 小時。";
+"live_pro_free_message" = "你已用完今天 %d 分鐘的免費直播電台。使用 Talky Pro 可無限收聽，或觀看一段短影片獲得 3 小時。";
 "onboarding.live.title" = "真正的電台，即時收聽";
 "onboarding.live.subtitle" = "來自全球的真實接收機，為你選最近的一台，頻譜和瀑布圖即時顯示在螢幕上。";
 "onboarding.live.hf" = "短波：航空氣象、標準時間訊號和業餘無線電。";

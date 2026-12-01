@@ -736,7 +736,7 @@ class RadioManager: NSObject, ObservableObject {
         // Pro gate: blocca la riproduzione delle stazioni internazionali premium per utenti non Pro.
         // La UI osserva `blockedByPaywall` e si occupa di mostrare il paywall.
         //
-        // Il pass a 24 ore guadagnato con un rewarded vale quanto l'abbonamento
+        // Il pass a 3 ore guadagnato con un rewarded vale quanto l'abbonamento
         // per QUESTA stazione e per il tempo che gli resta: e' l'unico modo in
         // cui un utente Free puo' passare di qui.
         if isBehindPaywall(station) {
@@ -1375,7 +1375,7 @@ extension RadioManager {
         RadioShelf.saveOnAir(onAir)
     }
 
-    /// Stazione Pro senza Talky Pro e senza pass di 24 ore.
+    /// Stazione Pro senza Talky Pro e senza pass di 3 ore.
     func isBehindPaywall(_ station: RadioStation) -> Bool {
         station.isPro
             && !UserDefaults.standard.bool(forKey: "fastboot_isProUser")

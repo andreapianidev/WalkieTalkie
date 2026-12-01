@@ -446,8 +446,8 @@
 /* Pass stazione a 24 ore (rewarded) e chiarimento sullo streaming */
 "radio.streaming_disclaimer" = "Stesen disiarkan melalui internet: iPhone tiada penerima FM.";
 "radio.now_playing_album" = "Talky · Radio internet";
-"station_locked.message" = "Stesen ini termasuk dalam Talky Pro. Anda juga boleh mendengarnya selama 24 jam dengan menonton video pendek.";
-"station_locked.watch_video" = "Dengar 24 jam, tonton video";
+"station_locked.message" = "Stesen ini termasuk dalam Talky Pro. Anda juga boleh mendengarnya selama 3 jam dengan menonton video pendek.";
+"station_locked.watch_video" = "Dengar 3 jam, tonton video";
 "station_locked.go_pro" = "Buka semua dengan Pro";
 
 /* Ascolto dal vivo HF e POC (3.0) */
@@ -484,10 +484,10 @@
 "live_hf_footer" = "Anda mendengar melalui penerima KiwiSDR awam yang dikongsi secara percuma oleh radio amatur di seluruh dunia. Talky memilih penerima berhampiran stesen.";
 "live_poc_footer" = "Saluran Mumble awam yang ada orang sekarang. Tekan dan tahan butang untuk bercakap dengan mereka.";
 "live_pro_title" = "Ciri Talky Pro";
-"live_pro_scan_message" = "Imbasan automatik ialah sebahagian daripada Talky Pro. Anda boleh mencubanya secara percuma selama 24 jam dengan menonton video pendek.";
-"live_pro_background_message" = "Pendengaran HF, CB dan POC berhenti apabila anda keluar dari Talky. Dengan Talky Pro ia terus berjalan walaupun skrin dimatikan. Anda boleh mencubanya secara percuma selama 24 jam dengan menonton video pendek.";
+"live_pro_scan_message" = "Imbasan automatik ialah sebahagian daripada Talky Pro. Anda boleh mencubanya secara percuma selama 3 jam dengan menonton video pendek.";
+"live_pro_background_message" = "Pendengaran HF, CB dan POC berhenti apabila anda keluar dari Talky. Dengan Talky Pro ia terus berjalan walaupun skrin dimatikan. Anda boleh mencubanya secara percuma selama 3 jam dengan menonton video pendek.";
 "live_pro_discover" = "Kenali Talky Pro";
-"live_pro_video" = "Tonton video: 24 jam percuma";
+"live_pro_video" = "Tonton video: 3 jam percuma";
 // CB 27 MHz (3.1)
 "live_cb_section" = "Tukar antara saluran dan DX";
 "live_cb_mode" = "Mod penerimaan: AM, FM, LSB atau USB";
@@ -506,7 +506,7 @@
 "live_pan_waiting" = "Menunggu spektrum";
 "live_free_time_up" = "Minit percuma hari ini sudah habis. Ketik untuk terus mendengar.";
 "live_free_left" = "Percuma hari ini %@";
-"live_pro_free_message" = "Anda telah menggunakan %d minit percuma radio langsung hari ini. Dengan Talky Pro anda mendengar tanpa had, atau tonton video pendek untuk 24 jam.";
+"live_pro_free_message" = "Anda telah menggunakan %d minit percuma radio langsung hari ini. Dengan Talky Pro anda mendengar tanpa had, atau tonton video pendek untuk 3 jam.";
 "onboarding.live.title" = "Radio sebenar, secara langsung";
 "onboarding.live.subtitle" = "Penerima sebenar di seluruh dunia, yang paling dekat dengan anda, dengan spektrum dan air terjun secara langsung di skrin.";
 "onboarding.live.hf" = "Gelombang pendek: cuaca penerbangan, isyarat masa dan radio amatur.";

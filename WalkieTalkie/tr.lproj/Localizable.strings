@@ -444,8 +444,8 @@
 /* Pass stazione a 24 ore (rewarded) e chiarimento sullo streaming */
 "radio.streaming_disclaimer" = "İstasyonlar internet üzerinden gelir: iPhone'da FM alıcısı yoktur.";
 "radio.now_playing_album" = "Talky · İnternet radyosu";
-"station_locked.message" = "Bu istasyon Talky Pro'ya dahildir. Kısa bir video izleyerek 24 saat boyunca da dinleyebilirsin.";
-"station_locked.watch_video" = "24 saat dinle, video izle";
+"station_locked.message" = "Bu istasyon Talky Pro'ya dahildir. Kısa bir video izleyerek 3 saat boyunca da dinleyebilirsin.";
+"station_locked.watch_video" = "3 saat dinle, video izle";
 "station_locked.go_pro" = "Pro ile hepsini aç";
 
 /* Ascolto dal vivo HF e POC (3.0) */
@@ -482,10 +482,10 @@
 "live_hf_footer" = "Dünyanın dört bir yanındaki amatör telsizcilerin ücretsiz paylaştığı herkese açık KiwiSDR alıcılarıyla dinlersin. Talky istasyona yakın bir alıcı seçer.";
 "live_poc_footer" = "Şu an içinde insan olan herkese açık Mumble kanalları. Onlarla konuşmak için düğmeyi basılı tut.";
 "live_pro_title" = "Talky Pro özelliği";
-"live_pro_scan_message" = "Otomatik tarama Talky Pro'nun bir parçası. Kısa bir video izleyerek 24 saat ücretsiz deneyebilirsin.";
-"live_pro_background_message" = "Talky'den çıktığında HF, CB ve POC dinlemesi durdu. Talky Pro ile ekran kapalıyken de devam eder. Kısa bir video izleyerek 24 saat ücretsiz deneyebilirsin.";
+"live_pro_scan_message" = "Otomatik tarama Talky Pro'nun bir parçası. Kısa bir video izleyerek 3 saat ücretsiz deneyebilirsin.";
+"live_pro_background_message" = "Talky'den çıktığında HF, CB ve POC dinlemesi durdu. Talky Pro ile ekran kapalıyken de devam eder. Kısa bir video izleyerek 3 saat ücretsiz deneyebilirsin.";
 "live_pro_discover" = "Talky Pro'yu keşfet";
-"live_pro_video" = "Video izle: 24 saat ücretsiz";
+"live_pro_video" = "Video izle: 3 saat ücretsiz";
 // CB 27 MHz (3.1)
 "live_cb_section" = "Kanallar ve DX arasında geç";
 "live_cb_mode" = "Alış modu: AM, FM, LSB veya USB";
@@ -504,7 +504,7 @@
 "live_pan_waiting" = "Spektrum bekleniyor";
 "live_free_time_up" = "Bugünün ücretsiz dakikaları bitti. Dinlemeye devam etmek için dokunun.";
 "live_free_left" = "Bugün ücretsiz %@";
-"live_pro_free_message" = "Bugünün %d dakikalık ücretsiz canlı radyo süresini kullandınız. Talky Pro ile sınırsız dinleyin ya da 24 saat için kısa bir video izleyin.";
+"live_pro_free_message" = "Bugünün %d dakikalık ücretsiz canlı radyo süresini kullandınız. Talky Pro ile sınırsız dinleyin ya da 3 saat için kısa bir video izleyin.";
 "onboarding.live.title" = "Gerçek radyo, canlı";
 "onboarding.live.subtitle" = "Dünyanın her yerinden gerçek alıcılar, sana en yakını, spektrumu ve şelalesiyle ekranda canlı.";
 "onboarding.live.hf" = "Kısa dalga: havacılık meteorolojisi, zaman sinyalleri ve amatör telsizciler.";

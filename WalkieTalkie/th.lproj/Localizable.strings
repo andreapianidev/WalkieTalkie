@@ -445,8 +445,8 @@
 /* Pass stazione a 24 ore (rewarded) e chiarimento sullo streaming */
 "radio.streaming_disclaimer" = "สถานีสตรีมผ่านอินเทอร์เน็ต: iPhone ไม่มีตัวรับสัญญาณ FM";
 "radio.now_playing_album" = "Talky · วิทยุอินเทอร์เน็ต";
-"station_locked.message" = "สถานีนี้อยู่ใน Talky Pro คุณยังฟังได้ 24 ชั่วโมงโดยดูวิดีโอสั้น";
-"station_locked.watch_video" = "ฟัง 24 ชั่วโมง ดูวิดีโอ";
+"station_locked.message" = "สถานีนี้อยู่ใน Talky Pro คุณยังฟังได้ 3 ชั่วโมงโดยดูวิดีโอสั้น";
+"station_locked.watch_video" = "ฟัง 3 ชั่วโมง ดูวิดีโอ";
 "station_locked.go_pro" = "ปลดล็อกทั้งหมดด้วย Pro";
 
 /* Ascolto dal vivo HF e POC (3.0) */
@@ -483,10 +483,10 @@
 "live_hf_footer" = "คุณฟังผ่านเครื่องรับ KiwiSDR สาธารณะ ที่นักวิทยุสมัครเล่นทั่วโลกแบ่งปันให้ใช้ฟรี Talky จะเลือกเครื่องรับที่อยู่ใกล้สถานี";
 "live_poc_footer" = "ช่อง Mumble สาธารณะที่มีคนอยู่ตอนนี้ กดปุ่มค้างไว้เพื่อพูดคุยกับพวกเขา";
 "live_pro_title" = "ฟีเจอร์ Talky Pro";
-"live_pro_scan_message" = "การสแกนอัตโนมัติเป็นส่วนหนึ่งของ Talky Pro ลองใช้ฟรี 24 ชั่วโมงได้โดยดูวิดีโอสั้นๆ";
-"live_pro_background_message" = "การฟัง HF, CB และ POC หยุดเมื่อคุณออกจาก Talky ด้วย Talky Pro จะฟังต่อได้แม้ปิดหน้าจอ ลองใช้ฟรี 24 ชั่วโมงได้โดยดูวิดีโอสั้นๆ";
+"live_pro_scan_message" = "การสแกนอัตโนมัติเป็นส่วนหนึ่งของ Talky Pro ลองใช้ฟรี 3 ชั่วโมงได้โดยดูวิดีโอสั้นๆ";
+"live_pro_background_message" = "การฟัง HF, CB และ POC หยุดเมื่อคุณออกจาก Talky ด้วย Talky Pro จะฟังต่อได้แม้ปิดหน้าจอ ลองใช้ฟรี 3 ชั่วโมงได้โดยดูวิดีโอสั้นๆ";
 "live_pro_discover" = "ดู Talky Pro";
-"live_pro_video" = "ดูวิดีโอ: ฟรี 24 ชั่วโมง";
+"live_pro_video" = "ดูวิดีโอ: ฟรี 3 ชั่วโมง";
 // CB 27 MHz (3.1)
 "live_cb_section" = "สลับระหว่างช่องกับ DX";
 "live_cb_mode" = "โหมดรับ: AM, FM, LSB หรือ USB";
@@ -505,7 +505,7 @@
 "live_pan_waiting" = "กำลังรอสเปกตรัม";
 "live_free_time_up" = "นาทีฟรีของวันนี้หมดแล้ว แตะเพื่อฟังต่อ";
 "live_free_left" = "ฟรีวันนี้ %@";
-"live_pro_free_message" = "คุณใช้วิทยุสดฟรี %d นาทีของวันนี้หมดแล้ว Talky Pro ให้ฟังได้ไม่จำกัด หรือดูวิดีโอสั้นเพื่อใช้ได้ 24 ชั่วโมง";
+"live_pro_free_message" = "คุณใช้วิทยุสดฟรี %d นาทีของวันนี้หมดแล้ว Talky Pro ให้ฟังได้ไม่จำกัด หรือดูวิดีโอสั้นเพื่อใช้ได้ 3 ชั่วโมง";
 "onboarding.live.title" = "วิทยุจริง แบบสด";
 "onboarding.live.subtitle" = "เครื่องรับจริงทั่วโลก เลือกเครื่องที่ใกล้คุณที่สุด พร้อมสเปกตรัมและวอเตอร์ฟอลล์สดบนหน้าจอ";
 "onboarding.live.hf" = "คลื่นสั้น: อุตุนิยมวิทยาการบิน สัญญาณเวลา และวิทยุสมัครเล่น";

@@ -444,8 +444,8 @@
 /* Pass stazione a 24 ore (rewarded) e chiarimento sullo streaming */
 "radio.streaming_disclaimer" = "Stacje grają przez internet: iPhone nie ma odbiornika FM.";
 "radio.now_playing_album" = "Talky · Radio internetowe";
-"station_locked.message" = "Ta stacja należy do Talky Pro. Możesz też słuchać jej przez 24 godziny, oglądając krótki film.";
-"station_locked.watch_video" = "Słuchaj 24 godziny, obejrzyj film";
+"station_locked.message" = "Ta stacja należy do Talky Pro. Możesz też słuchać jej przez 3 godziny, oglądając krótki film.";
+"station_locked.watch_video" = "Słuchaj 3 godziny, obejrzyj film";
 "station_locked.go_pro" = "Odblokuj wszystko z Pro";
 
 /* Ascolto dal vivo HF e POC (3.0) */
@@ -482,10 +482,10 @@
 "live_hf_footer" = "Słuchasz przez publiczne odbiorniki KiwiSDR, udostępniane za darmo przez radioamatorów z całego świata. Talky wybiera odbiornik blisko stacji.";
 "live_poc_footer" = "Publiczne kanały Mumble, na których właśnie są ludzie. Przytrzymaj przycisk, żeby z nimi rozmawiać.";
 "live_pro_title" = "Funkcja Talky Pro";
-"live_pro_scan_message" = "Automatyczny SCAN jest częścią Talky Pro. Możesz go wypróbować za darmo przez 24 godziny, oglądając krótki film.";
-"live_pro_background_message" = "Słuchanie HF, CB i POC zatrzymało się, gdy wyszedłeś z Talky. Z Talky Pro gra dalej nawet przy wyłączonym ekranie. Możesz to wypróbować za darmo przez 24 godziny, oglądając krótki film.";
+"live_pro_scan_message" = "Automatyczny SCAN jest częścią Talky Pro. Możesz go wypróbować za darmo przez 3 godziny, oglądając krótki film.";
+"live_pro_background_message" = "Słuchanie HF, CB i POC zatrzymało się, gdy wyszedłeś z Talky. Z Talky Pro gra dalej nawet przy wyłączonym ekranie. Możesz to wypróbować za darmo przez 3 godziny, oglądając krótki film.";
 "live_pro_discover" = "Poznaj Talky Pro";
-"live_pro_video" = "Obejrzyj film: 24 godziny za darmo";
+"live_pro_video" = "Obejrzyj film: 3 godziny za darmo";
 // CB 27 MHz (3.1)
 "live_cb_section" = "Przełączaj między kanałami a DX";
 "live_cb_mode" = "Tryb odbioru: AM, FM, LSB lub USB";
@@ -504,7 +504,7 @@
 "live_pan_waiting" = "Czekam na widmo";
 "live_free_time_up" = "Dzisiejsze darmowe minuty się skończyły. Stuknij, aby słuchać dalej.";
 "live_free_left" = "Dziś za darmo %@";
-"live_pro_free_message" = "Wykorzystano dzisiejsze darmowe minuty radia na żywo (%d). Z Talky Pro słuchasz bez ograniczeń, możesz też obejrzeć krótki film i mieć 24 godziny.";
+"live_pro_free_message" = "Wykorzystano dzisiejsze darmowe minuty radia na żywo (%d). Z Talky Pro słuchasz bez ograniczeń, możesz też obejrzeć krótki film i mieć 3 godziny.";
 "onboarding.live.title" = "Prawdziwe radio, na żywo";
 "onboarding.live.subtitle" = "Prawdziwe odbiorniki na całym świecie, ten najbliżej Ciebie, z widmem i wodospadem na żywo na ekranie.";
 "onboarding.live.hf" = "Fale krótkie: pogoda lotnicza, sygnały czasu i radioamatorzy.";

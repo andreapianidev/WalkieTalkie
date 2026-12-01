@@ -337,7 +337,7 @@ final class AdManager: ObservableObject {
         })
     }
 
-    /// Rewarded che sblocca per 24 ore SCAN automatico e ascolto a schermo
+    /// Rewarded che sblocca per 3 ore SCAN automatico e ascolto a schermo
     /// spento di HF e POC. Si offre quando l'utente ha appena chiesto una di
     /// queste due cose.
     func presentRewardedLivePass(source: String,
@@ -355,7 +355,7 @@ final class AdManager: ObservableObject {
         }, onUnavailable: onUnavailable)
     }
 
-    /// Rewarded che sblocca una stazione Pro per 24 ore.
+    /// Rewarded che sblocca una stazione Pro per 3 ore.
     ///
     /// Secondo premio disponibile sul rewarded, e quello con l'intenzione piu'
     /// forte: si offre a chi ha appena toccato una stazione bloccata, cioe' nel

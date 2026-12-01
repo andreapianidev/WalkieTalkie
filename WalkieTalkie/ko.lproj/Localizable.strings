@@ -445,8 +445,8 @@
 /* Pass stazione a 24 ore (rewarded) e chiarimento sullo streaming */
 "radio.streaming_disclaimer" = "방송국은 인터넷으로 전송됩니다. iPhone에는 FM 수신기가 없습니다.";
 "radio.now_playing_album" = "Talky · 인터넷 라디오";
-"station_locked.message" = "이 방송국은 Talky Pro에 포함됩니다. 짧은 동영상을 보면 24시간 동안 들을 수도 있습니다.";
-"station_locked.watch_video" = "동영상 보고 24시간 듣기";
+"station_locked.message" = "이 방송국은 Talky Pro에 포함됩니다. 짧은 동영상을 보면 3시간 동안 들을 수도 있습니다.";
+"station_locked.watch_video" = "동영상 보고 3시간 듣기";
 "station_locked.go_pro" = "Pro로 모두 잠금 해제";
 
 /* Ascolto dal vivo HF e POC (3.0) */
@@ -483,10 +483,10 @@
 "live_hf_footer" = "전 세계 아마추어 무선사들이 무료로 공유하는 공개 KiwiSDR 수신기로 듣습니다. Talky가 방송국 가까운 수신기를 고릅니다.";
 "live_poc_footer" = "지금 사람이 접속해 있는 공개 Mumble 채널입니다. 버튼을 누르고 있으면 대화할 수 있습니다.";
 "live_pro_title" = "Talky Pro 기능";
-"live_pro_scan_message" = "자동 스캔은 Talky Pro 기능입니다. 짧은 동영상을 보면 24시간 무료로 써 볼 수 있습니다.";
-"live_pro_background_message" = "Talky를 나가자 HF, CB, POC 수신이 멈췄습니다. Talky Pro에서는 화면이 꺼져도 계속 들을 수 있습니다. 짧은 동영상을 보면 24시간 무료로 써 볼 수 있습니다.";
+"live_pro_scan_message" = "자동 스캔은 Talky Pro 기능입니다. 짧은 동영상을 보면 3시간 무료로 써 볼 수 있습니다.";
+"live_pro_background_message" = "Talky를 나가자 HF, CB, POC 수신이 멈췄습니다. Talky Pro에서는 화면이 꺼져도 계속 들을 수 있습니다. 짧은 동영상을 보면 3시간 무료로 써 볼 수 있습니다.";
 "live_pro_discover" = "Talky Pro 알아보기";
-"live_pro_video" = "동영상 보기: 24시간 무료";
+"live_pro_video" = "동영상 보기: 3시간 무료";
 // CB 27 MHz (3.1)
 "live_cb_section" = "채널과 DX 전환";
 "live_cb_mode" = "수신 모드: AM, FM, LSB, USB";
@@ -505,7 +505,7 @@
 "live_pan_waiting" = "스펙트럼을 기다리는 중";
 "live_free_time_up" = "오늘의 무료 시간이 끝났습니다. 탭하여 계속 들으세요.";
 "live_free_left" = "오늘 무료 %@";
-"live_pro_free_message" = "오늘 라이브 무선 무료 %d분을 모두 사용했습니다. Talky Pro로 제한 없이 듣거나, 짧은 동영상을 보고 24시간 동안 이용하세요.";
+"live_pro_free_message" = "오늘 라이브 무선 무료 %d분을 모두 사용했습니다. Talky Pro로 제한 없이 듣거나, 짧은 동영상을 보고 3시간 동안 이용하세요.";
 "onboarding.live.title" = "진짜 무선, 실시간으로";
 "onboarding.live.subtitle" = "전 세계의 실제 수신기 중 가장 가까운 것을 골라, 스펙트럼과 워터폴을 화면에 실시간으로 보여줍니다.";
 "onboarding.live.hf" = "단파: 항공 기상, 시보, 아마추어 무선.";

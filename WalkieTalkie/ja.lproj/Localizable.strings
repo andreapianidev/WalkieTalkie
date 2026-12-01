@@ -445,8 +445,8 @@
 /* Pass stazione a 24 ore (rewarded) e chiarimento sullo streaming */
 "radio.streaming_disclaimer" = "放送局はインターネット経由です。iPhoneにFMチューナーはありません。";
 "radio.now_playing_album" = "Talky · インターネットラジオ";
-"station_locked.message" = "この放送局はTalky Proに含まれます。短い動画を見ると24時間聴くこともできます。";
-"station_locked.watch_video" = "動画を見て24時間聴く";
+"station_locked.message" = "この放送局はTalky Proに含まれます。短い動画を見ると3時間聴くこともできます。";
+"station_locked.watch_video" = "動画を見て3時間聴く";
 "station_locked.go_pro" = "Proですべて解除";
 
 /* Ascolto dal vivo HF e POC (3.0) */
@@ -483,10 +483,10 @@
 "live_hf_footer" = "世界中のアマチュア無線家が無料で公開しているKiwiSDR受信機で受信します。Talkyは局の近くの受信機を選びます。";
 "live_poc_footer" = "今まさに人がいる公開Mumbleチャンネルです。ボタンを押し続けると話せます。";
 "live_pro_title" = "Talky Proの機能";
-"live_pro_scan_message" = "自動スキャンはTalky Proの機能です。短い動画を見ると24時間無料で試せます。";
-"live_pro_background_message" = "Talkyを離れたときにHF、CB、POCの受信が止まりました。Talky Proなら画面を消しても受信が続きます。短い動画を見ると24時間無料で試せます。";
+"live_pro_scan_message" = "自動スキャンはTalky Proの機能です。短い動画を見ると3時間無料で試せます。";
+"live_pro_background_message" = "Talkyを離れたときにHF、CB、POCの受信が止まりました。Talky Proなら画面を消しても受信が続きます。短い動画を見ると3時間無料で試せます。";
 "live_pro_discover" = "Talky Proを見る";
-"live_pro_video" = "動画を見る：24時間無料";
+"live_pro_video" = "動画を見る：3時間無料";
 // CB 27 MHz (3.1)
 "live_cb_section" = "チャンネルとDXを切り替え";
 "live_cb_mode" = "受信モード：AM、FM、LSB、USB";
@@ -505,7 +505,7 @@
 "live_pan_waiting" = "スペクトラムを待っています";
 "live_free_time_up" = "今日の無料時間は終了しました。タップして聴き続ける。";
 "live_free_left" = "今日の無料 %@";
-"live_pro_free_message" = "今日のライブ無線の無料%d分を使い切りました。Talky Proなら無制限で聴けます。短い動画を見ると24時間使えます。";
+"live_pro_free_message" = "今日のライブ無線の無料%d分を使い切りました。Talky Proなら無制限で聴けます。短い動画を見ると3時間使えます。";
 "onboarding.live.title" = "本物の無線をライブで";
 "onboarding.live.subtitle" = "世界中の本物の受信機から、いちばん近いものを選び、スペクトラムとウォーターフォールを画面にライブ表示。";
 "onboarding.live.hf" = "短波：航空気象、時報、アマチュア無線。";

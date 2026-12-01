@@ -67,7 +67,7 @@ struct WalkieTalkieApp: App {
             #endif
             .task {
                 // Ascolto dal vivo: 5 minuti gratis al giorno; senza limite, con
-                // SCAN e schermo spento, con Pro o con il pass di 24 ore.
+                // SCAN e schermo spento, con Pro o con il pass di 3 ore.
                 // Pro, segnalazioni e Push to Talk delle stanze partono in
                 // AppDelegate: questa .task non gira se iOS lancia Talky in
                 // background per una notifica pushtotalk.

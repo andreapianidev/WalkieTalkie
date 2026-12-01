@@ -17,7 +17,7 @@ struct StationBrowserSheet: View {
     @State private var showPaywall: Bool = false
 
     /// Stazione Pro toccata da un utente Free: apre il foglio di scelta fra
-    /// abbonamento e pass a 24 ore.
+    /// abbonamento e pass a 3 ore.
     @State private var lockedStation: RadioStation?
 
     @ObservedObject private var adManager = AdManager.shared
@@ -52,7 +52,7 @@ struct StationBrowserSheet: View {
             }
             .background(Color("BackgroundColor").ignoresSafeArea())
             .overlay {
-                // Il video del pass a 24 ore si carica al tocco: finche' non
+                // Il video del pass a 3 ore si carica al tocco: finche' non
                 // arriva, uno spinner dice che il tocco e' stato preso.
                 if adManager.rewarded.isLoading {
                     ZStack {
@@ -83,7 +83,7 @@ struct StationBrowserSheet: View {
         }
         .onAppear {
             // Il rewarded non si precarica qui: si chiede al tocco su
-            // "ascolta 24 ore" (vedi `unlockWithRewarded`).
+            // "ascolta 3 ore" (vedi `unlockWithRewarded`).
             StationPassManager.shared.pruneExpired()
         }
         .confirmationDialog(
@@ -109,7 +109,7 @@ struct StationBrowserSheet: View {
         }
     }
 
-    // MARK: - Sblocco a 24 ore
+    // MARK: - Sblocco a 3 ore
 
     /// Mostra il rewarded e, a premio riscosso, fa partire subito la stazione.
     ///
@@ -347,7 +347,7 @@ struct StationBrowserSheet: View {
     // MARK: - Station row
 
     private func stationRow(_ station: RadioStation) -> some View {
-        // Un pass a 24 ore vinto col rewarded apre la stazione come se fosse
+        // Un pass a 3 ore vinto col rewarded apre la stazione come se fosse
         // Pro, finche' dura.
         let passRemaining = stationPasses.remainingShortDescription(for: station.id)
         let isLocked = station.isPro && !isProUser && passRemaining == nil
@@ -355,7 +355,7 @@ struct StationBrowserSheet: View {
 
         return Button {
             // Una riga bloccata non prova piu' a suonare per farsi respingere
-            // dal gate: apre direttamente la scelta fra Pro e pass a 24 ore.
+            // dal gate: apre direttamente la scelta fra Pro e pass a 3 ore.
             guard !isLocked else {
                 lockedStation = station
                 return

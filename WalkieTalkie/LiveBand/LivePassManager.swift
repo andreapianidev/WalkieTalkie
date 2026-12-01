@@ -1,7 +1,7 @@
 //creato da Andrea Piani - 16/10/26 - https://www.andreapiani.com - LivePassManager.swift
 //  WalkieTalkie
 //
-//  Pass "Live 24 ore": SCAN automatico e ascolto HF/POC a schermo spento
+//  Pass "Live 3 ore": SCAN automatico e ascolto HF/POC a schermo spento
 //  senza Talky Pro, guadagnati guardando un video premio. Stessa idea di
 //  StationPassManager: il premio e' la funzione che l'utente ha appena
 //  chiesto, e dura abbastanza da valere il video.
@@ -11,7 +11,9 @@ import Foundation
 final class LivePassManager {
     static let shared = LivePassManager()
 
-    static let passDuration: TimeInterval = 24 * 3600
+    /// Tre ore e non piu' un giorno (dalla 4.2.1): un giorno intero per un
+    /// video valeva quasi quanto il Pro e toglieva il motivo di comprarlo.
+    static let passDuration: TimeInterval = 3 * 3600
     private static let storageKey = "fastboot_livePassExpiry"
 
     private let defaults = UserDefaults.standard

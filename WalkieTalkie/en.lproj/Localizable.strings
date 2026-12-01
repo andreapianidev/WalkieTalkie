@@ -444,8 +444,8 @@
 /* Pass stazione a 24 ore (rewarded) e chiarimento sullo streaming */
 "radio.streaming_disclaimer" = "Stations stream over the internet: iPhone has no FM receiver.";
 "radio.now_playing_album" = "Talky · Internet Radio";
-"station_locked.message" = "This station is part of Talky Pro. You can also listen to it for 24 hours by watching a short video.";
-"station_locked.watch_video" = "Listen 24 hours, watch a video";
+"station_locked.message" = "This station is part of Talky Pro. You can also listen to it for 3 hours by watching a short video.";
+"station_locked.watch_video" = "Listen 3 hours, watch a video";
 "station_locked.go_pro" = "Unlock everything with Pro";
 
 /* Ascolto dal vivo HF e POC (3.0) */
@@ -482,10 +482,10 @@
 "live_hf_footer" = "You listen through public KiwiSDR receivers, shared for free by radio amateurs around the world. Talky picks a receiver near the station.";
 "live_poc_footer" = "Public Mumble channels with people on them right now. Hold the talk button to speak to them.";
 "live_pro_title" = "Talky Pro feature";
-"live_pro_scan_message" = "Auto scan is part of Talky Pro. You can try it free for 24 hours by watching a short video.";
-"live_pro_background_message" = "HF, CB and POC listening stopped when you left Talky. With Talky Pro it keeps going with the screen off. You can try it free for 24 hours by watching a short video.";
+"live_pro_scan_message" = "Auto scan is part of Talky Pro. You can try it free for 3 hours by watching a short video.";
+"live_pro_background_message" = "HF, CB and POC listening stopped when you left Talky. With Talky Pro it keeps going with the screen off. You can try it free for 3 hours by watching a short video.";
 "live_pro_discover" = "Discover Talky Pro";
-"live_pro_video" = "Watch a video: 24 hours free";
+"live_pro_video" = "Watch a video: 3 hours free";
 // CB 27 MHz (3.1)
 "live_cb_section" = "Switch between channels and DX";
 "live_cb_mode" = "Receive mode: AM, FM, LSB or USB";
@@ -504,7 +504,7 @@
 "live_pan_waiting" = "Waiting for the spectrum";
 "live_free_time_up" = "Today's free minutes are used. Tap to keep listening.";
 "live_free_left" = "Free today %@";
-"live_pro_free_message" = "You have used today's %d free minutes of live radio. Talky Pro lets you listen without limits, or watch a short video for 24 hours.";
+"live_pro_free_message" = "You have used today's %d free minutes of live radio. Talky Pro lets you listen without limits, or watch a short video for 3 hours.";
 "onboarding.live.title" = "Real radio, live";
 "onboarding.live.subtitle" = "Real receivers around the world, the one nearest to you, with its spectrum and waterfall live on screen.";
 "onboarding.live.hf" = "Shortwave: aviation weather, time signals and radio amateurs.";
