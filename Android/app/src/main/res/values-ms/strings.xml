@@ -77,4 +77,10 @@
     <string name="contact_subject_chat">mesej</string>
     <string name="contact_no_mail_body">Anda boleh menulis kepada saya di %1$s dari mana-mana aplikasi e-mel.</string>
     <string name="contact_close">Tutup</string>
+    <string name="contact_note_bug">Apa yang tidak kena? Beritahu saya apa yang anda sedang lakukan ketika ia berlaku.</string>
+    <string name="contact_note_idea">Apa yang anda mahu Talky lakukan?</string>
+    <string name="contact_note_chat">Tulis mesej anda di sini.</string>
+    <string name="contact_send">Hantar</string>
+    <string name="contact_note_short">Tulis beberapa patah perkataan dahulu: e-mel kosong tidak memberitahu saya apa yang anda perlukan.</string>
+    <string name="contact_cancel">Batal</string>
 </resources>

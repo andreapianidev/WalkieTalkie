@@ -77,4 +77,10 @@
     <string name="contact_subject_chat">留言</string>
     <string name="contact_no_mail_body">你可以用任何郵件 App 寫信到 %1$s。</string>
     <string name="contact_close">關閉</string>
+    <string name="contact_note_bug">出了什麼問題？告訴我當時你在做什麼。</string>
+    <string name="contact_note_idea">你希望 Talky 能做什麼？</string>
+    <string name="contact_note_chat">在這裡寫下你的訊息。</string>
+    <string name="contact_send">傳送</string>
+    <string name="contact_note_short">請先寫幾個字：空白郵件我看不出你需要什麼。</string>
+    <string name="contact_cancel">取消</string>
 </resources>

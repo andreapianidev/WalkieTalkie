@@ -89,4 +89,10 @@
     <string name="contact_subject_chat">wiadomość</string>
     <string name="contact_no_mail_body">Możesz napisać do mnie na %1$s z dowolnej aplikacji pocztowej.</string>
     <string name="contact_close">Zamknij</string>
+    <string name="contact_note_bug">Co nie działa? Opisz, co się działo, kiedy wystąpił problem.</string>
+    <string name="contact_note_idea">Czego brakuje Ci w Talky?</string>
+    <string name="contact_note_chat">Napisz tutaj swoją wiadomość.</string>
+    <string name="contact_send">Wyślij</string>
+    <string name="contact_note_short">Najpierw napisz kilka słów: z pustego maila nie dowiem się, czego potrzebujesz.</string>
+    <string name="contact_cancel">Anuluj</string>
 </resources>

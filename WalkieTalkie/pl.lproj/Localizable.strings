@@ -573,6 +573,12 @@
 "contact_no_mail_title" = "Brak skonfigurowanej aplikacji Mail";
 "contact_no_mail_body" = "Możesz napisać do mnie na %@ z dowolnej aplikacji pocztowej.";
 "contact_copy_address" = "Kopiuj adres";
+"contact_note_bug" = "Co nie działa? Opisz, co się działo, kiedy wystąpił problem.";
+"contact_note_idea" = "Czego brakuje Ci w Talky?";
+"contact_note_chat" = "Napisz tutaj swoją wiadomość.";
+"contact_send" = "Wyślij";
+"contact_note_short" = "Najpierw napisz kilka słów: z pustego maila nie dowiem się, czego potrzebujesz.";
+"contact_copy_message" = "Kopiuj wiadomość";
 "onboarding_p5_permission_note" = "Talky poprosi o uprawnienie Sieć lokalna: dzięki niemu znajduje urządzenia w pobliżu. Jeśli odmówisz, możesz je włączyć później w Ustawienia > Talky.";
 
 /* Parlare sul POC (Mumble), 4.0 */

@@ -77,4 +77,10 @@
     <string name="contact_subject_chat">Nachricht</string>
     <string name="contact_no_mail_body">Du kannst mir mit jeder Mail-App an %1$s schreiben.</string>
     <string name="contact_close">Schließen</string>
+    <string name="contact_note_bug">Was funktioniert nicht? Erzähl mir, was du gerade gemacht hast.</string>
+    <string name="contact_note_idea">Was soll Talky können?</string>
+    <string name="contact_note_chat">Schreib hier deine Nachricht.</string>
+    <string name="contact_send">Senden</string>
+    <string name="contact_note_short">Schreib zuerst ein paar Worte: Aus einer leeren E-Mail erfahre ich nicht, was du brauchst.</string>
+    <string name="contact_cancel">Abbrechen</string>
 </resources>

@@ -573,6 +573,12 @@
 "contact_no_mail_title" = "No mail app set up";
 "contact_no_mail_body" = "You can write to me at %@ from any mail app.";
 "contact_copy_address" = "Copy address";
+"contact_note_bug" = "What went wrong? Tell me what you were doing when it happened.";
+"contact_note_idea" = "What would you like Talky to do?";
+"contact_note_chat" = "Write your message here.";
+"contact_send" = "Send";
+"contact_note_short" = "Write a few words first: an empty email doesn't tell me what you need.";
+"contact_copy_message" = "Copy message";
 "onboarding_p5_permission_note" = "Talky will ask for the Local Network permission: it's how it finds devices nearby. If you turn it down, you can switch it on later in Settings > Talky.";
 
 /* Parlare sul POC (Mumble), 4.0 */

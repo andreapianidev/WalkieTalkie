@@ -573,6 +573,12 @@
 "contact_no_mail_title" = "Chưa thiết lập ứng dụng mail";
 "contact_no_mail_body" = "Bạn có thể viết cho tôi tại %@ từ bất kỳ ứng dụng mail nào.";
 "contact_copy_address" = "Sao chép địa chỉ";
+"contact_note_bug" = "Có lỗi gì vậy? Hãy kể cho tôi biết lúc đó bạn đang làm gì.";
+"contact_note_idea" = "Bạn muốn Talky có thêm tính năng gì?";
+"contact_note_chat" = "Viết tin nhắn của bạn ở đây.";
+"contact_send" = "Gửi";
+"contact_note_short" = "Hãy viết vài chữ trước đã: email trống thì tôi không biết bạn cần gì.";
+"contact_copy_message" = "Sao chép tin nhắn";
 "onboarding_p5_permission_note" = "Talky sẽ xin quyền Mạng cục bộ: đó là cách ứng dụng tìm các thiết bị ở gần. Nếu bạn từ chối, có thể bật lại sau trong Cài đặt > Talky.";
 
 /* Parlare sul POC (Mumble), 4.0 */

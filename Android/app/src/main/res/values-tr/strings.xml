@@ -77,4 +77,10 @@
     <string name="contact_subject_chat">mesaj</string>
     <string name="contact_no_mail_body">Herhangi bir e-posta uygulamasından %1$s adresine yazabilirsin.</string>
     <string name="contact_close">Kapat</string>
+    <string name="contact_note_bug">Ne ters gitti? O sırada ne yaptığını anlat.</string>
+    <string name="contact_note_idea">Talky\'nin neler yapmasını isterdin?</string>
+    <string name="contact_note_chat">Mesajını buraya yaz.</string>
+    <string name="contact_send">Gönder</string>
+    <string name="contact_note_short">Önce birkaç kelime yaz: boş bir e-postadan neye ihtiyacın olduğunu anlayamam.</string>
+    <string name="contact_cancel">İptal</string>
 </resources>

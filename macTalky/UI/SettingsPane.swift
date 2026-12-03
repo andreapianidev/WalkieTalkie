@@ -13,6 +13,7 @@ struct SettingsPane: View {
     @EnvironmentObject private var iap: IAPManager
     @EnvironmentObject private var settings: SettingsManager
     @EnvironmentObject private var radio: RadioManager
+    @State private var writing: MailTopic?
 
     var body: some View {
         TabView {
@@ -224,9 +225,10 @@ struct SettingsPane: View {
 
     // MARK: - About
 
-    /// Mail verso Andrea con versione, sistema e modello in fondo: chi segnala
-    /// un problema non deve sapere quali dati servono, e non si chiedono dopo.
-    private static func mailURL(topic: String) -> URL {
+    /// Mail verso Andrea con il testo scritto in NoteSheet e versione, sistema e
+    /// modello in fondo: chi segnala un problema non deve sapere quali dati
+    /// servono, e non si chiedono dopo.
+    fileprivate static func mailURL(topic: String, note: String) -> URL {
         let info = Bundle.main.infoDictionary
         let version = "\(info?["CFBundleShortVersionString"] as? String ?? "?") (\(info?["CFBundleVersion"] as? String ?? "?"))"
         var size = 0
@@ -240,7 +242,7 @@ struct SettingsPane: View {
         c.path = "andreapiani.dev@gmail.com"
         c.queryItems = [
             URLQueryItem(name: "subject", value: "Talky Mac \(version): \(topic)"),
-            URLQueryItem(name: "body", value: "\n\n\n---\nTalky Mac \(version) · macOS \(os) · \(String(cString: model)) · \(lang)")
+            URLQueryItem(name: "body", value: "\(note.trimmingCharacters(in: .whitespacesAndNewlines))\n\n---\nTalky Mac \(version) · macOS \(os) · \(String(cString: model)) · \(lang)")
         ]
         return c.url ?? URL(string: "mailto:andreapiani.dev@gmail.com")!
     }
@@ -257,9 +259,10 @@ struct SettingsPane: View {
                 Text(MacString.writeIntro.text)
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                Link(MacString.reportProblem.text, destination: Self.mailURL(topic: "problem"))
-                Link(MacString.suggestFeature.text, destination: Self.mailURL(topic: "idea"))
-                Link(MacString.sayHello.text, destination: Self.mailURL(topic: "message"))
+                ForEach(MailTopic.allCases) { topic in
+                    Button(topic.title) { writing = topic }
+                        .buttonStyle(.link)
+                }
                 Link(MacString.rateTalky.text, destination: URL(string: "macappstore://apps.apple.com/app/id6748584483?action=write-review")!)
             }
             Section {
@@ -294,5 +297,81 @@ struct SettingsPane: View {
             }
         }
         .formStyle(.grouped)
+        .sheet(item: $writing) { NoteSheet(topic: $0) }
+    }
+}
+
+/// Le tre voci di "Scrivimi". La mail si apre solo dopo che il messaggio e'
+/// scritto qui: con il link diretto arrivavano mail con i soli dati tecnici.
+private enum MailTopic: String, CaseIterable, Identifiable {
+    case problem, idea, message
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .problem: return MacString.reportProblem.text
+        case .idea: return MacString.suggestFeature.text
+        case .message: return MacString.sayHello.text
+        }
+    }
+
+    var prompt: String {
+        switch self {
+        case .problem: return MacString.noteBug.text
+        case .idea: return MacString.noteIdea.text
+        case .message: return MacString.noteChat.text
+        }
+    }
+}
+
+private struct NoteSheet: View {
+    let topic: MailTopic
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
+    @State private var note = ""
+
+    /// Sotto questa lunghezza "Invia" resta spento: "Hey" non dice niente.
+    private var ready: Bool {
+        note.trimmingCharacters(in: .whitespacesAndNewlines).count >= 10
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(topic.title).font(.headline)
+            ZStack(alignment: .topLeading) {
+                TextEditor(text: $note)
+                    .font(.body)
+                    .scrollContentBackground(.hidden)
+                    .padding(6)
+                if note.isEmpty {
+                    Text(topic.prompt)
+                        .foregroundStyle(.secondary)
+                        .padding(.horizontal, 11)
+                        .padding(.vertical, 6)
+                        .allowsHitTesting(false)
+                }
+            }
+            .background(RoundedRectangle(cornerRadius: 8).fill(.background))
+            .overlay(RoundedRectangle(cornerRadius: 8).stroke(.separator))
+            if !ready {
+                Text(MacString.noteShort.text)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            HStack {
+                Spacer()
+                Button(MacString.noteCancel.text) { dismiss() }
+                    .keyboardShortcut(.cancelAction)
+                Button(MacString.noteSend.text) {
+                    openURL(SettingsPane.mailURL(topic: topic.rawValue, note: note))
+                    dismiss()
+                }
+                .keyboardShortcut(.defaultAction)
+                .disabled(!ready)
+            }
+        }
+        .padding()
+        .frame(width: 420, height: 300)
     }
 }

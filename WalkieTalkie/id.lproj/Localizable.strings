@@ -573,6 +573,12 @@
 "contact_no_mail_title" = "Belum ada aplikasi email";
 "contact_no_mail_body" = "Kamu bisa menulis ke %@ dari aplikasi email apa pun.";
 "contact_copy_address" = "Salin alamat";
+"contact_note_bug" = "Apa yang bermasalah? Ceritakan apa yang sedang kamu lakukan saat itu terjadi.";
+"contact_note_idea" = "Fitur apa yang kamu ingin ada di Talky?";
+"contact_note_chat" = "Tulis pesanmu di sini.";
+"contact_send" = "Kirim";
+"contact_note_short" = "Tulis beberapa kata dulu: dari email kosong saya tidak tahu apa yang kamu butuhkan.";
+"contact_copy_message" = "Salin pesan";
 "onboarding_p5_permission_note" = "Talky akan meminta izin Jaringan Lokal: dengan itu Talky menemukan perangkat di sekitar. Kalau kamu menolaknya, kamu bisa menyalakannya nanti di Pengaturan > Talky.";
 
 /* Parlare sul POC (Mumble), 4.0 */

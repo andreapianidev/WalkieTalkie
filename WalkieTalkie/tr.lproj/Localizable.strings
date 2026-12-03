@@ -573,6 +573,12 @@
 "contact_no_mail_title" = "Ayarlanmış e-posta uygulaması yok";
 "contact_no_mail_body" = "Herhangi bir e-posta uygulamasından %@ adresine yazabilirsin.";
 "contact_copy_address" = "Adresi kopyala";
+"contact_note_bug" = "Ne ters gitti? O sırada ne yaptığını anlat.";
+"contact_note_idea" = "Talky'nin neler yapmasını isterdin?";
+"contact_note_chat" = "Mesajını buraya yaz.";
+"contact_send" = "Gönder";
+"contact_note_short" = "Önce birkaç kelime yaz: boş bir e-postadan neye ihtiyacın olduğunu anlayamam.";
+"contact_copy_message" = "Mesajı kopyala";
 "onboarding_p5_permission_note" = "Talky, Yerel Ağ iznini isteyecek: yakındaki cihazları bu sayede bulur. Reddedersen daha sonra Ayarlar > Talky bölümünden açabilirsin.";
 
 /* Parlare sul POC (Mumble), 4.0 */

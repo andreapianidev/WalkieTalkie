@@ -77,4 +77,10 @@
     <string name="contact_subject_chat">メッセージ</string>
     <string name="contact_no_mail_body">どのメールアプリからでも %1$s に送れます。</string>
     <string name="contact_close">閉じる</string>
+    <string name="contact_note_bug">何が起きましたか？そのとき何をしていたか教えてください。</string>
+    <string name="contact_note_idea">Talkyにどんな機能がほしいですか？</string>
+    <string name="contact_note_chat">ここにメッセージを書いてください。</string>
+    <string name="contact_send">送信</string>
+    <string name="contact_note_short">まず何か書いてください。空のメールでは、何が必要なのか分かりません。</string>
+    <string name="contact_cancel">キャンセル</string>
 </resources>

@@ -89,4 +89,10 @@
     <string name="contact_subject_chat">pesan</string>
     <string name="contact_no_mail_body">Kamu bisa menulis ke %1$s dari aplikasi email apa pun.</string>
     <string name="contact_close">Tutup</string>
+    <string name="contact_note_bug">Apa yang bermasalah? Ceritakan apa yang sedang kamu lakukan saat itu terjadi.</string>
+    <string name="contact_note_idea">Fitur apa yang kamu ingin ada di Talky?</string>
+    <string name="contact_note_chat">Tulis pesanmu di sini.</string>
+    <string name="contact_send">Kirim</string>
+    <string name="contact_note_short">Tulis beberapa kata dulu: dari email kosong saya tidak tahu apa yang kamu butuhkan.</string>
+    <string name="contact_cancel">Batal</string>
 </resources>

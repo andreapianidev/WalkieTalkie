@@ -9,6 +9,10 @@ import UIKit
 /// Andrea. Chi scrive invece di lasciare una stella e' un utente che si puo'
 /// ancora aiutare, e in fondo al messaggio ci sono versione, sistema e modello,
 /// cosi' non serve chiederli dopo. I dati si vedono nella mail prima di inviarla.
+///
+/// Il testo si scrive qui e non nella mail: aprendo direttamente la mail con
+/// oggetto e destinatario gia' messi, sembrava pronta da spedire e arrivavano
+/// mail con i soli dati tecnici (novembre 2026, 4 su 6).
 enum ContactTopic: String, Identifiable, CaseIterable {
     case bug, idea, chat
 
@@ -19,6 +23,14 @@ enum ContactTopic: String, Identifiable, CaseIterable {
         case .bug: return "contact_bug".localized
         case .idea: return "contact_idea".localized
         case .chat: return "contact_chat".localized
+        }
+    }
+
+    var prompt: String {
+        switch self {
+        case .bug: return "contact_note_bug".localized
+        case .idea: return "contact_note_idea".localized
+        case .chat: return "contact_note_chat".localized
         }
     }
 
@@ -52,7 +64,10 @@ enum Contact {
         return "\(short) (\(build))"
     }
 
-    static var body: String {
+    /// Sotto questa lunghezza "Invia" resta spento: "Hey" non dice niente.
+    static let minimumNote = 10
+
+    static func body(_ note: String) -> String {
         var model = utsname()
         uname(&model)
         let machine = withUnsafeBytes(of: &model.machine) { raw in
@@ -60,22 +75,22 @@ enum Contact {
         }
         let tier = UserDefaults.standard.bool(forKey: "fastboot_isProUser") ? "Pro" : "Free"
         let lang = Locale.preferredLanguages.first ?? "?"
-        return "\n\n\n---\nTalky \(appVersion) · iOS \(UIDevice.current.systemVersion) · \(machine) · \(lang) · \(tier)"
+        let trimmed = note.trimmingCharacters(in: .whitespacesAndNewlines)
+        return "\(trimmed)\n\n---\nTalky \(appVersion) · iOS \(UIDevice.current.systemVersion) · \(machine) · \(lang) · \(tier)"
     }
 
-    static func mailtoURL(for topic: ContactTopic) -> URL? {
+    static func mailtoURL(for topic: ContactTopic, note: String) -> URL? {
         var c = URLComponents()
         c.scheme = "mailto"
         c.path = address
         c.queryItems = [URLQueryItem(name: "subject", value: topic.subject),
-                        URLQueryItem(name: "body", value: body)]
+                        URLQueryItem(name: "body", value: body(note))]
         return c.url
     }
 }
 
 struct ContactSection: View {
-    @State private var composing: ContactTopic?
-    @State private var showNoMail = false
+    @State private var writing: ContactTopic?
     @State private var showThanks = false
 
     var body: some View {
@@ -97,7 +112,7 @@ struct ContactSection: View {
 
             VStack(spacing: 0) {
                 ForEach(ContactTopic.allCases) { topic in
-                    row(topic.title, icon: topic.icon) { open(topic) }
+                    row(topic.title, icon: topic.icon) { writing = topic }
                     Divider()
                 }
                 row("contact_rate".localized, icon: "star.fill") {
@@ -111,30 +126,8 @@ struct ContactSection: View {
         .padding()
         .background(RoundedRectangle(cornerRadius: 15).fill(Color("SurfaceColor")))
         .sheet(isPresented: $showThanks) { ThanksSheet() }
-        .sheet(item: $composing) { topic in
-            MailComposer(subject: topic.subject, body: Contact.body)
-                .ignoresSafeArea()
-        }
-        .alert("contact_no_mail_title".localized, isPresented: $showNoMail) {
-            Button("contact_copy_address".localized) { UIPasteboard.general.string = Contact.address }
-            Button("paywall.close".localized, role: .cancel) {}
-        } message: {
-            Text(String(format: "contact_no_mail_body".localized, Contact.address))
-        }
-    }
-
-    private func open(_ topic: ContactTopic) {
-        if MFMailComposeViewController.canSendMail() {
-            composing = topic
-        } else if let url = Contact.mailtoURL(for: topic) {
-            // Gmail o un'altra app di posta impostata come predefinita. Si prova
-            // ad aprire invece di chiedere `canOpenURL`, che senza dichiarare lo
-            // schema in Info.plist risponde no anche quando un'app c'e'.
-            UIApplication.shared.open(url) { opened in
-                if !opened { showNoMail = true }
-            }
-        } else {
-            showNoMail = true
+        .sheet(item: $writing) { topic in
+            ContactNote(topic: topic)
         }
     }
 
@@ -153,6 +146,93 @@ struct ContactSection: View {
                     .foregroundColor(Color("PrimaryTextColor").opacity(0.4))
             }
             .padding()
+        }
+    }
+}
+
+/// Il foglio dove si scrive il messaggio. La mail si apre solo dopo, con il
+/// testo gia' dentro: se l'utente la manda, il messaggio c'e'.
+private struct ContactNote: View {
+    let topic: ContactTopic
+    @Environment(\.dismiss) private var dismiss
+    @State private var note = ""
+    @State private var mailing = false
+    @State private var sent = false
+    @State private var showNoMail = false
+    @FocusState private var focused: Bool
+
+    private var ready: Bool {
+        note.trimmingCharacters(in: .whitespacesAndNewlines).count >= Contact.minimumNote
+    }
+
+    var body: some View {
+        NavigationView {
+            VStack(alignment: .leading, spacing: 12) {
+                ZStack(alignment: .topLeading) {
+                    TextEditor(text: $note)
+                        .focused($focused)
+                        .padding(4)
+                    if note.isEmpty {
+                        Text(topic.prompt)
+                            .foregroundColor(.secondary)
+                            .padding(.horizontal, 9)
+                            .padding(.vertical, 12)
+                            .allowsHitTesting(false)
+                    }
+                }
+                .background(RoundedRectangle(cornerRadius: 12).fill(Color(.secondarySystemBackground)))
+
+                if !ready {
+                    Text("contact_note_short".localized)
+                        .font(.footnote)
+                        .foregroundColor(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            .padding()
+            .navigationTitle(topic.title)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("cancel".localized) { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("contact_send".localized) { send() }
+                        .disabled(!ready)
+                }
+            }
+            .onAppear { focused = true }
+        }
+        .navigationViewStyle(.stack)
+        // Si chiude il messaggio solo a mail andata, e solo dopo che il foglio
+        // della mail se n'e' andato: chiudere i due insieme lascia SwiftUI a meta'.
+        .sheet(isPresented: $mailing, onDismiss: { if sent { dismiss() } }) {
+            MailComposer(subject: topic.subject, body: Contact.body(note)) { sent = $0 }
+                .ignoresSafeArea()
+        }
+        .alert("contact_no_mail_title".localized, isPresented: $showNoMail) {
+            Button("contact_copy_message".localized) {
+                UIPasteboard.general.string = Contact.body(note)
+            }
+            Button("contact_copy_address".localized) { UIPasteboard.general.string = Contact.address }
+            Button("paywall.close".localized, role: .cancel) {}
+        } message: {
+            Text(String(format: "contact_no_mail_body".localized, Contact.address))
+        }
+    }
+
+    private func send() {
+        if MFMailComposeViewController.canSendMail() {
+            mailing = true
+        } else if let url = Contact.mailtoURL(for: topic, note: note) {
+            // Gmail o un'altra app di posta impostata come predefinita. Si prova
+            // ad aprire invece di chiedere `canOpenURL`, che senza dichiarare lo
+            // schema in Info.plist risponde no anche quando un'app c'e'.
+            UIApplication.shared.open(url) { opened in
+                if opened { dismiss() } else { showNoMail = true }
+            }
+        } else {
+            showNoMail = true
         }
     }
 }
@@ -199,9 +279,12 @@ private struct ThanksSheet: View {
 private struct MailComposer: UIViewControllerRepresentable {
     let subject: String
     let body: String
+    /// true se la mail e' partita o salvata in bozza: il foglio del messaggio
+    /// si chiude. Annullata, si torna al testo per correggerlo.
+    let onFinish: (Bool) -> Void
     @Environment(\.dismiss) private var dismiss
 
-    func makeCoordinator() -> Coordinator { Coordinator(dismiss: dismiss) }
+    func makeCoordinator() -> Coordinator { Coordinator(dismiss: dismiss, onFinish: onFinish) }
 
     func makeUIViewController(context: Context) -> MFMailComposeViewController {
         let mail = MFMailComposeViewController()
@@ -216,10 +299,15 @@ private struct MailComposer: UIViewControllerRepresentable {
 
     final class Coordinator: NSObject, MFMailComposeViewControllerDelegate {
         let dismiss: DismissAction
-        init(dismiss: DismissAction) { self.dismiss = dismiss }
+        let onFinish: (Bool) -> Void
+        init(dismiss: DismissAction, onFinish: @escaping (Bool) -> Void) {
+            self.dismiss = dismiss
+            self.onFinish = onFinish
+        }
 
         func mailComposeController(_ controller: MFMailComposeViewController,
                                    didFinishWith result: MFMailComposeResult, error: Error?) {
+            onFinish(result == .sent || result == .saved)
             dismiss()
         }
     }

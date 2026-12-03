@@ -77,4 +77,10 @@
     <string name="contact_subject_chat">tin nhắn</string>
     <string name="contact_no_mail_body">Bạn có thể viết cho tôi tại %1$s từ bất kỳ ứng dụng mail nào.</string>
     <string name="contact_close">Đóng</string>
+    <string name="contact_note_bug">Có lỗi gì vậy? Hãy kể cho tôi biết lúc đó bạn đang làm gì.</string>
+    <string name="contact_note_idea">Bạn muốn Talky có thêm tính năng gì?</string>
+    <string name="contact_note_chat">Viết tin nhắn của bạn ở đây.</string>
+    <string name="contact_send">Gửi</string>
+    <string name="contact_note_short">Hãy viết vài chữ trước đã: email trống thì tôi không biết bạn cần gì.</string>
+    <string name="contact_cancel">Huỷ</string>
 </resources>
