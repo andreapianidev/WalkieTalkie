@@ -197,8 +197,6 @@ final class WalkieEngine: NSObject, ObservableObject {
     private func teardown(status: String) {
         listener?.cancel()
         listener = nil
-        browser?.stop()
-        browser = nil
         for connection in connections.values { abbandonaInArrivo(connection) }
         connections.values.forEach { $0.cancel() }
         connections.removeAll()
@@ -212,11 +210,14 @@ final class WalkieEngine: NSObject, ObservableObject {
         started = false
         setStatus(status)
 
-        // NetService è schedulato sul main runloop: va fermato lì.
+        // NetService e browser sono schedulati sul main runloop e il browser
+        // lo assegna `startBrowsing` dal main: si fermano e si azzerano lì.
         let service = netService
         netService = nil
         DispatchQueue.main.async {
             service?.stop()
+            self.browser?.stop()
+            self.browser = nil
             // `resolvingServices` è toccato solo dai delegate NetService, che
             // girano sul main runloop: svuotarlo da `queue` sarebbe una race.
             self.resolvingServices.removeAll()

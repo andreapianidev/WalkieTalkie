@@ -30,10 +30,15 @@ for l in json.load(sys.stdin)['devices'].values():
     timeout 300 xcrun simctl bootstatus "$udid" -b >/dev/null
     xcrun simctl uninstall "$udid" "$BUNDLE" 2>/dev/null
     timeout 180 xcrun simctl install "$udid" "$app"
-    scatta() {  # nome, poi gli argomenti di avvio
-        local nome="$1"; shift
+    # Con l'onboarding saltato Talky chiede subito il microfono: l'avviso di
+    # sistema coprirebbe le schede da provare.
+    xcrun simctl privacy "$udid" grant microphone "$BUNDLE"
+    scatta() {  # nome, attesa minima in secondi, poi gli argomenti di avvio
+        local nome="$1" attesa="$2"; shift 2
         timeout 30 xcrun simctl terminate "$udid" "$BUNDLE" 2>/dev/null
-        timeout 60 xcrun simctl launch "$udid" "$BUNDLE" -screenshotMode YES -isOnboardingComplete YES "$@" >/dev/null
+        timeout 60 xcrun simctl launch "$udid" "$BUNDLE" -screenshotMode YES -isOnboardingComplete YES \
+            -talky_seen_mode_switch_hint YES "$@" >/dev/null
+        sleep "$attesa"
         for _ in 1 2 3 4 5 6 7 8 9; do
             sleep 5
             timeout 30 xcrun simctl io "$udid" screenshot "$uscita/$nome.png" >/dev/null 2>&1
@@ -42,10 +47,21 @@ for l in json.load(sys.stdin)['devices'].values():
     }
     for l in "$@"; do
         loc=$(echo "$l" | sed 's/-.*//')_$(echo "$l" | sed 's/.*-//' | tr '[:lower:]' '[:upper:]')
-        scatta "esplora_$l" -AppleLanguages "($l)" -AppleLocale "$loc" -screenshotTab 1 -screenshotPairing YES
-        scatta "resta_$l" -AppleLanguages "($l)" -AppleLocale "$loc" -screenshotResta promo
-        scatta "torna_$l" -AppleLanguages "($l)" -AppleLocale "$loc" -screenshotResta winback
+        scatta "esplora_$l" 12 -AppleLanguages "($l)" -AppleLocale "$loc" -screenshotTab 1 -screenshotPairing YES
+        scatta "resta_$l" 0 -AppleLanguages "($l)" -AppleLocale "$loc" -screenshotResta promo
+        scatta "torna_$l" 0 -AppleLanguages "($l)" -AppleLocale "$loc" -screenshotResta winback
     done
+    # Da soli in Esplora per 80 s: la ricerca riparte da capo dopo circa 20 e
+    # 50 s (RipartenzaRicerca), ed e' li' che la 4.3 (167) si chiudeva.
+    timeout 30 xcrun simctl terminate "$udid" "$BUNDLE" 2>/dev/null
+    timeout 60 xcrun simctl launch "$udid" "$BUNDLE" -screenshotMode YES -isOnboardingComplete YES \
+        -talky_seen_mode_switch_hint YES -screenshotTab 1 >/dev/null
+    sleep 80
+    if timeout 30 xcrun simctl spawn "$udid" launchctl list | grep -q "UIKitApplication:$BUNDLE"; then
+        echo "ok" > "$uscita/resistenza.txt"
+    else
+        echo "ERRORE: dopo 80 s in Esplora Talky non e' piu' aperta" > "$uscita/resistenza.txt"
+    fi
     timeout 30 xcrun simctl terminate "$udid" "$BUNDLE" 2>/dev/null
     xcrun simctl shutdown all
     exit 0
@@ -59,10 +75,17 @@ USCITA="${USCITA:-$(mktemp -d)}"
 mkdir -p "$USCITA"
 lettore="$(mktemp -d)/leggi_schermata"
 xcrun swiftc -O "$QUI/leggi_schermata.swift" -o "$lettore" || exit 1
+# Ogni chiusura dell'app durante il giro e' un errore, anche se le schermate
+# sono riuscite prima: il 16/12/2026 la 4.3 (167) si chiudeva dopo 20-50 s in
+# Esplora e se ne e' accorto solo chi e' andato a guardare i rapporti.
+segno="$(mktemp)"
 # shellcheck disable=SC2086
 ${AVVOLGI:-} bash "$0" --solo-simulatore "$APP" "$USCITA" "$lettore" $LINGUE
+chiusure=$(find "$HOME/Library/Logs/DiagnosticReports" -name 'Talky-*.ips' -newer "$segno" 2>/dev/null)
+rm -f "$segno"
 
-python3 - "$USCITA" "$lettore" $LINGUE <<'PY' || exit 1
+esito=0
+python3 - "$USCITA" "$lettore" $LINGUE <<'PY' || esito=1
 import os, struct, subprocess, sys
 sys.path.insert(0, "scripts/prove")
 from lingue_testi import leggi, somiglianza, VISION
@@ -105,3 +128,12 @@ for l in lingue:
 print(f"schermate in {uscita}")
 sys.exit(1 if errori else 0)
 PY
+
+echo "80 s da soli in Esplora: $(cat "$USCITA/resistenza.txt" 2>/dev/null || echo 'ERRORE: prova non eseguita')"
+grep -qx ok "$USCITA/resistenza.txt" 2>/dev/null || esito=1
+if [ -n "$chiusure" ]; then
+    echo "ERRORE: l'app si e' chiusa durante la prova:"
+    echo "$chiusure"
+    esito=1
+fi
+exit $esito

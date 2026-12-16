@@ -35,6 +35,11 @@ class MultipeerManager: NSObject, ObservableObject {
     private var session: MCSession
     private var advertiser: MCNearbyServiceAdvertiser
     private var browser: MCNearbyServiceBrowser
+    /// Per ogni peer, il browser che l'ha trovato e il peer come l'ha dato lui.
+    /// Un invito arriva solo se parte da quel browser, anche se nel frattempo
+    /// e' stato fermato e sostituito (`fermaBrowser`): da uno nuovo che non l'ha
+    /// ancora ritrovato non arriva niente (misurato sul Mac). Solo sul main.
+    private var trovatoDa: [MCPeerID: (browser: MCNearbyServiceBrowser, peer: MCPeerID)] = [:]
     
     @Published var connectedPeers: [MCPeerID] = []
     @Published var discoveredPeers: [MCPeerID] = []
@@ -257,7 +262,7 @@ class MultipeerManager: NSObject, ObservableObject {
         }
 
         logger.logNetworkInfo("Arresto ricerca peer")
-        browser.stopBrowsingForPeers()
+        fermaBrowser()
         runOnMain {
             self.isBrowsing = false
             self.fermaOrologio()
@@ -311,7 +316,8 @@ class MultipeerManager: NSObject, ObservableObject {
         // versioni vecchie confrontano il context intero con il loro canale,
         // quindi a loro va il canale e basta.
         let contesto = contestoInvito(per: peerID)
-        browser.invitePeer(peerID, to: session, withContext: contesto.data(using: .utf8), timeout: connectionTimeout)
+        let via = trovatoDa[peerID] ?? (browser, peerID)
+        via.browser.invitePeer(via.peer, to: session, withContext: contesto.data(using: .utf8), timeout: connectionTimeout)
         performanceMonitor.startLatencyTest(to: peerID.displayName)
         logger.logNetworkInfo("Invito a \(peerID.displayName), tentativo \(numero) di \(Tentativi.massimo)")
         if numero > 1 {
@@ -500,7 +506,7 @@ class MultipeerManager: NSObject, ObservableObject {
             advertiser.stopAdvertisingPeer()
         }
         if isBrowsing {
-            browser.stopBrowsingForPeers()
+            fermaBrowser()
         }
         // Ferma l'heartbeat: i peer del vecchio canale non sono più validi e il
         // timer verrà riavviato automaticamente alla connessione sul nuovo canale.
@@ -514,6 +520,7 @@ class MultipeerManager: NSObject, ObservableObject {
             self.isBrowsing = false
             self.connectedPeers.removeAll()
             self.discoveredPeers.removeAll()
+            self.trovatoDa.removeAll()
             self.azzeraTentativi()
             self.invitiInVolo.removeAll()
             self.accettatiInAttesa.removeAll()
@@ -590,7 +597,7 @@ class MultipeerManager: NSObject, ObservableObject {
 
     func disconnect() {
         session.disconnect()
-        browser.stopBrowsingForPeers()
+        fermaBrowser()
         advertiser.stopAdvertisingPeer()
 
         stopHeartbeat()
@@ -600,6 +607,7 @@ class MultipeerManager: NSObject, ObservableObject {
             self.fermaOrologio()
             self.connectedPeers.removeAll()
             self.discoveredPeers.removeAll()
+            self.trovatoDa.removeAll()
             self.azzeraTentativi()
             self.invitiInVolo.removeAll()
             self.accettatiInAttesa.removeAll()
@@ -947,6 +955,7 @@ extension MultipeerManager {
         }
         peerPerChiave[chiave] = fermo
         pubblicaFasi()
+        logger.logNetworkInfo("prova: \(discoveredPeers.count) telefoni finti in Esplora")
     }
     #endif
 
@@ -1074,6 +1083,20 @@ extension MultipeerManager {
         }
     }
 
+    /// Un MCNearbyServiceBrowser fermato non si riaccende: rifatto partire, la
+    /// cancellazione Bonjour rimasta in coda sul main run loop trova la sua
+    /// sorgente gia' liberata e l'app si chiude (_BrowserCancel ->
+    /// CFRunLoopSourceInvalidate). Succedeva alla ricerca da capo, dopo 20-50
+    /// secondi da soli in Esplora; riprodotto e verificato sul Mac con
+    /// scripts/prove/mc_riavvio.swift. Quindi si ferma e se ne fa uno nuovo.
+    /// L'annuncio (MCNearbyServiceAdvertiser) si riaccende senza problemi.
+    private func fermaBrowser() {
+        browser.stopBrowsingForPeers()
+        browser.delegate = nil
+        browser = MCNearbyServiceBrowser(peer: myPeerID, serviceType: serviceType)
+        browser.delegate = self
+    }
+
     /// Ferma e riavvia annuncio e ricerca Multipeer e TALKY1, senza toccare
     /// le sessioni gia' collegate.
     fileprivate func riavviaRicerca(motivo: String) {
@@ -1081,7 +1104,7 @@ extension MultipeerManager {
         let annunciava = isAdvertising
         let cercava = isBrowsing
         advertiser.stopAdvertisingPeer()
-        browser.stopBrowsingForPeers()
+        fermaBrowser()
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { [weak self] in
             guard let self else { return }
             // Nel frattempo qualcuno puo' aver spento il walkie.
@@ -1472,6 +1495,7 @@ extension MultipeerManager: MCNearbyServiceBrowserDelegate {
         DispatchQueue.main.async {
             if let uid = info?["uid"] { self.uidPerPeer[peerID] = uid }
             if info?["ponte"] == "1" { self.peerConPonte.insert(peerID) }
+            self.trovatoDa[peerID] = (browser, peerID)
             Funnel.once(Funnel.peerFound, ["transport": "multipeer"])
             if !self.discoveredPeers.contains(peerID) {
                 self.discoveredPeers.append(peerID)
@@ -1490,6 +1514,7 @@ extension MultipeerManager: MCNearbyServiceBrowserDelegate {
     func browser(_ browser: MCNearbyServiceBrowser, lostPeer peerID: MCPeerID) {
         logger.logNetworkInfo("Perso peer: \(peerID.displayName)")
         DispatchQueue.main.async {
+            if self.trovatoDa[peerID]?.browser === browser { self.trovatoDa[peerID] = nil }
             self.discoveredPeers.removeAll { $0 == peerID }
             // Una riga ferma su "Disponibile" o su un errore di un telefono che
             // non c'e' piu' non serve; un tentativo in corso invece finisce da

@@ -11,7 +11,6 @@ struct ExploreView: View {
     var onRooms: (() -> Void)? = nil
     @ObservedObject private var crossPlatformManager = TalkyCrossPlatformManager.shared
     @State private var searchWave: Bool = false
-    @State private var detectedDevices: [DetectedDevice] = []
     @State private var showPaywall: Bool = false
 
     /// iPhone 8/SE (667 pt) e simili: pannello di ricerca piu' basso, cosi' la
@@ -63,22 +62,6 @@ struct ExploreView: View {
         }
         .onAppear {
             searchWave = true
-            updateDetectedDevices()
-        }
-        .onReceive(multipeerManager.$connectedPeers) { _ in
-            updateDetectedDevices()
-        }
-        .onReceive(multipeerManager.$discoveredPeers) { _ in
-            updateDetectedDevices()
-        }
-        .onReceive(crossPlatformManager.$peers) { _ in
-            updateDetectedDevices()
-        }
-        .onReceive(crossPlatformManager.$connectedPeerCount) { _ in
-            updateDetectedDevices()
-        }
-        .onReceive(crossPlatformManager.$connectedPeerIDs) { _ in
-            updateDetectedDevices()
         }
     }
     
@@ -330,7 +313,11 @@ struct ExploreView: View {
         )
     }
     
-    private func updateDetectedDevices() {
+    /// Calcolato a ogni disegno. Prima era uno stato rinfrescato da `onReceive`
+    /// sui `@Published`, che avvisano prima di cambiare valore: l'elenco restava
+    /// indietro di un giro, e il primo telefono trovato non compariva finche'
+    /// non cambiava qualcos'altro.
+    private var detectedDevices: [DetectedDevice] {
         var devices: [DetectedDevice] = []
         
         // Add connected peers
@@ -371,7 +358,7 @@ struct ExploreView: View {
             devices.append(device)
         }
         
-        detectedDevices = devices
+        return devices
     }
 
     private func deviceStatusColor(_ device: DetectedDevice, fase: Tentativi.Fase?) -> Color {

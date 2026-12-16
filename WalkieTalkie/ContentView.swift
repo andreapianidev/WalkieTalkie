@@ -1607,9 +1607,12 @@ struct ContentView: View {
             LocalNetworkGuard.shared.check()
             #if DEBUG && targetEnvironment(simulator)
             // `-screenshotPairing YES`: telefoni finti in Esplora (vedi
-            // MultipeerManager.mostraPerProva), dopo l'avvio della ricerca.
+            // MultipeerManager.mostraPerProva), quando la ricerca e' gia'
+            // partita: nel simulatore succede circa 3 s dopo l'avvio.
             if UserDefaults.standard.bool(forKey: "screenshotPairing") {
-                multipeerManager.mostraPerProva()
+                DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
+                    multipeerManager.mostraPerProva()
+                }
             }
             #endif
         }

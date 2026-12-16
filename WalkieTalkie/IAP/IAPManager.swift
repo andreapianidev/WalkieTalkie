@@ -340,21 +340,25 @@ final class IAPManager: ObservableObject {
         // valore vero e poi quello simulato farebbe ricaricare i widget due volte.
         if let override = debugSimulatedProOverride { isPro = override }
         #endif
+        // Prima i valori salvati, poi i @Published: chi ascolta `$isProUser`
+        // viene avvisato prima del cambio e legge il permesso da questi
+        // (LivePassManager.hasLiveExtras). Nell'ordine inverso la radio ferma
+        // per i minuti finiti non ripartiva subito dopo l'acquisto di Pro.
+        UserDefaults.standard.set(isPro, forKey: Self.fastBootKey)
+        UserDefaults.standard.set(packOwned, forKey: Self.fastBootThemesPackKey)
+        UserDefaults.standard.set(lifetimeOwned, forKey: Self.fastBootLifetimeKey)
+
         self.isProUser = isPro
         self.activeSubscription = foundActiveProduct
         self.hasThemesPack = packOwned
         self.hasLifetime = lifetimeOwned
 
-        UserDefaults.standard.set(isPro, forKey: Self.fastBootKey)
-        UserDefaults.standard.set(packOwned, forKey: Self.fastBootThemesPackKey)
-        UserDefaults.standard.set(lifetimeOwned, forKey: Self.fastBootLifetimeKey)
-
         logger.logInfo("IAPManager: updateEntitlements isProUser=\(isPro) product=\(foundActiveProduct?.id ?? "nil") hasThemesPack=\(packOwned) hasLifetime=\(lifetimeOwned)")
 
         #if DEBUG
         if let override = debugSimulatedProOverride {
-            self.isProUser = override
             UserDefaults.standard.set(override, forKey: Self.fastBootKey)
+            self.isProUser = override
             logger.logInfo("IAPManager: DEBUG override applicato in updateEntitlements → isProUser=\(override)")
         }
         #endif
@@ -372,8 +376,8 @@ final class IAPManager: ObservableObject {
 
     func applyDebugSimulatedTier(isPro: Bool) {
         debugSimulatedProOverride = isPro
-        self.isProUser = isPro
         UserDefaults.standard.set(isPro, forKey: Self.fastBootKey)
+        self.isProUser = isPro
         logger.logInfo("IAPManager DEBUG override: simulazione tier=\(isPro ? "PRO" : "FREE")")
     }
     #endif
