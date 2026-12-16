@@ -641,3 +641,33 @@
 "w_intent_station" = "방송국";
 "w_fav_control_name" = "즐겨 찾는 라디오";
 "mumble_report_mail" = "이메일로 자세히 알리기";
+
+/* Collegamento guidato, 4.3 */
+"pairing_status_found" = "근처에 Talky 기기 %d대: +를 눌러 연결하세요.";
+"pairing_status_waiting" = "%@이(가) 상대 휴대폰에서 수락하기를 기다리는 중입니다.";
+"pairing_status_connecting" = "%@에 연결 중…";
+"pairing_status_retrying" = "%@이(가) 응답하지 않아 다시 시도합니다.";
+"pairing_status_connected" = "%@에 연결되었습니다. 워키 화면의 버튼을 길게 눌러 말하세요.";
+"pairing_attempt" = "(%2$d회 중 %1$d회째)";
+"pairing_row_waiting" = "요청을 보냈습니다. 응답을 기다리는 중";
+"pairing_row_connecting" = "연결 중…";
+"pairing_row_retrying" = "응답이 없어 다시 시도 중";
+"pairing_row_failed" = "연결되지 않음: 아래를 확인하세요";
+"pairing_try_again" = "다시 시도";
+"pairing_fail_declined_title" = "%@이(가) 요청을 거절했습니다";
+"pairing_fail_declined_body" = "상대 휴대폰에서 거절을 눌렀습니다. 요청이 나타나면 수락을 눌러 달라고 한 뒤 다시 시도를 누르세요.";
+"pairing_fail_timeout_title" = "%@이(가) 응답하지 않았습니다";
+"pairing_fail_timeout_body" = "요청은 상대 휴대폰에서 Talky가 화면 잠금 없이 앞에 열려 있을 때만 나타납니다. 그쪽에서 연 다음 다시 시도를 누르세요.";
+"pairing_fail_handshake_title" = "%@과(와)의 연결이 완료되지 않았습니다";
+"pairing_fail_handshake_body" = "두 휴대폰 모두 수락했지만 연결 중에 끊어졌습니다. 보통 거리나 벽 때문입니다. 더 가까이 간 뒤 다시 시도를 누르세요.";
+"pairing_fail_lost_title" = "%@이(가) 더 이상 근처에 없습니다";
+"pairing_fail_lost_body" = "상대 휴대폰이 검색에서 사라졌습니다. Talky를 닫았거나 화면을 잠갔거나 범위 밖으로 이동했을 수 있습니다.";
+"pairing_help_step_foreground" = "상대 휴대폰에서 Talky를 화면 잠금 없이 앞에 열어 둡니다. 백그라운드나 잠금 상태에서는 응답할 수 없습니다.";
+"pairing_help_step_version" = "두 휴대폰 모두 App Store의 최신 Talky를 사용합니다.";
+"pairing_range_note" = "인터넷 없이 휴대폰끼리 Wi-Fi와 블루투스로 직접 통신합니다. 야외에서 수십 미터, 벽을 사이에 두면 더 짧습니다. 더 멀리 있다면 인터넷을 통한 비공개 방을 사용하세요.";
+"pairing_open_rooms" = "멀리 있나요? 인터넷으로 대화하기";
+"invite_button_short" = "상대 휴대폰 초대";
+"error.audio_setup" = "마이크를 시작할 수 없습니다. Talky를 닫았다가 다시 여세요.";
+"error.network" = "지금 Talky가 Wi-Fi 또는 블루투스를 사용할 수 없습니다. 둘 다 켜져 있는지 확인하세요.";
+"error.no_peers" = "아직 연결된 휴대폰이 없습니다. 탐색을 열고 상대 휴대폰 옆의 +를 누르세요.";
+"error.invalid_peer" = "다른 채널의 기기가 연결을 시도해 무시했습니다.";

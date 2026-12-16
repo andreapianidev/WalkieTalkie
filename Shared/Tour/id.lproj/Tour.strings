@@ -44,3 +44,16 @@
 "thanks.noaa" = "Data matahari dan geomagnetik gratis di balik band dan widget.";
 "thanks.you.title" = "Semua yang menulis";
 "thanks.you" = "Setiap email, issue, atau ulasan yang menjelaskan masalah adalah kesalahan yang ditemukan oleh seseorang yang meluangkan waktu. Terima kasih.";
+
+/* Offerta per chi ha spento il rinnovo, 4.3. Prezzi sempre da StoreKit. */
+"resta.title" = "Talky Pro-mu berakhir pada %@";
+"resta.body" = "Tetap dengan setengah harga selama setahun: %1$@, bukan %2$@.";
+"resta.title.winback" = "Kembali dengan setengah harga";
+"resta.body.winback" = "Setahun Talky Pro seharga %1$@, bukan %2$@.";
+"resta.from_weekly" = "Kamu beralih dari paket mingguan ke paket tahunan.";
+"resta.accept" = "Tetap pakai Talky Pro";
+"resta.accept.winback" = "Kembali ke Talky Pro";
+"resta.decline" = "Tidak, terima kasih";
+"resta.note" = "Kamu bayar sekali untuk tahun pertama, lalu diperpanjang seharga %@ per tahun. Batalkan kapan saja di pengaturan Akun Apple.";
+"resta.error.server" = "Aku belum bisa menyiapkan penawaran ini sekarang. Coba lagi sebentar lagi: kamu tidak dikenai biaya.";
+"resta.error.buy" = "Pembelian tidak berhasil dan kamu tidak dikenai biaya. Coba lagi sebentar lagi.";

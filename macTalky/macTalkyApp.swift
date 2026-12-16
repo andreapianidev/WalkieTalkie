@@ -15,6 +15,9 @@ import AppKit
 final class AppBootstrap {
     static let shared = AppBootstrap()
     private var didRun = false
+    /// La sessione dell'installazione: l'onboarding non era ancora stato visto
+    /// quando l'app e' partita. Letto qui perche' AppBootstrap nasce al lancio.
+    let primaSessione = !SettingsManager.shared.hasSeenOnboarding
 
     private init() {}
 

@@ -640,3 +640,33 @@
 "w_intent_station" = "İstasyon";
 "w_fav_control_name" = "En sevdiğim radyo";
 "mumble_report_mail" = "E-postayla ayrıntı ekle";
+
+/* Collegamento guidato, 4.3 */
+"pairing_status_found" = "Yakında Talky olan %d cihaz: bağlanmak için + simgesine dokun.";
+"pairing_status_waiting" = "%@ diğer telefonda kabul edene kadar bekleniyor.";
+"pairing_status_connecting" = "%@ ile bağlanılıyor…";
+"pairing_status_retrying" = "%@ yanıt vermedi, yeniden deneniyor.";
+"pairing_status_connected" = "%@ ile bağlandı. Konuşmak için Walkie ekranındaki düğmeyi basılı tut.";
+"pairing_attempt" = "(%2$d denemeden %1$d.)";
+"pairing_row_waiting" = "İstek gönderildi, yanıt bekleniyor";
+"pairing_row_connecting" = "Bağlanılıyor…";
+"pairing_row_retrying" = "Yanıt yok, yeniden deneniyor";
+"pairing_row_failed" = "Bağlı değil: aşağıya bak";
+"pairing_try_again" = "Yeniden dene";
+"pairing_fail_declined_title" = "%@ isteği reddetti";
+"pairing_fail_declined_body" = "Diğer telefonda Reddet'e dokunuldu. İstek göründüğünde Kabul et'e dokunmalarını iste, sonra Yeniden dene'ye dokun.";
+"pairing_fail_timeout_title" = "%@ yanıt vermedi";
+"pairing_fail_timeout_body" = "İstek yalnızca diğer telefonda Talky ön planda ve ekran kilidi açıkken görünür. Orada aç, sonra Yeniden dene'ye dokun.";
+"pairing_fail_handshake_title" = "%@ ile bağlantı tamamlanmadı";
+"pairing_fail_handshake_body" = "İki telefon da kabul etti ama bağlantı kurulurken koptu, genellikle mesafe veya duvarlar yüzünden. Yaklaşın ve Yeniden dene'ye dokun.";
+"pairing_fail_lost_title" = "%@ artık yakında değil";
+"pairing_fail_lost_body" = "Diğer telefon aramadan kayboldu: Talky kapatılmış, ekran kilitlenmiş ya da telefon uzaklaşmış olabilir.";
+"pairing_help_step_foreground" = "Diğer telefonda Talky ekran kilidi açık şekilde ön planda açık kalır: arka planda veya kilitliyken yanıt veremez.";
+"pairing_help_step_version" = "İki telefonda da App Store'daki en yeni Talky sürümü var.";
+"pairing_range_note" = "İnternet olmadan telefonlar doğrudan Wi-Fi ve Bluetooth ile konuşur: açık alanda birkaç on metre, duvarların arkasında daha az. Daha uzaktaysanız internet üzerinden özel bir oda kullanın.";
+"pairing_open_rooms" = "Uzakta mısınız? İnternetten konuşun";
+"invite_button_short" = "Diğer telefonu davet et";
+"error.audio_setup" = "Mikrofon başlatılamadı. Talky'yi kapatıp yeniden aç.";
+"error.network" = "Talky şu anda Wi-Fi veya Bluetooth kullanamıyor. İkisinin de açık olduğunu kontrol et.";
+"error.no_peers" = "Henüz bağlı telefon yok. Keşfet'i aç ve diğer telefonun yanındaki + simgesine dokun.";
+"error.invalid_peer" = "Başka bir kanaldaki bir cihaz bağlanmaya çalıştı ve yok sayıldı.";

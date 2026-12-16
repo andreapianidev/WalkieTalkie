@@ -44,3 +44,16 @@
 "thanks.noaa" = "Bantların ve widget'ların arkasındaki ücretsiz güneş ve jeomanyetik veriler.";
 "thanks.you.title" = "Yazan herkes";
 "thanks.you" = "Bir sorunu anlatan her e-posta, issue veya yorum, zaman ayıran birinin bulduğu bir hatadır. Teşekkürler.";
+
+/* Offerta per chi ha spento il rinnovo, 4.3. Prezzi sempre da StoreKit. */
+"resta.title" = "Talky Pro'n %@ tarihinde bitiyor";
+"resta.body" = "Bir yıl boyunca yarı fiyatına kal: %2$@ yerine %1$@.";
+"resta.title.winback" = "Yarı fiyatına geri dön";
+"resta.body.winback" = "Bir yıllık Talky Pro, %2$@ yerine %1$@.";
+"resta.from_weekly" = "Haftalık plandan yıllık plana geçiyorsun.";
+"resta.accept" = "Talky Pro ile kal";
+"resta.accept.winback" = "Talky Pro'ya geri dön";
+"resta.decline" = "Hayır, teşekkürler";
+"resta.note" = "İlk yıl için bir kez ödersin, sonra yıllık %@ ile yenilenir. Apple Hesabı ayarlarından istediğin zaman iptal edebilirsin.";
+"resta.error.server" = "Teklifi şu anda hazırlayamıyorum. Biraz sonra tekrar dene: senden ücret alınmadı.";
+"resta.error.buy" = "Satın alma tamamlanmadı ve senden ücret alınmadı. Biraz sonra tekrar dene.";

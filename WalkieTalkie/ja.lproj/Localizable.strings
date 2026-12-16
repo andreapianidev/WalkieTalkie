@@ -641,3 +641,33 @@
 "w_intent_station" = "局";
 "w_fav_control_name" = "お気に入りのラジオ";
 "mumble_report_mail" = "メールで詳細を追加";
+
+/* Collegamento guidato, 4.3 */
+"pairing_status_found" = "近くにTalkyのデバイスが%d台あります。＋をタップして接続します。";
+"pairing_status_waiting" = "%@が相手の端末で承認するのを待っています。";
+"pairing_status_connecting" = "%@に接続しています…";
+"pairing_status_retrying" = "%@から応答がないため、もう一度試しています。";
+"pairing_status_connected" = "%@に接続しました。トランシーバー画面のボタンを押したまま話してください。";
+"pairing_attempt" = "（%2$d回中%1$d回目）";
+"pairing_row_waiting" = "リクエストを送信しました。応答を待っています";
+"pairing_row_connecting" = "接続しています…";
+"pairing_row_retrying" = "応答がないため、もう一度試しています";
+"pairing_row_failed" = "未接続：下をご覧ください";
+"pairing_try_again" = "もう一度試す";
+"pairing_fail_declined_title" = "%@がリクエストを拒否しました";
+"pairing_fail_declined_body" = "相手の端末で「拒否」がタップされました。リクエストが表示されたら「承認」をタップしてもらい、「もう一度試す」をタップしてください。";
+"pairing_fail_timeout_title" = "%@から応答がありません";
+"pairing_fail_timeout_body" = "リクエストは、相手の端末でTalkyが画面ロックなしの前面で開いているときだけ表示されます。相手の端末で開いてから、「もう一度試す」をタップしてください。";
+"pairing_fail_handshake_title" = "%@との接続が完了しませんでした";
+"pairing_fail_handshake_body" = "両方の端末が承認しましたが、接続中に切れました。多くは距離や壁が原因です。近づいてから「もう一度試す」をタップしてください。";
+"pairing_fail_lost_title" = "%@が近くにいません";
+"pairing_fail_lost_body" = "相手の端末が検索から消えました。Talkyが閉じられたか、画面がロックされたか、範囲外に移動した可能性があります。";
+"pairing_help_step_foreground" = "相手の端末でTalkyを前面に開いたまま、画面のロックを解除しておく。バックグラウンドやロック中は応答できません。";
+"pairing_help_step_version" = "両方の端末にApp Storeの最新版Talkyが入っている。";
+"pairing_range_note" = "インターネットなしの場合、端末同士はWi-FiとBluetoothで直接通信します。屋外で数十メートル、壁越しではそれより短くなります。離れている場合は、インターネット経由のプライベートルームを使ってください。";
+"pairing_open_rooms" = "離れていますか？インターネットで話す";
+"invite_button_short" = "相手の端末を招待";
+"error.audio_setup" = "マイクを開始できませんでした。Talkyを閉じてもう一度開いてください。";
+"error.network" = "TalkyがいまWi-FiまたはBluetoothを使えません。両方がオンになっているか確認してください。";
+"error.no_peers" = "まだ接続された端末がありません。「さがす」を開き、相手の端末の横の＋をタップしてください。";
+"error.invalid_peer" = "別のチャンネルのデバイスが接続しようとしたため、無視しました。";

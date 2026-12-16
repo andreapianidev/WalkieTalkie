@@ -640,3 +640,33 @@
 "w_intent_station" = "Đài";
 "w_fav_control_name" = "Radio yêu thích của tôi";
 "mumble_report_mail" = "Thêm chi tiết qua email";
+
+/* Collegamento guidato, 4.3 */
+"pairing_status_found" = "%d thiết bị có Talky ở gần: chạm + để kết nối.";
+"pairing_status_waiting" = "Đang chờ %@ chấp nhận trên điện thoại kia.";
+"pairing_status_connecting" = "Đang kết nối với %@…";
+"pairing_status_retrying" = "%@ không trả lời, đang thử lại.";
+"pairing_status_connected" = "Đã kết nối với %@. Nhấn giữ nút trên màn hình Bộ đàm để nói.";
+"pairing_attempt" = "(lần %1$d trên %2$d)";
+"pairing_row_waiting" = "Đã gửi yêu cầu, đang chờ trả lời";
+"pairing_row_connecting" = "Đang kết nối…";
+"pairing_row_retrying" = "Không có trả lời, đang thử lại";
+"pairing_row_failed" = "Chưa kết nối: xem bên dưới";
+"pairing_try_again" = "Thử lại";
+"pairing_fail_declined_title" = "%@ đã từ chối yêu cầu";
+"pairing_fail_declined_body" = "Trên điện thoại kia có người đã chạm Từ chối. Hãy nhờ họ chạm Chấp nhận khi yêu cầu xuất hiện, rồi chạm Thử lại.";
+"pairing_fail_timeout_title" = "%@ không trả lời";
+"pairing_fail_timeout_body" = "Yêu cầu chỉ xuất hiện khi Talky đang mở trên điện thoại kia, ở tiền cảnh và màn hình không khóa. Hãy mở ứng dụng ở đó, rồi chạm Thử lại.";
+"pairing_fail_handshake_title" = "Kết nối với %@ chưa hoàn tất";
+"pairing_fail_handshake_body" = "Cả hai điện thoại đều đồng ý nhưng kết nối bị ngắt khi đang mở, thường do khoảng cách hoặc tường. Hãy lại gần hơn và chạm Thử lại.";
+"pairing_fail_lost_title" = "%@ không còn ở gần";
+"pairing_fail_lost_body" = "Điện thoại kia đã biến mất khỏi tìm kiếm: có thể Talky đã bị đóng, màn hình bị khóa hoặc điện thoại đã đi xa.";
+"pairing_help_step_foreground" = "Trên điện thoại kia, Talky luôn mở ở tiền cảnh và màn hình không khóa: khi ở nền hoặc bị khóa thì không thể trả lời.";
+"pairing_help_step_version" = "Cả hai điện thoại đều có phiên bản Talky mới nhất từ App Store.";
+"pairing_range_note" = "Không có internet, điện thoại nói chuyện trực tiếp qua Wi-Fi và Bluetooth: vài chục mét ngoài trời, ngắn hơn khi qua tường. Xa hơn, hãy dùng phòng riêng qua internet.";
+"pairing_open_rooms" = "Ở xa nhau? Nói chuyện qua internet";
+"invite_button_short" = "Mời điện thoại kia";
+"error.audio_setup" = "Không thể khởi động micrô. Hãy đóng Talky rồi mở lại.";
+"error.network" = "Talky hiện không thể dùng Wi-Fi hoặc Bluetooth. Hãy kiểm tra cả hai đã bật chưa.";
+"error.no_peers" = "Chưa có điện thoại nào kết nối. Mở Khám phá và chạm + bên cạnh điện thoại kia.";
+"error.invalid_peer" = "Một thiết bị ở kênh khác đã cố kết nối và bị bỏ qua.";

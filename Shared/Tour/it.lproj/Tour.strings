@@ -44,3 +44,16 @@
 "thanks.noaa" = "Dati solari e geomagnetici gratuiti dietro le bande e i widget.";
 "thanks.you.title" = "Chi scrive";
 "thanks.you" = "Ogni mail, issue o recensione che descrive un problema è un difetto trovato da qualcuno che si è preso il tempo. Grazie.";
+
+/* Offerta per chi ha spento il rinnovo, 4.3. Prezzi sempre da StoreKit. */
+"resta.title" = "Il tuo Talky Pro scade il %@";
+"resta.body" = "Resta a metà prezzo per un anno: %1$@ invece di %2$@.";
+"resta.title.winback" = "Torna a metà prezzo";
+"resta.body.winback" = "Un anno di Talky Pro a %1$@ invece di %2$@.";
+"resta.from_weekly" = "Passi dal piano settimanale a quello annuale.";
+"resta.accept" = "Resta con Talky Pro";
+"resta.accept.winback" = "Torna a Talky Pro";
+"resta.decline" = "No, grazie";
+"resta.note" = "Paghi una volta il primo anno, poi si rinnova a %@ l'anno. Puoi disdire quando vuoi nelle impostazioni del tuo account Apple.";
+"resta.error.server" = "Adesso non riesco a preparare l'offerta. Riprova tra poco: non ti è stato addebitato niente.";
+"resta.error.buy" = "L'acquisto non è andato a buon fine e non ti è stato addebitato niente. Riprova tra poco.";

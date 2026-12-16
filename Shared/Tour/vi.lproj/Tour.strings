@@ -44,3 +44,16 @@
 "thanks.noaa" = "Dữ liệu mặt trời và địa từ miễn phí đứng sau các băng tần và widget.";
 "thanks.you.title" = "Mọi người đã viết";
 "thanks.you" = "Mỗi email, issue hay đánh giá mô tả một vấn đề là một lỗi được tìm ra bởi người đã dành thời gian. Cảm ơn.";
+
+/* Offerta per chi ha spento il rinnovo, 4.3. Prezzi sempre da StoreKit. */
+"resta.title" = "Talky Pro của bạn kết thúc vào %@";
+"resta.body" = "Ở lại với nửa giá trong một năm: %1$@ thay vì %2$@.";
+"resta.title.winback" = "Quay lại với nửa giá";
+"resta.body.winback" = "Một năm Talky Pro với giá %1$@ thay vì %2$@.";
+"resta.from_weekly" = "Bạn chuyển từ gói hằng tuần sang gói hằng năm.";
+"resta.accept" = "Tiếp tục dùng Talky Pro";
+"resta.accept.winback" = "Quay lại Talky Pro";
+"resta.decline" = "Không, cảm ơn";
+"resta.note" = "Bạn trả một lần cho năm đầu tiên, sau đó gia hạn với giá %@ mỗi năm. Hủy bất cứ lúc nào trong cài đặt Tài khoản Apple.";
+"resta.error.server" = "Hiện tôi không thể chuẩn bị ưu đãi. Hãy thử lại sau ít phút: bạn chưa bị tính phí.";
+"resta.error.buy" = "Giao dịch mua không thành công và bạn chưa bị tính phí. Hãy thử lại sau ít phút.";

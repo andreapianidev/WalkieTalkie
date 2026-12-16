@@ -85,7 +85,17 @@
           "type": "RecurringSubscription"
         },
         {
-          "adHocOffers": [],
+          "adHocOffers": [
+            {
+              "displayPrice": "9.99",
+              "internalID": "S0002-RESTA",
+              "numberOfPeriods": 1,
+              "offerID": "talky_resta_50",
+              "paymentMode": "payUpFront",
+              "referenceName": "Talky resta a meta prezzo",
+              "subscriptionPeriod": "P1Y"
+            }
+          ],
           "codeOffers": [],
           "displayPrice": "19.99",
           "familyShareable": true,

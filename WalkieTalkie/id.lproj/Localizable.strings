@@ -640,3 +640,33 @@
 "w_intent_station" = "Stasiun";
 "w_fav_control_name" = "Radio favoritku";
 "mumble_report_mail" = "Tambahkan detail lewat email";
+
+/* Collegamento guidato, 4.3 */
+"pairing_status_found" = "%d di dekat dengan Talky: ketuk + untuk terhubung.";
+"pairing_status_waiting" = "Menunggu %@ menerima di ponsel lain.";
+"pairing_status_connecting" = "Menghubungkan ke %@…";
+"pairing_status_retrying" = "%@ tidak menjawab, mencoba lagi.";
+"pairing_status_connected" = "Terhubung ke %@. Tahan tombol di layar Walkie untuk berbicara.";
+"pairing_attempt" = "(percobaan %1$d dari %2$d)";
+"pairing_row_waiting" = "Permintaan terkirim, menunggu jawaban";
+"pairing_row_connecting" = "Menghubungkan…";
+"pairing_row_retrying" = "Tidak ada jawaban, mencoba lagi";
+"pairing_row_failed" = "Tidak terhubung: lihat di bawah";
+"pairing_try_again" = "Coba lagi";
+"pairing_fail_declined_title" = "%@ menolak permintaan";
+"pairing_fail_declined_body" = "Di ponsel lain seseorang mengetuk Tolak. Minta mereka mengetuk Terima saat permintaan muncul, lalu ketuk Coba lagi.";
+"pairing_fail_timeout_title" = "%@ tidak menjawab";
+"pairing_fail_timeout_body" = "Permintaan hanya muncul jika Talky terbuka di ponsel lain, di latar depan dan layar tidak terkunci. Buka di sana, lalu ketuk Coba lagi.";
+"pairing_fail_handshake_title" = "Sambungan dengan %@ tidak selesai";
+"pairing_fail_handshake_body" = "Kedua ponsel sudah setuju, tetapi sambungan terputus saat dibuka, biasanya karena jarak atau dinding. Mendekatlah lalu ketuk Coba lagi.";
+"pairing_fail_lost_title" = "%@ sudah tidak di dekat";
+"pairing_fail_lost_body" = "Ponsel lain hilang dari pencarian: mungkin Talky ditutup, layar dikunci, atau ponsel menjauh.";
+"pairing_help_step_foreground" = "Di ponsel lain Talky tetap terbuka di latar depan dengan layar tidak terkunci: di latar belakang atau terkunci, Talky tidak bisa menjawab.";
+"pairing_help_step_version" = "Kedua ponsel memakai versi terbaru Talky dari App Store.";
+"pairing_range_note" = "Tanpa internet ponsel berbicara langsung lewat Wi-Fi dan Bluetooth: beberapa puluh meter di luar ruangan, lebih pendek jika terhalang dinding. Jika lebih jauh, gunakan ruang pribadi lewat internet.";
+"pairing_open_rooms" = "Berjauhan? Bicara lewat internet";
+"invite_button_short" = "Undang ponsel lain";
+"error.audio_setup" = "Mikrofon tidak bisa dimulai. Tutup Talky lalu buka lagi.";
+"error.network" = "Talky tidak bisa memakai Wi-Fi atau Bluetooth saat ini. Pastikan keduanya menyala.";
+"error.no_peers" = "Belum ada ponsel yang terhubung. Buka Jelajahi dan ketuk + di samping ponsel lain.";
+"error.invalid_peer" = "Perangkat dari saluran lain mencoba terhubung dan diabaikan.";

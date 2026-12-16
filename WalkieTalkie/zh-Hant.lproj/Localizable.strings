@@ -642,3 +642,33 @@
 "w_intent_station" = "電台";
 "w_fav_control_name" = "我最愛的電台";
 "mumble_report_mail" = "以郵件補充詳情";
+
+/* Collegamento guidato, 4.3 */
+"pairing_status_found" = "附近有 %d 台裝有 Talky 的裝置：點一下 + 連線。";
+"pairing_status_waiting" = "正在等待 %@ 在另一支手機上接受。";
+"pairing_status_connecting" = "正在連線到 %@…";
+"pairing_status_retrying" = "%@ 沒有回應，正在重試。";
+"pairing_status_connected" = "已連線到 %@。在對講機畫面按住按鈕即可說話。";
+"pairing_attempt" = "（第 %1$d 次，共 %2$d 次）";
+"pairing_row_waiting" = "已送出請求，正在等待回應";
+"pairing_row_connecting" = "正在連線…";
+"pairing_row_retrying" = "沒有回應，正在重試";
+"pairing_row_failed" = "未連線：請看下方";
+"pairing_try_again" = "重試";
+"pairing_fail_declined_title" = "%@ 拒絕了請求";
+"pairing_fail_declined_body" = "另一支手機上按了拒絕。請對方在請求出現時按接受，然後點一下重試。";
+"pairing_fail_timeout_title" = "%@ 沒有回應";
+"pairing_fail_timeout_body" = "只有當另一支手機上的 Talky 在前景開啟且螢幕未鎖定時，請求才會出現。請在那支手機上開啟 Talky，然後點一下重試。";
+"pairing_fail_handshake_title" = "與 %@ 的連線未完成";
+"pairing_fail_handshake_body" = "兩支手機都同意了，但連線建立時中斷了，通常是距離或牆壁造成的。請靠近一點後點一下重試。";
+"pairing_fail_lost_title" = "%@ 已不在附近";
+"pairing_fail_lost_body" = "另一支手機已從搜尋中消失：可能關閉了 Talky、鎖定了螢幕或離開了範圍。";
+"pairing_help_step_foreground" = "另一支手機上的 Talky 保持在前景開啟且螢幕未鎖定：在背景或鎖定時無法回應。";
+"pairing_help_step_version" = "兩支手機都安裝了 App Store 上最新版本的 Talky。";
+"pairing_range_note" = "沒有網路時，手機之間透過 Wi-Fi 和藍牙直接通話：戶外幾十公尺，隔牆會更短。距離更遠時，請使用透過網路的私人房間。";
+"pairing_open_rooms" = "距離很遠？透過網路通話";
+"invite_button_short" = "邀請另一支手機";
+"error.audio_setup" = "麥克風無法啟動。請關閉 Talky 後重新開啟。";
+"error.network" = "Talky 現在無法使用 Wi-Fi 或藍牙。請檢查兩者是否已開啟。";
+"error.no_peers" = "還沒有連線任何手機。開啟「探索」，點一下另一支手機旁邊的 +。";
+"error.invalid_peer" = "來自其他頻道的裝置嘗試連線，已被忽略。";

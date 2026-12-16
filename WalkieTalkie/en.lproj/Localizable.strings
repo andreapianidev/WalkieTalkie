@@ -640,3 +640,33 @@
 "w_intent_station" = "Station";
 "w_fav_control_name" = "My favourite radio";
 "mumble_report_mail" = "Add details by email";
+
+/* Collegamento guidato, 4.3 */
+"pairing_status_found" = "%d nearby with Talky: tap + to connect.";
+"pairing_status_waiting" = "Waiting for %@ to accept on the other phone.";
+"pairing_status_connecting" = "Connecting to %@…";
+"pairing_status_retrying" = "%@ didn't answer, trying again.";
+"pairing_status_connected" = "Connected to %@. Hold the button on the Walkie screen to talk.";
+"pairing_attempt" = "(attempt %1$d of %2$d)";
+"pairing_row_waiting" = "Request sent, waiting for an answer";
+"pairing_row_connecting" = "Connecting…";
+"pairing_row_retrying" = "No answer, trying again";
+"pairing_row_failed" = "Not connected: see below";
+"pairing_try_again" = "Try again";
+"pairing_fail_declined_title" = "%@ declined the request";
+"pairing_fail_declined_body" = "Someone tapped Decline on the other phone. Ask them to tap Accept when the request appears, then tap Try again.";
+"pairing_fail_timeout_title" = "%@ didn't answer";
+"pairing_fail_timeout_body" = "The request only appears if Talky is open on the other phone, in the foreground and with the screen unlocked. Open it there, then tap Try again.";
+"pairing_fail_handshake_title" = "The connection with %@ didn't complete";
+"pairing_fail_handshake_body" = "Both phones said yes, but the link dropped while connecting, usually because of distance or walls. Move closer and tap Try again.";
+"pairing_fail_lost_title" = "%@ is no longer nearby";
+"pairing_fail_lost_body" = "The other phone has disappeared from the search: Talky may have been closed there, the screen locked, or the phone moved out of range.";
+"pairing_help_step_foreground" = "On the other phone Talky stays open in the foreground with the screen unlocked: in the background or locked it can't answer.";
+"pairing_help_step_version" = "Both phones have the latest version of Talky from the App Store.";
+"pairing_range_note" = "Without internet the phones talk directly over Wi-Fi and Bluetooth: a few tens of metres outdoors, less through walls. Farther apart, use a private room over internet.";
+"pairing_open_rooms" = "Far apart? Talk over internet";
+"invite_button_short" = "Invite the other phone";
+"error.audio_setup" = "The microphone couldn't start. Close Talky and open it again.";
+"error.network" = "Talky can't use Wi-Fi or Bluetooth right now. Check that both are on.";
+"error.no_peers" = "No phone connected yet. Open Explore and tap + next to the other phone.";
+"error.invalid_peer" = "A device on a different channel tried to connect and was ignored.";

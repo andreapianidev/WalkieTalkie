@@ -117,7 +117,13 @@ final class AdManager: ObservableObject {
     /// paywall. Due schermate modali all'avvio non si aprono insieme: vince chi
     /// arriva prima, e l'altra si perde. Fra un annuncio da pochi centesimi e il
     /// paywall si sceglie il paywall.
-    var appOpenBlockedThisSession = false
+    ///
+    /// Spento anche nella sessione dell'installazione: chi ha appena finito
+    /// l'onboarding e torna nell'app non deve trovare come prima cosa uno
+    /// schermo pieno di pubblicita'. Si guarda l'onboarding quando parte il
+    /// processo: se non era finito, questa e' la prima sessione. Dalla
+    /// seconda tutto resta come prima.
+    var appOpenBlockedThisSession = !UserDefaults.standard.bool(forKey: "isOnboardingComplete")
 
     func bootstrap() async {
         #if DEBUG && targetEnvironment(simulator)
@@ -305,7 +311,7 @@ final class AdManager: ObservableObject {
         guard !isLiveListening else { return false }
         guard !isPaywallVisible else { return false }
         if appOpenBlockedThisSession {
-            PaywallFlowLog.log("app-open saltato: in questa sessione tocca al paywall")
+            PaywallFlowLog.log("app-open saltato: sessione dell'installazione o riservata al paywall")
             return false
         }
         return true

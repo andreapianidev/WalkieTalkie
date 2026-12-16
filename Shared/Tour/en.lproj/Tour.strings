@@ -44,3 +44,16 @@
 "thanks.noaa" = "Free solar and geomagnetic data behind the bands and the widgets.";
 "thanks.you.title" = "Everyone who writes";
 "thanks.you" = "Every email, issue or review that describes a problem is a fault found by someone who took the time. Thank you.";
+
+/* Offerta per chi ha spento il rinnovo, 4.3. Prezzi sempre da StoreKit. */
+"resta.title" = "Your Talky Pro ends on %@";
+"resta.body" = "Stay for half price for a year: %1$@ instead of %2$@.";
+"resta.title.winback" = "Come back for half price";
+"resta.body.winback" = "A year of Talky Pro for %1$@ instead of %2$@.";
+"resta.from_weekly" = "You switch from the weekly plan to the yearly one.";
+"resta.accept" = "Stay with Talky Pro";
+"resta.accept.winback" = "Come back to Talky Pro";
+"resta.decline" = "No, thanks";
+"resta.note" = "You pay once for the first year, then it renews at %@ a year. Cancel anytime in your Apple Account settings.";
+"resta.error.server" = "I can't prepare the offer right now. Try again in a little while: you haven't been charged.";
+"resta.error.buy" = "The purchase didn't go through and you haven't been charged. Try again in a little while.";

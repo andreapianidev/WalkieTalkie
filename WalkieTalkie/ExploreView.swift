@@ -7,14 +7,12 @@ struct ExploreView: View {
     @ObservedObject var multipeerManager: MultipeerManager
     /// Chi e' da solo non trovera' nessuno: la scheda d'aiuto gli propone la CB.
     var onListenCB: (() -> Void)? = nil
+    /// Per chi e' lontano: le stanze private via internet.
+    var onRooms: (() -> Void)? = nil
     @ObservedObject private var crossPlatformManager = TalkyCrossPlatformManager.shared
     @State private var searchWave: Bool = false
     @State private var detectedDevices: [DetectedDevice] = []
     @State private var showPaywall: Bool = false
-    @State private var pendingInvitePeerIDs: Set<String> = []
-    /// Da quando si cerca: dopo `PairingHelpCard.helpDelay` senza nessuno
-    /// compare la lista dei controlli. Riparte con "Cerca di nuovo".
-    @State private var searchStarted = Date()
 
     /// iPhone 8/SE (667 pt) e simili: pannello di ricerca piu' basso, cosi' la
     /// lista dei dispositivi, con i "+" per invitare, resta sopra la tab bar.
@@ -65,7 +63,6 @@ struct ExploreView: View {
         }
         .onAppear {
             searchWave = true
-            searchStarted = Date()
             updateDetectedDevices()
         }
         .onReceive(multipeerManager.$connectedPeers) { _ in
@@ -86,11 +83,54 @@ struct ExploreView: View {
     }
     
     private func searchAgain() {
-        multipeerManager.stopBrowsing()
-        multipeerManager.startBrowsing()
+        if !multipeerManager.isBrowsing { multipeerManager.startBrowsing() }
+        if !multipeerManager.isAdvertising { multipeerManager.startAdvertising() }
         crossPlatformManager.start()
-        LocalNetworkGuard.shared.recheck()
-        searchStarted = Date()
+        multipeerManager.cercaDiNuovo()
+    }
+
+    /// Il telefono Apple con un tentativo andato male da mostrare, il piu'
+    /// recente in elenco. Gli altri restano sulla loro riga con il motivo.
+    private var failedPeer: (peer: MCPeerID, motivo: Tentativi.Motivo)? {
+        for device in detectedDevices where !device.isConnected {
+            if let peer = device.applePeerID, case .fallito(let motivo)? = multipeerManager.faseCollegamento(peer) {
+                return (peer, motivo)
+            }
+        }
+        return nil
+    }
+
+    /// Una riga sola che dice a che punto si e': cerco, trovato, mi collego
+    /// (tentativo 2 di 3), collegato.
+    private var statusLine: String {
+        if let connected = multipeerManager.connectedPeers.first {
+            return String(format: "pairing_status_connected".localized, connected.displayName)
+        }
+        for device in detectedDevices {
+            guard let peer = device.applePeerID, let fase = multipeerManager.faseCollegamento(peer) else { continue }
+            switch fase {
+            case .invito(let numero):
+                return String(format: "pairing_status_waiting".localized, peer.displayName) + attemptSuffix(numero)
+            case .collegamento(let numero):
+                return String(format: "pairing_status_connecting".localized, peer.displayName) + attemptSuffix(numero)
+            case .accettato:
+                return String(format: "pairing_status_connecting".localized, peer.displayName)
+            case .nuovoTentativo(let numero, _):
+                return String(format: "pairing_status_retrying".localized, peer.displayName) + attemptSuffix(numero)
+            case .collegato, .fallito:
+                continue
+            }
+        }
+        if !detectedDevices.isEmpty {
+            return String(format: "pairing_status_found".localized, detectedDevices.count)
+        }
+        return multipeerManager.isBrowsing ? "explore.searching".localized : "explore.search_stopped".localized
+    }
+
+    /// " (tentativo 2 di 3)" dal secondo giro: al primo non serve dirlo.
+    private func attemptSuffix(_ numero: Int) -> String {
+        guard numero > 1 else { return "" }
+        return " " + String(format: "pairing_attempt".localized, numero, Tentativi.massimo)
     }
 
     private var headerView: some View {
@@ -160,7 +200,7 @@ struct ExploreView: View {
             .frame(height: waveSize)
             .accessibilityHidden(true)
 
-            Text(multipeerManager.isBrowsing ? "explore.searching".localized : "explore.search_stopped".localized)
+            Text(statusLine)
                 .font(.subheadline)
                 .fontWeight(.medium)
                 .foregroundColor(Color("PrimaryTextColor"))
@@ -210,12 +250,19 @@ struct ExploreView: View {
             }
             
             if detectedDevices.isEmpty {
-                PairingHelpCard(searchStarted: searchStarted, onSearchAgain: searchAgain, onListenCB: onListenCB)
+                PairingHelpCard(searchStarted: multipeerManager.ricercaDal, onSearchAgain: searchAgain,
+                                onListenCB: onListenCB, onRooms: onRooms)
             } else {
                 LazyVStack(spacing: 8) {
                     ForEach(detectedDevices) { device in
                         deviceRow(for: device)
                     }
+                }
+                if let failed = failedPeer {
+                    PairingTroubleCard(peerName: failed.peer.displayName, motivo: failed.motivo,
+                                       onRetry: { multipeerManager.riprova(failed.peer) },
+                                       onRooms: onRooms)
+                        .id("\(failed.peer.hash)-\(failed.motivo.rawValue)")
                 }
             }
         }
@@ -228,11 +275,12 @@ struct ExploreView: View {
     }
     
     private func deviceRow(for device: DetectedDevice) -> some View {
-        let isInvitePending = pendingInvitePeerIDs.contains(device.id)
+        let fase = device.applePeerID.flatMap { multipeerManager.faseCollegamento($0) }
+        let inCorso = fase?.inCorso == true
 
         return HStack {
             Circle()
-                .fill(deviceStatusColor(device, isInvitePending: isInvitePending))
+                .fill(deviceStatusColor(device, fase: fase))
                 .frame(width: 12, height: 12)
             
             VStack(alignment: .leading, spacing: 2) {
@@ -241,9 +289,10 @@ struct ExploreView: View {
                     .fontWeight(.medium)
                     .foregroundColor(.black)
                 
-                Text(deviceStatusText(device, isInvitePending: isInvitePending))
+                Text(deviceStatusText(device, fase: fase))
                     .font(.caption)
                     .foregroundColor(Color("PrimaryTextColor").opacity(0.7))
+                    .fixedSize(horizontal: false, vertical: true)
 
                 Text(device.transportLabel)
                     .font(.caption2)
@@ -254,20 +303,24 @@ struct ExploreView: View {
             
             if !device.isConnected, let peerID = device.applePeerID {
                 Button(action: {
-                    pendingInvitePeerIDs.insert(device.id)
                     multipeerManager.invitePeer(peerID)
                 }) {
-                    if isInvitePending {
+                    if inCorso {
                         ProgressView()
                             .scaleEffect(0.75)
+                    } else if case .fallito = fase {
+                        Image(systemName: "arrow.clockwise.circle.fill")
+                            .foregroundColor(.orange)
+                            .font(.title3)
                     } else {
                         Image(systemName: "plus.circle.fill")
                             .foregroundColor(.black)
                             .font(.title3)
                     }
                 }
-                .disabled(isInvitePending)
-                .accessibilityLabel(isInvitePending ? "invitation_sent".localized : "send_connection_request".localized)
+                .disabled(inCorso)
+                .accessibilityLabel(inCorso ? deviceStatusText(device, fase: fase)
+                                    : (fase == nil ? "send_connection_request".localized : "pairing_try_again".localized))
             }
         }
         .padding()
@@ -319,21 +372,33 @@ struct ExploreView: View {
         }
         
         detectedDevices = devices
-        let visiblePeerIDs = Set(devices.map(\.id))
-        pendingInvitePeerIDs = pendingInvitePeerIDs.intersection(visiblePeerIDs)
-        for peer in multipeerManager.connectedPeers {
-            pendingInvitePeerIDs.remove("apple-\(peer.hash)")
+    }
+
+    private func deviceStatusColor(_ device: DetectedDevice, fase: Tentativi.Fase?) -> Color {
+        if device.isConnected { return .green }
+        switch fase {
+        case .some(.fallito): return .red
+        case .some(let fase) where fase.inCorso: return .blue
+        default: return .orange
         }
     }
 
-    private func deviceStatusColor(_ device: DetectedDevice, isInvitePending: Bool) -> Color {
-        if device.isConnected { return .green }
-        return isInvitePending ? .blue : .orange
-    }
-
-    private func deviceStatusText(_ device: DetectedDevice, isInvitePending: Bool) -> String {
+    private func deviceStatusText(_ device: DetectedDevice, fase: Tentativi.Fase?) -> String {
         if device.isConnected { return "connected".localized }
-        return isInvitePending ? "invitation_sent".localized : "available".localized
+        switch fase {
+        case .invito(let numero)?:
+            return "pairing_row_waiting".localized + attemptSuffix(numero)
+        case .collegamento(let numero)?:
+            return "pairing_row_connecting".localized + attemptSuffix(numero)
+        case .accettato?:
+            return "pairing_row_connecting".localized
+        case .nuovoTentativo(let numero, _)?:
+            return "pairing_row_retrying".localized + attemptSuffix(numero)
+        case .fallito?:
+            return "pairing_row_failed".localized
+        case .collegato?, nil:
+            return "available".localized
+        }
     }
 }
 

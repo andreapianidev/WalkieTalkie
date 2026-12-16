@@ -44,3 +44,16 @@
 "thanks.noaa" = "バンドとウィジェットを支える、無料の太陽・地磁気データ。";
 "thanks.you.title" = "書いてくれるみなさん";
 "thanks.you" = "問題を伝えるメール、Issue、レビューは、時間を割いてくれた誰かが見つけた不具合です。ありがとう。";
+
+/* Offerta per chi ha spento il rinnovo, 4.3. Prezzi sempre da StoreKit. */
+"resta.title" = "Talky Proは%@に終了します";
+"resta.body" = "1年間、半額で続けられます：%2$@のところ%1$@。";
+"resta.title.winback" = "半額で戻ってきませんか";
+"resta.body.winback" = "Talky Pro 1年分が%2$@のところ%1$@。";
+"resta.from_weekly" = "週額プランから年額プランに切り替わります。";
+"resta.accept" = "Talky Proを続ける";
+"resta.accept.winback" = "Talky Proに戻る";
+"resta.decline" = "結構です";
+"resta.note" = "最初の1年分を一括で支払い、その後は年額%@で更新されます。Appleアカウントの設定からいつでも解約できます。";
+"resta.error.server" = "今はオファーを準備できません。少し時間をおいてもう一度お試しください。料金は請求されていません。";
+"resta.error.buy" = "購入は完了せず、料金は請求されていません。少し時間をおいてもう一度お試しください。";

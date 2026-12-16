@@ -81,6 +81,11 @@ final class TalkyCrossPlatformManager: NSObject, ObservableObject {
     /// trasporti. Chiamato sul main con l'audio gia' in Float32.
     var daInoltrare: ((Trasmissione, Data, String?) -> Void)?
 
+    /// Giri di collegamento falliti di fila per peer (uid), su `queue`: un Mac o
+    /// un Android che non risponde al primo colpo si richiama, con le stesse
+    /// attese del walkie fra iPhone (`Tentativi`).
+    private var giriFalliti: [String: Int] = [:]
+
     /// Oltre un frame TALKY1 nessuno legge: tutti scartano i frame sopra 1 MB.
     private static let maxFrameBytes = 1024 * 1024
     /// Una connessione uscente che non e' pronta entro questo tempo e' persa.
@@ -144,6 +149,7 @@ final class TalkyCrossPlatformManager: NSObject, ObservableObject {
         }
         connections.removeAll()
         canalePerPeer.removeAll()
+        giriFalliti.removeAll()
         tutte.forEach { $0.cancel() }
         publishConnectionCount()
         started = false
@@ -285,11 +291,13 @@ final class TalkyCrossPlatformManager: NSObject, ObservableObject {
             guard esito == nil else { return }
             esito = motivo
             Funnel.log(Funnel.connectionFailed, ["reason": motivo, "transport": "talky1"])
+            richiama(peer, dopo: motivo)
         }
         connection.stateUpdateHandler = { [weak self] state in
             switch state {
             case .ready:
                 esito = "ready"
+                self?.giriFalliti[peer.id] = nil
                 self?.sendHello(on: connection)
                 self?.receiveFrame(on: connection)
             case .waiting(let error):
@@ -312,6 +320,30 @@ final class TalkyCrossPlatformManager: NSObject, ObservableObject {
             guard esito == nil else { return }
             fallita("timeout")
             connection.cancel()
+        }
+    }
+
+    /// Dopo un collegamento uscente fallito: il giro dopo, se il peer e' ancora
+    /// in elenco e nessuno dei due si e' gia' collegato. Con Rete locale negata
+    /// non si richiama: fallirebbe uguale. Su `queue`.
+    private func richiama(_ peer: Peer, dopo motivo: String) {
+        guard motivo != "permission" else { return }
+        let fatti = (giriFalliti[peer.id] ?? 0) + 1
+        giriFalliti[peer.id] = fatti
+        guard fatti < Tentativi.massimo else {
+            logger.logNetworkInfo("TALKY1: \(peer.name) non risponde dopo \(fatti) tentativi")
+            return
+        }
+        queue.asyncAfter(deadline: .now() + Tentativi.attesa(prima: fatti + 1)) { [weak self] in
+            DispatchQueue.main.async {
+                guard let self, let ancora = self.peers.first(where: { $0.id == peer.id }) else { return }
+                self.queue.async {
+                    guard self.started, self.connections[ancora.id] == nil else { return }
+                    self.logger.logNetworkInfo("TALKY1: richiamo \(ancora.name), tentativo \(fatti + 1)")
+                    Funnel.log(Funnel.connectionRetry, ["attempt": fatti + 1, "transport": "talky1"])
+                    self.connect(to: ancora)
+                }
+            }
         }
     }
 

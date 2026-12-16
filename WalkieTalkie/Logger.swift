@@ -105,56 +105,29 @@ enum WalkieTalkieError: LocalizedError {
     case audioSetupFailed(underlying: Error)
     case audioTransmissionFailed(underlying: Error)
     case networkConnectionFailed(underlying: Error)
-    case peerInvitationFailed(peerName: String)
     case audioEngineNotAvailable
     case audioPermissionDenied
     case noConnectedPeers
     case invalidAudioFormat
     case invalidPeer
     
+    /// Finisce negli avvisi a schermo: nella lingua di chi usa l'app. Fino
+    /// alla 4.2.1 era in italiano per tutti (premere il PTT senza nessuno
+    /// collegato dava "Nessun dispositivo connesso" anche in Giappone).
     var errorDescription: String? {
         switch self {
-        case .audioSetupFailed(let error):
-            return "Errore configurazione audio: \(error.localizedDescription)"
-        case .audioTransmissionFailed(let error):
-            return "Errore trasmissione audio: \(error.localizedDescription)"
-        case .networkConnectionFailed(let error):
-            return "Errore connessione di rete: \(error.localizedDescription)"
-        case .peerInvitationFailed(let peerName):
-            return "Impossibile invitare il dispositivo \(peerName)"
-        case .audioEngineNotAvailable:
-            return "Audio engine non disponibile"
-        case .audioPermissionDenied:
-            return "Permessi microfono negati"
-        case .noConnectedPeers:
-            return "Nessun dispositivo connesso"
-        case .invalidAudioFormat:
-            return "Formato audio non valido"
-        case .invalidPeer:
-            return "Dispositivo non autorizzato rilevato"
-        }
-    }
-    
-    var recoverySuggestion: String? {
-        switch self {
-        case .audioSetupFailed:
-            return "Verifica i permessi del microfono nelle impostazioni"
+        case .audioSetupFailed, .audioEngineNotAvailable, .invalidAudioFormat:
+            return "error.audio_setup".localized
         case .audioTransmissionFailed:
-            return "Riprova la trasmissione o riavvia l'app"
+            return "audio_transmission_error".localized
         case .networkConnectionFailed:
-            return "Verifica la connessione di rete e i permessi"
-        case .peerInvitationFailed:
-            return "Assicurati che l'altro dispositivo sia disponibile"
-        case .audioEngineNotAvailable:
-            return "Riavvia l'app per reinizializzare l'audio"
+            return "error.network".localized
         case .audioPermissionDenied:
-            return "Concedi i permessi del microfono nelle impostazioni dell'app"
+            return "microphone_permission_message".localized
         case .noConnectedPeers:
-            return "Connetti almeno un dispositivo prima di trasmettere"
-        case .invalidAudioFormat:
-            return "Riavvia l'app per ripristinare il formato audio"
+            return "error.no_peers".localized
         case .invalidPeer:
-            return "Connettiti solo a dispositivi fidati nella tua rete"
+            return "error.invalid_peer".localized
         }
     }
 }

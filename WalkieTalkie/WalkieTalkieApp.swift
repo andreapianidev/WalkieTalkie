@@ -26,6 +26,11 @@ struct WalkieTalkieApp: App {
     /// acquisto StoreKit, che passano solo da `.inactive`: l'app-open partiva
     /// a meta' sessione. Si mostra solo al rientro vero da background.
     @State private var returningFromBackground = false
+    /// L'offerta a chi ha spento il rinnovo (Shared/Tour/Resta.swift).
+    @StateObject private var resta = RestaOfferta.shared
+    /// La sessione dell'installazione: onboarding non ancora finito all'avvio.
+    /// Niente offerta, come niente app-open (AdManager).
+    @State private var primaSessione = !UserDefaults.standard.bool(forKey: "isOnboardingComplete")
 
     #if DEBUG
     // Build Debug (simulatore e iPhone di Andrea): all'avvio si sceglie se
@@ -89,6 +94,11 @@ struct WalkieTalkieApp: App {
                     if let link = UserDefaults.standard.string(forKey: "screenshotOpen"), let url = URL(string: link) {
                         LiveActivityDeepLink.handle(url)
                     }
+                    // `screenshotResta promo|winback`: l'offerta a chi lascia Pro,
+                    // con prezzi finti (`screenshotPairing` sta in ContentView).
+                    if let tipo = UserDefaults.standard.string(forKey: "screenshotResta") {
+                        resta.mostraPerProva(tipo)
+                    }
                     // `screenshotStation`: la stazione da far suonare in modalita' radio.
                     let id = UserDefaults.standard.integer(forKey: "screenshotStation")
                     if id > 0, let station = RadioManager.shared.radioStations.first(where: { $0.id == id }) {
@@ -116,6 +126,11 @@ struct WalkieTalkieApp: App {
                 if isOnboardingComplete {
                     adManager.showAppOpenIfAllowed(afterDelay: true)
                 }
+                proponiResta()
+            }
+            .sheet(isPresented: Binding(get: { resta.proposta != nil },
+                                        set: { if !$0 { resta.rifiuta() } })) {
+                RestaScheda(offerta: resta)
             }
             .onOpenURL { url in
                 // Live Activity (iOS 16.x fallback) deep links: talky://radio/<action>.
@@ -171,6 +186,7 @@ struct WalkieTalkieApp: App {
                         if isOnboardingComplete {
                             adManager.showAppOpenIfAllowed(afterDelay: true)
                         }
+                        proponiResta()
                     }
                 }
             }
@@ -181,7 +197,22 @@ struct WalkieTalkieApp: App {
             }
         }
     }
+
+    /// Lo stato dell'abbonamento si legge qualche secondo dopo l'avvio o il
+    /// rientro, quando consenso, paywall e app-open hanno gia' deciso: la
+    /// scheda non deve finire sopra un'altra.
+    private func proponiResta() {
+        guard isOnboardingComplete else { return }
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 4_000_000_000)
+            await resta.controlla(perSempre: iapManager.hasLifetime, primaSessione: primaSessione) {
+                adManager.isPaywallVisible || adManager.appOpen.isPresenting
+                    || AdRootViewController.current()?.presentingViewController != nil
+            }
+        }
+    }
 }
+
 
 class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
@@ -198,6 +229,7 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
 
         // Abilita Analytics
         Analytics.setAnalyticsCollectionEnabled(true)
+        RestaOfferta.registra = { Analytics.logEvent($0, parameters: $1) }
 
         // Configura Crashlytics
         Crashlytics.crashlytics().setCrashlyticsCollectionEnabled(true)

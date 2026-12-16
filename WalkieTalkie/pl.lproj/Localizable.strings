@@ -640,3 +640,33 @@
 "w_intent_station" = "Stacja";
 "w_fav_control_name" = "Moje ulubione radio";
 "mumble_report_mail" = "Dodaj szczegóły e-mailem";
+
+/* Collegamento guidato, 4.3 */
+"pairing_status_found" = "W pobliżu z Talky: %d. Stuknij +, aby się połączyć.";
+"pairing_status_waiting" = "Czekam, aż %@ zaakceptuje na drugim telefonie.";
+"pairing_status_connecting" = "Łączę z %@…";
+"pairing_status_retrying" = "%@ nie odpowiada, próbuję ponownie.";
+"pairing_status_connected" = "Połączono z %@. Przytrzymaj przycisk na ekranie Walkie, aby mówić.";
+"pairing_attempt" = "(próba %1$d z %2$d)";
+"pairing_row_waiting" = "Prośba wysłana, czekam na odpowiedź";
+"pairing_row_connecting" = "Łączenie…";
+"pairing_row_retrying" = "Brak odpowiedzi, próbuję ponownie";
+"pairing_row_failed" = "Brak połączenia: zobacz niżej";
+"pairing_try_again" = "Spróbuj ponownie";
+"pairing_fail_declined_title" = "%@ odrzucił prośbę";
+"pairing_fail_declined_body" = "Na drugim telefonie ktoś stuknął Odrzuć. Poproś, aby stuknął Akceptuj, gdy pojawi się prośba, a potem stuknij Spróbuj ponownie.";
+"pairing_fail_timeout_title" = "%@ nie odpowiada";
+"pairing_fail_timeout_body" = "Prośba pojawia się tylko wtedy, gdy Talky jest otwarta na drugim telefonie, na pierwszym planie i z odblokowanym ekranem. Otwórz ją tam, a potem stuknij Spróbuj ponownie.";
+"pairing_fail_handshake_title" = "Połączenie z %@ nie zostało zakończone";
+"pairing_fail_handshake_body" = "Oba telefony się zgodziły, ale połączenie zerwało się podczas zestawiania, zwykle przez odległość lub ściany. Podejdźcie bliżej i stuknij Spróbuj ponownie.";
+"pairing_fail_lost_title" = "%@ nie jest już w pobliżu";
+"pairing_fail_lost_body" = "Drugi telefon zniknął z wyszukiwania: może zamknięto tam Talky, zablokowano ekran albo telefon się oddalił.";
+"pairing_help_step_foreground" = "Na drugim telefonie Talky pozostaje otwarta na pierwszym planie z odblokowanym ekranem: w tle lub zablokowana nie może odpowiedzieć.";
+"pairing_help_step_version" = "Oba telefony mają najnowszą wersję Talky z App Store.";
+"pairing_range_note" = "Bez internetu telefony rozmawiają bezpośrednio przez Wi-Fi i Bluetooth: kilkadziesiąt metrów na zewnątrz, mniej przez ściany. Dalej użyj prywatnego pokoju przez internet.";
+"pairing_open_rooms" = "Daleko od siebie? Rozmawiajcie przez internet";
+"invite_button_short" = "Zaproś drugi telefon";
+"error.audio_setup" = "Nie udało się uruchomić mikrofonu. Zamknij Talky i otwórz ją ponownie.";
+"error.network" = "Talky nie może teraz używać Wi-Fi ani Bluetooth. Sprawdź, czy oba są włączone.";
+"error.no_peers" = "Żaden telefon nie jest jeszcze połączony. Otwórz Odkrywaj i stuknij + obok drugiego telefonu.";
+"error.invalid_peer" = "Urządzenie z innego kanału próbowało się połączyć i zostało zignorowane.";

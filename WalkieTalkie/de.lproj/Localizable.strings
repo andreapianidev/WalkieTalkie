@@ -640,3 +640,33 @@
 "w_intent_station" = "Sender";
 "w_fav_control_name" = "Mein Lieblingssender";
 "mumble_report_mail" = "Details per E-Mail ergänzen";
+
+/* Collegamento guidato, 4.3 */
+"pairing_status_found" = "%d in der Nähe mit Talky: Tippe auf +, um dich zu verbinden.";
+"pairing_status_waiting" = "Warte, bis %@ auf dem anderen Telefon annimmt.";
+"pairing_status_connecting" = "Verbinde mit %@…";
+"pairing_status_retrying" = "%@ hat nicht geantwortet, neuer Versuch.";
+"pairing_status_connected" = "Verbunden mit %@. Halte die Taste auf dem Walkie-Bildschirm gedrückt, um zu sprechen.";
+"pairing_attempt" = "(Versuch %1$d von %2$d)";
+"pairing_row_waiting" = "Anfrage gesendet, warte auf Antwort";
+"pairing_row_connecting" = "Verbindung wird hergestellt…";
+"pairing_row_retrying" = "Keine Antwort, neuer Versuch";
+"pairing_row_failed" = "Nicht verbunden: siehe unten";
+"pairing_try_again" = "Erneut versuchen";
+"pairing_fail_declined_title" = "%@ hat die Anfrage abgelehnt";
+"pairing_fail_declined_body" = "Auf dem anderen Telefon wurde Ablehnen getippt. Bitte darum, Annehmen zu tippen, wenn die Anfrage erscheint, und tippe dann auf Erneut versuchen.";
+"pairing_fail_timeout_title" = "%@ hat nicht geantwortet";
+"pairing_fail_timeout_body" = "Die Anfrage erscheint nur, wenn Talky auf dem anderen Telefon geöffnet ist, im Vordergrund und mit entsperrtem Bildschirm. Öffne sie dort und tippe dann auf Erneut versuchen.";
+"pairing_fail_handshake_title" = "Die Verbindung mit %@ wurde nicht fertig";
+"pairing_fail_handshake_body" = "Beide Telefone haben zugestimmt, aber die Verbindung ist beim Aufbau abgebrochen, meist wegen Entfernung oder Wänden. Geht näher zusammen und tippe auf Erneut versuchen.";
+"pairing_fail_lost_title" = "%@ ist nicht mehr in der Nähe";
+"pairing_fail_lost_body" = "Das andere Telefon ist aus der Suche verschwunden: Vielleicht wurde Talky dort geschlossen, der Bildschirm gesperrt oder es ist außer Reichweite.";
+"pairing_help_step_foreground" = "Auf dem anderen Telefon bleibt Talky im Vordergrund geöffnet und der Bildschirm entsperrt: im Hintergrund oder gesperrt kann es nicht antworten.";
+"pairing_help_step_version" = "Beide Telefone haben die neueste Version von Talky aus dem App Store.";
+"pairing_range_note" = "Ohne Internet sprechen die Telefone direkt über WLAN und Bluetooth: einige Dutzend Meter im Freien, weniger durch Wände. Weiter entfernt nutzt ihr einen privaten Raum über das Internet.";
+"pairing_open_rooms" = "Weit voneinander entfernt? Sprecht über das Internet";
+"invite_button_short" = "Das andere Telefon einladen";
+"error.audio_setup" = "Das Mikrofon konnte nicht starten. Schließe Talky und öffne es erneut.";
+"error.network" = "Talky kann WLAN oder Bluetooth gerade nicht nutzen. Prüfe, ob beide eingeschaltet sind.";
+"error.no_peers" = "Noch kein Telefon verbunden. Öffne Entdecken und tippe auf + neben dem anderen Telefon.";
+"error.invalid_peer" = "Ein Gerät aus einem anderen Kanal wollte sich verbinden und wurde ignoriert.";

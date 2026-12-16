@@ -391,7 +391,7 @@
 "onboarding.radio_mode.body" = "Suis di atas membawa anda dari walkie-talkie ke radio dunia: lebih 330 stesen internet dari lebih 80 negara, dengan bar tahap yang mengikut muzik.";
 "onboarding.radio_mode.streaming_note" = "Radio menggunakan penstriman internet, bukan antena FM fizikal. Sambungan data aktif (Wi-Fi atau selular) diperlukan.";
 // MARK: - Live Activities
-"live_activities.title" = "Live Activities";
+"live_activities.title" = "Aktiviti Langsung";
 "live_activities.toggle" = "Papar di latar belakang";
 "live_activities.description" = "Papar kawalan radio dan walkie di Dynamic Island dan skrin kunci apabila aplikasi berada di latar belakang.";
 
@@ -642,3 +642,33 @@
 "w_intent_station" = "Stesen";
 "w_fav_control_name" = "Radio kegemaran saya";
 "mumble_report_mail" = "Tambah butiran melalui e-mel";
+
+/* Collegamento guidato, 4.3 */
+"pairing_status_found" = "%d berdekatan dengan Talky: ketik + untuk bersambung.";
+"pairing_status_waiting" = "Menunggu %@ menerima di telefon lain.";
+"pairing_status_connecting" = "Menyambung ke %@…";
+"pairing_status_retrying" = "%@ tidak menjawab, mencuba lagi.";
+"pairing_status_connected" = "Bersambung dengan %@. Tekan dan tahan butang pada skrin Walkie untuk bercakap.";
+"pairing_attempt" = "(cubaan %1$d daripada %2$d)";
+"pairing_row_waiting" = "Permintaan dihantar, menunggu jawapan";
+"pairing_row_connecting" = "Menyambung…";
+"pairing_row_retrying" = "Tiada jawapan, mencuba lagi";
+"pairing_row_failed" = "Tidak bersambung: lihat di bawah";
+"pairing_try_again" = "Cuba lagi";
+"pairing_fail_declined_title" = "%@ menolak permintaan";
+"pairing_fail_declined_body" = "Di telefon lain seseorang mengetik Tolak. Minta mereka mengetik Terima apabila permintaan muncul, kemudian ketik Cuba lagi.";
+"pairing_fail_timeout_title" = "%@ tidak menjawab";
+"pairing_fail_timeout_body" = "Permintaan hanya muncul jika Talky dibuka di telefon lain, di latar depan dan skrin tidak berkunci. Bukanya di sana, kemudian ketik Cuba lagi.";
+"pairing_fail_handshake_title" = "Sambungan dengan %@ tidak selesai";
+"pairing_fail_handshake_body" = "Kedua-dua telefon bersetuju, tetapi sambungan terputus semasa dibuka, biasanya kerana jarak atau dinding. Dekatkan diri dan ketik Cuba lagi.";
+"pairing_fail_lost_title" = "%@ tiada lagi berdekatan";
+"pairing_fail_lost_body" = "Telefon lain telah hilang daripada carian: mungkin Talky ditutup, skrin dikunci atau telefon bergerak jauh.";
+"pairing_help_step_foreground" = "Di telefon lain Talky kekal dibuka di latar depan dengan skrin tidak berkunci: di latar belakang atau berkunci ia tidak dapat menjawab.";
+"pairing_help_step_version" = "Kedua-dua telefon mempunyai versi terkini Talky dari App Store.";
+"pairing_range_note" = "Tanpa internet telefon bercakap terus melalui Wi-Fi dan Bluetooth: beberapa puluh meter di luar, kurang jika melalui dinding. Jika lebih jauh, gunakan bilik peribadi melalui internet.";
+"pairing_open_rooms" = "Berjauhan? Bercakap melalui internet";
+"invite_button_short" = "Jemput telefon lain";
+"error.audio_setup" = "Mikrofon tidak dapat dimulakan. Tutup Talky dan bukanya semula.";
+"error.network" = "Talky tidak dapat menggunakan Wi-Fi atau Bluetooth sekarang. Pastikan kedua-duanya hidup.";
+"error.no_peers" = "Belum ada telefon bersambung. Buka Terokai dan ketik + di sebelah telefon lain.";
+"error.invalid_peer" = "Peranti daripada saluran lain cuba bersambung dan telah diabaikan.";

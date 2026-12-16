@@ -6,6 +6,7 @@
 //  la console deve sembrare un pezzo di hardware, non un file browser.
 
 import SwiftUI
+import AppKit
 
 enum ConsoleSection: String, CaseIterable, Identifiable {
     case walkie
@@ -40,6 +41,8 @@ struct ContentView: View {
     @State private var section: ConsoleSection
     @State private var showPaywall = false
     @State private var showOnboarding = false
+    /// L'offerta a chi ha spento il rinnovo (Shared/Tour/Resta.swift).
+    @StateObject private var resta = RestaOfferta.shared
 
     init() {
         // Launch argument `-mac_start_section radio` (via NSArgumentDomain):
@@ -144,16 +147,38 @@ struct ContentView: View {
             .environmentObject(engine)
             .interactiveDismissDisabled()
         }
+        .sheet(isPresented: Binding(get: { resta.proposta != nil },
+                                    set: { if !$0 { resta.rifiuta() } })) {
+            RestaScheda(offerta: resta)
+                .preferredColorScheme(.dark)
+                .tint(Talky.amber)
+        }
         .onAppear {
             if !settings.hasSeenOnboarding {
                 showOnboarding = true
             }
+        }
+        .task {
+            // Dopo il bootstrap StoreKit e l'eventuale onboarding gia' aperto.
+            try? await Task.sleep(for: .seconds(5))
+            await proponiResta()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            Task { await proponiResta() }
         }
         .onChange(of: radio.blockedByPaywall) { _, blocked in
             if blocked {
                 showPaywall = true
                 radio.blockedByPaywall = false
             }
+        }
+    }
+
+    /// Mai al primo avvio (onboarding ancora da vedere quando l'app e'
+    /// partita), mai sopra paywall, onboarding o un'altra finestra modale.
+    private func proponiResta() async {
+        await resta.controlla(perSempre: iap.hasLifetime, primaSessione: AppBootstrap.shared.primaSessione) {
+            showPaywall || showOnboarding || NSApp.keyWindow?.attachedSheet != nil || NSApp.modalWindow != nil
         }
     }
 

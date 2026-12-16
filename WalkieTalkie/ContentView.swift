@@ -41,7 +41,14 @@ struct ContentView: View {
     /// Le 19 "frequenze" di prima suonavano clip registrate: tolte nella 3.0.
     @State private var walkieBand: WalkieBand = .local
     @State private var showLiveChannels = false
-    @State private var selectedTab = 0
+    @State private var selectedTab: Int = {
+        #if DEBUG && targetEnvironment(simulator)
+        // `-screenshotTab N`: apre direttamente una scheda, per le prove.
+        return UserDefaults.standard.integer(forKey: "screenshotTab")
+        #else
+        return 0
+        #endif
+    }()
 
     /// iPhone SE/8 e simili (≤667pt): il layout a misure fisse sforava lo schermo
     /// e la tab bar risultava tagliata/irraggiungibile (recensioni App Store).
@@ -111,7 +118,7 @@ struct ContentView: View {
                         }
                     } else if selectedTab == 1 {
                         // Explore view
-                        ExploreView(multipeerManager: multipeerManager, onListenCB: listenCBAction)
+                        ExploreView(multipeerManager: multipeerManager, onListenCB: listenCBAction, onRooms: roomsAction)
                     } else if selectedTab == 2 {
                         // Friends/Connections view
                         ConnectionsView(multipeerManager: multipeerManager)
@@ -302,6 +309,19 @@ struct ContentView: View {
             if isRadioMode { switchMode(toRadio: false) }
             if !isPoweredOn { togglePower() }
             selectBand(.cb)
+        }
+    }
+
+    /// Dalla guida al collegamento, per chi e' lontano: banda POC con l'elenco
+    /// aperto, dove ci sono le stanze private via internet.
+    private var roomsAction: (() -> Void)? {
+        guard #available(iOS 16.0, *) else { return nil }
+        return {
+            selectedTab = 0
+            if isRadioMode { switchMode(toRadio: false) }
+            if !isPoweredOn { togglePower() }
+            selectBand(.poc)
+            showLiveChannels = true
         }
     }
 
@@ -1585,6 +1605,13 @@ struct ContentView: View {
             // Da qui e non solo da Esplora: il permesso Rete locale (concesso o
             // negato) entra nel percorso anche di chi Esplora non la apre mai.
             LocalNetworkGuard.shared.check()
+            #if DEBUG && targetEnvironment(simulator)
+            // `-screenshotPairing YES`: telefoni finti in Esplora (vedi
+            // MultipeerManager.mostraPerProva), dopo l'avvio della ricerca.
+            if UserDefaults.standard.bool(forKey: "screenshotPairing") {
+                multipeerManager.mostraPerProva()
+            }
+            #endif
         }
     }
     

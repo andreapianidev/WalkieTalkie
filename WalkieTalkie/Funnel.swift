@@ -24,6 +24,8 @@ enum Funnel {
     static let inviteOpened = "invite_opened"
     static let inviteShared = "invite_shared"
     static let connectionFailed = "connection_failed"
+    /// Un giro automatico di collegamento, con il numero del tentativo.
+    static let connectionRetry = "connection_retry"
     static let pairingListenCB = "pairing_help_listen_cb"
     /// Ultima pagina dell'onboarding: "friend" o "solo".
     static let onboardingPath = "onboarding_path"

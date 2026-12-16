@@ -21,6 +21,8 @@ struct PairingHelpCard: View {
     let onSearchAgain: () -> Void
     /// Porta alla banda CB. Nil dove l'ascolto dal vivo non c'e' (iOS 15).
     var onListenCB: (() -> Void)? = nil
+    /// Porta alle stanze private via internet. Nil dove non ci sono (iOS 15).
+    var onRooms: (() -> Void)? = nil
 
     @State private var now = Date()
     @State private var showInvite = false
@@ -47,11 +49,7 @@ struct PairingHelpCard: View {
                     Text("pairing_help_title".localized)
                         .font(.headline)
                         .foregroundColor(Color("PrimaryTextColor"))
-                    step("1", "pairing_help_step_open".localized)
-                    step("2", "pairing_help_step_radios".localized)
-                    step("3", "pairing_help_step_channel".localized)
-                    step("4", "pairing_help_step_close".localized)
-                    step("5", "pairing_help_step_permission".localized)
+                    PairingChecklist(onRooms: onRooms)
                     HStack(spacing: 10) {
                         smallButton("pairing_search_again".localized, icon: "arrow.clockwise", action: onSearchAgain)
                         smallButton("pairing_open_settings".localized, icon: "gearshape", action: { LocalNetworkGuard.openAppSettings() })
@@ -132,20 +130,6 @@ struct PairingHelpCard: View {
         }
     }
 
-    private func step(_ n: String, _ text: String) -> some View {
-        HStack(alignment: .top, spacing: 10) {
-            Text(n)
-                .font(.caption.bold())
-                .foregroundColor(.white)
-                .frame(width: 22, height: 22)
-                .background(Circle().fill(Color("PrimaryTextColor")))
-            Text(text)
-                .font(.subheadline)
-                .foregroundColor(Color("PrimaryTextColor"))
-                .fixedSize(horizontal: false, vertical: true)
-        }
-    }
-
     private func smallButton(_ title: String, icon: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Label(title, systemImage: icon)
@@ -154,6 +138,60 @@ struct PairingHelpCard: View {
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 10)
                 .background(RoundedRectangle(cornerRadius: 10).stroke(Color("PrimaryTextColor").opacity(0.4)))
+        }
+    }
+}
+
+/// I controlli da fare quando due telefoni non si trovano o non si collegano,
+/// nell'ordine delle cause piu' frequenti nelle recensioni, con la distanza
+/// vera e la strada per chi e' lontano.
+struct PairingChecklist: View {
+    var onRooms: (() -> Void)? = nil
+
+    private static let steps = [
+        "pairing_help_step_open",
+        "pairing_help_step_foreground",
+        "pairing_help_step_radios",
+        "pairing_help_step_permission",
+        "pairing_help_step_channel",
+        "pairing_help_step_close",
+        "pairing_help_step_version",
+    ]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            ForEach(Array(Self.steps.enumerated()), id: \.offset) { index, key in
+                HStack(alignment: .top, spacing: 10) {
+                    Text("\(index + 1)")
+                        .font(.caption.bold())
+                        .foregroundColor(.white)
+                        .frame(width: 22, height: 22)
+                        .background(Circle().fill(Color("PrimaryTextColor")))
+                    Text(key.localized)
+                        .font(.subheadline)
+                        .foregroundColor(Color("PrimaryTextColor"))
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            Label {
+                Text("pairing_range_note".localized)
+                    .font(.footnote)
+                    .foregroundColor(Color("PrimaryTextColor").opacity(0.75))
+                    .fixedSize(horizontal: false, vertical: true)
+            } icon: {
+                Image(systemName: "dot.radiowaves.left.and.right")
+                    .foregroundColor(Color("PrimaryTextColor").opacity(0.75))
+            }
+            if let onRooms {
+                Button(action: onRooms) {
+                    Label("pairing_open_rooms".localized, systemImage: "globe")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundColor(Color("PrimaryTextColor"))
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 10)
+                        .background(RoundedRectangle(cornerRadius: 10).stroke(Color("PrimaryTextColor").opacity(0.4)))
+                }
+            }
         }
     }
 }

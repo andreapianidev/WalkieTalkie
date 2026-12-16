@@ -44,3 +44,16 @@
 "thanks.noaa" = "밴드와 위젯 뒤에 있는 무료 태양 및 지자기 데이터.";
 "thanks.you.title" = "글을 보내 주는 모든 분";
 "thanks.you" = "문제를 설명하는 메일, 이슈, 리뷰 하나하나가 시간을 내어 준 누군가가 찾은 결함입니다. 감사합니다.";
+
+/* Offerta per chi ha spento il rinnovo, 4.3. Prezzi sempre da StoreKit. */
+"resta.title" = "Talky Pro가 %@에 종료됩니다";
+"resta.body" = "1년 동안 반값으로 계속 이용하세요: %2$@ 대신 %1$@.";
+"resta.title.winback" = "반값으로 돌아오세요";
+"resta.body.winback" = "Talky Pro 1년을 %2$@ 대신 %1$@에.";
+"resta.from_weekly" = "주간 요금제에서 연간 요금제로 바뀝니다.";
+"resta.accept" = "Talky Pro 계속 이용하기";
+"resta.accept.winback" = "Talky Pro로 돌아가기";
+"resta.decline" = "괜찮습니다";
+"resta.note" = "첫 1년은 한 번에 결제하며, 이후 연 %@에 갱신됩니다. Apple 계정 설정에서 언제든지 해지할 수 있습니다.";
+"resta.error.server" = "지금은 혜택을 준비할 수 없습니다. 잠시 후 다시 시도하세요. 요금은 청구되지 않았습니다.";
+"resta.error.buy" = "구매가 완료되지 않았으며 요금은 청구되지 않았습니다. 잠시 후 다시 시도하세요.";

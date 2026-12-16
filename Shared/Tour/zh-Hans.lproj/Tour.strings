@@ -44,3 +44,16 @@
 "thanks.noaa" = "波段和小组件背后免费的太阳与地磁数据。";
 "thanks.you.title" = "所有写信的人";
 "thanks.you" = "每一封描述问题的邮件、issue 或评价，都是有人花时间找到的缺陷。谢谢。";
+
+/* Offerta per chi ha spento il rinnovo, 4.3. Prezzi sempre da StoreKit. */
+"resta.title" = "你的 Talky Pro 将于 %@ 结束";
+"resta.body" = "半价续用一年：%1$@，原价 %2$@。";
+"resta.title.winback" = "半价回来吧";
+"resta.body.winback" = "一年 Talky Pro 只需 %1$@，原价 %2$@。";
+"resta.from_weekly" = "你将从周度方案换成年度方案。";
+"resta.accept" = "继续使用 Talky Pro";
+"resta.accept.winback" = "回到 Talky Pro";
+"resta.decline" = "不用了，谢谢";
+"resta.note" = "首年一次性付款，之后按每年 %@ 续订。可随时在 Apple 账户设置中取消。";
+"resta.error.server" = "现在无法准备此优惠。请稍后再试：你没有被扣款。";
+"resta.error.buy" = "购买未完成，你没有被扣款。请稍后再试。";

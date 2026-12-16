@@ -640,3 +640,33 @@
 "w_intent_station" = "Station";
 "w_fav_control_name" = "Ma radio préférée";
 "mumble_report_mail" = "Ajouter des détails par e-mail";
+
+/* Collegamento guidato, 4.3 */
+"pairing_status_found" = "%d à proximité avec Talky : touchez + pour vous connecter.";
+"pairing_status_waiting" = "En attente que %@ accepte sur l'autre téléphone.";
+"pairing_status_connecting" = "Connexion à %@…";
+"pairing_status_retrying" = "%@ n'a pas répondu, nouvel essai.";
+"pairing_status_connected" = "Connecté à %@. Maintenez le bouton de l'écran Walkie pour parler.";
+"pairing_attempt" = "(essai %1$d sur %2$d)";
+"pairing_row_waiting" = "Demande envoyée, en attente de réponse";
+"pairing_row_connecting" = "Connexion…";
+"pairing_row_retrying" = "Pas de réponse, nouvel essai";
+"pairing_row_failed" = "Non connecté : voir ci-dessous";
+"pairing_try_again" = "Réessayer";
+"pairing_fail_declined_title" = "%@ a refusé la demande";
+"pairing_fail_declined_body" = "Sur l'autre téléphone, quelqu'un a touché Refuser. Demandez-lui de toucher Accepter quand la demande apparaît, puis touchez Réessayer.";
+"pairing_fail_timeout_title" = "%@ n'a pas répondu";
+"pairing_fail_timeout_body" = "La demande n'apparaît que si Talky est ouverte sur l'autre téléphone, au premier plan et écran déverrouillé. Ouvrez-la là-bas, puis touchez Réessayer.";
+"pairing_fail_handshake_title" = "La connexion avec %@ n'a pas abouti";
+"pairing_fail_handshake_body" = "Les deux téléphones ont dit oui, mais la liaison a coupé pendant la connexion, souvent à cause de la distance ou des murs. Rapprochez-vous et touchez Réessayer.";
+"pairing_fail_lost_title" = "%@ n'est plus à proximité";
+"pairing_fail_lost_body" = "L'autre téléphone a disparu de la recherche : Talky a peut-être été fermée, l'écran verrouillé, ou il s'est éloigné.";
+"pairing_help_step_foreground" = "Sur l'autre téléphone, Talky reste ouverte au premier plan avec l'écran déverrouillé : en arrière-plan ou verrouillée, elle ne peut pas répondre.";
+"pairing_help_step_version" = "Les deux téléphones ont la dernière version de Talky de l'App Store.";
+"pairing_range_note" = "Sans internet, les téléphones se parlent directement en Wi-Fi et Bluetooth : quelques dizaines de mètres en extérieur, moins à travers les murs. Plus loin, utilisez un salon privé par internet.";
+"pairing_open_rooms" = "Loin l'un de l'autre ? Parlez par internet";
+"invite_button_short" = "Inviter l'autre téléphone";
+"error.audio_setup" = "Le micro n'a pas pu démarrer. Fermez Talky et rouvrez-la.";
+"error.network" = "Talky ne peut pas utiliser le Wi-Fi ou le Bluetooth pour le moment. Vérifiez qu'ils sont activés.";
+"error.no_peers" = "Aucun téléphone connecté pour l'instant. Ouvrez Explorer et touchez + à côté de l'autre téléphone.";
+"error.invalid_peer" = "Un appareil d'un autre canal a tenté de se connecter et a été ignoré.";

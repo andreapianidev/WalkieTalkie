@@ -389,7 +389,7 @@
 "onboarding.radio_mode.body" = "Il selettore in alto ti porta dal walkie talkie alla radio del mondo: oltre 330 stazioni via internet da più di 80 paesi, con le barre del livello che seguono la musica.";
 "onboarding.radio_mode.streaming_note" = "La radio usa lo streaming internet, non un'antenna FM fisica. Serve una connessione dati attiva (Wi-Fi o cellulare).";
 // MARK: - Live Activities
-"live_activities.title" = "Live Activities";
+"live_activities.title" = "Attività Live";
 "live_activities.toggle" = "Mostra in background";
 "live_activities.description" = "Mostra i controlli di radio e walkie nella Dynamic Island e in lock screen quando l'app va in background.";
 
@@ -640,3 +640,33 @@
 "w_intent_station" = "Stazione";
 "w_fav_control_name" = "La mia radio preferita";
 "mumble_report_mail" = "Aggiungi dettagli via mail";
+
+/* Collegamento guidato, 4.3 */
+"pairing_status_found" = "%d vicini con Talky: tocca + per collegarti.";
+"pairing_status_waiting" = "Aspetto che %@ accetti sull'altro telefono.";
+"pairing_status_connecting" = "Mi collego a %@…";
+"pairing_status_retrying" = "%@ non ha risposto, riprovo.";
+"pairing_status_connected" = "Collegato a %@. Tieni premuto il tasto nella schermata Walkie per parlare.";
+"pairing_attempt" = "(tentativo %1$d di %2$d)";
+"pairing_row_waiting" = "Richiesta inviata, aspetto la risposta";
+"pairing_row_connecting" = "Collegamento in corso…";
+"pairing_row_retrying" = "Nessuna risposta, riprovo";
+"pairing_row_failed" = "Non collegato: guarda qui sotto";
+"pairing_try_again" = "Riprova";
+"pairing_fail_declined_title" = "%@ ha rifiutato la richiesta";
+"pairing_fail_declined_body" = "Sull'altro telefono hanno toccato Rifiuta. Chiedi di toccare Accetta quando compare la richiesta, poi tocca Riprova.";
+"pairing_fail_timeout_title" = "%@ non ha risposto";
+"pairing_fail_timeout_body" = "La richiesta compare solo se sull'altro telefono Talky è aperta, in primo piano e con lo schermo sbloccato. Aprila lì, poi tocca Riprova.";
+"pairing_fail_handshake_title" = "Il collegamento con %@ non si è chiuso";
+"pairing_fail_handshake_body" = "Tutti e due i telefoni hanno detto sì, ma il collegamento è caduto mentre si apriva, di solito per la distanza o i muri. Avvicinatevi e tocca Riprova.";
+"pairing_fail_lost_title" = "%@ non è più vicino";
+"pairing_fail_lost_body" = "L'altro telefono non compare più nella ricerca: forse ha chiuso Talky, ha bloccato lo schermo o si è allontanato.";
+"pairing_help_step_foreground" = "Sull'altro telefono Talky resta aperta in primo piano con lo schermo sbloccato: in secondo piano o bloccata non può rispondere.";
+"pairing_help_step_version" = "Tutti e due i telefoni hanno l'ultima versione di Talky dall'App Store.";
+"pairing_range_note" = "Senza internet i telefoni si parlano direttamente via Wi-Fi e Bluetooth: qualche decina di metri all'aperto, meno attraverso i muri. Più lontano, usa una stanza privata via internet.";
+"pairing_open_rooms" = "Siete lontani? Parlate via internet";
+"invite_button_short" = "Invita l'altro telefono";
+"error.audio_setup" = "Il microfono non si è avviato. Chiudi Talky e riaprila.";
+"error.network" = "Talky non riesce a usare Wi-Fi o Bluetooth adesso. Controlla che siano accesi.";
+"error.no_peers" = "Nessun telefono collegato. Apri Esplora e tocca + accanto all'altro telefono.";
+"error.invalid_peer" = "Un dispositivo su un altro canale ha provato a collegarsi ed è stato ignorato.";

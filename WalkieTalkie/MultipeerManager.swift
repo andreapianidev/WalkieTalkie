@@ -14,7 +14,7 @@ import os.log
 
 class MultipeerManager: NSObject, ObservableObject {
     private let serviceType = "walkie-talkie"
-    private let myPeerID = MCPeerID(displayName: UIDevice.current.name)
+    private let myPeerID = MultipeerManager.peerIDDiQuestoTelefono()
 
     /// Id di questo avvio, annunciato come "uid" nel discoveryInfo e uguale a
     /// quello TALKY1: serve al ponte per sapere a chi un messaggio e' gia'
@@ -47,28 +47,43 @@ class MultipeerManager: NSObject, ObservableObject {
     @Published var receivedInvitation: (MCPeerID, MCSession)?
     @Published var lastError: WalkieTalkieError?
     @Published var connectionStatus: String = "status.disconnected".localized
-    
+
+    /// A che punto e' il collegamento con ogni vicino, per chiave `chiave(_:)`:
+    /// Esplora lo mostra riga per riga (mi collego, tentativo 2 di 3, motivo).
+    @Published private(set) var fasiCollegamento: [String: Tentativi.Fase] = [:]
+    /// Da quando si cerca senza aver trovato nessuno, e quante volte la
+    /// ricerca e' ripartita da capo in questo giro.
+    @Published private(set) var ricercaDal = Date()
+    @Published private(set) var ripartenzeRicerca = 0
+
     // MARK: - Connection Management Properties
-    private var connectionTimeout: TimeInterval = 15.0 // Timeout personalizzabile
-    private var maxRetryAttempts = 3
-    private var retryAttempts: [MCPeerID: Int] = [:]
+    /// Quanto aspetta chi invita. 15 s da sempre: le versioni vecchie tolgono
+    /// la domanda a schermo dopo 14 s (`durataInvito`) contando su questo.
+    private let connectionTimeout: TimeInterval = 15.0
     private var heartbeatTimer: Timer?
-    private var reconnectionTimer: Timer?
-    private var disconnectedPeers: Set<MCPeerID> = []
     private var lastHeartbeatSent: Date = Date()
-    
-    // MARK: - High Traffic Optimization Properties
+
+    private var tentativi = Tentativi()
+    /// Il peer dietro ogni chiave di `fasiCollegamento`.
+    private var peerPerChiave: [String: MCPeerID] = [:]
+    /// Ultima ripartenza della ricerca, nil se in questo giro non ce n'e' stata.
+    private var ultimaRipartenza: Date?
+    /// Un secondo di battito, solo a ricerca accesa: scadenze dei tentativi,
+    /// giri automatici e ripartenze della ricerca.
+    private var orologio: Timer?
+    private var attivaObserver: NSObjectProtocol?
+    /// Abbiamo ceduto all'invito incrociato dell'altro: il nostro, che lui
+    /// rifiuta, arriva qui come `.notConnected` e non e' un fallimento.
+    private var cedutoIl: [MCPeerID: Date] = [:]
+    /// Collegati almeno una volta in questo avvio: se cadono e richiamano,
+    /// rientrano senza domanda.
+    private var giaCollegati: Set<MCPeerID> = []
+
     private var declinedPeers: Set<MCPeerID> = []
     /// Chi e' stato rifiutato non deve tornare a chiedere subito: per dieci
     /// minuti i suoi inviti si declinano senza mostrare niente.
     private let declineCooldown: TimeInterval = 600
-    private var connectionThrottle: [MCPeerID: Date] = [:]
-    private let throttleInterval: TimeInterval = 2.0 // Minimum time between connection attempts
-    private var maxConcurrentConnections = 8 // Limit for high traffic scenarios
-    private var connectionQueue = DispatchQueue(label: "connection.queue", qos: .userInitiated)
-    private var audioDataCache = NSCache<NSString, NSData>()
-    private var lastMemoryWarning: Date?
-    private let memoryWarningCooldown: TimeInterval = 30.0
+    private let maxConcurrentConnections = 8
     
     // MARK: - Inviti e ponte (tutto sul main)
 
@@ -145,7 +160,13 @@ class MultipeerManager: NSObject, ObservableObject {
         audioManager.requestAudioPermission()
         
         setupAudio()
-        setupHighTrafficOptimizations()
+        // Tornati da un'altra app o dallo schermo spento il browser Multipeer
+        // spesso non vede piu' nessuno finche' non riparte: si riparte da capo.
+        attivaObserver = NotificationCenter.default.addObserver(
+            forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main
+        ) { [weak self] _ in
+            self?.riprendiDopoPrimoPiano()
+        }
         // Le build 141 e 142 si fidavano di un uid annunciato in chiaro: via.
         UserDefaults.standard.removeObject(forKey: "multipeer_trusted_devices")
         // Quello che arriva intero da un Android o da un Mac passa anche agli
@@ -157,9 +178,9 @@ class MultipeerManager: NSObject, ObservableObject {
     }
     
     deinit {
-        NotificationCenter.default.removeObserver(self)
+        if let attivaObserver { NotificationCenter.default.removeObserver(attivaObserver) }
+        orologio?.invalidate()
         stopHeartbeat()
-        reconnectionTimer?.invalidate()
         session.disconnect()
         stopAdvertising()
         stopBrowsing()
@@ -224,6 +245,8 @@ class MultipeerManager: NSObject, ObservableObject {
         runOnMain {
             self.isBrowsing = true
             self.connectionStatus = "status.searching".localized
+            self.nuovaRicerca()
+            self.avviaOrologio()
         }
     }
 
@@ -237,6 +260,7 @@ class MultipeerManager: NSObject, ObservableObject {
         browser.stopBrowsingForPeers()
         runOnMain {
             self.isBrowsing = false
+            self.fermaOrologio()
             self.connectionStatus = self.connectedPeers.isEmpty ? "status.disconnected".localized : "status.connected".localized
         }
     }
@@ -252,8 +276,9 @@ class MultipeerManager: NSObject, ObservableObject {
         }
     }
     
-    /// `daUtente` e' il tocco in Esplora: vale piu' di un rifiuto dato prima,
-    /// che altrimenti terrebbe il peer fuori per dieci minuti senza dire niente.
+    /// `daUtente` e' il tocco in Esplora (o Riprova): vale piu' di un rifiuto
+    /// dato prima, che altrimenti terrebbe il peer fuori per dieci minuti senza
+    /// dire niente, e apre una serie nuova di tentativi. Sul main.
     func invitePeer(_ peerID: MCPeerID, daUtente: Bool = true) {
         // Mai una seconda richiesta mentre la prima e' ancora a schermo dall'altra parte.
         if let inviato = invitiInVolo[peerID], Date().timeIntervalSince(inviato) < connectionTimeout + 2 {
@@ -266,67 +291,40 @@ class MultipeerManager: NSObject, ObservableObject {
             logger.logNetworkDebug("Saltato invito: il peer \(peerID.displayName) è stato appena rifiutato dall'utente")
             return
         }
-
-        // High traffic optimization: Check connection limits
         guard connectedPeers.count < maxConcurrentConnections else {
             logger.logNetworkWarning("Limite massimo connessioni raggiunto (\(maxConcurrentConnections))")
             return
         }
-        
-        // Throttling: Check if enough time has passed since last attempt
-        if let lastAttempt = connectionThrottle[peerID] {
-            let timeSinceLastAttempt = Date().timeIntervalSince(lastAttempt)
-            guard timeSinceLastAttempt >= throttleInterval else {
-                logger.logNetworkDebug("Throttling connessione a \(peerID.displayName) - attesa \(String(format: "%.1f", throttleInterval - timeSinceLastAttempt))s")
-                return
-            }
-        }
-        
-        let currentAttempts = retryAttempts[peerID] ?? 0
-        guard currentAttempts < maxRetryAttempts else {
-            logger.logNetworkError(WalkieTalkieError.peerInvitationFailed(peerName: peerID.displayName), context: "Massimo numero di tentativi raggiunto")
-            retryAttempts.removeValue(forKey: peerID)
-            connectionThrottle.removeValue(forKey: peerID)
+        let chiave = Self.chiave(peerID)
+        guard let numero = tentativi.invito(chiave, ora: Date(), daUtente: daUtente) else {
+            logger.logNetworkDebug("Nessun nuovo giro per \(peerID.displayName): \(String(describing: tentativi.fase(chiave)))")
             return
         }
-        
+        peerPerChiave[chiave] = peerID
+        pubblicaFasi()
+
         invitiInVolo[peerID] = Date()
+        cedutoIl[peerID] = nil
         // Il canale corrente viaggia nel context dell'invito: il ricevente lo valida
         // così senza dipendere da `discoveredPeers` (che era una race condition).
         // A chi ha il ponte seguono altre righe (vedi `contestoInvito`). Le
         // versioni vecchie confrontano il context intero con il loro canale,
         // quindi a loro va il canale e basta.
         let contesto = contestoInvito(per: peerID)
-
-        // Use connection queue for high traffic scenarios
-        connectionQueue.async { [weak self] in
-            guard let self = self else { return }
-            
-            let inviteStartTime = Date()
-            self.connectionThrottle[peerID] = inviteStartTime
-            let contextData = contesto.data(using: .utf8)
-            self.browser.invitePeer(peerID, to: self.session, withContext: contextData, timeout: self.connectionTimeout)
-            self.retryAttempts[peerID] = currentAttempts + 1
-            
-            DispatchQueue.main.async {
-                let connectionTime = Date().timeIntervalSince(inviteStartTime)
-                self.performanceMonitor.recordConnectionTime(connectionTime)
-                self.performanceMonitor.startLatencyTest(to: peerID.displayName)
-                
-                self.logger.logNetworkInfo("Invito inviato a: \(peerID.displayName) (tempo: \(String(format: "%.2f", connectionTime))s)")
-            }
-
-            // NESSUN retry automatico in uscita: ri-invitare in loop ogni
-            // (timeout+2s) faceva comparire un nuovo prompt di connessione sul
-            // device ricevente ad ogni tentativo → utenti "spammati di richieste"
-            // / "prompted endlessly to connect to the same device" (recensioni
-            // App Store). L'invito è ora un'azione esplicita dell'utente da
-            // Explore (ExploreView → invitePeer); se fallisce, basta ri-toccare.
-            // La riconnessione dei peer GIÀ connessi e poi caduti resta gestita
-            // da `scheduleReconnection(for:)`, che è il caso legittimo.
+        browser.invitePeer(peerID, to: session, withContext: contesto.data(using: .utf8), timeout: connectionTimeout)
+        performanceMonitor.startLatencyTest(to: peerID.displayName)
+        logger.logNetworkInfo("Invito a \(peerID.displayName), tentativo \(numero) di \(Tentativi.massimo)")
+        if numero > 1 {
+            Funnel.log(Funnel.connectionRetry, ["attempt": numero, "transport": "multipeer"])
         }
+        // I giri automatici li decide `Tentativi` (solo se l'altro non ha
+        // risposto o la negoziazione e' caduta, mai dopo un no): l'invito
+        // ripetuto in loop di una volta faceva comparire una domanda nuova
+        // sull'altro telefono a ogni giro ("constantly spammed with
+        // connection requests"). Chi ripete la stessa domanda mentre e' a
+        // schermo la aggiorna, non ne apre un'altra (vedi la coda inviti).
     }
-    
+
     /// Il tocco vale solo per la domanda che l'utente ha davanti: se nel
     /// frattempo e' scaduta, non deve finire sull'invito successivo.
     private var invitoAScermoValido: Bool {
@@ -340,6 +338,7 @@ class MultipeerManager: NSObject, ObservableObject {
         invito.handler(true, session)
         accettatiInAttesa.insert(invito.peer)
         fidatiInSessione.insert(invito.peer)
+        segnaAccettato(invito.peer)
         // Solo chi ha il ponte sa leggere il segreto: a una versione vecchia
         // arriverebbe come audio.
         if peerConPonte.contains(invito.peer) { daAccoppiare.insert(invito.peer) }
@@ -418,10 +417,9 @@ class MultipeerManager: NSObject, ObservableObject {
         // Canale privato: chi c'e' conosce gia' la password.
         if currentChannelID != "public" { return "canale privato" }
         if fidatiInSessione.contains(peerID) { return "gia' accettato in questo avvio" }
+        if giaCollegati.contains(peerID) { return "gia' collegato in questo avvio" }
         if coppia { return "gia' accettato" }
-        if let inviato = invitiInVolo[peerID], Date().timeIntervalSince(inviato) < connectionTimeout + 2 {
-            return "invito incrociato"
-        }
+        if invitoIncrociato(peerID) { return "invito incrociato" }
         return nil
     }
     
@@ -436,11 +434,6 @@ class MultipeerManager: NSObject, ObservableObject {
     }
 
     // MARK: - Connection Management Methods
-    
-    func setConnectionTimeout(_ timeout: TimeInterval) {
-        connectionTimeout = max(5.0, min(timeout, 60.0)) // Limite tra 5 e 60 secondi
-        logger.logNetworkInfo("Timeout connessione impostato a \(connectionTimeout) secondi")
-    }
     
     private func startHeartbeat() {
         stopHeartbeat()
@@ -472,29 +465,19 @@ class MultipeerManager: NSObject, ObservableObject {
         }
     }
     
+    /// Un collegamento vero e' caduto. Richiama uno solo dei due (regola
+    /// dell'uid in `Tentativi`), con attesa: richiamarsi a vicenda nello stesso
+    /// istante e' l'invito incrociato che lascia Multipeer appeso.
     private func handlePeerDisconnection(_ peer: MCPeerID) {
-        disconnectedPeers.insert(peer)
-        scheduleReconnection(for: peer)
+        let richiamo = Tentativi.richiamoIo(suo: uidPerPeer[peer], mio: instanceID)
+        let chiave = Self.chiave(peer)
+        peerPerChiave[chiave] = peer
+        tentativi.perso(chiave, richiamo: richiamo, ora: Date())
+        pubblicaFasi()
+        logger.logNetworkInfo("Collegamento con \(peer.displayName) caduto: \(richiamo ? "richiamo io" : "aspetto che richiami lui")")
+        avviaOrologio()
     }
-    
-    private func scheduleReconnection(for peer: MCPeerID) {
-        let reconnectDelay: TimeInterval = 5.0
-        
-        DispatchQueue.main.asyncAfter(deadline: .now() + reconnectDelay) { [weak self] in
-            guard let self = self else { return }
-            
-            if self.disconnectedPeers.contains(peer) && self.discoveredPeers.contains(peer) {
-                self.logger.logNetworkInfo("Tentativo riconnessione automatica a \(peer.displayName)")
-                self.disconnectedPeers.remove(peer)
-                // NON resettare retryAttempts qui: azzerarlo rendeva inefficace il
-                // cap maxRetryAttempts e trasformava la riconnessione in un loop
-                // infinito di inviti (un prompt sul remoto a ogni giro). Il contatore
-                // si azzera già in session(_:peer:didChange:) alla connessione riuscita.
-                self.invitePeer(peer, daUtente: false)
-            }
-        }
-    }
-    
+
     // MARK: - Private Channel Support
 
     /// Restituisce l'ID del canale corrente leggendo direttamente da UserDefaults.
@@ -531,9 +514,7 @@ class MultipeerManager: NSObject, ObservableObject {
             self.isBrowsing = false
             self.connectedPeers.removeAll()
             self.discoveredPeers.removeAll()
-            self.disconnectedPeers.removeAll()
-            self.retryAttempts.removeAll()
-            self.connectionThrottle.removeAll()
+            self.azzeraTentativi()
             self.invitiInVolo.removeAll()
             self.accettatiInAttesa.removeAll()
             self.daAccoppiare.removeAll()
@@ -559,7 +540,10 @@ class MultipeerManager: NSObject, ObservableObject {
         }
         if wasBrowsing {
             browser.startBrowsingForPeers()
-            runOnMain { self.isBrowsing = true }
+            runOnMain {
+                self.isBrowsing = true
+                self.nuovaRicerca()
+            }
         }
 
         logger.logNetworkInfo("Multipeer riavviato (advertising: \(wasAdvertising), browsing: \(wasBrowsing))")
@@ -609,17 +593,14 @@ class MultipeerManager: NSObject, ObservableObject {
         browser.stopBrowsingForPeers()
         advertiser.stopAdvertisingPeer()
 
-        // Cleanup connection management
         stopHeartbeat()
-        reconnectionTimer?.invalidate()
-        reconnectionTimer = nil
 
         // Mutazioni @Published e LA sync sempre da main.
         runOnMain {
+            self.fermaOrologio()
             self.connectedPeers.removeAll()
             self.discoveredPeers.removeAll()
-            self.disconnectedPeers.removeAll()
-            self.retryAttempts.removeAll()
+            self.azzeraTentativi()
             self.invitiInVolo.removeAll()
             self.accettatiInAttesa.removeAll()
             self.daAccoppiare.removeAll()
@@ -635,8 +616,6 @@ class MultipeerManager: NSObject, ObservableObject {
         logger.logNetworkInfo("Disconnesso da tutti i peer")
     }
     
-    // MARK: - Memory Management
-    
     // MARK: - Performance Optimization
 
     /// Restituisce i dati audio invariati: il PCM viene già inviato come messaggio
@@ -648,49 +627,6 @@ class MultipeerManager: NSObject, ObservableObject {
     /// utterance diverse). Una vera compressione audio richiede Opus/AAC.
     func optimizeBandwidth(for audioData: Data) -> Data {
         return audioData
-    }
-    
-    func getConnectionQuality(for peer: MCPeerID) -> String {
-        if connectedPeers.contains(peer) {
-            let retryCount = retryAttempts[peer] ?? 0
-            switch retryCount {
-            case 0: return "Eccellente"
-            case 1: return "Buona"
-            case 2: return "Discreta"
-            default: return "Scarsa"
-            }
-        }
-        return "Disconnesso"
-    }
-    
-    // MARK: - Public Configuration Methods
-    
-    func setMaxRetryAttempts(_ attempts: Int) {
-        maxRetryAttempts = max(1, min(attempts, 10)) // Limite tra 1 e 10
-        logger.logNetworkInfo("Massimo tentativi impostato a \(maxRetryAttempts)")
-    }
-    
-    func getNetworkStatistics() -> [String: Any] {
-        return [
-            "connectedPeers": connectedPeers.count,
-            "discoveredPeers": discoveredPeers.count,
-            "disconnectedPeers": disconnectedPeers.count,
-            "activeRetries": retryAttempts.count,
-            "heartbeatActive": heartbeatTimer != nil,
-            "connectionTimeout": connectionTimeout,
-            "lastHeartbeat": lastHeartbeatSent
-        ]
-    }
-    
-    func forceReconnectAll() {
-        logger.logNetworkInfo("Forzando riconnessione a tutti i peer scoperti")
-        
-        for peer in discoveredPeers {
-            if !connectedPeers.contains(peer) {
-                retryAttempts.removeValue(forKey: peer)
-                invitePeer(peer, daUtente: false)
-            }
-        }
     }
     
     // MARK: - Audio Methods
@@ -977,90 +913,217 @@ class MultipeerManager: NSObject, ObservableObject {
             }
         }
     }
-    
-    
-    // MARK: - High Traffic Optimization Methods
-    
-    private func setupHighTrafficOptimizations() {
-        // Configure cache for audio data
-        audioDataCache.countLimit = 50 // Limit cache size
-        audioDataCache.totalCostLimit = 10 * 1024 * 1024 // 10MB limit
-        
-        // Setup memory warning observer
-        NotificationCenter.default.addObserver(
-            self,
-            selector: #selector(handleMemoryWarning),
-            name: UIApplication.didReceiveMemoryWarningNotification,
-            object: nil
-        )
-        
-        logger.logNetworkInfo("Ottimizzazioni traffico elevato configurate")
+}
+
+// MARK: - Tentativi di collegamento
+
+extension MultipeerManager {
+    /// Chiave stabile di un peer per `fasiCollegamento`: due MCPeerID dello
+    /// stesso telefono (stesso avvio) hanno lo stesso hash.
+    static func chiave(_ peer: MCPeerID) -> String { "\(peer.hash)" }
+
+    func faseCollegamento(_ peer: MCPeerID) -> Tentativi.Fase? {
+        fasiCollegamento[Self.chiave(peer)]
     }
-    
-    @objc private func handleMemoryWarning() {
-        let now = Date()
-        
-        // Throttle memory warning handling
-        if let lastWarning = lastMemoryWarning,
-           now.timeIntervalSince(lastWarning) < memoryWarningCooldown {
-            return
+
+    /// Riprova dell'utente su una riga ferma: serie nuova, anche dopo un no.
+    func riprova(_ peer: MCPeerID) {
+        invitePeer(peer, daUtente: true)
+    }
+
+    #if DEBUG && targetEnvironment(simulator)
+    /// `-screenshotPairing YES`: due telefoni finti in Esplora, uno trovato e
+    /// uno fermo dopo tre inviti scaduti, per vedere la scheda d'aiuto nel
+    /// simulatore, dove Multipeer non trova nessuno.
+    func mostraPerProva() {
+        let fermo = MCPeerID(displayName: "iPhone di Marco")
+        let trovato = MCPeerID(displayName: "iPad di Giulia")
+        discoveredPeers = [fermo, trovato]
+        let chiave = Self.chiave(fermo)
+        let ora = Date()
+        for _ in 1...Tentativi.massimo {
+            _ = tentativi.invito(chiave, ora: ora, daUtente: false)
+            _ = tentativi.caduto(chiave, motivo: .scaduto, ora: ora)
         }
-        
-        lastMemoryWarning = now
-        logger.logNetworkWarning("Memory warning ricevuto - pulizia cache")
-        
-        // Clear audio cache
-        audioDataCache.removeAllObjects()
-        
-        // Clear connection throttle for old entries
-        let cutoffTime = now.addingTimeInterval(-throttleInterval * 5)
-        connectionThrottle = connectionThrottle.filter { $0.value > cutoffTime }
-        
-        // Reduce max connections temporarily
-        let originalMax = maxConcurrentConnections
-        maxConcurrentConnections = max(2, maxConcurrentConnections / 2)
-        
-        // Restore after 30 seconds
-        DispatchQueue.main.asyncAfter(deadline: .now() + 30.0) { [weak self] in
-            self?.maxConcurrentConnections = originalMax
-            self?.logger.logNetworkInfo("Limite connessioni ripristinato a \(originalMax)")
+        peerPerChiave[chiave] = fermo
+        pubblicaFasi()
+    }
+    #endif
+
+    /// "Cerca di nuovo": ricerca da capo e righe ferme ripulite.
+    func cercaDiNuovo() {
+        for (chiave, fase) in tentativi.fasi where !fase.inCorso && fase != .collegato {
+            tentativi.dimentica(chiave)
+            peerPerChiave[chiave] = nil
+        }
+        pubblicaFasi()
+        riavviaRicerca(motivo: "richiesta dall'utente")
+        nuovaRicerca()
+    }
+
+    fileprivate func pubblicaFasi() {
+        if fasiCollegamento != tentativi.fasi { fasiCollegamento = tentativi.fasi }
+    }
+
+    fileprivate func invitoIncrociato(_ peer: MCPeerID) -> Bool {
+        guard let inviato = invitiInVolo[peer] else { return false }
+        return Date().timeIntervalSince(inviato) < connectionTimeout + 2
+    }
+
+    fileprivate func segnaAccettato(_ peer: MCPeerID) {
+        let chiave = Self.chiave(peer)
+        peerPerChiave[chiave] = peer
+        tentativi.accettato(chiave, ora: Date())
+        pubblicaFasi()
+        avviaOrologio()
+    }
+
+    /// Un tentativo e' finito senza collegamento: motivo a Firebase, e il giro
+    /// dopo se `Tentativi` lo concede. Sul main.
+    fileprivate func chiudiTentativo(_ peer: MCPeerID, motivo: Tentativi.Motivo) {
+        Funnel.log(Funnel.connectionFailed, ["reason": motivo.rawValue, "transport": "multipeer"])
+        let chiave = Self.chiave(peer)
+        peerPerChiave[chiave] = peer
+        switch tentativi.caduto(chiave, motivo: motivo, ora: Date()) {
+        case .riprova(let numero, let fra):
+            logger.logNetworkInfo("\(peer.displayName): \(motivo.rawValue), tentativo \(numero) fra \(Int(fra)) s")
+            avviaOrologio()
+        case .arrenditi(let motivo):
+            logger.logNetworkInfo("\(peer.displayName): \(motivo.rawValue), niente altri tentativi")
+        }
+        pubblicaFasi()
+    }
+
+    fileprivate func azzeraTentativi() {
+        tentativi.dimenticaTutto()
+        peerPerChiave.removeAll()
+        cedutoIl.removeAll()
+        pubblicaFasi()
+    }
+
+    fileprivate func nuovaRicerca() {
+        ricercaDal = Date()
+        ripartenzeRicerca = 0
+        ultimaRipartenza = nil
+    }
+
+    fileprivate func avviaOrologio() {
+        guard orologio == nil else { return }
+        let timer = Timer(timeInterval: 1, repeats: true) { [weak self] _ in
+            self?.battito()
+        }
+        RunLoop.main.add(timer, forMode: .common)
+        orologio = timer
+    }
+
+    fileprivate func fermaOrologio() {
+        orologio?.invalidate()
+        orologio = nil
+    }
+
+    /// Ogni secondo a ricerca accesa: niente tentativi appesi, i giri
+    /// automatici al loro momento e la ricerca da capo se non si vede nessuno.
+    private func battito() {
+        let ora = Date()
+
+        for (chiave, motivo) in tentativi.scaduti(ora: ora) {
+            guard let peer = peerPerChiave[chiave] else {
+                tentativi.dimentica(chiave)
+                continue
+            }
+            logger.logNetworkWarning("\(peer.displayName): fermo oltre il limite (\(motivo.rawValue)), si chiude")
+            // Multipeer non ha chiuso da solo: lo si chiude, cosi' il giro dopo
+            // parte da una sessione pulita e non da una negoziazione a meta'.
+            session.cancelConnectPeer(peer)
+            invitiInVolo[peer] = nil
+            accettatiInAttesa.remove(peer)
+            chiudiTentativo(peer, motivo: motivo)
+        }
+
+        for chiave in tentativi.pronti(ora: ora) {
+            guard let peer = peerPerChiave[chiave] else {
+                tentativi.dimentica(chiave)
+                continue
+            }
+            if connectedPeers.contains(peer) {
+                tentativi.collegato(chiave, ora: ora)
+            } else if discoveredPeers.contains(peer) {
+                invitePeer(peer, daUtente: false)
+            } else if ora.timeIntervalSince(ricercaDal) > Tentativi.limiteInvito,
+                      case .nuovoTentativo(_, let alle) = tentativi.fase(chiave),
+                      ora.timeIntervalSince(alle) > Tentativi.limiteInvito {
+                // Aspettato un invito intero che ricompaia: non c'e' piu'.
+                tentativi.sparito(chiave, ora: ora)
+            }
+        }
+        pubblicaFasi()
+
+        let nessuno = discoveredPeers.isEmpty && connectedPeers.isEmpty
+            && TalkyCrossPlatformManager.shared.connectedPeerCount == 0
+        let quieto = invitiInVolo.isEmpty && invitiInCoda.isEmpty && accettatiInAttesa.isEmpty
+        if isBrowsing, nessuno, quieto, UIApplication.shared.applicationState == .active,
+           RipartenzaRicerca.tocca(inizio: ricercaDal, ultima: ultimaRipartenza, fatte: ripartenzeRicerca, ora: ora) {
+            ripartenzeRicerca += 1
+            ultimaRipartenza = ora
+            riavviaRicerca(motivo: "nessuno trovato, \(ripartenzeRicerca) di \(RipartenzaRicerca.massimo)")
+        }
+
+        // A ricerca spenta e senza niente in corso il battito non serve.
+        if !isBrowsing, !tentativi.fasi.values.contains(where: \.inCorso) {
+            fermaOrologio()
         }
     }
-    
-    func setMaxConcurrentConnections(_ limit: Int) {
-        maxConcurrentConnections = max(1, min(limit, 20)) // Between 1 and 20
-        logger.logNetworkInfo("Limite massimo connessioni impostato a \(maxConcurrentConnections)")
+
+    /// Ferma e riavvia annuncio e ricerca Multipeer e TALKY1, senza toccare
+    /// le sessioni gia' collegate.
+    fileprivate func riavviaRicerca(motivo: String) {
+        logger.logNetworkInfo("Ricerca da capo: \(motivo)")
+        let annunciava = isAdvertising
+        let cercava = isBrowsing
+        advertiser.stopAdvertisingPeer()
+        browser.stopBrowsingForPeers()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { [weak self] in
+            guard let self else { return }
+            // Nel frattempo qualcuno puo' aver spento il walkie.
+            if annunciava, self.isAdvertising { self.advertiser.startAdvertisingPeer() }
+            if cercava, self.isBrowsing { self.browser.startBrowsingForPeers() }
+        }
+        TalkyCrossPlatformManager.shared.riavvia()
+        LocalNetworkGuard.shared.recheck()
     }
-    
-    func getHighTrafficStatistics() -> [String: Any] {
-        return [
-            "maxConcurrentConnections": maxConcurrentConnections,
-            "currentConnections": connectedPeers.count,
-            "throttledPeers": connectionThrottle.count,
-            "cacheSize": audioDataCache.countLimit,
-            "cacheUsage": audioDataCache.totalCostLimit,
-            "lastMemoryWarning": lastMemoryWarning?.timeIntervalSinceNow ?? 0
-        ]
+
+    fileprivate func riprendiDopoPrimoPiano() {
+        guard isBrowsing, connectedPeers.isEmpty, invitiInCoda.isEmpty else { return }
+        riavviaRicerca(motivo: "app tornata in primo piano")
+        nuovaRicerca()
+        avviaOrologio()
     }
-    
-    func optimizeForHighTraffic() {
-        logger.logNetworkInfo("Attivazione modalità traffico elevato")
-        
-        // Reduce connection timeout for faster cycling
-        setConnectionTimeout(8.0)
-        
-        // Reduce max connections to ensure stability
-        setMaxConcurrentConnections(6)
-        
-        // Clear old throttle entries
-        let cutoffTime = Date().addingTimeInterval(-throttleInterval * 2)
-        connectionThrottle = connectionThrottle.filter { $0.value > cutoffTime }
-        
-        // Optimize audio cache
-        audioDataCache.countLimit = 30
-        audioDataCache.totalCostLimit = 5 * 1024 * 1024 // 5MB
-        
-        logger.logNetworkInfo("Ottimizzazioni traffico elevato applicate")
+
+    /// Lo stesso MCPeerID a ogni avvio, come chiede Apple: con uno nuovo a ogni
+    /// apertura gli altri telefoni vedono per un po' anche quello vecchio, che
+    /// non risponde, e chi tocca quello resta senza collegamento.
+    static func peerIDDiQuestoTelefono() -> MCPeerID {
+        let nome = nomePerMultipeer(UIDevice.current.name)
+        let chiave = "multipeer_peer_id"
+        if let dati = UserDefaults.standard.data(forKey: chiave),
+           let salvato = try? NSKeyedUnarchiver.unarchivedObject(ofClass: MCPeerID.self, from: dati),
+           salvato.displayName == nome {
+            return salvato
+        }
+        let nuovo = MCPeerID(displayName: nome)
+        if let dati = try? NSKeyedArchiver.archivedData(withRootObject: nuovo, requiringSecureCoding: true) {
+            UserDefaults.standard.set(dati, forKey: chiave)
+        }
+        return nuovo
+    }
+
+    /// Multipeer si ferma con un'eccezione se il nome supera 63 byte UTF-8 o e'
+    /// vuoto: su iOS 15 il nome e' quello scelto dall'utente, e uno lungo con
+    /// le emoji ci arriva.
+    static func nomePerMultipeer(_ nome: String) -> String {
+        var corto = nome.trimmingCharacters(in: .whitespacesAndNewlines)
+        while corto.utf8.count > 63 { corto.removeLast() }
+        return corto.isEmpty ? "Talky" : corto
     }
 }
 
@@ -1092,11 +1155,15 @@ extension MultipeerManager: MCSessionDelegate {
                     self.invitatiDaNoi.insert(peerID)
                 }
                 self.accettatiInAttesa.remove(peerID)
+                self.cedutoIl[peerID] = nil
+                self.giaCollegati.insert(peerID)
                 if self.daAccoppiare.remove(peerID) != nil {
                     self.mandaSegretoCoppia(a: peerID)
                 }
-                self.disconnectedPeers.remove(peerID)
-                self.retryAttempts.removeValue(forKey: peerID) // Reset retry counter on successful connection
+                let chiave = Self.chiave(peerID)
+                self.peerPerChiave[chiave] = peerID
+                self.tentativi.collegato(chiave, ora: Date())
+                self.pubblicaFasi()
                 self.connectionStatus = String(format: "status.connected_count".localized, self.connectedPeers.count)
 
                 // Avvia heartbeat quando si connette il primo peer
@@ -1124,17 +1191,14 @@ extension MultipeerManager: MCSessionDelegate {
                     
                     self.hapticManager.connectionLost()
                     self.notificationManager.sendConnectionLostNotification(deviceName: peerID.displayName)
-                } else if let motivo = self.motivoFallimento(peerID) {
-                    Funnel.log(Funnel.connectionFailed, ["reason": motivo, "transport": "multipeer"])
-                }
-                
-                // Riconnessione automatica SOLO per peer che erano davvero connessi
-                // e sono caduti. Un invito in uscita fallito (il remoto ignora o
-                // declina) arriva qui come .notConnected con wasConnected == false:
-                // ri-invitarlo genera un nuovo prompt sul device remoto ogni ciclo
-                // → "constantly spammed with connection requests" (recensione 1★).
-                if wasConnected && self.discoveredPeers.contains(peerID) {
                     self.handlePeerDisconnection(peerID)
+                } else if let ceduto = self.cedutoIl[peerID], Date().timeIntervalSince(ceduto) < 5,
+                          self.invitiInVolo[peerID] == nil {
+                    // E' il nostro invito incrociato, rifiutato dall'altro come
+                    // previsto: il collegamento passa dal suo.
+                    self.logger.logNetworkInfo("Invito incrociato con \(peerID.displayName) chiuso, resta il suo")
+                } else if let motivo = self.motivoFallimento(peerID) {
+                    self.chiudiTentativo(peerID, motivo: motivo)
                 }
                 
                 // Ferma heartbeat quando non ci sono più peer connessi
@@ -1147,6 +1211,10 @@ extension MultipeerManager: MCSessionDelegate {
             case .connecting:
                 self.logger.logNetworkDebug("Connessione in corso con \(peerID.displayName)")
                 self.connectionStatus = "status.connecting".localized
+                let chiave = Self.chiave(peerID)
+                self.peerPerChiave[chiave] = peerID
+                self.tentativi.inCollegamento(chiave, ora: Date())
+                self.pubblicaFasi()
                 
             @unknown default:
                 self.logger.logNetworkWarning("Stato sconosciuto per peer \(peerID.displayName): \(state.rawValue)")
@@ -1157,14 +1225,17 @@ extension MultipeerManager: MCSessionDelegate {
     /// Perche' non si e' arrivati al collegamento, nil se non c'era un tentativo
     /// nostro in corso. Multipeer non dice se l'altro ha rifiutato o non ha
     /// risposto: un no arriva subito, un silenzio allo scadere del timeout.
-    private func motivoFallimento(_ peerID: MCPeerID) -> String? {
+    private func motivoFallimento(_ peerID: MCPeerID) -> Tentativi.Motivo? {
         let negato = LocalNetworkGuard.shared.isDenied
         if let inviato = invitiInVolo.removeValue(forKey: peerID) {
-            if negato { return "permission" }
-            return Date().timeIntervalSince(inviato) < connectionTimeout - 1 ? "declined" : "timeout"
+            if negato { return .permesso }
+            // Un no arriva subito; dopo una negoziazione partita (`.connecting`)
+            // un fallimento rapido e' la negoziazione, non un rifiuto.
+            if case .collegamento = tentativi.fase(Self.chiave(peerID)) { return .negoziazione }
+            return Date().timeIntervalSince(inviato) < connectionTimeout - 1 ? .rifiutato : .scaduto
         }
         if accettatiInAttesa.remove(peerID) != nil {
-            return negato ? "permission" : "handshake"
+            return negato ? .permesso : .negoziazione
         }
         return nil
     }
@@ -1245,6 +1316,13 @@ extension MultipeerManager: MCSessionDelegate {
         }
     }
     
+    /// Senza identita' (`securityIdentity: nil`) il certificato dell'altro
+    /// e' sempre vuoto: lo si accetta esplicitamente. Su alcuni iOS, lasciato
+    /// senza risposta, la negoziazione restava in "collegamento in corso".
+    func session(_ session: MCSession, didReceiveCertificate certificate: [Any]?, fromPeer peerID: MCPeerID, certificateHandler: @escaping (Bool) -> Void) {
+        certificateHandler(true)
+    }
+
     func session(_ session: MCSession, didReceive stream: InputStream, withName streamName: String, fromPeer peerID: MCPeerID) {
         logger.logNetworkWarning("Stream ricevuto non gestito: \(streamName) da \(peerID.displayName)")
     }
@@ -1311,6 +1389,25 @@ extension MultipeerManager: MCNearbyServiceAdvertiserDelegate {
                 return
             }
 
+            // Ci siamo invitati a vicenda nello stesso momento: due si' aprono
+            // due negoziazioni per la stessa coppia e Multipeer resta appeso
+            // ("bleibt hängen"). Vale un invito solo, quello dell'uid minore,
+            // e l'altro telefono fa lo stesso conto.
+            if self.invitoIncrociato(peerID) {
+                if Tentativi.accettoIlSuo(suo: self.uidPerPeer[peerID], mio: self.instanceID) {
+                    self.logger.logNetworkInfo("Invito incrociato con \(peerID.displayName): vale il suo")
+                    self.invitiInVolo[peerID] = nil
+                    self.cedutoIl[peerID] = Date()
+                    self.accettatiInAttesa.insert(peerID)
+                    self.segnaAccettato(peerID)
+                    invitationHandler(true, self.session)
+                } else {
+                    self.logger.logNetworkInfo("Invito incrociato con \(peerID.displayName): vale il mio")
+                    invitationHandler(false, nil)
+                }
+                return
+            }
+
             // "64 clicks to accept for one 8 person call" (recensione App Store):
             // chi e' gia' stato accettato, chi e' sul nostro canale privato e chi
             // stiamo invitando noi entra senza domande.
@@ -1320,6 +1417,7 @@ extension MultipeerManager: MCNearbyServiceAdvertiserDelegate {
             if let motivo = self.motivoAccettazioneAutomatica(peerID, coppia: coppia) {
                 self.logger.logNetworkInfo("Invito auto-accettato (\(motivo)) da \(peerID.displayName)")
                 self.accettatiInAttesa.insert(peerID)
+                self.segnaAccettato(peerID)
                 invitationHandler(true, self.session)
                 return
             }
@@ -1393,6 +1491,15 @@ extension MultipeerManager: MCNearbyServiceBrowserDelegate {
         logger.logNetworkInfo("Perso peer: \(peerID.displayName)")
         DispatchQueue.main.async {
             self.discoveredPeers.removeAll { $0 == peerID }
+            // Una riga ferma su "Disponibile" o su un errore di un telefono che
+            // non c'e' piu' non serve; un tentativo in corso invece finisce da
+            // solo, con il suo motivo.
+            let chiave = Self.chiave(peerID)
+            if self.tentativi.fase(chiave)?.inCorso != true, !self.connectedPeers.contains(peerID) {
+                self.tentativi.dimentica(chiave)
+                self.peerPerChiave[chiave] = nil
+                self.pubblicaFasi()
+            }
         }
     }
     
