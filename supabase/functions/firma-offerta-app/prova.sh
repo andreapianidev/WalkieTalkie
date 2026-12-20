@@ -18,4 +18,5 @@ prova andreapiani.openmaps Open_Maps_Pro_Yearly openmaps_resta_50
 prova andreapiani.mappenauticheios seamapasannual seamaps_resta_50
 prova com.Andrea-Piani.Ancora-Sicura securanchorannual anchoralarm_resta_50
 prova Andrea-Piani.peakgps peakannuale peak_resta_50
+prova andreapiani.dtector dTector_Pro_Yearly dtector_resta_50
 echo "firma-offerta-app: tutto a posto"

@@ -1,4 +1,4 @@
-// firma-offerta-app: firma le offerte promozionali StoreKit di Talky, OpenMaps, Sea Maps, Anchor Alarm e Peak.
+// firma-offerta-app: firma le offerte promozionali StoreKit di Talky, OpenMaps, Sea Maps, Anchor Alarm, Peak e dTector.
 // La chiave In-App Purchase (.p8) resta qui sul server: un'app distribuita non deve mai contenerla.
 // Formato della firma: https://developer.apple.com/documentation/storekit/generating-a-signature-for-promotional-offers
 // Pubblicazione: supabase functions deploy firma-offerta-app --no-verify-jwt --project-ref tmegnbbibjcipquzlxgc
@@ -11,6 +11,7 @@ const OFFERTE: Record<string, Record<string, string[]>> = {
   "andreapiani.mappenauticheios": { "seamapasannual": ["seamaps_resta_50"] },
   "com.Andrea-Piani.Ancora-Sicura": { "securanchorannual": ["anchoralarm_resta_50"] },
   "Andrea-Piani.peakgps": { "peakannuale": ["peak_resta_50"] },
+  "andreapiani.dtector": { "dTector_Pro_Yearly": ["dtector_resta_50"] },
 };
 
 const SEP = "⁣";
