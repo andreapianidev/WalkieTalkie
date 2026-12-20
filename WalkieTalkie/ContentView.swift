@@ -7,6 +7,7 @@
 import SwiftUI
 import MultipeerConnectivity
 import AudioToolbox
+import AVFoundation
 import Combine
 
 struct ContentView: View {
@@ -1221,7 +1222,7 @@ struct ContentView: View {
             showingErrorAlert = error != nil
         }
         .onReceive(audioManager.$hasAudioPermission) { hasPermission in
-            if !hasPermission {
+            if !hasPermission && AVAudioSession.sharedInstance().recordPermission == .denied {
                 showingPermissionAlert = true
             }
         }
@@ -1588,7 +1589,14 @@ struct ContentView: View {
     }
     
     private func checkMicrophonePermission() {
-        if !audioManager.hasAudioPermission {
+        guard !audioManager.hasAudioPermission else { return }
+        // Mai chiesto: lo chiede iOS. L'avviso di Talky e' per chi l'ha negato;
+        // prima usciva anche al primo avvio, sopra la domanda di iOS, a chi
+        // non aveva ancora potuto rispondere (onReceive riceve subito il false
+        // iniziale di hasAudioPermission).
+        if AVAudioSession.sharedInstance().recordPermission == .undetermined {
+            audioManager.requestAudioPermission()
+        } else {
             showingPermissionAlert = true
         }
     }
