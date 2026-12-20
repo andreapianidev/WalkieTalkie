@@ -1,0 +1,19 @@
+/* Talky sull'Apple Watch */
+"wr_radio" = "Радио";
+"wr_favorites" = "Избранное";
+"wr_all" = "Все станции";
+"wr_no_catalog" = "Откройте Talky на iPhone хотя бы раз: станции берутся оттуда.";
+"wr_pro_station" = "Для этой станции нужен Talky Pro.";
+"wr_stop" = "Стоп";
+"wr_connecting" = "Подключение…";
+"wr_cant_play" = "Эта станция не отвечает.";
+"wr_headphones" = "Подключите Bluetooth-наушники или колонку, чтобы слушать.";
+"wr_hold" = "Удерживайте, чтобы говорить";
+"wr_talking" = "ГОВОРИТЕ";
+"wr_phone_mic" = "Ваш голос идёт через микрофон iPhone.";
+"wr_peers" = "Подключено: %d";
+"wr_nobody" = "К рации на iPhone никто не подключён.";
+"wr_phone_away" = "iPhone вне досягаемости.";
+"wr_pro_bands" = "Состояние диапазонов входит в Talky Pro.";
+"wr_best" = "Лучший сейчас";
+"wr_noaa" = "Данные NOAA недоступны.";

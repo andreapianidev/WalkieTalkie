@@ -1,5 +1,5 @@
 #!/bin/bash
-# Talky parte da solo nella lingua del telefono e del Mac, in ognuna delle 16
+# Talky parte da solo nella lingua del telefono e del Mac, in ognuna delle 18
 # lingue. Si rilancia prima di ogni invio allo Store; esce con 1 se qualcosa
 # non va.
 #
@@ -21,14 +21,14 @@ cd "$(dirname "$0")/../.."
 QUI="scripts/prove"
 BUNDLE="com.Andrea-Piani.WalkieTalkie"
 NOME_SIM="Talky prove"
-LINGUE="en it de es fr ja ko ms pt-BR th tr vi zh-Hans zh-Hant id pl"
+LINGUE="en it de es fr ja ko ms pt-BR th tr vi zh-Hans zh-Hant id pl ru ar"
 esito=0
 
 locale_di() {
     case "$1" in
         en) echo en_US ;; ja) echo ja_JP ;; ko) echo ko_KR ;; ms) echo ms_MY ;;
         pt-BR) echo pt_BR ;; vi) echo vi_VN ;; zh-Hans) echo zh_CN ;; zh-Hant) echo zh_TW ;;
-        id) echo id_ID ;; *) echo "${1}_$(echo "$1" | tr '[:lower:]' '[:upper:]')" ;;
+        id) echo id_ID ;; ar) echo ar_SA ;; *) echo "${1}_$(echo "$1" | tr '[:lower:]' '[:upper:]')" ;;
     esac
 }
 

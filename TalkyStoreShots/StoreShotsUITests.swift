@@ -7,14 +7,15 @@ import XCTest
 /// estraggono con `xcrun xcresulttool export attachments`.
 ///
 /// Le lingue sono quelle della variabile SCHERMATE_LINGUE (per esempio
-/// "ms id pl"); senza, quelle del giro in corso (4.3.1: id e pl caricate dal
-/// run 275, ms rifatta perche' aveva l'avviso del microfono sulla scena CB).
+/// "ms id pl"); senza, quelle del giro in corso: per la 4.3.2 russo e arabo,
+/// le due lingue nuove della scheda (ms, id e pl caricate per la 4.3.1).
 /// Si fanno solo le lingue che mancano, mai quelle gia' caricate.
 final class StoreShotsUITests: XCTestCase {
     /// Lingua della scheda -> lingua e regione dell'app.
     private static let lingue: [String: (lingua: String, regione: String)] = [
         "ms": ("ms", "ms_MY"),
         "id": ("id", "id_ID"), "pl": ("pl", "pl_PL"), "en-US": ("en", "en_US"),
+        "ru": ("ru", "ru_RU"), "ar-SA": ("ar", "ar_SA"),
     ]
 
     /// BBC Radio 2, la stessa stazione delle schermate in inglese.
@@ -26,7 +27,7 @@ final class StoreShotsUITests: XCTestCase {
 
     func testSchermate() {
         let scelte = ProcessInfo.processInfo.environment["SCHERMATE_LINGUE"]?
-            .split(separator: " ").map(String.init) ?? ["ms"]
+            .split(separator: " ").map(String.init) ?? ["ru", "ar-SA"]
         let formato = UIDevice.current.userInterfaceIdiom == .pad ? "ipad" : "iphone"
         for scheda in scelte {
             guard let l = Self.lingue[scheda] else { continue }

@@ -1,0 +1,59 @@
+/* Talky Pro: cosa comprende e dove si trova. Le stesse chiavi in tutte le 16 lingue. */
+
+"tour.perk.live.title" = "HF وCB وPOC دون حد يومي";
+"tour.perk.live.detail" = "دون Pro يتوقف الاستماع المباشر بعد 5 دقائق يوميًا. مع Pro يعمل كما تشاء، مع SCAN التلقائي وحتى والشاشة مطفأة.";
+"tour.perk.widgets.title" = "كل الأدوات";
+"tour.perk.widgets.detail" = "الانتشار، والشمس والنطاقات، وأدوات شاشة القفل، مع بيانات حقيقية لـ SFI وKp والنطاقات.";
+"tour.perk.widgets.detail.mac" = "الانتشار، والشمس والنطاقات على سطح المكتب، مع بيانات حقيقية لـ SFI وKp والنطاقات.";
+"tour.perk.widgets.where" = "المس الشاشة الرئيسية مطولًا، واضغط +، وابحث عن Talky";
+"tour.perk.widgets.where.mac" = "انقر بزر الماوس الأيمن على سطح المكتب، ثم «تعديل الأدوات»، وابحث عن Talky";
+"tour.perk.noads.title" = "بلا إعلانات";
+"tour.perk.noads.detail" = "لا لافتات ولا فيديوهات ولا إعلانات بملء الشاشة.";
+"tour.perk.stations.title" = "كل المحطات الإذاعية (%d)";
+"tour.perk.stations.detail" = "المحطات الدولية أيضًا وليس المجانية فقط، كلها في قائمة الراديو.";
+"tour.perk.private.title" = "القنوات الخاصة";
+"tour.perk.private.detail" = "قنوات لاسلكي بكلمة مرور: لا يسمعك إلا من يعرفها.";
+"tour.perk.recordings.title" = "التسجيلات";
+"tour.perk.recordings.detail" = "احفظ ما ترسله واستمع إليه مرة أخرى.";
+"tour.perk.history.title" = "سجل الإرسال";
+"tour.perk.history.detail" = "رسائلك السابقة محفوظة في قائمة.";
+"tour.perk.themes.title" = "كل السمات";
+"tour.perk.themes.detail" = "كل السمات اللونية للاسلكي على iPhone وiPad.";
+"tour.perk.sleep.title" = "مؤقت الإيقاف";
+"tour.perk.sleep.detail" = "يتوقف الراديو من تلقاء نفسه بعد الوقت الذي تختاره.";
+"tour.perk.eq.title" = "المعادل";
+"tour.perk.eq.detail" = "اضبط صوت الراديو كما تحب.";
+"tour.perk.devices.title" = "iPhone وiPad وMac";
+"tour.perk.devices.detail" = "شراء واحد يعمل على كل الأجهزة بحساب Apple نفسه. إن لم يظهر Pro على جهاز آخر فاستخدم «استعادة المشتريات».";
+"tour.yourpro.title" = "Talky Pro الخاص بك";
+"tour.yourpro.subtitle" = "كل هذا مفتوح. إليك ما يفعله وأين تجده.";
+"tour.yourpro.thanks" = "شكرًا لك. يصنع Talky شخص واحد وشيفرته متاحة للجميع: شراؤك يبقيه مستمرًا.";
+"tour.yourpro.done" = "فهمت";
+"tour.yourpro.open" = "ما يتضمنه Pro";
+"tour.where.settings" = "الإعدادات › التخصيص";
+
+/* Grazie: chi ha reso Talky migliore, accanto a Scrivimi. */
+"thanks.title" = "شكرًا";
+"thanks.intro" = "يتحسن Talky بفضل هؤلاء الأشخاص.";
+"thanks.pilot51" = "أبلغ أن بحث POC كان يدخل خوادم Mumble العامة ويخرج منها. تم الإصلاح في 4.0.1.";
+"thanks.yao89" = "طلب Talky على Apple Watch. وصل في 4.1.";
+"thanks.joaov41" = "أرسل طلب الدمج الذي يبقي اللاسلكي يعمل في الخلفية.";
+"thanks.kiwi" = "صمّم KiwiSDR. كل مالك يشارك جهاز استقبال يمنح Talky الـ CB والموجات القصيرة.";
+"thanks.ynard" = "القائمة العامة لأجهزة الاستقبال التي تتيح لـ Talky إيجاد جهاز قريب منك.";
+"thanks.mumble" = "من يديرون خوادم Mumble العامة: قنوات POC ملكهم.";
+"thanks.noaa" = "بيانات الشمس والمغناطيسية الأرضية المجانية وراء النطاقات والأدوات.";
+"thanks.you.title" = "كل من يكتب";
+"thanks.you" = "كل رسالة أو بلاغ أو مراجعة تصف مشكلة هي خلل وجده شخص منح من وقته. شكرًا لك.";
+
+/* Offerta per chi ha spento il rinnovo, 4.3. Prezzi sempre da StoreKit. */
+"resta.title" = "ينتهي Talky Pro الخاص بك في %@";
+"resta.body" = "ابقَ بنصف السعر لمدة سنة: %1$@ بدلًا من %2$@.";
+"resta.title.winback" = "عُد بنصف السعر";
+"resta.body.winback" = "سنة من Talky Pro مقابل %1$@ بدلًا من %2$@.";
+"resta.from_weekly" = "تنتقل من الخطة الأسبوعية إلى السنوية.";
+"resta.accept" = "ابقَ مع Talky Pro";
+"resta.accept.winback" = "عُد إلى Talky Pro";
+"resta.decline" = "لا، شكرًا";
+"resta.note" = "تدفع مرة واحدة عن السنة الأولى، ثم يتجدد بسعر %@ في السنة. ألغِ في أي وقت من إعدادات حساب Apple.";
+"resta.error.server" = "لا أستطيع تجهيز العرض الآن. حاول بعد قليل: لم يُخصم منك شيء.";
+"resta.error.buy" = "لم تكتمل عملية الشراء ولم يُخصم منك شيء. حاول بعد قليل.";

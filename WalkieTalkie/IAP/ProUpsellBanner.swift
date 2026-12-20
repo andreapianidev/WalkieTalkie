@@ -135,7 +135,7 @@ struct ProUpsellBanner: View {
 
             Spacer(minLength: 8)
 
-            Image(systemName: "chevron.right")
+            Image(systemName: "chevron.forward")
                 .font(.system(size: 13, weight: .semibold))
                 .foregroundColor(inkSecondary)
 

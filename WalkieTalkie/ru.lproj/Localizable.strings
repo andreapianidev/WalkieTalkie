@@ -1,0 +1,672 @@
+/* 
+   Localizable.strings (Russian)
+   WalkieTalkie
+   
+   Created by Andrea Piani on 12/07/25.
+*/
+
+// MARK: - General
+"coming_soon" = "Скоро";
+"ok" = "OK";
+"cancel" = "Отмена";
+"error" = "Ошибка";
+"accept" = "Принять";
+"decline" = "Отклонить";
+"disconnect" = "Отключить";
+"settings" = "Настройки";
+"retry" = "Повторить";
+"unknown" = "Неизвестно";
+"version" = "Версия";
+"developed_by" = "Разработчик";
+"website" = "Сайт";
+"open_source" = "Исходный код";
+"view_on_github" = "Открыть на GitHub";
+"license" = "Лицензия";
+
+// MARK: - Notifications
+"new_device_detected" = "Найдено новое устройство";
+"device_detected_message" = "Рядом найдено: %@";
+"connection_established" = "Соединение установлено";
+"connected_to_device" = "Подключено к %@";
+"connection_lost" = "Соединение потеряно";
+"disconnected_from_device" = "Отключено от %@";
+"incoming_transmission" = "Входящая передача";
+"receiving_audio_message" = "Приём голосового сообщения";
+"background_scan" = "Поиск в фоне";
+"scanning_for_devices" = "Поиск устройств поблизости";
+"notifications" = "Уведомления";
+"enable_notifications" = "Включить уведомления";
+"disable_notifications" = "Выключить уведомления";
+"notification_description" = "Получайте уведомления, когда рядом находится новое устройство или идёт передача";
+"notifications_enabled" = "Уведомления включены";
+"notifications_activated_message" = "Теперь вы будете получать уведомления о найденных устройствах и передачах";
+
+// MARK: - Battery Status
+"charging" = "Заряжается";
+"full" = "Заряжено";
+"unplugged" = "От батареи";
+
+// MARK: - Main Interface
+"radio_fm" = "Мировое радио";
+"walkie_talkie" = "WalkieTalkie";
+"device" = "Устройство";
+"status" = "Статус";
+"no_error" = "ошибок нет";
+"channel_1" = "Канал 1";
+"en" = "RU";
+"hold" = "ДЕРЖИ";
+"pressed" = "НАЖАТОЙ";
+"to_talk" = "И ГОВОРИ";
+"release" = "ОТПУСТИ";
+"to_send" = "ДЛЯ ОТПРАВКИ";
+"active" = "АКТИВНО";
+"no_connection" = "Нет соединения";
+"devices_connected" = "устройств подключено";
+"status.connected_crossplatform" = "Подключено · Mac/Android (%d)";
+"status.connected_mixed" = "Подключено (%1$d · %2$d Mac/Android)";
+"status.disconnected" = "Отключено";
+"status.connected" = "Подключено";
+"status.connected_count" = "Подключено (%d)";
+"status.advertising" = "Видно другим";
+"status.searching" = "Поиск…";
+"status.connecting" = "Подключение…";
+"transmission_in_progress" = "ИДЁТ ПЕРЕДАЧА";
+"reception_in_progress" = "ИДЁТ ПРИЁМ";
+"no_transmission" = "нет передачи";
+
+// MARK: - Tab Bar
+"talk" = "Рация";
+"explore" = "Поиск";
+"connections" = "Связи";
+"settings_tab" = "Настройки";
+"performance" = "Производительность";
+
+// MARK: - Performance
+"performance_title" = "Производительность";
+"high_traffic" = "Высокая нагрузка";
+"normal_performance" = "Нормальная работа";
+"memory_usage" = "Память";
+"network_latency" = "Средняя задержка";
+"connection_time" = "Время соединения";
+"active_connections" = "Соединения";
+"performance_trends" = "Динамика";
+"recommendations" = "Рекомендации";
+"connections_active" = "активных соединений";
+"updated_now" = "Обновлено сейчас";
+"optimized_mode" = "Оптимизированный режим";
+"audio_cache" = "Аудиокэш";
+"current_recommendations" = "Текущие рекомендации";
+"no_recommendations" = "Рекомендаций пока нет. Всё работает отлично!";
+"full_report" = "Полный отчёт";
+"close" = "Закрыть";
+"too_many_connections_warning" = "Слишком много соединений (%d). Для лучшей работы оставьте 6-8";
+
+// MARK: - Radio
+"station" = "Станция";
+"no_station" = "Нет станции";
+"buffering" = "Загрузка...";
+"genre" = "Жанр";
+"country" = "Страна";
+"scanning" = "Поиск...";
+
+// MARK: - Connections View
+"connections_title" = "Связи";
+"manage_connections" = "Управление подключениями рации";
+"connected_devices" = "Подключённые устройства";
+"scanning_in_progress" = "Идёт поиск...";
+"offline" = "Офлайн";
+"online" = "Онлайн";
+"advertising" = "Видимость";
+"browsing" = "Поиск";
+"on" = "ВКЛ";
+"off" = "ВЫКЛ";
+"connected_devices_count" = "Подключённые устройства";
+"no_devices_connected" = "Нет подключённых устройств";
+"devices_nearby_hint" = "Убедитесь, что другие устройства рядом, приложение на них открыто и они в той же сети Wi-Fi";
+"connected" = "Подключено";
+"disconnect_all" = "Отключить все";
+"restart_discovery" = "Начать поиск заново";
+"disconnect_device" = "Отключить устройство";
+"disconnect_confirmation" = "Отключиться от всех устройств?";
+
+// MARK: - Explore View
+"explore_title" = "Поиск";
+"scan_nearby_devices" = "Искать устройства рядом";
+"detected_devices" = "Найденные устройства";
+"no_devices_detected" = "Устройства не найдены";
+"ensure_devices_open" = "Проверьте, что на других устройствах открыт Talky, а Wi-Fi и Bluetooth включены. Mac или телефон Android должны быть в той же сети Wi-Fi.";
+"explore.searching" = "Ищем устройства рядом с открытым Talky. Они появятся ниже, как только окажутся в зоне действия.";
+"explore.search_stopped" = "Поиск остановлен. Нажмите стрелку вверху, чтобы искать снова.";
+"available" = "Доступно";
+"tap_plus_to_invite" = "Нажмите +, чтобы отправить запрос на iPhone или iPad: другое устройство должно его принять. Mac и Android подключаются сами.";
+"send_connection_request" = "Отправить запрос на подключение";
+"invitation_sent" = "Запрос отправлен";
+
+// MARK: - Settings View
+"settings_title" = "Настройки";
+"configure_app" = "Настройте приложение";
+"audio" = "Звук";
+"background_audio_description" = "Звук в фоне во время работы";
+"haptic_feedback" = "Тактильный отклик";
+"vibration_on_buttons" = "Вибрация при нажатии кнопок";
+"auto_connect" = "Автоподключение";
+"auto_connect_description" = "Подключаться к знакомым устройствам автоматически";
+"voice_activation" = "Голосовая активация";
+"voice_activation_description" = "Передавать автоматически, когда вы говорите";
+"voice_sensitivity" = "Чувствительность голоса";
+"voice_sensitivity_description" = "Настройте чувствительность голосовой активации";
+"low_power_mode" = "Режим энергосбережения";
+"low_power_mode_description" = "Снижает расход батареи";
+"reset_settings" = "Сбросить настройки";
+"how_to_use" = "Как пользоваться приложением";
+"instruction_1_title" = "Откройте приложение на всех устройствах";
+"instruction_1_description" = "Приложение WalkieTalkie должно быть открыто и активно на всех устройствах.";
+"instruction_2_title" = "Перейдите в «Поиск»";
+"instruction_2_description" = "Откройте вкладку «Поиск», чтобы увидеть устройства рядом.";
+"instruction_3_title" = "Подключите устройства";
+"instruction_3_description" = "Нажмите + рядом с iPhone или iPad, чтобы отправить запрос. Mac и Android подключаются сами через ту же сеть Wi-Fi.";
+"instruction_4_title" = "Один канал";
+"instruction_4_description" = "Все начинают на общем канале, настраивать ничего не нужно. Приватный канал соединяет только устройства с одинаковым паролем.";
+"instruction_5_title" = "Удерживайте, чтобы говорить";
+"instruction_5_description" = "Удерживайте центральную кнопку, чтобы передавать. Отпустите, чтобы слушать.";
+"app_info" = "О приложении";
+"support_development" = "Поддержать разработку";
+"buy_me_coffee" = "Угостить кофе";
+"support_description" = "Если приложение вам нравится, поддержите разработчика";
+"view_performance" = "Статистика работы";
+
+// MARK: - Background Audio
+"background_playback" = "Воспроизведение в фоне";
+"background_playback_description" = "Радио продолжает играть, когда приложение в фоне";
+"now_playing" = "Сейчас играет";
+"control_center_info" = "Управляйте воспроизведением из Пункта управления и с экрана блокировки";
+
+// MARK: - Appearance
+"appearance" = "Оформление";
+"dark_mode" = "Тёмный режим";
+"dark_mode_description" = "Тёмная тема интерфейса";
+
+// MARK: - Etere.AI
+"etere_app_title" = "Etere.AI: КВ-приёмник";
+"etere_app_description" = "Винтажный радиоприёмник для iPhone и Mac. Слушайте короткие волны от 0 до 30 МГц через сотни приёмников по всему миру: радиолюбители в SSB и CW, международное вещание, спектр и водопад в реальном времени.";
+"download_etere_app" = "Скачать Etere.AI";
+"etere_banner_detail" = "короткие волны со всего мира";
+
+// MARK: - Alerts
+"connection_request" = "Запрос на подключение";
+"wants_to_connect" = "хочет подключиться";
+"microphone_permission_required" = "Нужен доступ к микрофону";
+"microphone_permission_message" = "Приложению WalkieTalkie нужен доступ к микрофону. Без этого разрешения вы не сможете передавать голос.";
+"audio_transmission_error" = "Ошибка передачи звука. Попробуйте ещё раз.";
+
+// MARK: - Errors
+"no_connected_peers" = "Нет подключённых устройств";
+
+// MARK: - Onboarding
+"onboarding_p1_title" = "Настоящее радио и рация в вашем iPhone";
+"onboarding_p1_subtitle" = "Слушайте CB, короткие волны и POC в прямом эфире, 330+ станций мира и говорите с друзьями даже там, где нет связи.";
+
+"onboarding_p2_range_caveat" = "Стены, холмы и перепады высоты уменьшают дальность.";
+"onboarding_p2_same_wifi" = "Чтобы связаться с Mac или телефоном Android, подключите все устройства к одной сети Wi-Fi: эта связь идёт через локальную сеть.";
+
+"onboarding_p3_ptt_title" = "Удерживайте, чтобы говорить";
+"onboarding_p3_ptt_body" = "Как у настоящей рации: удерживайте центральную кнопку, чтобы говорить, отпустите, чтобы слушать.";
+"onboarding_p3_ptt_rule" = "На одном канале говорит только один человек.";
+
+"onboarding_p4_frequency_title" = "Один канал, вас слышат все";
+"onboarding_p4_frequency_analogy" = "Ничего настраивать не нужно: каждый Talky начинает на общем канале, и устройства рядом находят друг друга сами.";
+"onboarding_p4_change_freq_hint" = "Кнопки ‹ и › перебирают частоты на дисплее. Передача идёт с основной частоты. Зелёная кнопка HOME возвращает к ней.";
+"onboarding_p4_private_channels_teaser" = "Нужен канал только для вашей компании? Создайте приватный канал с паролем: вас найдут только те, кто введёт тот же пароль, на iPhone, Mac и Android.";
+
+"onboarding_p5_steps_title" = "Готовы? Всего 3 шага";
+"onboarding_p5_step1" = "Откройте Talky на втором устройстве рядом: iPhone, iPad, Mac или Android";
+"onboarding_p5_step2" = "На iPhone и iPad откройте «Поиск» и нажмите + рядом с устройством, затем примите запрос на другом. Mac и Android подключаются сами через ту же сеть Wi-Fi";
+"onboarding_p5_step3" = "Когда подключитесь (зелёная точка), удерживайте центральную кнопку, чтобы говорить, отпустите, чтобы слушать";
+
+"onboarding_permissions_description" = "Это нужно Talky для работы.";
+"onboarding_microphone_permission" = "Микрофон";
+"onboarding_permission_mic_why" = "Чтобы записывать ваш голос, когда вы нажимаете кнопку.";
+"onboarding_permission_open_settings" = "Открыть настройки iOS";
+
+"onboarding_continue" = "Продолжить";
+"onboarding_get_started" = "Начнём";
+"onboarding_skip" = "Пропустить";
+"onboarding_back" = "Назад";
+
+// MARK: - First Run Coach
+"coach_no_peers_title" = "Первый шаг";
+"coach_no_peers_body" = "Откройте Talky на другом устройстве рядом в той же сети Wi-Fi, затем нажмите «Поиск» внизу.";
+"coach_press_ptt_title" = "Теперь удерживайте здесь";
+"coach_press_ptt_body" = "Удерживайте центральную кнопку, чтобы говорить, отпустите, чтобы слушать.";
+"coach_dismiss" = "Понятно";
+"ads_section_title" = "Реклама и конфиденциальность";
+"watch_ad_remove_ads" = "Посмотрите видео, и рекламы не будет";
+"watch_ad_remove_ads_subtitle" = "Без рекламы на 1 час";
+"ads_removed_active" = "Реклама отключена";
+"ads_removed_remaining" = "Осталось: %d мин";
+"manage_privacy" = "Настройки конфиденциальности";
+
+/* MARK: - Talky Pro features (added 2026-05) */
+
+// Paywall
+"paywall.title" = "Откройте Talky Pro";
+"paywall.subtitle" = "Весь Talky без ограничений";
+"paywall.plan.weekly" = "На неделю";
+"paywall.plan.weekly_suffix" = "/неделя";
+"paywall.plan.yearly" = "На год";
+"paywall.plan.yearly_suffix" = "/год";
+"paywall.badge.save" = "Экономия %d%%";
+"paywall.compare.weekly_vs_yearly" = "%1$@ в год. С оплатой по неделям вышло бы %2$@.";
+"paywall.trial.badge" = "%1$d дн. бесплатно, затем %2$@ в год";
+"paywall.cta.start" = "Начать Talky Pro";
+"paywall.cta.trial" = "Попробовать бесплатно (%d дн.)";
+"paywall.apple_footer" = "Подписка продлевается автоматически. Отменить её можно в любой момент в настройках Apple ID. Оплата списывается с Apple ID при подтверждении покупки.";
+
+// Transmission history
+"history.title" = "История передач";
+"history.delete" = "Удалить";
+"history.clear_confirm_title" = "Очистить историю?";
+"history.clear_all" = "Очистить всё";
+"history.cancel" = "Отмена";
+"history.paywall_message" = "Откройте Talky Pro, чтобы видеть историю передач";
+"history.unlock_pro" = "Открыть Pro";
+"history.empty" = "Передач пока не было";
+
+// Themes
+"theme.title" = "Темы";
+"theme.subtitle" = "Смените цвет приложения";
+"theme.name.default" = "Стандартная";
+"theme.name.ocean" = "Океан";
+"theme.name.forest" = "Лес";
+"theme.name.sunset" = "Закат";
+"theme.name.midnight" = "Полночь";
+"theme.name.military" = "Военная";
+"theme.name.retro80s" = "Ретро 80-х";
+"theme.name.vintageRadio" = "Винтажное радио";
+"theme.name.cyberpunk" = "Киберпанк";
+"theme.name.stealth" = "Стелс";
+"theme.name.aurora" = "Северное сияние";
+"theme.name.submarine" = "Подлодка";
+"theme.name.hamRadio" = "Радиолюбитель";
+"theme.name.festival" = "Фестиваль";
+"theme.name.blackHole" = "Чёрная дыра";
+"theme.name.galaxy" = "Галактика";
+"theme.name.hacker" = "Хакер";
+"theme.name.wildfire" = "Пожар";
+"theme.name.arctic" = "Арктика";
+
+// Sleep timer
+"sleep_timer.title" = "Таймер сна радио";
+"sleep_timer.close" = "Закрыть";
+"sleep_timer.paywall_message" = "Откройте Talky Pro, чтобы включить таймер сна радио";
+"sleep_timer.unlock_pro" = "Открыть Pro";
+"sleep_timer.countdown_label" = "Радио выключится через";
+"sleep_timer.cancel" = "Отменить таймер";
+"sleep_timer.picker_prompt" = "Сколько вы хотите слушать?";
+
+// Equalizer
+"equalizer.title" = "Эквалайзер";
+"equalizer.subtitle" = "Выберите звуковой пресет";
+"equalizer.active_preset" = "Активный пресет";
+"equalizer.preset.flat" = "Ровный";
+"equalizer.preset.bass" = "Басы";
+"equalizer.preset.vocal" = "Голос";
+"equalizer.preset.rock" = "Рок";
+"equalizer.preset.pop" = "Поп";
+
+// Recordings
+"recordings.title" = "Записи";
+"recordings.delete_all_title" = "Удалить все записи?";
+"recordings.delete_all" = "Удалить все";
+"recordings.delete_all_message" = "Это действие нельзя отменить.";
+"recordings.cancel" = "Отмена";
+"recordings.pro_feature" = "Функция Pro";
+"recordings.paywall_message" = "Откройте Talky Pro, чтобы записывать и переслушивать свои и полученные передачи.";
+"recordings.unlock_pro" = "Открыть Pro";
+"recordings.empty_title" = "Записей нет";
+"recordings.empty_message" = "Здесь появятся ваши и полученные передачи.";
+"recordings.privacy_notice" = "Записи хранятся только на вашем устройстве. Вы отвечаете за их использование в соответствии с местными законами о конфиденциальности.";
+"recordings.own_transmission" = "Ваша передача";
+
+// Private channels
+"private_channels.title" = "Приватные каналы";
+"private_channels.close" = "Закрыть";
+"private_channels.channel_fallback" = "Канал";
+"private_channels.public_state_title" = "Вы в общем режиме";
+"private_channels.public_state_description" = "Вас может найти любой пользователь Talky рядом. Создайте приватный канал, чтобы говорить только с теми, кто знает пароль.";
+"private_channels.create_or_join" = "Создать приватный канал или войти в него";
+"private_channels.private_state_title" = "Приватный канал активен";
+"private_channels.private_state_description" = "Найти вас и говорить с вами могут только те, кто знает пароль.";
+"private_channels.leave" = "Выйти из канала";
+"private_channels.form.title" = "Войти в канал";
+"private_channels.form.name_label" = "Название канала";
+"private_channels.form.name_placeholder" = "Например, Семья Ивановых";
+"private_channels.form.password_label" = "Пароль";
+"private_channels.form.password_placeholder" = "Не менее 4 символов";
+"private_channels.form.submit" = "Войти";
+"private_channels.form.hint" = "Найдут друг друга и смогут говорить только устройства с одинаковым паролем.";
+"private_channels.paywall.pro_feature" = "Функция Pro";
+"private_channels.paywall.headline" = "Каналы с паролем";
+"private_channels.paywall.description" = "Создавайте каналы рации с паролем: найти вас и говорить с вами смогут только те, кто знает пароль.";
+"private_channels.paywall.cta" = "Открыть с Talky Pro";
+"private_channels.error.empty_name" = "Введите название канала.";
+"private_channels.error.password_min" = "Пароль должен содержать не менее %d символов.";
+"private_channels.error.join_failed" = "Не удалось войти в канал. Проверьте, что Talky Pro активен.";
+
+// Settings - Pro section
+"settings.pro.title" = "Talky Pro";
+"settings.pro.title_active" = "Talky Pro активен";
+"settings.pro.manage_subscription" = "Управление подпиской";
+"settings.pro.manage_subscription_subtitle" = "Изменить или отменить в Apple ID";
+"settings.pro.unlock" = "Открыть Talky Pro";
+"settings.pro.unlock_subtitle" = "Без рекламы и ограничений";
+"settings.pro.restore_purchases" = "Восстановить покупки";
+
+// Settings - Personalization section
+"settings.personalization.title" = "Персонализация";
+"settings.personalization.themes" = "Темы";
+"settings.personalization.history.title" = "История передач";
+"settings.personalization.history.subtitle" = "Кто выходил с вами на связь";
+"settings.personalization.sleep_timer.title" = "Таймер сна радио";
+"settings.personalization.sleep_timer.subtitle" = "Выключить радио через X минут";
+"settings.personalization.equalizer.title" = "Эквалайзер";
+"settings.personalization.equalizer.subtitle" = "Премиальные звуковые пресеты";
+"settings.personalization.recordings.title" = "Записи";
+"settings.personalization.recordings.subtitle" = "Переслушайте свои передачи";
+"settings.personalization.private_channels.title" = "Приватные каналы";
+"settings.personalization.private_channels.subtitle" = "Рация с паролем";
+
+// MARK: - Station Browser & Sleep Timer
+"browse_stations" = "Станции";
+"search_stations" = "Поиск станций…";
+"all_stations" = "Все";
+"favorites" = "Избранное";
+"recents" = "Недавние";
+"nearby" = "Рядом";
+"by_country" = "По странам";
+"by_genre" = "По жанрам";
+"no_favorites_hint" = "Избранного пока нет. Удерживайте станцию, чтобы добавить её.";
+"no_recents" = "Недавно прослушанных станций нет.";
+"no_search_results" = "Станции не найдены.";
+"now_playing_short" = "СЕЙЧАС";
+"pro_badge" = "PRO";
+"sleep_timer" = "Таймер сна";
+
+// MARK: - Mode Switch & Onboarding Radio
+"mode_switch_hint" = "Нажмите кнопку вверху слева, чтобы переключаться между рацией и мировым радио";
+"got_it" = "Понятно";
+"onboarding.radio_mode.title" = "Рация + радио";
+"onboarding.radio_mode.subtitle" = "Переключайтесь одним касанием";
+"onboarding.radio_mode.body" = "Переключатель вверху переводит из рации в мировое радио: 330+ интернет-станций из 80+ стран, с индикаторами уровня в такт музыке.";
+"onboarding.radio_mode.streaming_note" = "Радио работает через интернет, а не через FM-антенну. Нужно подключение к сети (Wi-Fi или мобильный интернет).";
+// MARK: - Live Activities
+"live_activities.title" = "Активности Live";
+"live_activities.toggle" = "Показывать в фоне";
+"live_activities.description" = "Показывать управление радио и рацией в Dynamic Island и на экране блокировки, когда приложение уходит в фон.";
+
+// MARK: - Pro upsell banner (added 2026-05-23)
+"paywall.brand_label" = "TALKY PRO";
+"upsell.title" = "Откройте Talky Pro";
+"upsell.subtitle" = "Без рекламы · поддержка независимого разработчика";
+"upsell.dismiss" = "Закрыть";
+
+// MARK: - Themes Pack (one-shot non-consumable, added 2026-05-23)
+"themes_pack.title" = "Открыть все темы";
+"themes_pack.subtitle" = "Одна покупка, навсегда ваши";
+"themes_pack.cta_buy" = "Открыть все темы";
+"themes_pack.prop.all_themes" = "11 премиальных тем (стильные и анимированные)";
+"themes_pack.prop.forever" = "Без подписки, навсегда ваши";
+"themes_pack.prop.one_time" = "Разовый платёж";
+"theme_purchase.or" = "Или";
+"theme_purchase.subscribe_title" = "Лучше Talky Pro";
+"theme_purchase.subscribe_subtitle" = "Темы + международное радио + без рекламы";
+"theme_purchase.apple_footer" = "Оплата через Apple. Набор тем не продлевается автоматически.";
+"paywall.close" = "Закрыть";
+"paywall.link.restore" = "Восстановить покупки";
+"paywall.link.terms" = "Условия";
+"paywall.link.privacy" = "Конфиденциальность";
+"paywall.error_title" = "Ошибка";
+"paywall.error.purchase_failed" = "Покупка не удалась. Попробуйте ещё раз.";
+"paywall.error.no_purchases" = "Покупок для восстановления не найдено.";
+"paywall.error.restore_failed" = "Не удалось восстановить. Попробуйте ещё раз.";
+"check_wifi_bluetooth" = "Проверьте Wi-Fi и Bluetooth";
+
+/* Paywall — supporter note: who is behind Talky and what Pro really pays for */
+"paywall.support.eyebrow" = "ПАРА СЛОВ ОТ РАЗРАБОТЧИКА";
+"paywall.support.title" = "Talky делает один человек";
+"paywall.support.body" = "Я независимый разработчик, и код Talky открыт на GitHub. Pro не стена вокруг приложения: это вклад, который покрывает аккаунт разработчика Apple, серверы и часы работы над новыми станциями и функциями. Если сейчас не время, пользуйтесь Talky бесплатно, он останется бесплатным.";
+"paywall.support.github" = "Посмотреть код на GitHub";
+"paywall.support.compact" = "Сделано одним независимым разработчиком. Код Talky открыт на GitHub.";
+
+/* Paywall — acquisto una tantum "per sempre" (chiesto da 3 recensioni) */
+"paywall.lifetime.owned" = "Ваше навсегда. Спасибо.";
+
+/* Pass stazione a 24 ore (rewarded) e chiarimento sullo streaming */
+"radio.streaming_disclaimer" = "Станции транслируются через интернет: в iPhone нет FM-приёмника.";
+"radio.now_playing_album" = "Talky · Интернет-радио";
+"station_locked.message" = "Эта станция входит в Talky Pro. Её можно слушать 3 часа, посмотрев короткое видео.";
+"station_locked.watch_video" = "Слушать 3 часа за видео";
+"station_locked.go_pro" = "Открыть всё с Pro";
+
+/* Ascolto dal vivo HF e POC (3.0) */
+"live_band_local" = "РЯДОМ";
+"live_scouting" = "Ищем каналы, где есть люди…";
+"live_connecting" = "Подключение…";
+"live_online" = "Прямой эфир";
+"live_problem_full" = "Свободных приёмников сейчас нет, попробуйте чуть позже";
+"live_problem_full_poc" = "Сервер заполнен, пробуем другой канал";
+"live_problem_refused" = "Сервер отказал в доступе";
+"live_problem_no_channels" = "Сейчас нет каналов с людьми. Нажмите «Обновить».";
+"live_problem_down" = "Список приёмников недоступен, проверьте подключение";
+"live_problem_closed" = "Связь закрыта";
+"live_problem_timeout" = "Нет ответа, проверьте подключение";
+"live_hf_kind_aviation" = "Авиационная погода, круглосуточно";
+"live_hf_kind_time" = "Сигналы точного времени, круглосуточно";
+"live_hf_kind_amateur" = "Радиолюбители, активность меняется";
+"live_hf_kind_citizens" = "Гражданский диапазон CB, активность меняется";
+"live_hf_kind_digital" = "Цифровые сигналы FT8, больше всего днём";
+"live_receiver" = "Приёмник";
+"live_server" = "Сервер";
+"live_channels" = "Каналы";
+"live_tune_down" = "Ниже на 1 кГц";
+"live_tune_up" = "Выше на 1 кГц";
+"live_scan" = "Автосканирование";
+"live_refresh" = "Обновить";
+"live_speaking" = "Говорит: %@";
+"live_listeners" = "Людей в канале: %d";
+"live_people_online" = "Людей онлайн: %d";
+"live_poc_pick" = "Выберите сервер из списка, чтобы подключиться.";
+"live_scan_holding" = "Сканирование остановлено, кто-то говорит";
+"live_scan_searching" = "Сканирование";
+"live_silence" = "Сейчас никто не говорит";
+"live_hf_footer" = "Вы слушаете через общедоступные приёмники KiwiSDR, которые радиолюбители со всего мира предоставляют бесплатно. Talky выбирает приёмник рядом со станцией.";
+"live_poc_footer" = "Общедоступные каналы Mumble, где сейчас есть люди. Удерживайте кнопку, чтобы говорить с ними.";
+"live_pro_title" = "Функция Talky Pro";
+"live_pro_scan_message" = "Автосканирование входит в Talky Pro. Его можно попробовать бесплатно на 3 часа, посмотрев короткое видео.";
+"live_pro_background_message" = "Приём КВ, CB и POC остановился, когда вы вышли из Talky. С Talky Pro он продолжается и с выключенным экраном. Попробуйте бесплатно на 3 часа, посмотрев короткое видео.";
+"live_pro_discover" = "Узнать о Talky Pro";
+"live_pro_video" = "Видео: 3 часа бесплатно";
+// CB 27 MHz (3.1)
+"live_cb_section" = "Переключение между каналами и DX";
+"live_cb_mode" = "Режим приёма: AM, FM, LSB или USB";
+"live_cb_squelch" = "Шумоподавитель: тишина, когда никто не передаёт";
+"live_cb_prev" = "Предыдущий канал";
+"live_cb_next" = "Следующий канал";
+"live_cb_quiet" = "Канал свободен, шумоподавитель закрыт";
+"live_cb_tune" = "ОК";
+"live_cb_enter_frequency" = "Введите частоту (26.965 - 27.855 МГц)";
+"live_cb_out_of_band" = "Вне CB: введите частоту от 26.965 до 27.855 МГц";
+"live_cb_dx_call" = "Вызывная частота SSB DX";
+"live_cb_channels" = "40 каналов";
+"live_cb_footer" = "Настоящий CB с ближайших к вам общедоступных приёмников KiwiSDR. Вы слышите тех, кто передаёт, когда прохождение открывает диапазон, обычно днём. С включённым шумоподавителем шипение между передачами не слышно.";
+"live_pan_over_noise" = "%d дБ над шумом";
+"live_pan_noise_only" = "Только шум";
+"live_pan_waiting" = "Ждём спектр";
+"live_free_time_up" = "Бесплатные минуты на сегодня закончились. Нажмите, чтобы слушать дальше.";
+"live_free_left" = "Бесплатно сегодня: %@";
+"live_pro_free_message" = "Вы использовали %d бесплатных минут живого радио на сегодня. С Talky Pro можно слушать без ограничений или посмотреть короткое видео и получить 3 часа.";
+"onboarding.live.title" = "Настоящее радио в прямом эфире";
+"onboarding.live.subtitle" = "Настоящие приёмники по всему миру, ближайший к вам, со спектром и водопадом на экране.";
+"onboarding.live.hf" = "Короткие волны: авиационная погода, сигналы времени и радиолюбители.";
+"onboarding.live.cb" = "Все 40 каналов CB и вызывная DX 27.555, с автоматическим шумоподавителем и SCAN.";
+"onboarding.live.poc" = "Настоящие каналы «нажми и говори» на общедоступных серверах.";
+"onboarding.live.note" = "В POC можно и говорить. %d бесплатных минут в день, без ограничений с Talky Pro.";
+"onboarding.widgets.title" = "Виджеты с прохождением в реальном времени";
+"onboarding.widgets.subtitle" = "На экране «Домой» и экране блокировки, обновляются сами.";
+"onboarding.widgets.channel" = "Канал Talky: ваш канал CB и состояние диапазонов. Бесплатно.";
+"onboarding.widgets.propagation" = "Прохождение: SFI, Kp, диапазоны 11, 20, 40 и 80 м и прогноз Kp. Talky Pro.";
+"onboarding.widgets.sun" = "Солнце и диапазоны: восход, закат и лучший диапазон сейчас. Talky Pro.";
+"live_info_distance" = "Расстояние";
+"live_info_signal" = "Сигнал";
+"live_info_mode" = "Режим";
+"live_info_squelch" = "Шумоподавитель";
+"live_info_open" = "ОТКРЫТ";
+"live_info_closed" = "ЗАКРЫТ";
+"live_info_free" = "Бесплатно сегодня";
+"live_info_listening" = "Приём";
+"live_info_channel" = "Канал";
+"live_info_listeners" = "Слушатели";
+"live_info_talker" = "Говорит";
+"radio_info_country" = "Страна";
+"radio_info_genre" = "Жанр";
+"radio_info_bitrate" = "Битрейт";
+"radio_info_state" = "Статус";
+"radio_info_volume" = "Громкость";
+"radio_info_sleep" = "Таймер сна";
+"radio_state_on_air" = "В эфире";
+"radio_state_buffering" = "Загрузка";
+"radio_state_paused" = "Пауза";
+"radio_scope_buffering" = "Подключаемся к потоку...";
+"radio_scope_paused" = "Пауза";
+"radio_scope_pick" = "Выберите станцию, чтобы увидеть её волны";
+"live_pan_searching" = "Ищем приёмник, который передаёт спектр";
+"live_pan_missing" = "Эти приёмники не передают спектр: только звук";
+"live_audio_spectrum" = "Спектр звука";
+
+/* Esplora: aiuto al collegamento, invito, Scrivimi (9/11/2026) */
+"invite_button" = "Пригласить кого-то с собой";
+"invite_hint" = "Talky работает, когда он есть и у другого человека. Покажите ему код или отправьте ссылку.";
+"invite_title" = "Установите Talky на другой телефон";
+"invite_qr_caption" = "Попросите навести камеру на этот код: он откроет Talky в App Store.";
+"invite_share" = "Отправить ссылку";
+"invite_then" = "После установки откройте Talky на обоих телефонах и оставайтесь в «Поиске».";
+"invite_message" = "Давай общаться через Talky, рацию, которая работает без интернета: %@";
+"pairing_help_title" = "Не видно другое устройство? Проверьте:";
+"pairing_help_step_open" = "Talky открыт и на другом устройстве, на этом же экране.";
+"pairing_help_step_radios" = "Wi-Fi и Bluetooth включены на обоих. Подключаться к сети не нужно.";
+"pairing_help_step_channel" = "Один и тот же канал на обоих: общий или с тем же паролем.";
+"pairing_help_step_close" = "Для первого подключения устройства рядом, в пределах примерно 20 метров.";
+"pairing_help_step_permission" = "Для Talky включена «Локальная сеть»: Настройки > Talky > Локальная сеть.";
+"pairing_search_again" = "Искать снова";
+"pairing_open_settings" = "Открыть Настройки";
+"pairing_denied_title" = "Talky не может искать устройства рядом";
+"pairing_denied_body" = "Разрешение «Локальная сеть» выключено, поэтому устройства не находятся. Откройте Настройки, выберите Talky и включите «Локальная сеть».";
+"contact_title" = "Напишите мне";
+"contact_subtitle" = "Я Андреа, я делаю Talky. Читаю каждое сообщение и отвечаю сам.";
+"contact_bug" = "Сообщить о проблеме";
+"contact_idea" = "Предложить функцию";
+"contact_chat" = "Просто поздороваться";
+"contact_rate" = "Оценить Talky в App Store";
+"contact_subject_bug" = "проблема";
+"contact_subject_idea" = "идея";
+"contact_subject_chat" = "сообщение";
+"contact_no_mail_title" = "Почта не настроена";
+"contact_no_mail_body" = "Напишите мне на %@ из любого почтового приложения.";
+"contact_copy_address" = "Скопировать адрес";
+"contact_note_bug" = "Что пошло не так? Расскажите, что вы делали, когда это случилось.";
+"contact_note_idea" = "Что бы вы хотели, чтобы умел Talky?";
+"contact_note_chat" = "Напишите сообщение здесь.";
+"contact_send" = "Отправить";
+"contact_note_short" = "Сначала напишите пару слов: по пустому письму не понять, что вам нужно.";
+"contact_copy_message" = "Скопировать сообщение";
+"onboarding_p5_permission_note" = "Talky попросит разрешение «Локальная сеть»: так он находит устройства рядом. Если откажете, его можно включить позже в Настройки > Talky.";
+
+/* Parlare sul POC (Mumble), 4.0 */
+"mumble_hold_to_talk" = "Удерживайте, чтобы говорить";
+"mumble_talking" = "Вы в эфире";
+"mumble_listen_only" = "В этом канале только приём";
+"mumble_mic_denied" = "Микрофон выключен: включите его в Настройках";
+"mumble_safety" = "Безопасность";
+"mumble_mute_user" = "Заглушить %@";
+"mumble_report" = "Пожаловаться на канал";
+"mumble_report_reason_abuse" = "Оскорбления или угрозы";
+"mumble_report_reason_sexual" = "Сексуальный контент";
+"mumble_report_reason_spam" = "Спам или шум";
+"mumble_report_done" = "Жалоба отправлена. Этот сервер больше не будет предлагаться.";
+"mumble_rules_title" = "Перед тем как говорить";
+"mumble_rules_body" = "В POC вы говорите в общедоступных каналах с незнакомыми людьми, на чужих серверах. Оскорбления, угрозы, сексуальный контент, ненависть и спам запрещены: нарушителей заглушают и о них сообщают, а сервер может их заблокировать. Заглушить или пожаловаться на того, кто мешает, можно в разделе «Безопасность» под кнопкой передачи.";
+"mumble_rules_name" = "Ваше имя в каналах";
+"mumble_rules_accept" = "Согласен, хочу говорить";
+
+/* Stanze private, 4.0 */
+"room_header" = "Приватные комнаты";
+"room_create" = "Открыть комнату";
+"room_join" = "Войти";
+"room_rejoin" = "Вернуться в %@";
+"room_leave" = "Выйти из комнаты";
+"room_invite" = "Пригласить";
+"room_code_wrong" = "В коде 8 символов, например K7P2-QX9A";
+"room_footer" = "Комнату слышите только вы и те, у кого есть код, даже на большом расстоянии: нужен интернет. Открыть комнату можно с Talky Pro, войти по приглашению бесплатно.";
+"room_invite_text" = "Поговорим в Talky! Заходи в мою комнату с кодом %@: %@ . Если у тебя нет Talky: %@";
+"live_pro_room_message" = "Открыть приватную комнату можно с Talky Pro. Приглашённые входят бесплатно.";
+"paywall.plan.lifetime" = "Навсегда";
+"paywall.plan.lifetime_suffix" = "один раз";
+"paywall.plan.lifetime_detail" = "Платите один раз, пользуйтесь всегда";
+"paywall.compare.lifetime_vs_yearly" = "%1$@ один раз вместо %2$@ каждый год";
+"paywall.cta.lifetime" = "Открыть навсегда";
+"pairing_listen_cb" = "А пока послушайте CB в прямом эфире";
+"mode_switch_try_radio" = "Слушать радио";
+"onboarding_two_talky_title" = "Для рации Talky нужен на обоих телефонах";
+"onboarding_two_talky_body" = "Talky говорит с другими телефонами, где установлен Talky: установите его и тому, кто рядом с вами.";
+"onboarding_two_talky_range" = "Дальность от 10 до 30 метров, Wi-Fi и Bluetooth включены у обоих. Интернет и сеть не нужны.";
+"onboarding_mic_title" = "Одно разрешение: микрофон";
+"onboarding_start_title" = "С чего начнём?";
+"onboarding_start_friend" = "Рядом есть друг";
+"onboarding_start_friend_detail" = "Перейдите к рации: найдите телефоны друг друга и говорите.";
+"onboarding_start_solo" = "Я один";
+"onboarding_start_solo_detail" = "Слушайте CB в прямом эфире или радио. Попробуйте рацию, когда кто-то будет рядом.";
+"whats_new_title" = "Что нового в Talky %@";
+"whats_new_poc" = "В каналах POC теперь можно говорить, а не только слушать.";
+"whats_new_rooms" = "Приватные комнаты по приглашению, чтобы говорить и с далёкими друзьями. Нужен интернет.";
+"whats_new_widgets" = "Новые виджеты для экрана «Домой» и новые элементы управления.";
+"whats_new_pairing" = "Помощь с подключением: если другой телефон не появляется, Talky подскажет, что проверить и как его пригласить.";
+"whats_new_try" = "Попробуйте поговорить в POC";
+
+/* Onboarding: un solo permesso, il microfono */
+"onboarding_mic_description" = "Он нужен, чтобы говорить по рации. CB в прямом эфире и радио работают и без него.";
+/* Tasti dei widget radio: i titoli servono anche nel bundle dell'app, che esegue gli intent */
+"w_intent_play" = "Включить станцию";
+"w_intent_stop" = "Выключить радио";
+"w_intent_station" = "Станция";
+"w_fav_control_name" = "Моё любимое радио";
+"mumble_report_mail" = "Добавить подробности по почте";
+
+/* Collegamento guidato, 4.3 */
+"pairing_status_found" = "Рядом с Talky: %d. Нажмите +, чтобы подключиться.";
+"pairing_status_waiting" = "Ждём, когда %@ примет запрос на другом телефоне.";
+"pairing_status_connecting" = "Подключение к %@…";
+"pairing_status_retrying" = "%@ не ответил, пробуем снова.";
+"pairing_status_connected" = "Подключено к %@. Удерживайте кнопку на экране рации, чтобы говорить.";
+"pairing_attempt" = "(попытка %1$d из %2$d)";
+"pairing_row_waiting" = "Запрос отправлен, ждём ответа";
+"pairing_row_connecting" = "Подключение…";
+"pairing_row_retrying" = "Нет ответа, пробуем снова";
+"pairing_row_failed" = "Не подключено: см. ниже";
+"pairing_try_again" = "Попробовать снова";
+"pairing_fail_declined_title" = "%@ отклонил запрос";
+"pairing_fail_declined_body" = "На другом телефоне нажали «Отклонить». Попросите нажать «Принять», когда появится запрос, затем нажмите «Попробовать снова».";
+"pairing_fail_timeout_title" = "%@ не ответил";
+"pairing_fail_timeout_body" = "Запрос появляется, только если Talky открыт на другом телефоне, на переднем плане и с разблокированным экраном. Откройте его там и нажмите «Попробовать снова».";
+"pairing_fail_handshake_title" = "Соединение с %@ не завершилось";
+"pairing_fail_handshake_body" = "Оба телефона согласились, но связь оборвалась при подключении, обычно из-за расстояния или стен. Подойдите ближе и нажмите «Попробовать снова».";
+"pairing_fail_lost_title" = "%@ больше нет рядом";
+"pairing_fail_lost_body" = "Другой телефон пропал из поиска: возможно, там закрыли Talky, заблокировали экран или телефон вышел из зоны действия.";
+"pairing_help_step_foreground" = "На другом телефоне Talky открыт на переднем плане и экран разблокирован: в фоне или на заблокированном экране он не может ответить.";
+"pairing_help_step_version" = "На обоих телефонах последняя версия Talky из App Store.";
+"pairing_range_note" = "Без интернета телефоны говорят напрямую через Wi-Fi и Bluetooth: несколько десятков метров на улице, меньше через стены. Если вы далеко, используйте приватную комнату через интернет.";
+"pairing_open_rooms" = "Далеко? Говорите через интернет";
+"invite_button_short" = "Пригласить другой телефон";
+"error.audio_setup" = "Не удалось включить микрофон. Закройте Talky и откройте снова.";
+"error.network" = "Talky сейчас не может использовать Wi-Fi или Bluetooth. Проверьте, что оба включены.";
+"error.no_peers" = "Ни один телефон пока не подключён. Откройте «Поиск» и нажмите + рядом с другим телефоном.";
+"error.invalid_peer" = "Устройство с другого канала попыталось подключиться и было проигнорировано.";

@@ -80,7 +80,7 @@ struct RewardAdCTAView: View {
                         ProgressView()
                             .controlSize(.small)
                     } else {
-                        Image(systemName: "chevron.right")
+                        Image(systemName: "chevron.forward")
                             .font(.system(size: 12, weight: .semibold))
                             .foregroundColor(ink.opacity(0.4))
                     }

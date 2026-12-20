@@ -318,6 +318,9 @@ struct RadioView: View {
                     .disabled(radio.currentStation == nil)
                 }
                 .font(.system(size: 15))
+                // Indietro e avanti restano da sinistra a destra anche in arabo
+                // (Human Interface Guidelines sui comandi di riproduzione).
+                .environment(\.layoutDirection, .leftToRight)
 
                 // Volume
                 HStack(spacing: 8) {

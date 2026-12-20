@@ -1,0 +1,59 @@
+/* Talky Pro: cosa comprende e dove si trova. Le stesse chiavi in tutte le 16 lingue. */
+
+"tour.perk.live.title" = "КВ, CB и POC без дневного лимита";
+"tour.perk.live.detail" = "Без Pro прямой эфир останавливается после 5 минут в день. С Pro он играет сколько угодно, с автоматическим SCAN и при выключенном экране.";
+"tour.perk.widgets.title" = "Все виджеты";
+"tour.perk.widgets.detail" = "Прохождение, Солнце и диапазоны и виджеты экрана блокировки, с настоящими данными SFI, Kp и диапазонов.";
+"tour.perk.widgets.detail.mac" = "Прохождение и Солнце и диапазоны на рабочем столе, с настоящими данными SFI, Kp и диапазонов.";
+"tour.perk.widgets.where" = "Нажмите и удерживайте экран «Домой», нажмите +, найдите Talky";
+"tour.perk.widgets.where.mac" = "Щёлкните правой кнопкой по рабочему столу, «Изменить виджеты», найдите Talky";
+"tour.perk.noads.title" = "Без рекламы";
+"tour.perk.noads.detail" = "Ни баннеров, ни видео, ни полноэкранной рекламы.";
+"tour.perk.stations.title" = "Все %d радиостанций";
+"tour.perk.stations.detail" = "И международные станции, а не только бесплатные, все в списке радио.";
+"tour.perk.private.title" = "Приватные каналы";
+"tour.perk.private.detail" = "Каналы рации с паролем: вас слышат только те, кто его знает.";
+"tour.perk.recordings.title" = "Записи";
+"tour.perk.recordings.detail" = "Сохраняйте то, что передаёте, и слушайте снова.";
+"tour.perk.history.title" = "История передач";
+"tour.perk.history.detail" = "Ваши прошлые передачи в одном списке.";
+"tour.perk.themes.title" = "Все темы";
+"tour.perk.themes.detail" = "Все цветовые темы рации на iPhone и iPad.";
+"tour.perk.sleep.title" = "Таймер сна";
+"tour.perk.sleep.detail" = "Радио выключится само через выбранное время.";
+"tour.perk.eq.title" = "Эквалайзер";
+"tour.perk.eq.detail" = "Настройте звук радио по своему вкусу.";
+"tour.perk.devices.title" = "iPhone, iPad и Mac";
+"tour.perk.devices.detail" = "Одна покупка работает на всех устройствах с тем же аккаунтом Apple. Если Pro не появился на другом устройстве, нажмите «Восстановить покупки».";
+"tour.yourpro.title" = "Ваш Talky Pro";
+"tour.yourpro.subtitle" = "Всё это открыто. Вот что оно делает и где его найти.";
+"tour.yourpro.thanks" = "Спасибо. Talky делает один человек, и его код открыт: ваша покупка помогает ему жить.";
+"tour.yourpro.done" = "Понятно";
+"tour.yourpro.open" = "Что входит в ваш Pro";
+"tour.where.settings" = "Настройки › Персонализация";
+
+/* Grazie: chi ha reso Talky migliore, accanto a Scrivimi. */
+"thanks.title" = "Спасибо";
+"thanks.intro" = "Talky становится лучше благодаря этим людям.";
+"thanks.pilot51" = "Сообщил, что поиск POC входил на общедоступные серверы Mumble и выходил с них. Исправлено в 4.0.1.";
+"thanks.yao89" = "Попросил Talky на Apple Watch. Появился в 4.1.";
+"thanks.joaov41" = "Прислал pull request, который не даёт рации засыпать в фоне.";
+"thanks.kiwi" = "Создал KiwiSDR. Каждый владелец, который делится приёмником, даёт Talky его CB и короткие волны.";
+"thanks.ynard" = "Общедоступный список приёмников, по которому Talky находит ближайший к вам.";
+"thanks.mumble" = "Люди, которые держат общедоступные серверы Mumble: каналы POC принадлежат им.";
+"thanks.noaa" = "Бесплатные солнечные и геомагнитные данные для диапазонов и виджетов.";
+"thanks.you.title" = "Все, кто пишет";
+"thanks.you" = "Каждое письмо, issue или отзыв с описанием проблемы это ошибка, найденная человеком, который не пожалел времени. Спасибо.";
+
+/* Offerta per chi ha spento il rinnovo, 4.3. Prezzi sempre da StoreKit. */
+"resta.title" = "Ваш Talky Pro заканчивается %@";
+"resta.body" = "Оставайтесь за полцены на год: %1$@ вместо %2$@.";
+"resta.title.winback" = "Вернитесь за полцены";
+"resta.body.winback" = "Год Talky Pro за %1$@ вместо %2$@.";
+"resta.from_weekly" = "Вы переходите с недельного плана на годовой.";
+"resta.accept" = "Остаться с Talky Pro";
+"resta.accept.winback" = "Вернуться к Talky Pro";
+"resta.decline" = "Нет, спасибо";
+"resta.note" = "Вы платите один раз за первый год, затем подписка продлевается за %@ в год. Отменить можно в любой момент в настройках аккаунта Apple.";
+"resta.error.server" = "Сейчас не получается подготовить предложение. Попробуйте чуть позже: деньги не списаны.";
+"resta.error.buy" = "Покупка не прошла, деньги не списаны. Попробуйте чуть позже.";

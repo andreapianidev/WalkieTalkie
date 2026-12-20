@@ -152,7 +152,7 @@ struct SleepTimerSheet: View {
                             Text(duration.displayName)
                                 .font(.headline)
                             Spacer()
-                            Image(systemName: "chevron.right")
+                            Image(systemName: "chevron.forward")
                                 .font(.subheadline)
                                 .foregroundColor(.secondary)
                         }

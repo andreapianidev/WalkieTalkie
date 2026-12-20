@@ -141,7 +141,7 @@ struct ContactSection: View {
                     .font(.body)
                     .foregroundColor(Color("PrimaryTextColor"))
                 Spacer()
-                Image(systemName: "chevron.right")
+                Image(systemName: "chevron.forward")
                     .font(.caption)
                     .foregroundColor(Color("PrimaryTextColor").opacity(0.4))
             }

@@ -1,0 +1,14 @@
+/* 
+   InfoPlist.strings (Russian)
+   WalkieTalkie
+   
+   Created by Andrea Piani on 12/07/25.
+*/
+
+// MARK: - Permission Descriptions
+"NSMicrophoneUsageDescription" = "Приложению нужен доступ к микрофону, чтобы передавать голосовые сообщения по рации.";
+"NSLocalNetworkUsageDescription" = "Приложение использует локальную сеть, чтобы связываться с устройствами рядом для работы рации.";
+"NSBluetoothAlwaysUsageDescription" = "Приложение использует Bluetooth, чтобы находить устройства рядом и подключаться к ним для работы рации.";
+"NSBluetoothPeripheralUsageDescription" = "Приложение использует Bluetooth, чтобы его находили другие устройства с рацией.";
+"NSNetworkVolumesUsageDescription" = "Приложение обращается к сети для связи рации между устройствами.";
+"NSUserTrackingUsageDescription" = "Идентификатор используется, чтобы показывать более подходящую рекламу и поддерживать бесплатную разработку приложения.";

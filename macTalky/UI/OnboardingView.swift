@@ -3,7 +3,7 @@
 //
 //  Onboarding al primo avvio, replicato dallo spirito di quello iOS ma in
 //  forma di sheet desktop: 4 pagine (Walkie, Rete+Microfono, Live, Radio+Pro).
-//  Localizzato in-code in 16 lingue (quelle dell'App Store + malese, indonesiano e polacco, come iOS).
+//  Localizzato in-code in 18 lingue, le stesse di iOS (dalla 4.3.1 anche russo e arabo).
 
 import SwiftUI
 
@@ -333,6 +333,44 @@ private enum OBString {
             .needsTalky: "Talky rozmawia z innymi urządzeniami, które mają Talky: zainstaluj je też na telefonie osoby, która jest z Tobą.",
             .invite: "Zaproś kogoś, kto jest z Tobą",
             .inviteMessage: "Pogadajmy przez Talky, krótkofalówkę, która działa bez internetu:",
+        ],
+        "ru": [
+            .welcomeTitle: "Ваш Mac теперь ещё и рация",
+            .welcomeBody: "Удерживайте большую клавишу TALK (или пробел), чтобы говорить. Отпустите, чтобы слушать. Один голос за раз, как у настоящей рации.",
+            .networkTitle: "Без интернета. Без аккаунтов.",
+            .networkBody: "Talky сам находит устройства Talky (iPhone, Android, Mac) в вашей сети Wi-Fi. Разрешите доступ к микрофону, чтобы передавать голос.",
+            .networkTip: "Все устройства должны быть в одной сети Wi-Fi. Ничего сопрягать не нужно: все начинают на общем канале и находят друг друга сами.",
+            .micGranted: "Микрофон разрешён",
+            .liveTitle: "Настоящий CB, короткие волны и POC на вашем Mac",
+            .liveBody: "Настоящие приёмники и каналы по всему миру, ближайший к вам, со спектром и водопадом в реальном времени. В POC можно и говорить. 5 бесплатных минут в день, без ограничений с Talky Pro.",
+            .radioTitle: "330+ радиостанций мира",
+            .radioBody: "Перейдите в модуль «Радио»: станции из 80+ стран, с избранным, фильтрами, медиаклавишами и индикаторами уровня в такт музыке.",
+            .proNote: "Talky Pro и набор тем общие с приложением для iOS: одна покупка открывает iPhone, iPad и Mac.",
+            .widgetsTitle: "Виджеты на рабочем столе",
+            .widgetsBody: "Канал Talky, Прохождение и Солнце и диапазоны, с данными SFI, Kp и диапазонов в реальном времени. Щёлкните правой кнопкой по рабочему столу, «Изменить виджеты», найдите Talky.",
+            .next: "Продолжить", .back: "Назад", .start: "Начать",
+            .needsTalky: "Talky говорит с другими устройствами, где установлен Talky: установите его и на телефон того, кто рядом с вами.",
+            .invite: "Пригласить кого-то с собой",
+            .inviteMessage: "Давай общаться через Talky, рацию, которая работает без интернета:",
+        ],
+        "ar": [
+            .welcomeTitle: "جهاز Mac الخاص بك لاسلكي أيضًا",
+            .welcomeBody: "اضغط مع الاستمرار على مفتاح TALK الكبير (أو مفتاح المسافة) لتتحدث. أفلته لتستمع. صوت واحد في كل مرة، مثل جهاز لاسلكي حقيقي.",
+            .networkTitle: "دون إنترنت. دون حسابات.",
+            .networkBody: "يجد Talky أجهزة Talky (iPhone وAndroid وMac) على شبكة Wi-Fi تلقائيًا. اسمح بالوصول إلى الميكروفون لإرسال صوتك.",
+            .networkTip: "يجب أن تكون كل الأجهزة على شبكة Wi-Fi نفسها. لا شيء تحتاج إلى إقرانه: الجميع يبدأ على القناة العامة ويجد بعضهم بعضًا تلقائيًا.",
+            .micGranted: "الميكروفون مسموح",
+            .liveTitle: "CB حقيقي وموجات قصيرة وPOC على Mac",
+            .liveBody: "أجهزة استقبال وقنوات حقيقية حول العالم، أقربها إليك، مع الطيف والشلال مباشرة. على POC يمكنك التحدث أيضًا. 5 دقائق مجانية يوميًا، ودون حدود مع Talky Pro.",
+            .radioTitle: "أكثر من 330 محطة إذاعية عالمية",
+            .radioBody: "انتقل إلى وحدة الراديو لمحطات من أكثر من 80 بلدًا، مع المفضلة والفلاتر ومفاتيح الوسائط ومؤشرات مستوى تتبع الموسيقى.",
+            .proNote: "يُشارك Talky Pro وحزمة السمات مع تطبيق iOS: شراء واحد يفتح iPhone وiPad وMac.",
+            .widgetsTitle: "أدوات على سطح المكتب",
+            .widgetsBody: "قناة Talky والانتشار والشمس والنطاقات، مع بيانات SFI وKp والنطاقات مباشرة. انقر بزر الماوس الأيمن على سطح المكتب، ثم «تعديل الأدوات»، وابحث عن Talky.",
+            .next: "متابعة", .back: "رجوع", .start: "ابدأ",
+            .needsTalky: "يتحدث Talky مع الأجهزة الأخرى التي عليها Talky: ثبّته أيضًا على هاتف من معك.",
+            .invite: "ادعُ شخصًا معك",
+            .inviteMessage: "لنتحدث عبر Talky، اللاسلكي الذي يعمل دون إنترنت:",
         ],
     ]
 }

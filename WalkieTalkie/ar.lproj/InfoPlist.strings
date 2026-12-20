@@ -1,0 +1,14 @@
+/* 
+   InfoPlist.strings (Arabic)
+   WalkieTalkie
+   
+   Created by Andrea Piani on 12/07/25.
+*/
+
+// MARK: - Permission Descriptions
+"NSMicrophoneUsageDescription" = "يحتاج هذا التطبيق إلى الوصول إلى الميكروفون لإرسال الرسائل الصوتية عبر اللاسلكي.";
+"NSLocalNetworkUsageDescription" = "يستخدم هذا التطبيق الشبكة المحلية للاتصال بالأجهزة القريبة من أجل التواصل عبر اللاسلكي.";
+"NSBluetoothAlwaysUsageDescription" = "يستخدم هذا التطبيق Bluetooth لاكتشاف أجهزة اللاسلكي القريبة والاتصال بها.";
+"NSBluetoothPeripheralUsageDescription" = "يستخدم هذا التطبيق Bluetooth لتكتشفه أجهزة اللاسلكي الأخرى.";
+"NSNetworkVolumesUsageDescription" = "يصل هذا التطبيق إلى الشبكة للتواصل عبر اللاسلكي بين الأجهزة.";
+"NSUserTrackingUsageDescription" = "سيُستخدم المعرّف لعرض إعلانات أكثر ملاءمة لك ولدعم التطوير المجاني للتطبيق.";

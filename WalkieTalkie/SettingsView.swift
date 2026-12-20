@@ -205,7 +205,7 @@ struct SettingsView: View {
                     .font(.system(size: 15, weight: .semibold, design: .rounded))
                     .foregroundColor(Color("PrimaryTextColor"))
                 Spacer()
-                Image(systemName: "chevron.right")
+                Image(systemName: "chevron.forward")
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundColor(Color("PrimaryTextColor").opacity(0.5))
             }
@@ -283,7 +283,7 @@ struct SettingsView: View {
                 }
 
                 Spacer()
-                Image(systemName: "chevron.right")
+                Image(systemName: "chevron.forward")
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundColor(Color("PrimaryTextColor").opacity(0.5))
             }
@@ -357,7 +357,7 @@ struct SettingsView: View {
                         if !iapManager.isProUser {
                             proBadge
                         }
-                        Image(systemName: "chevron.right")
+                        Image(systemName: "chevron.forward")
                             .foregroundColor(Color("PrimaryTextColor").opacity(0.5))
                             .font(.caption)
                     }
@@ -450,7 +450,7 @@ struct SettingsView: View {
                 if !iapManager.isProUser {
                     proBadge
                 }
-                Image(systemName: "chevron.right")
+                Image(systemName: "chevron.forward")
                     .foregroundColor(Color("PrimaryTextColor").opacity(0.5))
                     .font(.caption)
             }
@@ -802,7 +802,7 @@ struct SettingsView: View {
                             .fontWeight(.medium)
                             .foregroundColor(.white)
                         Spacer()
-                        Image(systemName: "chevron.right")
+                        Image(systemName: "chevron.forward")
                             .foregroundColor(.white)
                             .font(.caption)
                     }
@@ -1184,7 +1184,7 @@ struct SettingsView: View {
                                 .fontWeight(.medium)
                                 .foregroundColor(Color("PrimaryTextColor"))
                             Spacer()
-                            Image(systemName: "chevron.right")
+                            Image(systemName: "chevron.forward")
                                 .foregroundColor(Color("PrimaryTextColor").opacity(0.5))
                                 .font(.caption)
                         }

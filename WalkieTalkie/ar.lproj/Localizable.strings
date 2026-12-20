@@ -1,0 +1,672 @@
+/* 
+   Localizable.strings (Arabic)
+   WalkieTalkie
+   
+   Created by Andrea Piani on 12/07/25.
+*/
+
+// MARK: - General
+"coming_soon" = "قريبًا";
+"ok" = "حسنًا";
+"cancel" = "إلغاء";
+"error" = "خطأ";
+"accept" = "قبول";
+"decline" = "رفض";
+"disconnect" = "قطع الاتصال";
+"settings" = "الإعدادات";
+"retry" = "إعادة المحاولة";
+"unknown" = "غير معروف";
+"version" = "الإصدار";
+"developed_by" = "تطوير";
+"website" = "الموقع";
+"open_source" = "الشيفرة المصدرية";
+"view_on_github" = "عرض على GitHub";
+"license" = "الترخيص";
+
+// MARK: - Notifications
+"new_device_detected" = "تم العثور على جهاز جديد";
+"device_detected_message" = "تم العثور على %@ بالقرب منك";
+"connection_established" = "تم الاتصال";
+"connected_to_device" = "متصل بـ %@";
+"connection_lost" = "انقطع الاتصال";
+"disconnected_from_device" = "انقطع الاتصال بـ %@";
+"incoming_transmission" = "إرسال وارد";
+"receiving_audio_message" = "جارٍ استقبال رسالة صوتية";
+"background_scan" = "بحث في الخلفية";
+"scanning_for_devices" = "جارٍ البحث عن أجهزة قريبة";
+"notifications" = "الإشعارات";
+"enable_notifications" = "تفعيل الإشعارات";
+"disable_notifications" = "إيقاف الإشعارات";
+"notification_description" = "تلقَّ إشعارات عند العثور على أجهزة جديدة أو أثناء الإرسال";
+"notifications_enabled" = "الإشعارات مفعّلة";
+"notifications_activated_message" = "ستتلقى الآن إشعارات عند العثور على أجهزة وعند الإرسال";
+
+// MARK: - Battery Status
+"charging" = "قيد الشحن";
+"full" = "مشحونة";
+"unplugged" = "على البطارية";
+
+// MARK: - Main Interface
+"radio_fm" = "راديو العالم";
+"walkie_talkie" = "WalkieTalkie";
+"device" = "الجهاز";
+"status" = "الحالة";
+"no_error" = "لا أخطاء";
+"channel_1" = "القناة 1";
+"en" = "AR";
+"hold" = "اضغط";
+"pressed" = "مع الاستمرار";
+"to_talk" = "للتحدث";
+"release" = "أفلِت";
+"to_send" = "للإرسال";
+"active" = "نشط";
+"no_connection" = "لا يوجد اتصال";
+"devices_connected" = "أجهزة متصلة";
+"status.connected_crossplatform" = "متصل · Mac/Android (%d)";
+"status.connected_mixed" = "متصل (%1$d · %2$d Mac/Android)";
+"status.disconnected" = "غير متصل";
+"status.connected" = "متصل";
+"status.connected_count" = "متصل (%d)";
+"status.advertising" = "مرئي للآخرين";
+"status.searching" = "جارٍ البحث…";
+"status.connecting" = "جارٍ الاتصال…";
+"transmission_in_progress" = "جارٍ الإرسال";
+"reception_in_progress" = "جارٍ الاستقبال";
+"no_transmission" = "لا يوجد إرسال";
+
+// MARK: - Tab Bar
+"talk" = "تحدّث";
+"explore" = "استكشاف";
+"connections" = "الاتصالات";
+"settings_tab" = "الإعدادات";
+"performance" = "الأداء";
+
+// MARK: - Performance
+"performance_title" = "الأداء";
+"high_traffic" = "ضغط مرتفع";
+"normal_performance" = "أداء طبيعي";
+"memory_usage" = "الذاكرة";
+"network_latency" = "متوسط التأخير";
+"connection_time" = "مدة الاتصال";
+"active_connections" = "الاتصالات";
+"performance_trends" = "اتجاهات الأداء";
+"recommendations" = "التوصيات";
+"connections_active" = "اتصالات نشطة";
+"updated_now" = "تم التحديث الآن";
+"optimized_mode" = "الوضع المحسّن";
+"audio_cache" = "ذاكرة الصوت المؤقتة";
+"current_recommendations" = "التوصيات الحالية";
+"no_recommendations" = "لا توجد توصيات حاليًا. الأداء ممتاز!";
+"full_report" = "التقرير الكامل";
+"close" = "إغلاق";
+"too_many_connections_warning" = "اتصالات كثيرة جدًا (%d). للحصول على أفضل أداء اكتفِ بـ 6-8";
+
+// MARK: - Radio
+"station" = "المحطة";
+"no_station" = "لا توجد محطة";
+"buffering" = "جارٍ التحميل...";
+"genre" = "النوع";
+"country" = "البلد";
+"scanning" = "جارٍ البحث...";
+
+// MARK: - Connections View
+"connections_title" = "الاتصالات";
+"manage_connections" = "إدارة اتصالات اللاسلكي";
+"connected_devices" = "الأجهزة المتصلة";
+"scanning_in_progress" = "جارٍ البحث...";
+"offline" = "دون اتصال";
+"online" = "متصل بالإنترنت";
+"advertising" = "الظهور";
+"browsing" = "البحث";
+"on" = "تشغيل";
+"off" = "إيقاف";
+"connected_devices_count" = "الأجهزة المتصلة";
+"no_devices_connected" = "لا توجد أجهزة متصلة";
+"devices_nearby_hint" = "تأكد من أن الأجهزة الأخرى قريبة والتطبيق مفتوح عليها، وأنها على شبكة Wi-Fi نفسها";
+"connected" = "متصل";
+"disconnect_all" = "قطع الاتصال بالكل";
+"restart_discovery" = "إعادة البحث";
+"disconnect_device" = "قطع الاتصال بالجهاز";
+"disconnect_confirmation" = "هل تريد قطع الاتصال بجميع الأجهزة؟";
+
+// MARK: - Explore View
+"explore_title" = "استكشاف";
+"scan_nearby_devices" = "ابحث عن الأجهزة القريبة";
+"detected_devices" = "الأجهزة التي تم العثور عليها";
+"no_devices_detected" = "لم يتم العثور على أجهزة";
+"ensure_devices_open" = "تأكد من أن Talky مفتوح على الأجهزة الأخرى وأن Wi-Fi وBluetooth مفعّلان. يجب أن يكون Mac أو هاتف Android على شبكة Wi-Fi نفسها.";
+"explore.searching" = "جارٍ البحث عن الأجهزة القريبة التي فُتح عليها Talky. ستظهر أدناه بمجرد أن تصبح في النطاق.";
+"explore.search_stopped" = "توقف البحث. اضغط على السهم في الأعلى للبحث مجددًا.";
+"available" = "متاح";
+"tap_plus_to_invite" = "اضغط + لإرسال طلب إلى iPhone أو iPad، ويجب أن يقبله الجهاز الآخر. يتصل Mac وAndroid تلقائيًا.";
+"send_connection_request" = "إرسال طلب اتصال";
+"invitation_sent" = "تم إرسال الطلب";
+
+// MARK: - Settings View
+"settings_title" = "الإعدادات";
+"configure_app" = "اضبط التطبيق";
+"audio" = "الصوت";
+"background_audio_description" = "الصوت في الخلفية أثناء الاستخدام";
+"haptic_feedback" = "الاستجابة اللمسية";
+"vibration_on_buttons" = "اهتزاز عند الضغط على الأزرار";
+"auto_connect" = "اتصال تلقائي";
+"auto_connect_description" = "الاتصال تلقائيًا بالأجهزة المعروفة";
+"voice_activation" = "التفعيل بالصوت";
+"voice_activation_description" = "الإرسال تلقائيًا عند التحدث";
+"voice_sensitivity" = "حساسية الصوت";
+"voice_sensitivity_description" = "اضبط حساسية التفعيل بالصوت";
+"low_power_mode" = "وضع توفير الطاقة";
+"low_power_mode_description" = "يقلل استهلاك البطارية";
+"reset_settings" = "إعادة ضبط الإعدادات";
+"how_to_use" = "طريقة استخدام التطبيق";
+"instruction_1_title" = "افتح التطبيق على كل الأجهزة";
+"instruction_1_description" = "تأكد من أن تطبيق WalkieTalkie مفتوح ونشط على كل الأجهزة.";
+"instruction_2_title" = "انتقل إلى «استكشاف»";
+"instruction_2_description" = "اضغط على تبويب «استكشاف» لرؤية الأجهزة المتاحة بالقرب منك.";
+"instruction_3_title" = "صِل الأجهزة";
+"instruction_3_description" = "اضغط + بجانب iPhone أو iPad لإرسال طلب اتصال. يتصل Mac وAndroid من تلقاء نفسيهما عبر شبكة Wi-Fi نفسها.";
+"instruction_4_title" = "القناة نفسها";
+"instruction_4_description" = "الجميع يبدأ على القناة العامة، فلا شيء تحتاج إلى ضبطه. القناة الخاصة لا تصل إلا الأجهزة التي أدخلت كلمة المرور نفسها.";
+"instruction_5_title" = "اضغط مع الاستمرار للتحدث";
+"instruction_5_description" = "اضغط مع الاستمرار على الزر الأوسط للإرسال، وأفلته للاستماع.";
+"app_info" = "معلومات التطبيق";
+"support_development" = "ادعم التطوير";
+"buy_me_coffee" = "اشترِ لي قهوة";
+"support_description" = "إن أعجبك التطبيق ففكّر في دعم المطوّر";
+"view_performance" = "إحصاءات الأداء";
+
+// MARK: - Background Audio
+"background_playback" = "التشغيل في الخلفية";
+"background_playback_description" = "متابعة تشغيل الراديو عندما يكون التطبيق في الخلفية";
+"now_playing" = "قيد التشغيل";
+"control_center_info" = "تحكّم في التشغيل من مركز التحكم وشاشة القفل";
+
+// MARK: - Appearance
+"appearance" = "المظهر";
+"dark_mode" = "الوضع الداكن";
+"dark_mode_description" = "استخدام السمة الداكنة لواجهة التطبيق";
+
+// MARK: - Etere.AI
+"etere_app_title" = "Etere.AI: مستقبِل الموجات القصيرة";
+"etere_app_description" = "جهاز راديو كلاسيكي لـ iPhone وMac. استمع إلى الموجات القصيرة من 0 إلى 30 ميغاهرتز عبر مئات أجهزة الاستقبال حول العالم: هواة الراديو على SSB وCW، والإذاعات الدولية، والطيف والشلال مباشرة.";
+"download_etere_app" = "تنزيل Etere.AI";
+"etere_banner_detail" = "موجات قصيرة من حول العالم";
+
+// MARK: - Alerts
+"connection_request" = "طلب اتصال";
+"wants_to_connect" = "يريد الاتصال";
+"microphone_permission_required" = "يلزم إذن الميكروفون";
+"microphone_permission_message" = "يحتاج تطبيق WalkieTalkie إلى الوصول إلى الميكروفون ليعمل بشكل صحيح. دون هذا الإذن لن تتمكن من إرسال الصوت.";
+"audio_transmission_error" = "خطأ في إرسال الصوت. حاول مرة أخرى.";
+
+// MARK: - Errors
+"no_connected_peers" = "لا توجد أجهزة متصلة";
+
+// MARK: - Onboarding
+"onboarding_p1_title" = "راديو حقيقي وجهاز لاسلكي في iPhone";
+"onboarding_p1_subtitle" = "استمع مباشرة إلى CB والموجات القصيرة وPOC، وشغّل أكثر من 330 محطة عالمية، وتحدث مع أصدقائك حتى حيث لا توجد تغطية.";
+
+"onboarding_p2_range_caveat" = "الجدران والتلال وفروق الارتفاع تقلل المدى.";
+"onboarding_p2_same_wifi" = "للوصول إلى Mac أو هاتف Android ضع كل الأجهزة على شبكة Wi-Fi نفسها: هذا الاتصال يمر عبر الشبكة المحلية.";
+
+"onboarding_p3_ptt_title" = "اضغط مع الاستمرار للتحدث";
+"onboarding_p3_ptt_body" = "تمامًا مثل جهاز لاسلكي حقيقي: اضغط مع الاستمرار على الزر الأوسط لتتحدث، وأفلته لتستمع.";
+"onboarding_p3_ptt_rule" = "صوت واحد فقط في كل مرة على القناة نفسها.";
+
+"onboarding_p4_frequency_title" = "قناة واحدة، والجميع يسمعك";
+"onboarding_p4_frequency_analogy" = "لا شيء تحتاج إلى مطابقته: كل Talky يبدأ على القناة العامة، فتجد الأجهزة القريبة بعضها من تلقاء نفسها.";
+"onboarding_p4_change_freq_hint" = "زرّا ‹ و› يتنقلان بين الترددات على الشاشة. يتم الإرسال من التردد الأساسي، واضغط الزر الأخضر HOME للعودة إليه.";
+"onboarding_p4_private_channels_teaser" = "تريد قناة لمجموعتك فقط؟ أنشئ قناة خاصة بكلمة مرور: لن يجدك إلا من يكتب كلمة المرور نفسها، على iPhone وMac وAndroid.";
+
+"onboarding_p5_steps_title" = "جاهز؟ 3 خطوات فقط";
+"onboarding_p5_step1" = "افتح Talky على جهاز ثانٍ قريب: iPhone أو iPad أو Mac أو Android";
+"onboarding_p5_step2" = "على iPhone وiPad افتح «استكشاف» واضغط + بجانب الجهاز، ثم اقبل على الجهاز الآخر. يتصل Mac وAndroid من تلقاء نفسيهما عبر شبكة Wi-Fi نفسها";
+"onboarding_p5_step3" = "بعد الاتصال (نقطة خضراء) اضغط مع الاستمرار على الزر الأوسط لتتحدث، وأفلته لتستمع";
+
+"onboarding_permissions_description" = "يحتاج Talky إلى ما يلي ليعمل.";
+"onboarding_microphone_permission" = "الميكروفون";
+"onboarding_permission_mic_why" = "لالتقاط صوتك عندما تضغط للتحدث.";
+"onboarding_permission_open_settings" = "فتح إعدادات iOS";
+
+"onboarding_continue" = "متابعة";
+"onboarding_get_started" = "لنبدأ";
+"onboarding_skip" = "تخطٍّ";
+"onboarding_back" = "رجوع";
+
+// MARK: - First Run Coach
+"coach_no_peers_title" = "الخطوة الأولى";
+"coach_no_peers_body" = "افتح Talky على جهاز آخر قريب على شبكة Wi-Fi نفسها، ثم اضغط «استكشاف» في الأسفل.";
+"coach_press_ptt_title" = "الآن اضغط هنا مع الاستمرار";
+"coach_press_ptt_body" = "اضغط مع الاستمرار على الزر الأوسط لتتحدث، وأفلته لتستمع.";
+"coach_dismiss" = "فهمت";
+"ads_section_title" = "الإعلانات والخصوصية";
+"watch_ad_remove_ads" = "شاهد فيديو، بلا إعلانات";
+"watch_ad_remove_ads_subtitle" = "بلا إعلانات لمدة ساعة";
+"ads_removed_active" = "الإعلانات متوقفة";
+"ads_removed_remaining" = "المتبقي: %d دقيقة";
+"manage_privacy" = "إدارة تفضيلات الخصوصية";
+
+/* MARK: - Talky Pro features (added 2026-05) */
+
+// Paywall
+"paywall.title" = "افتح Talky Pro";
+"paywall.subtitle" = "كل Talky دون حدود";
+"paywall.plan.weekly" = "أسبوعي";
+"paywall.plan.weekly_suffix" = "/أسبوع";
+"paywall.plan.yearly" = "سنوي";
+"paywall.plan.yearly_suffix" = "/سنة";
+"paywall.badge.save" = "وفّر %d%%";
+"paywall.compare.weekly_vs_yearly" = "%1$@ في السنة. بالدفع الأسبوعي ستدفع %2$@.";
+"paywall.trial.badge" = "%1$d أيام مجانًا، ثم %2$@ في السنة";
+"paywall.cta.start" = "ابدأ Talky Pro";
+"paywall.cta.trial" = "جرّب مجانًا لمدة %d أيام";
+"paywall.apple_footer" = "يتجدد الاشتراك تلقائيًا. يمكنك الإلغاء في أي وقت من إعدادات Apple ID. يُخصم المبلغ من Apple ID عند تأكيد الشراء.";
+
+// Transmission history
+"history.title" = "سجل الإرسال";
+"history.delete" = "حذف";
+"history.clear_confirm_title" = "مسح السجل؟";
+"history.clear_all" = "مسح الكل";
+"history.cancel" = "إلغاء";
+"history.paywall_message" = "افتح Talky Pro لرؤية سجل الإرسال";
+"history.unlock_pro" = "افتح Pro";
+"history.empty" = "لم تصل أي رسائل بعد";
+
+// Themes
+"theme.title" = "السمات";
+"theme.subtitle" = "غيّر لون التطبيق";
+"theme.name.default" = "الافتراضية";
+"theme.name.ocean" = "المحيط";
+"theme.name.forest" = "الغابة";
+"theme.name.sunset" = "الغروب";
+"theme.name.midnight" = "منتصف الليل";
+"theme.name.military" = "عسكري";
+"theme.name.retro80s" = "الثمانينيات";
+"theme.name.vintageRadio" = "راديو كلاسيكي";
+"theme.name.cyberpunk" = "سايبربانك";
+"theme.name.stealth" = "التخفي";
+"theme.name.aurora" = "الشفق";
+"theme.name.submarine" = "الغواصة";
+"theme.name.hamRadio" = "راديو الهواة";
+"theme.name.festival" = "المهرجان";
+"theme.name.blackHole" = "الثقب الأسود";
+"theme.name.galaxy" = "المجرة";
+"theme.name.hacker" = "الهاكر";
+"theme.name.wildfire" = "حريق الغابات";
+"theme.name.arctic" = "القطب الشمالي";
+
+// Sleep timer
+"sleep_timer.title" = "مؤقت إيقاف الراديو";
+"sleep_timer.close" = "إغلاق";
+"sleep_timer.paywall_message" = "افتح Talky Pro لتفعيل مؤقت إيقاف الراديو";
+"sleep_timer.unlock_pro" = "افتح Pro";
+"sleep_timer.countdown_label" = "سيتوقف الراديو بعد";
+"sleep_timer.cancel" = "إلغاء المؤقت";
+"sleep_timer.picker_prompt" = "كم تريد أن تستمع؟";
+
+// Equalizer
+"equalizer.title" = "المعادل";
+"equalizer.subtitle" = "اختر إعدادًا صوتيًا";
+"equalizer.active_preset" = "الإعداد النشط";
+"equalizer.preset.flat" = "مسطّح";
+"equalizer.preset.bass" = "جهير";
+"equalizer.preset.vocal" = "صوتي";
+"equalizer.preset.rock" = "روك";
+"equalizer.preset.pop" = "بوب";
+
+// Recordings
+"recordings.title" = "التسجيلات";
+"recordings.delete_all_title" = "حذف كل التسجيلات؟";
+"recordings.delete_all" = "حذف الكل";
+"recordings.delete_all_message" = "لا يمكن التراجع عن هذا الإجراء.";
+"recordings.cancel" = "إلغاء";
+"recordings.pro_feature" = "ميزة Pro";
+"recordings.paywall_message" = "افتح Talky Pro لتسجيل رسائلك والرسائل الواردة وإعادة الاستماع إليها.";
+"recordings.unlock_pro" = "افتح Pro";
+"recordings.empty_title" = "لا توجد تسجيلات";
+"recordings.empty_message" = "ستظهر هنا رسائلك والرسائل التي تصلك.";
+"recordings.privacy_notice" = "تُحفظ التسجيلات على جهازك فقط. أنت مسؤول عن استخدامها وفق قوانين الخصوصية المحلية.";
+"recordings.own_transmission" = "رسالتك";
+
+// Private channels
+"private_channels.title" = "القنوات الخاصة";
+"private_channels.close" = "إغلاق";
+"private_channels.channel_fallback" = "قناة";
+"private_channels.public_state_title" = "أنت في الوضع العام";
+"private_channels.public_state_description" = "يمكن لأي مستخدم Talky قريب أن يجدك. أنشئ قناة خاصة لتتحدث فقط مع من يعرف كلمة المرور.";
+"private_channels.create_or_join" = "أنشئ قناة خاصة أو انضم إليها";
+"private_channels.private_state_title" = "القناة الخاصة نشطة";
+"private_channels.private_state_description" = "لا يمكن أن يجدك أو يتحدث معك إلا من يعرف كلمة المرور.";
+"private_channels.leave" = "مغادرة القناة";
+"private_channels.form.title" = "الانضمام إلى قناة";
+"private_channels.form.name_label" = "اسم القناة";
+"private_channels.form.name_placeholder" = "مثلًا: عائلة أحمد";
+"private_channels.form.password_label" = "كلمة المرور";
+"private_channels.form.password_placeholder" = "4 أحرف على الأقل";
+"private_channels.form.submit" = "انضمام";
+"private_channels.form.hint" = "لن يجد بعضها ويتحدث إلا الأجهزة التي تُدخل كلمة المرور نفسها.";
+"private_channels.paywall.pro_feature" = "ميزة Pro";
+"private_channels.paywall.headline" = "قنوات محمية بكلمة مرور";
+"private_channels.paywall.description" = "أنشئ قنوات لاسلكي محمية بكلمة مرور: لا يجدك ولا يتحدث معك إلا من يعرف كلمة المرور.";
+"private_channels.paywall.cta" = "افتحها مع Talky Pro";
+"private_channels.error.empty_name" = "أدخل اسم القناة.";
+"private_channels.error.password_min" = "يجب أن تتكون كلمة المرور من %d أحرف على الأقل.";
+"private_channels.error.join_failed" = "تعذر الانضمام إلى القناة. تأكد من أن Talky Pro نشط.";
+
+// Settings - Pro section
+"settings.pro.title" = "Talky Pro";
+"settings.pro.title_active" = "Talky Pro نشط";
+"settings.pro.manage_subscription" = "إدارة الاشتراك";
+"settings.pro.manage_subscription_subtitle" = "عدّل أو ألغِ من Apple ID";
+"settings.pro.unlock" = "افتح Talky Pro";
+"settings.pro.unlock_subtitle" = "بلا إعلانات ودون حدود";
+"settings.pro.restore_purchases" = "استعادة المشتريات";
+
+// Settings - Personalization section
+"settings.personalization.title" = "التخصيص";
+"settings.personalization.themes" = "السمات";
+"settings.personalization.history.title" = "سجل الإرسال";
+"settings.personalization.history.subtitle" = "اعرف من تواصل معك";
+"settings.personalization.sleep_timer.title" = "مؤقت إيقاف الراديو";
+"settings.personalization.sleep_timer.subtitle" = "أوقف الراديو بعد X دقيقة";
+"settings.personalization.equalizer.title" = "المعادل";
+"settings.personalization.equalizer.subtitle" = "إعدادات صوت مميزة";
+"settings.personalization.recordings.title" = "التسجيلات";
+"settings.personalization.recordings.subtitle" = "أعد الاستماع إلى رسائلك";
+"settings.personalization.private_channels.title" = "القنوات الخاصة";
+"settings.personalization.private_channels.subtitle" = "لاسلكي محمي بكلمة مرور";
+
+// MARK: - Station Browser & Sleep Timer
+"browse_stations" = "تصفح المحطات";
+"search_stations" = "ابحث عن محطة…";
+"all_stations" = "الكل";
+"favorites" = "المفضلة";
+"recents" = "الأخيرة";
+"nearby" = "القريبة";
+"by_country" = "حسب البلد";
+"by_genre" = "حسب النوع";
+"no_favorites_hint" = "لا توجد مفضلات بعد. اضغط مطولًا على محطة لإضافتها.";
+"no_recents" = "لا توجد محطات مسموعة مؤخرًا.";
+"no_search_results" = "لم يتم العثور على محطات.";
+"now_playing_short" = "الآن";
+"pro_badge" = "PRO";
+"sleep_timer" = "مؤقت الإيقاف";
+
+// MARK: - Mode Switch & Onboarding Radio
+"mode_switch_hint" = "اضغط الزر في أعلى الشاشة للتبديل بين اللاسلكي وراديو العالم";
+"got_it" = "فهمت";
+"onboarding.radio_mode.title" = "لاسلكي + راديو";
+"onboarding.radio_mode.subtitle" = "بدّل بين الوضعين بلمسة واحدة";
+"onboarding.radio_mode.body" = "المفتاح في الأعلى ينقلك من اللاسلكي إلى راديو العالم: أكثر من 330 محطة إنترنت من أكثر من 80 بلدًا، مع مؤشرات مستوى تتبع الموسيقى.";
+"onboarding.radio_mode.streaming_note" = "يعمل الراديو عبر البث على الإنترنت وليس عبر هوائي FM. يلزم اتصال بيانات نشط (Wi-Fi أو بيانات الجوال).";
+// MARK: - Live Activities
+"live_activities.title" = "الأنشطة المباشرة";
+"live_activities.toggle" = "العرض في الخلفية";
+"live_activities.description" = "عرض أزرار التحكم في الراديو واللاسلكي في Dynamic Island وعلى شاشة القفل عندما ينتقل التطبيق إلى الخلفية.";
+
+// MARK: - Pro upsell banner (added 2026-05-23)
+"paywall.brand_label" = "TALKY PRO";
+"upsell.title" = "افتح Talky Pro";
+"upsell.subtitle" = "بلا إعلانات · ادعم مطوّرًا مستقلًا";
+"upsell.dismiss" = "تجاهل";
+
+// MARK: - Themes Pack (one-shot non-consumable, added 2026-05-23)
+"themes_pack.title" = "افتح كل السمات";
+"themes_pack.subtitle" = "شراء لمرة واحدة، لك للأبد";
+"themes_pack.cta_buy" = "افتح كل السمات";
+"themes_pack.prop.all_themes" = "11 سمة مميزة (هوية ومتحركة)";
+"themes_pack.prop.forever" = "بلا اشتراك، لك للأبد";
+"themes_pack.prop.one_time" = "دفعة واحدة";
+"theme_purchase.or" = "أو";
+"theme_purchase.subscribe_title" = "اختر Talky Pro بدلًا من ذلك";
+"theme_purchase.subscribe_subtitle" = "السمات + الراديو الدولي + بلا إعلانات";
+"theme_purchase.apple_footer" = "تتم معالجة الدفع عبر Apple. حزمة السمات لا تتجدد تلقائيًا.";
+"paywall.close" = "إغلاق";
+"paywall.link.restore" = "استعادة المشتريات";
+"paywall.link.terms" = "الشروط";
+"paywall.link.privacy" = "الخصوصية";
+"paywall.error_title" = "خطأ";
+"paywall.error.purchase_failed" = "فشل الشراء. حاول مرة أخرى.";
+"paywall.error.no_purchases" = "لم يتم العثور على مشتريات لاستعادتها.";
+"paywall.error.restore_failed" = "فشلت الاستعادة. حاول مرة أخرى.";
+"check_wifi_bluetooth" = "تحقق من Wi-Fi وBluetooth";
+
+/* Paywall — supporter note: who is behind Talky and what Pro really pays for */
+"paywall.support.eyebrow" = "كلمة من المطوّر";
+"paywall.support.title" = "شخص واحد يصنع Talky";
+"paywall.support.body" = "أنا مطوّر مستقل وشيفرة Talky متاحة للجميع على GitHub. ليس Pro جدارًا حول التطبيق: إنه مساهمة تغطي حساب مطوّر Apple والخوادم والساعات التي أقضيها في إضافة المحطات والميزات. إن لم يكن الوقت مناسبًا الآن فاستمر في استخدام Talky مجانًا، فهو يبقى مجانيًا.";
+"paywall.support.github" = "اطّلع على الشيفرة في GitHub";
+"paywall.support.compact" = "صنعه مطوّر مستقل واحد. شيفرة Talky متاحة للجميع على GitHub.";
+
+/* Paywall — acquisto una tantum "per sempre" (chiesto da 3 recensioni) */
+"paywall.lifetime.owned" = "لك للأبد. شكرًا لك.";
+
+/* Pass stazione a 24 ore (rewarded) e chiarimento sullo streaming */
+"radio.streaming_disclaimer" = "تُبث المحطات عبر الإنترنت: لا يحتوي iPhone على مستقبِل FM.";
+"radio.now_playing_album" = "Talky · راديو الإنترنت";
+"station_locked.message" = "هذه المحطة جزء من Talky Pro. يمكنك أيضًا الاستماع إليها 3 ساعات بمشاهدة فيديو قصير.";
+"station_locked.watch_video" = "استمع 3 ساعات مقابل فيديو";
+"station_locked.go_pro" = "افتح كل شيء مع Pro";
+
+/* Ascolto dal vivo HF e POC (3.0) */
+"live_band_local" = "محلي";
+"live_scouting" = "جارٍ البحث عن قنوات فيها أشخاص…";
+"live_connecting" = "جارٍ الاتصال…";
+"live_online" = "استماع مباشر";
+"live_problem_full" = "لا يوجد جهاز استقبال متاح الآن، حاول بعد قليل";
+"live_problem_full_poc" = "الخادم ممتلئ، جارٍ تجربة قناة أخرى";
+"live_problem_refused" = "رفض الخادم الوصول";
+"live_problem_no_channels" = "لا توجد قنوات فيها أشخاص الآن. اضغط «تحديث».";
+"live_problem_down" = "تعذر الوصول إلى قائمة أجهزة الاستقبال، تحقق من الاتصال";
+"live_problem_closed" = "تم إغلاق الاتصال";
+"live_problem_timeout" = "لا توجد استجابة، تحقق من الاتصال";
+"live_hf_kind_aviation" = "طقس الطيران على مدار الساعة";
+"live_hf_kind_time" = "إشارة الوقت على مدار الساعة";
+"live_hf_kind_amateur" = "هواة الراديو، النشاط متغير";
+"live_hf_kind_citizens" = "نطاق المواطنين CB، النشاط متغير";
+"live_hf_kind_digital" = "إشارات FT8 الرقمية، أكثر نشاطًا نهارًا";
+"live_receiver" = "جهاز الاستقبال";
+"live_server" = "الخادم";
+"live_channels" = "القنوات";
+"live_tune_down" = "خفض 1 كيلوهرتز";
+"live_tune_up" = "رفع 1 كيلوهرتز";
+"live_scan" = "مسح تلقائي";
+"live_refresh" = "تحديث";
+"live_speaking" = "يتحدث: %@";
+"live_listeners" = "عدد الأشخاص في القناة: %d";
+"live_people_online" = "عدد المتصلين: %d";
+"live_poc_pick" = "اختر خادمًا من القائمة للاتصال.";
+"live_scan_holding" = "توقف المسح، شخص ما يتحدث";
+"live_scan_searching" = "جارٍ المسح";
+"live_silence" = "لا أحد يتحدث الآن";
+"live_hf_footer" = "تستمع عبر أجهزة استقبال KiwiSDR العامة التي يشاركها هواة الراديو حول العالم مجانًا. يختار Talky جهاز استقبال قريبًا من المحطة.";
+"live_poc_footer" = "قنوات Mumble عامة فيها أشخاص الآن. اضغط مع الاستمرار على زر التحدث لتكلمهم.";
+"live_pro_title" = "ميزة في Talky Pro";
+"live_pro_scan_message" = "المسح التلقائي جزء من Talky Pro. يمكنك تجربته مجانًا 3 ساعات بمشاهدة فيديو قصير.";
+"live_pro_background_message" = "توقف الاستماع إلى HF وCB وPOC عندما خرجت من Talky. مع Talky Pro يستمر حتى والشاشة مطفأة. يمكنك تجربته مجانًا 3 ساعات بمشاهدة فيديو قصير.";
+"live_pro_discover" = "اكتشف Talky Pro";
+"live_pro_video" = "شاهد فيديو: 3 ساعات مجانًا";
+// CB 27 MHz (3.1)
+"live_cb_section" = "بدّل بين القنوات وDX";
+"live_cb_mode" = "وضع الاستقبال: AM أو FM أو LSB أو USB";
+"live_cb_squelch" = "كاتم الضوضاء: صمت عندما لا يرسل أحد";
+"live_cb_prev" = "القناة السابقة";
+"live_cb_next" = "القناة التالية";
+"live_cb_quiet" = "القناة هادئة، كاتم الضوضاء مغلق";
+"live_cb_tune" = "انتقال";
+"live_cb_enter_frequency" = "اكتب ترددًا (26.965 - 27.855 ميغاهرتز)";
+"live_cb_out_of_band" = "خارج CB: اكتب ترددًا بين 26.965 و27.855 ميغاهرتز";
+"live_cb_dx_call" = "تردد نداء SSB DX";
+"live_cb_channels" = "40 قناة";
+"live_cb_footer" = "CB حقيقي من أقرب أجهزة استقبال KiwiSDR العامة إليك. تسمع من يرسل عندما يفتح الانتشار النطاق، عادةً في النهار. مع تشغيل كاتم الضوضاء يبقى الهسيس صامتًا بين الرسائل.";
+"live_pan_over_noise" = "%d ديسيبل فوق الضوضاء";
+"live_pan_noise_only" = "ضوضاء فقط";
+"live_pan_waiting" = "بانتظار الطيف";
+"live_free_time_up" = "انتهت الدقائق المجانية لليوم. اضغط لمتابعة الاستماع.";
+"live_free_left" = "المجاني اليوم %@";
+"live_pro_free_message" = "استخدمت دقائق اليوم المجانية (%d) من الراديو المباشر. مع Talky Pro تستمع دون حدود، أو شاهد فيديو قصيرًا لتحصل على 3 ساعات.";
+"onboarding.live.title" = "راديو حقيقي، مباشرة";
+"onboarding.live.subtitle" = "أجهزة استقبال حقيقية حول العالم، أقربها إليك، مع الطيف والشلال مباشرة على الشاشة.";
+"onboarding.live.hf" = "الموجات القصيرة: طقس الطيران وإشارات الوقت وهواة الراديو.";
+"onboarding.live.cb" = "كل قنوات CB الأربعين ونداء DX على 27.555، مع كاتم ضوضاء تلقائي وSCAN.";
+"onboarding.live.poc" = "قنوات «اضغط وتحدث» حقيقية على خوادم عامة.";
+"onboarding.live.note" = "على POC يمكنك التحدث أيضًا. %d دقيقة مجانية يوميًا، ودون حدود مع Talky Pro.";
+"onboarding.widgets.title" = "أدوات بالانتشار المباشر";
+"onboarding.widgets.subtitle" = "على الشاشة الرئيسية وشاشة القفل، تتحدث من تلقاء نفسها.";
+"onboarding.widgets.channel" = "قناة Talky: قناة CB الخاصة بك وحالة النطاقات. مجانًا.";
+"onboarding.widgets.propagation" = "الانتشار: SFI وKp ونطاقات 11 و20 و40 و80 م وتوقعات Kp. Talky Pro.";
+"onboarding.widgets.sun" = "الشمس والنطاقات: الشروق والغروب وأفضل نطاق الآن. Talky Pro.";
+"live_info_distance" = "المسافة";
+"live_info_signal" = "الإشارة";
+"live_info_mode" = "الوضع";
+"live_info_squelch" = "كاتم الضوضاء";
+"live_info_open" = "مفتوح";
+"live_info_closed" = "مغلق";
+"live_info_free" = "المجاني اليوم";
+"live_info_listening" = "الاستماع";
+"live_info_channel" = "القناة";
+"live_info_listeners" = "المستمعون";
+"live_info_talker" = "يتحدث";
+"radio_info_country" = "البلد";
+"radio_info_genre" = "النوع";
+"radio_info_bitrate" = "معدل البت";
+"radio_info_state" = "الحالة";
+"radio_info_volume" = "الصوت";
+"radio_info_sleep" = "الإيقاف";
+"radio_state_on_air" = "على الهواء";
+"radio_state_buffering" = "جارٍ التحميل";
+"radio_state_paused" = "متوقف مؤقتًا";
+"radio_scope_buffering" = "جارٍ ضبط البث...";
+"radio_scope_paused" = "متوقف مؤقتًا";
+"radio_scope_pick" = "اختر محطة لترى موجاتها";
+"live_pan_searching" = "جارٍ البحث عن جهاز استقبال يرسل الطيف";
+"live_pan_missing" = "هذه الأجهزة لا ترسل الطيف: الصوت فقط";
+"live_audio_spectrum" = "طيف الصوت";
+
+/* Esplora: aiuto al collegamento, invito, Scrivimi (9/11/2026) */
+"invite_button" = "ادعُ شخصًا معك";
+"invite_hint" = "يعمل Talky عندما يكون لدى الشخص الآخر أيضًا. أرِه الرمز أو أرسل له الرابط.";
+"invite_title" = "ثبّت Talky على الهاتف الآخر";
+"invite_qr_caption" = "اطلب منه توجيه الكاميرا إلى هذا الرمز: سيفتح Talky في App Store.";
+"invite_share" = "إرسال الرابط";
+"invite_then" = "بعد التثبيت افتح Talky على الهاتفين وابقَ في «استكشاف».";
+"invite_message" = "لنتحدث عبر Talky، اللاسلكي الذي يعمل دون إنترنت: %@";
+"pairing_help_title" = "لا تجد الجهاز الآخر؟ تحقق مما يلي:";
+"pairing_help_step_open" = "Talky مفتوح على الجهاز الآخر أيضًا، على الشاشة نفسها.";
+"pairing_help_step_radios" = "Wi-Fi وBluetooth مفعّلان على الجهازين. لا حاجة إلى الاتصال بشبكة.";
+"pairing_help_step_channel" = "القناة نفسها على الجهازين: العامة أو كلمة المرور الخاصة نفسها.";
+"pairing_help_step_close" = "الجهازان قريبان، في حدود 20 مترًا تقريبًا، عند الاتصال الأول.";
+"pairing_help_step_permission" = "«الشبكة المحلية» مفعّلة لـ Talky: الإعدادات > Talky > الشبكة المحلية.";
+"pairing_search_again" = "ابحث مجددًا";
+"pairing_open_settings" = "فتح الإعدادات";
+"pairing_denied_title" = "لا يستطيع Talky البحث عن الأجهزة القريبة";
+"pairing_denied_body" = "إذن «الشبكة المحلية» متوقف، لذلك لا يمكن العثور على أي جهاز. افتح الإعدادات واضغط Talky وفعّل «الشبكة المحلية».";
+"contact_title" = "راسلني";
+"contact_subtitle" = "أنا أندريا وأنا من يصنع Talky. أقرأ كل رسالة وأرد بنفسي.";
+"contact_bug" = "الإبلاغ عن مشكلة";
+"contact_idea" = "اقتراح ميزة";
+"contact_chat" = "مجرد تحية";
+"contact_rate" = "قيّم Talky في App Store";
+"contact_subject_bug" = "مشكلة";
+"contact_subject_idea" = "فكرة";
+"contact_subject_chat" = "رسالة";
+"contact_no_mail_title" = "لا يوجد تطبيق بريد مُعدّ";
+"contact_no_mail_body" = "يمكنك مراسلتي على %@ من أي تطبيق بريد.";
+"contact_copy_address" = "نسخ العنوان";
+"contact_note_bug" = "ما الذي حدث؟ أخبرني بما كنت تفعله عندما حدث ذلك.";
+"contact_note_idea" = "ما الذي تريد أن يفعله Talky؟";
+"contact_note_chat" = "اكتب رسالتك هنا.";
+"contact_send" = "إرسال";
+"contact_note_short" = "اكتب بضع كلمات أولًا: البريد الفارغ لا يخبرني بما تحتاجه.";
+"contact_copy_message" = "نسخ الرسالة";
+"onboarding_p5_permission_note" = "سيطلب Talky إذن «الشبكة المحلية»: هكذا يجد الأجهزة القريبة. إن رفضته يمكنك تفعيله لاحقًا من الإعدادات > Talky.";
+
+/* Parlare sul POC (Mumble), 4.0 */
+"mumble_hold_to_talk" = "اضغط مع الاستمرار للتحدث";
+"mumble_talking" = "أنت على الهواء";
+"mumble_listen_only" = "استماع فقط في هذه القناة";
+"mumble_mic_denied" = "الميكروفون متوقف: فعّله من الإعدادات";
+"mumble_safety" = "الأمان";
+"mumble_mute_user" = "كتم %@";
+"mumble_report" = "الإبلاغ عن هذه القناة";
+"mumble_report_reason_abuse" = "إهانات أو تهديدات";
+"mumble_report_reason_sexual" = "محتوى جنسي";
+"mumble_report_reason_spam" = "رسائل مزعجة أو ضوضاء";
+"mumble_report_done" = "تم إرسال البلاغ. لن يُقترح عليك هذا الخادم مرة أخرى.";
+"mumble_rules_title" = "قبل أن تتحدث";
+"mumble_rules_body" = "على POC تتحدث في قنوات عامة مع أشخاص لا تعرفهم، على خوادم يديرها آخرون. الإهانات والتهديدات والمحتوى الجنسي والكراهية والرسائل المزعجة ممنوعة: من يستخدمها يُكتم ويُبلَّغ عنه، ويمكن للخادم حظره. اكتم أو أبلغ عن أي شخص يزعجك من «الأمان» تحت زر التحدث.";
+"mumble_rules_name" = "اسمك في القنوات";
+"mumble_rules_accept" = "أوافق، دعني أتحدث";
+
+/* Stanze private, 4.0 */
+"room_header" = "الغرف الخاصة";
+"room_create" = "افتح غرفة";
+"room_join" = "انضمام";
+"room_rejoin" = "العودة إلى %@";
+"room_leave" = "مغادرة الغرفة";
+"room_invite" = "دعوة";
+"room_code_wrong" = "يتكون الرمز من 8 أحرف، مثل K7P2-QX9A";
+"room_footer" = "لا يسمع الغرفة إلا أنت ومن لديه الرمز، حتى من بعيد: تحتاج إلى الإنترنت. فتح غرفة ميزة في Talky Pro، والانضمام بدعوة مجاني.";
+"room_invite_text" = "لنتحدث على Talky! انضم إلى غرفتي بالرمز %@: %@ . إن لم يكن لديك Talky: %@";
+"live_pro_room_message" = "فتح غرفة خاصة ميزة في Talky Pro. من تدعوهم ينضمون مجانًا.";
+"paywall.plan.lifetime" = "للأبد";
+"paywall.plan.lifetime_suffix" = "مرة واحدة";
+"paywall.plan.lifetime_detail" = "ادفع مرة واحدة، لك للأبد";
+"paywall.compare.lifetime_vs_yearly" = "%1$@ مرة واحدة بدلًا من %2$@ كل سنة";
+"paywall.cta.lifetime" = "افتح للأبد";
+"pairing_listen_cb" = "في الأثناء، استمع إلى CB مباشرة";
+"mode_switch_try_radio" = "استمع إلى الراديو";
+"onboarding_two_talky_title" = "اللاسلكي يحتاج Talky على الهاتفين";
+"onboarding_two_talky_body" = "يتحدث Talky مع الهواتف الأخرى التي عليها Talky: ثبّته أيضًا على هاتف من معك.";
+"onboarding_two_talky_range" = "المدى من 10 إلى 30 مترًا، مع تفعيل Wi-Fi وBluetooth لدى الاثنين. لا حاجة إلى إنترنت أو شبكة.";
+"onboarding_mic_title" = "إذن واحد: الميكروفون";
+"onboarding_start_title" = "من أين تريد أن تبدأ؟";
+"onboarding_start_friend" = "لدي صديق قريب";
+"onboarding_start_friend_detail" = "انتقل إلى اللاسلكي: ابحثا عن هاتفي بعضكما وتحدثا.";
+"onboarding_start_solo" = "أنا وحدي";
+"onboarding_start_solo_detail" = "استمع إلى CB مباشرة أو إلى الراديو. جرّب اللاسلكي عندما يكون أحد معك.";
+"whats_new_title" = "الجديد في Talky %@";
+"whats_new_poc" = "في قنوات POC يمكنك الآن التحدث، وليس الاستماع فقط.";
+"whats_new_rooms" = "غرف خاصة بدعوة، للتحدث مع الأصدقاء البعيدين أيضًا. تحتاج إلى الإنترنت.";
+"whats_new_widgets" = "أدوات جديدة للشاشة الرئيسية وأزرار تحكم جديدة.";
+"whats_new_pairing" = "مساعدة في الاتصال: إن لم يظهر الهاتف الآخر يخبرك Talky بما يجب التحقق منه وكيف تدعوه.";
+"whats_new_try" = "جرّب التحدث على POC";
+
+/* Onboarding: un solo permesso, il microfono */
+"onboarding_mic_description" = "إنه للتحدث عبر اللاسلكي. CB المباشر والراديو يعملان دونه أيضًا.";
+/* Tasti dei widget radio: i titoli servono anche nel bundle dell'app, che esegue gli intent */
+"w_intent_play" = "تشغيل المحطة";
+"w_intent_stop" = "إيقاف الراديو";
+"w_intent_station" = "المحطة";
+"w_fav_control_name" = "راديوي المفضل";
+"mumble_report_mail" = "أضف التفاصيل عبر البريد";
+
+/* Collegamento guidato, 4.3 */
+"pairing_status_found" = "أجهزة قريبة عليها Talky: %d. اضغط + للاتصال.";
+"pairing_status_waiting" = "بانتظار أن يقبل %@ على الهاتف الآخر.";
+"pairing_status_connecting" = "جارٍ الاتصال بـ %@…";
+"pairing_status_retrying" = "لم يرد %@، جارٍ المحاولة مجددًا.";
+"pairing_status_connected" = "متصل بـ %@. اضغط مع الاستمرار على الزر في شاشة اللاسلكي للتحدث.";
+"pairing_attempt" = "(المحاولة %1$d من %2$d)";
+"pairing_row_waiting" = "تم إرسال الطلب، بانتظار الرد";
+"pairing_row_connecting" = "جارٍ الاتصال…";
+"pairing_row_retrying" = "لا رد، جارٍ المحاولة مجددًا";
+"pairing_row_failed" = "غير متصل: انظر أدناه";
+"pairing_try_again" = "حاول مجددًا";
+"pairing_fail_declined_title" = "رفض %@ الطلب";
+"pairing_fail_declined_body" = "ضغط أحدهم «رفض» على الهاتف الآخر. اطلب منه الضغط على «قبول» عندما يظهر الطلب، ثم اضغط «حاول مجددًا».";
+"pairing_fail_timeout_title" = "لم يرد %@";
+"pairing_fail_timeout_body" = "لا يظهر الطلب إلا إذا كان Talky مفتوحًا على الهاتف الآخر في المقدمة والشاشة غير مقفلة. افتحه هناك ثم اضغط «حاول مجددًا».";
+"pairing_fail_handshake_title" = "لم يكتمل الاتصال بـ %@";
+"pairing_fail_handshake_body" = "وافق الهاتفان، لكن الاتصال انقطع أثناء الربط، عادةً بسبب المسافة أو الجدران. اقتربا واضغط «حاول مجددًا».";
+"pairing_fail_lost_title" = "%@ لم يعد قريبًا";
+"pairing_fail_lost_body" = "اختفى الهاتف الآخر من البحث: ربما أُغلق Talky هناك أو قُفلت الشاشة أو خرج الهاتف من النطاق.";
+"pairing_help_step_foreground" = "على الهاتف الآخر يبقى Talky مفتوحًا في المقدمة والشاشة غير مقفلة: في الخلفية أو مع قفل الشاشة لا يستطيع الرد.";
+"pairing_help_step_version" = "على الهاتفين أحدث إصدار من Talky من App Store.";
+"pairing_range_note" = "دون إنترنت تتحدث الهواتف مباشرة عبر Wi-Fi وBluetooth: بضع عشرات من الأمتار في الخارج، وأقل عبر الجدران. إن كنتما بعيدين فاستخدما غرفة خاصة عبر الإنترنت.";
+"pairing_open_rooms" = "بعيدان؟ تحدثا عبر الإنترنت";
+"invite_button_short" = "ادعُ الهاتف الآخر";
+"error.audio_setup" = "تعذر تشغيل الميكروفون. أغلق Talky وافتحه مجددًا.";
+"error.network" = "لا يستطيع Talky استخدام Wi-Fi أو Bluetooth الآن. تحقق من أنهما مفعّلان.";
+"error.no_peers" = "لا يوجد هاتف متصل بعد. افتح «استكشاف» واضغط + بجانب الهاتف الآخر.";
+"error.invalid_peer" = "حاول جهاز من قناة أخرى الاتصال وتم تجاهله.";

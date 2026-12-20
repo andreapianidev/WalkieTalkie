@@ -58,6 +58,8 @@ UGUALI_IN_ALFABETO_LATINO = {
     "w_intent_station", "w_prop_name", "w_prop_title", "tour.perk.eq.title", "tour.perk.sleep.title",
 }
 ALFABETO_LATINO = {"de", "es", "fr", "id", "it", "ms", "pl", "pt-BR", "tr", "vi"}
+# Lingue dell'app, inglese compreso: russo e arabo dalla 4.3.1.
+LINGUE_APP = 18
 
 VOCE = re.compile(r'^\s*"((?:[^"\\]|\\.)*)"\s*=\s*"((?:[^"\\]|\\.)*)"\s*;', re.M)
 SEGNAPOSTO = re.compile(r"%(?:\d+\$)?[-+ #0]*\d*(?:\.\d+)?(?:ll|l|h)?[@dDuUxXoOfeEgGcCsSpaAi]")
@@ -102,8 +104,8 @@ def tabelle_mac():
 def controlla_mac(errori):
     for nome, tabelle in tabelle_mac():
         base = tabelle.get("en")
-        if not base or len(tabelle) < 16:
-            errori.append(f"{nome}: trovate {len(tabelle)} lingue invece di 16")
+        if not base or len(tabelle) < LINGUE_APP:
+            errori.append(f"{nome}: trovate {len(tabelle)} lingue invece di {LINGUE_APP}")
             continue
         for lingua, voci in tabelle.items():
             if lingua == "en":
@@ -187,7 +189,7 @@ def main():
 # Vision non li conosce e si leggono con l'inglese.
 VISION = {"de": "de-DE", "en": "en-US", "es": "es-ES", "fr": "fr-FR", "it": "it-IT", "ja": "ja-JP",
           "ko": "ko-KR", "pl": "pl-PL", "pt-BR": "pt-BR", "th": "th-TH", "tr": "tr-TR", "vi": "vi-VT",
-          "zh-Hans": "zh-Hans", "zh-Hant": "zh-Hant", "id": "en-US", "ms": "en-US"}
+          "zh-Hans": "zh-Hans", "zh-Hant": "zh-Hant", "id": "en-US", "ms": "en-US", "ru": "ru-RU", "ar": "ar-SA"}
 
 
 def piatto(testo):

@@ -1,0 +1,19 @@
+/* Talky sull'Apple Watch */
+"wr_radio" = "الراديو";
+"wr_favorites" = "المفضلة";
+"wr_all" = "كل المحطات";
+"wr_no_catalog" = "افتح Talky على iPhone مرة واحدة: المحطات تأتي من هناك.";
+"wr_pro_station" = "تحتاج هذه المحطة إلى Talky Pro.";
+"wr_stop" = "إيقاف";
+"wr_connecting" = "جارٍ الاتصال…";
+"wr_cant_play" = "هذه المحطة لا تستجيب.";
+"wr_headphones" = "صِل سماعات أو مكبر صوت Bluetooth للاستماع.";
+"wr_hold" = "اضغط مع الاستمرار للتحدث";
+"wr_talking" = "تتحدث الآن";
+"wr_phone_mic" = "يخرج صوتك من ميكروفون iPhone.";
+"wr_peers" = "متصل: %d";
+"wr_nobody" = "لا أحد متصل بلاسلكي iPhone.";
+"wr_phone_away" = "iPhone خارج النطاق.";
+"wr_pro_bands" = "حالة النطاقات جزء من Talky Pro.";
+"wr_best" = "الأفضل الآن";
+"wr_noaa" = "بيانات NOAA غير متاحة.";

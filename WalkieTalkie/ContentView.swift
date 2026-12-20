@@ -602,6 +602,9 @@ struct ContentView: View {
             }
         }
         .padding(.top, isCompactHeight ? 10 : 20)
+        // Il display e' uno strumento: frequenze, scala e indicatori si leggono
+        // da sinistra a destra anche in arabo, come sulle radio vere.
+        .environment(\.layoutDirection, .leftToRight)
     }
 
     private var localDisplayView: some View {
@@ -715,6 +718,9 @@ struct ContentView: View {
             mainPlaybackRow
         }
         .padding(.top, isCompactHeight ? 10 : 20)
+        // Indietro e avanti non si scambiano di posto in arabo: i comandi di
+        // riproduzione restano da sinistra a destra (Human Interface Guidelines).
+        .environment(\.layoutDirection, .leftToRight)
     }
 
     /// Riga superiore (solo radio): Browse, Preferito, Sleep Timer.
@@ -985,6 +991,8 @@ struct ContentView: View {
                 .opacity(isPoweredOn ? 1 : 0.4)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, isCompactHeight ? 8 : 16)
+                // Cascata e scala delle frequenze: basse a sinistra, come il display.
+                .environment(\.layoutDirection, .leftToRight)
         } else {
             pushToTalkArea
         }
@@ -1372,7 +1380,7 @@ struct ContentView: View {
                         ProgressView()
                             .tint(.white)
                     } else {
-                        Image(systemName: "chevron.right")
+                        Image(systemName: "chevron.forward")
                             .font(.caption.bold())
                     }
                 }

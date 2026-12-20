@@ -139,30 +139,34 @@ struct MenuBarPanel: View {
                 }
             }
             Spacer()
-            Button { radio.previousStation() } label: {
-                Image(systemName: "backward.fill")
-            }
-            .buttonStyle(.plain)
-            .foregroundStyle(Talky.dim)
-            Button {
-                if radio.isPlaying {
-                    radio.pauseRadio()
-                } else if radio.currentStation != nil {
-                    radio.resumeRadio()
-                } else {
-                    radio.playStation(radio.resumeStation)
+            // Comandi di riproduzione: stesso verso anche in arabo.
+            HStack(spacing: 8) {
+                Button { radio.previousStation() } label: {
+                    Image(systemName: "backward.fill")
                 }
-            } label: {
-                Image(systemName: radio.isPlaying ? "pause.circle.fill" : "play.circle.fill")
-                    .font(.system(size: 22))
-                    .foregroundStyle(Talky.amber)
+                .buttonStyle(.plain)
+                .foregroundStyle(Talky.dim)
+                Button {
+                    if radio.isPlaying {
+                        radio.pauseRadio()
+                    } else if radio.currentStation != nil {
+                        radio.resumeRadio()
+                    } else {
+                        radio.playStation(radio.resumeStation)
+                    }
+                } label: {
+                    Image(systemName: radio.isPlaying ? "pause.circle.fill" : "play.circle.fill")
+                        .font(.system(size: 22))
+                        .foregroundStyle(Talky.amber)
+                }
+                .buttonStyle(.plain)
+                Button { radio.nextStation() } label: {
+                    Image(systemName: "forward.fill")
+                }
+                .buttonStyle(.plain)
+                .foregroundStyle(Talky.dim)
             }
-            .buttonStyle(.plain)
-            Button { radio.nextStation() } label: {
-                Image(systemName: "forward.fill")
-            }
-            .buttonStyle(.plain)
-            .foregroundStyle(Talky.dim)
+            .environment(\.layoutDirection, .leftToRight)
         }
     }
 

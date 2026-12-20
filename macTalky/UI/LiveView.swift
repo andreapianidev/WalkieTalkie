@@ -23,6 +23,8 @@ struct LiveView: View {
                     .frame(width: 300)
                 VStack(spacing: 16) {
                     display
+                        // Spettro, cascata e scala: frequenze basse a sinistra anche in arabo.
+                        .environment(\.layoutDirection, .leftToRight)
                     controls
                     if band == .poc { LiveTalkPanel() }
                     Spacer(minLength: 0)
@@ -270,6 +272,8 @@ struct LiveView: View {
         }
         .disabled(!live.isOn)
         .opacity(live.isOn ? 1 : 0.5)
+        // Strumento: tasti e frequenze da sinistra a destra anche in arabo.
+        .environment(\.layoutDirection, .leftToRight)
     }
 
     /// CB: canali o DX, modo, squelch, frequenza scritta a mano.
