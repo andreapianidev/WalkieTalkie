@@ -7,8 +7,9 @@ import XCTest
 /// estraggono con `xcrun xcresulttool export attachments`.
 ///
 /// Le lingue sono quelle della variabile SCHERMATE_LINGUE (per esempio
-/// "ms id pl"); senza, quelle che nella 4.3.1 non avevano schermate iPhone e
-/// iPad. Si fanno solo le lingue che mancano, mai quelle gia' caricate.
+/// "ms id pl"); senza, quelle del giro in corso (4.3.1: id e pl caricate dal
+/// run 275, ms rifatta perche' aveva l'avviso del microfono sulla scena CB).
+/// Si fanno solo le lingue che mancano, mai quelle gia' caricate.
 final class StoreShotsUITests: XCTestCase {
     /// Lingua della scheda -> lingua e regione dell'app.
     private static let lingue: [String: (lingua: String, regione: String)] = [
@@ -25,7 +26,7 @@ final class StoreShotsUITests: XCTestCase {
 
     func testSchermate() {
         let scelte = ProcessInfo.processInfo.environment["SCHERMATE_LINGUE"]?
-            .split(separator: " ").map(String.init) ?? ["ms", "id", "pl"]
+            .split(separator: " ").map(String.init) ?? ["ms"]
         let formato = UIDevice.current.userInterfaceIdiom == .pad ? "ipad" : "iphone"
         for scheda in scelte {
             guard let l = Self.lingue[scheda] else { continue }
@@ -51,10 +52,12 @@ final class StoreShotsUITests: XCTestCase {
         while Date() < fine {
             let avviso = springboard.alerts.firstMatch
             if avviso.exists {
-                // "Allow" e non l'ultimo tasto: sul microfono l'ultimo e' "Don't
-                // Allow", e Talky poi copre la scena col suo avviso.
+                // Il tasto che concede, nella lingua del simulatore: col tasto
+                // sbagliato il microfono resta negato e Talky copre la scena CB
+                // col suo avviso (successo in malese, primo giro del 20/12).
                 let tasti = avviso.buttons.allElementsBoundByIndex
-                let si = tasti.first { ["Allow", "OK", "Allow While Using App"].contains($0.label) }
+                let no = ["Don", "Jangan", "Nie ", "Tidak", "Не ", "عدم", "لا "]
+                let si = tasti.first { t in !no.contains { t.label.contains($0) } }
                 (si ?? tasti.last)?.tap()
             }
             sleep(2)
