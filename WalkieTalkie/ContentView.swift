@@ -1014,6 +1014,9 @@ struct ContentView: View {
                         .frame(width: isCompactHeight ? 90 : 120, height: isCompactHeight ? 90 : 120)
 
                     // Testo centrale
+                    // Dentro il cerchio bianco, una riga ciascuna: in polacco e
+                    // in malese ("PRZYTRZYMAJ", "UNTUK BERCAKAP") il testo
+                    // usciva dal bordo.
                     VStack(spacing: 4) {
                         Text(isTransmitting ? "release".localized : "hold".localized)
                             .font(.system(size: 16, weight: .bold))
@@ -1025,6 +1028,9 @@ struct ContentView: View {
                             .font(.system(size: 12, weight: .medium))
                             .foregroundColor(.black)
                     }
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
+                    .frame(width: (isCompactHeight ? 90 : 120) * 0.8)
 
                     // Effetto pulsazione quando trasmette
                     if isTransmitting {

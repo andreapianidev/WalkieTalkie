@@ -29,8 +29,8 @@ final class StoreShotsUITests: XCTestCase {
         let formato = UIDevice.current.userInterfaceIdiom == .pad ? "ipad" : "iphone"
         for scheda in scelte {
             guard let l = Self.lingue[scheda] else { continue }
-            scatta(formato, scheda, 1, "cb", l, ["-talky_is_radio_mode", "NO", "-screenshotOpen", "talky://live/cb"], attesa: 40)
-            scatta(formato, scheda, 2, "hf", l, ["-talky_is_radio_mode", "NO", "-screenshotOpen", "talky://live/hf"], attesa: 40)
+            scatta(formato, scheda, 1, "cb", l, ["-talky_is_radio_mode", "NO", "-screenshotOpen", "talky://live/cb"], attesa: 75)
+            scatta(formato, scheda, 2, "hf", l, ["-talky_is_radio_mode", "NO", "-screenshotOpen", "talky://live/hf"], attesa: 60)
             scatta(formato, scheda, 3, "radio", l, ["-talky_is_radio_mode", "YES", "-screenshotStation", Self.stazione], attesa: 15)
             scatta(formato, scheda, 4, "walkie", l, ["-talky_is_radio_mode", "NO"], attesa: 6)
         }
@@ -40,17 +40,22 @@ final class StoreShotsUITests: XCTestCase {
                         _ l: (lingua: String, regione: String), _ extra: [String], attesa: TimeInterval) {
         let app = XCUIApplication()
         app.launchArguments = ["-screenshotMode", "YES", "-isOnboardingComplete", "YES",
-                               "-talky_seen_mode_switch_hint", "YES", "-hasSeenFirstRunCoach", "YES",
+                               "-talky_seen_mode_switch_hint", "YES", "-hasSeenFirstRunCoach", "<true/>",
                                "-AppleLanguages", "(\(l.lingua))", "-AppleLocale", l.regione] + extra
         app.launch()
         // Microfono, rete locale, notifiche: gli avvisi di sistema coprirebbero
-        // la scena. Si accettano mentre la scena si carica.
+        // la scena. Si accettano mentre la scena si carica. Il suggerimento del
+        // primo avvio lo legge `as? Bool`: serve <true/>, "YES" arriva come testo.
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         let fine = Date().addingTimeInterval(attesa)
         while Date() < fine {
             let avviso = springboard.alerts.firstMatch
-            if avviso.exists, let tasto = avviso.buttons.allElementsBoundByIndex.last {
-                tasto.tap()
+            if avviso.exists {
+                // "Allow" e non l'ultimo tasto: sul microfono l'ultimo e' "Don't
+                // Allow", e Talky poi copre la scena col suo avviso.
+                let tasti = avviso.buttons.allElementsBoundByIndex
+                let si = tasti.first { ["Allow", "OK", "Allow While Using App"].contains($0.label) }
+                (si ?? tasti.last)?.tap()
             }
             sleep(2)
         }
