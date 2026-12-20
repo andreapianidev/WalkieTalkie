@@ -124,6 +124,29 @@ final class IAPManager: ObservableObject {
         }
     }
 
+    /// Chiede allo Store i prodotti che mancano, fino a tre volte, e unisce le
+    /// risposte a quelli gia' arrivati. Lo Store a volte risponde con una parte
+    /// del catalogo: prima la si ricaricava solo a lista vuota, quindi una
+    /// risposta parziale restava per tutta la sessione e il piano mancante non
+    /// si poteva comprare.
+    func loadMissingProducts() async {
+        for tentativo in 0..<3 {
+            let presenti = Set(products.map(\.id))
+            let mancanti = ProductID.allIDs.filter { !presenti.contains($0) }
+            guard !mancanti.isEmpty else { return }
+            if tentativo > 0 { try? await Task.sleep(nanoseconds: 1_500_000_000) }
+            do {
+                let arrivati = try await Product.products(for: mancanti)
+                let nuovi = arrivati.filter { !Set(products.map(\.id)).contains($0.id) }
+                guard !nuovi.isEmpty else { continue }
+                products = (products + nuovi).sorted { $0.price < $1.price }
+                logger.logInfo("IAPManager: aggiunti \(nuovi.count) prodotti mancanti al tentativo \(tentativo + 1)")
+            } catch {
+                logger.logError(error, context: "IAPManager.loadMissingProducts")
+            }
+        }
+    }
+
     // MARK: - Purchase
 
     /// Avvia l'acquisto di una subscription. Ritorna `true` se l'acquisto

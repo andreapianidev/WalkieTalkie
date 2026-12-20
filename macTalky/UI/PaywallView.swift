@@ -213,6 +213,9 @@ struct PaywallView: View {
                     .padding(8)
             }
         }
+        // Lo Store a volte restituisce solo una parte dei piani: quelli che
+        // mancano si richiedono qui, invece di restare nascosti per la sessione.
+        .task { await iap.loadMissingProducts() }
     }
 
     /// Chi c'è dietro Talky. Sta fra le feature e i prezzi perché è il *perché*

@@ -1,0 +1,1250 @@
+{
+ "walkie talkie": {
+  "pos": 17,
+  "n": 170,
+  "top": [
+   [
+    "Walkie Talkie - All Talk App",
+    93423
+   ],
+   [
+    "Zello Walkie Talkie",
+    35806
+   ],
+   [
+    "Walkie-Talkie - Friends Chat",
+    1969
+   ],
+   [
+    "Watch",
+    9724
+   ],
+   [
+    "Online Walkie Talkie Pro",
+    747
+   ]
+  ]
+ },
+ "walkie talkie app": {
+  "pos": 16,
+  "n": 180,
+  "top": [
+   [
+    "Zello Walkie Talkie",
+    35806
+   ],
+   [
+    "Walkie Talkie - All Talk App",
+    93423
+   ],
+   [
+    "Online Walkie Talkie Pro",
+    747
+   ],
+   [
+    "Voxer Walkie Talkie Messenger",
+    1940
+   ],
+   [
+    "ten ten - your friends, on tap",
+    64757
+   ]
+  ]
+ },
+ "walkie talkie offline": {
+  "pos": 16,
+  "n": 177,
+  "top": [
+   [
+    "Walkie Talkie Offline",
+    8
+   ],
+   [
+    "Walkie Talkie - All Talk App",
+    93423
+   ],
+   [
+    "Zello Walkie Talkie",
+    35806
+   ],
+   [
+    "Offline Walkie Talkie",
+    1
+   ],
+   [
+    "Two Way : Walkie Talkie",
+    449
+   ]
+  ]
+ },
+ "walkie talkie no wifi": {
+  "pos": 4,
+  "n": 157,
+  "top": [
+   [
+    "Talk Hit! Walkie Talkie",
+    6007
+   ],
+   [
+    "Zello Walkie Talkie",
+    35806
+   ],
+   [
+    "Two Way : Walkie Talkie",
+    449
+   ],
+   [
+    "Talky: Walkie Talkie, CB Radio",
+    1
+   ],
+   [
+    "Walkie Talkie PTT · Trailcall",
+    0
+   ]
+  ]
+ },
+ "walkie talkie without internet": {
+  "pos": 14,
+  "n": 158,
+  "top": [
+   [
+    "Zello Walkie Talkie",
+    35806
+   ],
+   [
+    "Walkie Talkie - All Talk App",
+    93423
+   ],
+   [
+    "Voxer Walkie Talkie Messenger",
+    1940
+   ],
+   [
+    "Talk Hit! Walkie Talkie",
+    6007
+   ],
+   [
+    "Walkie Talkie Standard",
+    8772
+   ]
+  ]
+ },
+ "walkie talkie bluetooth": {
+  "pos": 8,
+  "n": 169,
+  "top": [
+   [
+    "DirectTalk (Walkie Talkie P2P)",
+    10
+   ],
+   [
+    "Walkie Talkie: Talk to Friends",
+    917
+   ],
+   [
+    "Zello Walkie Talkie",
+    35806
+   ],
+   [
+    "Walkie Talkie - All Talk App",
+    93423
+   ],
+   [
+    "Online Walkie Talkie Pro",
+    747
+   ]
+  ]
+ },
+ "bluetooth walkie talkie": {
+  "pos": 4,
+  "n": 170,
+  "top": [
+   [
+    "DirectTalk (Walkie Talkie P2P)",
+    10
+   ],
+   [
+    "Zello Walkie Talkie",
+    35806
+   ],
+   [
+    "Mini Walkie Talkie",
+    5
+   ],
+   [
+    "Talky: Walkie Talkie, CB Radio",
+    1
+   ],
+   [
+    "Walkie Talkie Pro: Group PTT",
+    266
+   ]
+  ]
+ },
+ "two way radio": {
+  "pos": 5,
+  "n": 180,
+  "top": [
+   [
+    "Two Way : Walkie Talkie",
+    449
+   ],
+   [
+    "Zello Walkie Talkie",
+    35806
+   ],
+   [
+    "Midland Two-way Radio",
+    3
+   ],
+   [
+    "Online Walkie Talkie Pro",
+    747
+   ],
+   [
+    "Talky: Walkie Talkie, CB Radio",
+    1
+   ]
+  ]
+ },
+ "push to talk": {
+  "pos": null,
+  "n": 179,
+  "top": [
+   [
+    "Zello Walkie Talkie",
+    35806
+   ],
+   [
+    "Verizon Push to Talk Plus",
+    56
+   ],
+   [
+    "AT&T Enhanced PTT/ FirstNet RR",
+    82
+   ],
+   [
+    "Two Way : Walkie Talkie",
+    449
+   ],
+   [
+    "Walkie Talkie - All Talk App",
+    93423
+   ]
+  ]
+ },
+ "ptt": {
+  "pos": 165,
+  "n": 179,
+  "top": [
+   [
+    "Mo PTT",
+    75
+   ],
+   [
+    "Ptt Mobil",
+    0
+   ],
+   [
+    "PttBank",
+    2
+   ],
+   [
+    "Zello Walkie Talkie",
+    35806
+   ],
+   [
+    "PiTT - PTT 行動裝置瀏覽器",
+    26
+   ]
+  ]
+ },
+ "intercom": {
+  "pos": null,
+  "n": 188,
+  "top": [
+   [
+    "Intercom Conversations",
+    177
+   ],
+   [
+    "Intercom App Type B",
+    1442
+   ],
+   [
+    "Voice Intercom for Sonos",
+    2081
+   ],
+   [
+    "Zello Walkie Talkie",
+    35806
+   ],
+   [
+    "Speaker Intercom",
+    26
+   ]
+  ]
+ },
+ "cb radio": {
+  "pos": 8,
+  "n": 175,
+  "top": [
+   [
+    "CB TALK",
+    172
+   ],
+   [
+    "CitizenBand Radio",
+    2
+   ],
+   [
+    "Police Scanner Radio & Fire",
+    542878
+   ],
+   [
+    "CB Radio Live",
+    3
+   ],
+   [
+    "CB Radio Chat",
+    121
+   ]
+  ]
+ },
+ "ham radio": {
+  "pos": 113,
+  "n": 191,
+  "top": [
+   [
+    "SwR - Global Radio",
+    13
+   ],
+   [
+    "RepeaterBook",
+    250
+   ],
+   [
+    "Ham Radio Toolbox",
+    214
+   ],
+   [
+    "HamSphere 5.0",
+    8
+   ],
+   [
+    "Ham Radio Prep",
+    2208
+   ]
+  ]
+ },
+ "shortwave radio": {
+  "pos": 144,
+  "n": 180,
+  "top": [
+   [
+    "Echo: Global SDR Receiver",
+    37
+   ],
+   [
+    "SwR - Global Radio",
+    13
+   ],
+   [
+    "Shortwave SDR Radio: GlobalSDR",
+    5
+   ],
+   [
+    "Radio Garden Live",
+    2346
+   ],
+   [
+    "Etere.AI: SDR Shortwave Radio",
+    5
+   ]
+  ]
+ },
+ "sdr": {
+  "pos": 42,
+  "n": 174,
+  "top": [
+   [
+    "Echo: Global SDR Receiver",
+    37
+   ],
+   [
+    "CoronaSDR: RTL-SDR Client",
+    10
+   ],
+   [
+    "UberSDR",
+    5
+   ],
+   [
+    "Spectral Bands: SDR Client",
+    0
+   ],
+   [
+    "SwR - Global Radio",
+    13
+   ]
+  ]
+ },
+ "radio scanner": {
+  "pos": null,
+  "n": 160,
+  "top": [
+   [
+    "Police Scanner Radio & Fire",
+    542878
+   ],
+   [
+    "5-0 Radio Pro Police Scanner",
+    90842
+   ],
+   [
+    "Rdio Scanner",
+    87
+   ],
+   [
+    "Police Scanner: Fire Radio",
+    168615
+   ],
+   [
+    "OpenMHz",
+    180
+   ]
+  ]
+ },
+ "scanner radio": {
+  "pos": null,
+  "n": 153,
+  "top": [
+   [
+    "Police Scanner Radio & Fire",
+    542812
+   ],
+   [
+    "5-0 Radio Pro Police Scanner",
+    90822
+   ],
+   [
+    "CrimeRadar by TownTalk",
+    55545
+   ],
+   [
+    "Police Scanner: Fire Radio",
+    168595
+   ],
+   [
+    "Police Scanner +",
+    102240
+   ]
+  ]
+ },
+ "police scanner": {
+  "pos": null,
+  "n": 156,
+  "top": [
+   [
+    "Police Scanner Radio & Fire",
+    542878
+   ],
+   [
+    "5-0 Radio Pro Police Scanner",
+    90842
+   ],
+   [
+    "Police Scanner: Fire Radio",
+    168615
+   ],
+   [
+    "CrimeRadar by TownTalk",
+    55651
+   ],
+   [
+    "Police Scanner +",
+    102249
+   ]
+  ]
+ },
+ "fm radio": {
+  "pos": null,
+  "n": 191,
+  "top": [
+   [
+    "myTuner Radio - Live Stations",
+    245951
+   ],
+   [
+    "RadioApp - A Simple Radio App",
+    70220
+   ],
+   [
+    "FM Radio App",
+    25351
+   ],
+   [
+    "TuneIn Radio: Music & Sports",
+    1128916
+   ],
+   [
+    "Radio Anywhere",
+    7
+   ]
+  ]
+ },
+ "walkie talkie for kids": {
+  "pos": 25,
+  "n": 159,
+  "top": [
+   [
+    "Walkie Talkie Intercom App",
+    517
+   ],
+   [
+    "Talk Hit! Walkie Talkie",
+    6007
+   ],
+   [
+    "Nexbro Walkie Talkie",
+    0
+   ],
+   [
+    "Walkie Talkie CB",
+    66
+   ],
+   [
+    "Family Walkie Talkie - Pow Wow",
+    2
+   ]
+  ]
+ },
+ "walkie talkie cruise": {
+  "pos": 48,
+  "n": 160,
+  "top": [
+   [
+    "Zello Walkie Talkie",
+    35806
+   ],
+   [
+    "Voxer Walkie Talkie Messenger",
+    1940
+   ],
+   [
+    "Talk Hit! Walkie Talkie",
+    6007
+   ],
+   [
+    "Walkie Talkie Standard",
+    8772
+   ],
+   [
+    "Royal Caribbean International",
+    1325005
+   ]
+  ]
+ },
+ "cruise": {
+  "pos": null,
+  "n": 192,
+  "top": [
+   [
+    "Royal Caribbean International",
+    1325005
+   ],
+   [
+    "Carnival HUB",
+    469719
+   ],
+   [
+    "Cruise Deals - Cheap Cruises",
+    7102
+   ],
+   [
+    "Norwegian Cruise Line",
+    244436
+   ],
+   [
+    "Cruise.com",
+    62
+   ]
+  ]
+ },
+ "walkie talkie friends": {
+  "pos": 36,
+  "n": 160,
+  "top": [
+   [
+    "Talk Hit! Walkie Talkie",
+    6007
+   ],
+   [
+    "Walkie-Talkie - Friends Chat",
+    1969
+   ],
+   [
+    "Walkie Talkie - All Talk App",
+    93423
+   ],
+   [
+    "ten ten - your friends, on tap",
+    64757
+   ],
+   [
+    "Zello Walkie Talkie",
+    35806
+   ]
+  ]
+ },
+ "group voice chat": {
+  "pos": null,
+  "n": 173,
+  "top": [
+   [
+    "ZONE - Group Voice Chat Room",
+    1
+   ],
+   [
+    "YOOY- Group Voice Chat",
+    39
+   ],
+   [
+    "Tiko:Party & Live Stream",
+    3
+   ],
+   [
+    "Yuva Chat-Group Voice Chat",
+    16
+   ],
+   [
+    "Asha Live: Group Chat Room",
+    5
+   ]
+  ]
+ },
+ "voice chat": {
+  "pos": null,
+  "n": 191,
+  "top": [
+   [
+    "CastChat - Voice Chat & Match",
+    21269
+   ],
+   [
+    "Wakie Chat: Talk to strangers",
+    18908
+   ],
+   [
+    "Azal - Voice Chat Group",
+    190
+   ],
+   [
+    "Clubhouse",
+    792105
+   ],
+   [
+    "Goodnight: Dating & Voice Chat",
+    7280
+   ]
+  ]
+ },
+ "walkie talkie family": {
+  "pos": 24,
+  "n": 167,
+  "top": [
+   [
+    "Family Walkie Talkie - Pow Wow",
+    2
+   ],
+   [
+    "Talk Hit! Walkie Talkie",
+    6007
+   ],
+   [
+    "Niner: Walkie Talkie",
+    2
+   ],
+   [
+    "Zello Walkie Talkie",
+    35806
+   ],
+   [
+    "Walkie-Talkie Classic",
+    1
+   ]
+  ]
+ },
+ "walkie talkie camping": {
+  "pos": 9,
+  "n": 166,
+  "top": [
+   [
+    "Zello Walkie Talkie",
+    35806
+   ],
+   [
+    "Walkie Talkie PTT · Trailcall",
+    0
+   ],
+   [
+    "OffTalk Walkie Talkie",
+    7
+   ],
+   [
+    "Two Way : Walkie Talkie",
+    449
+   ],
+   [
+    "Talk Hit! Walkie Talkie",
+    6007
+   ]
+  ]
+ },
+ "walkie talkie hiking": {
+  "pos": 8,
+  "n": 165,
+  "top": [
+   [
+    "Zello Walkie Talkie",
+    35806
+   ],
+   [
+    "Two Way : Walkie Talkie",
+    449
+   ],
+   [
+    "Voxer Walkie Talkie Messenger",
+    1940
+   ],
+   [
+    "WTA Trailblazer: Go Hiking",
+    2245
+   ],
+   [
+    "HeyWalkie: Walkie Talkie PTT",
+    5
+   ]
+  ]
+ },
+ "cb radio trucker": {
+  "pos": 34,
+  "n": 172,
+  "top": [
+   [
+    "CitizenBand Radio",
+    2
+   ],
+   [
+    "CB TALK",
+    172
+   ],
+   [
+    "CB Radio Live",
+    3
+   ],
+   [
+    "CB Radio - Truck Radio Guide",
+    0
+   ],
+   [
+    "CB Radio 2015 (Light)",
+    18
+   ]
+  ]
+ },
+ "group walkie talkie": {
+  "pos": 38,
+  "n": 164,
+  "top": [
+   [
+    "Walkie Talkie - All Talk App",
+    93423
+   ],
+   [
+    "Voxer Walkie Talkie Messenger",
+    1940
+   ],
+   [
+    "Zello Walkie Talkie",
+    35806
+   ],
+   [
+    "buz - Walkie Talkie & Chat",
+    18685
+   ],
+   [
+    "Walkie Talkie Pro: Group PTT",
+    266
+   ]
+  ]
+ },
+ "walkie talkie nearby": {
+  "pos": 18,
+  "n": 156,
+  "top": [
+   [
+    "Zello Walkie Talkie",
+    35806
+   ],
+   [
+    "Talk Hit! Walkie Talkie",
+    6007
+   ],
+   [
+    "Voxer Walkie Talkie Messenger",
+    1940
+   ],
+   [
+    "Walkie Talkie Standard",
+    8772
+   ],
+   [
+    "Ketska: Walkie Talkie PTT",
+    0
+   ]
+  ]
+ },
+ "amateur radio": {
+  "pos": 187,
+  "n": 188,
+  "top": [
+   [
+    "Echo: Global SDR Receiver",
+    37
+   ],
+   [
+    "RepeaterBook",
+    250
+   ],
+   [
+    "Ham Radio Toolbox",
+    214
+   ],
+   [
+    "Amateur Radio Toolkit",
+    374
+   ],
+   [
+    "Callsign Search",
+    44
+   ]
+  ]
+ },
+ "world radio": {
+  "pos": null,
+  "n": 186,
+  "top": [
+   [
+    "Radio Garden Live",
+    2346
+   ],
+   [
+    "World Radio: Live Streams",
+    0
+   ],
+   [
+    "TuneIn Radio: Music & Sports",
+    1128916
+   ],
+   [
+    "All World Radios",
+    18
+   ],
+   [
+    "Radiomap - World Radio Live",
+    158
+   ]
+  ]
+ },
+ "cb radio online": {
+  "pos": 36,
+  "n": 169,
+  "top": [
+   [
+    "radio.net - AM FM Radio Tuner",
+    71313
+   ],
+   [
+    "Radio FM & AM !",
+    10426
+   ],
+   [
+    "CB",
+    64
+   ],
+   [
+    "ooTunes Radio: Record & Alarm",
+    271
+   ],
+   [
+    "CB Radio Live",
+    3
+   ]
+  ]
+ },
+ "shortwave radio online": {
+  "pos": 29,
+  "n": 183,
+  "top": [
+   [
+    "radio.net - AM FM Radio Tuner",
+    71313
+   ],
+   [
+    "SwR - Global Radio",
+    13
+   ],
+   [
+    "Radio FM & AM !",
+    10426
+   ],
+   [
+    "Simple Radio - FM AM Stations",
+    537064
+   ],
+   [
+    "Radio Tuner - Live FM Stations",
+    4039
+   ]
+  ]
+ },
+ "online walkie talkie": {
+  "pos": 23,
+  "n": 157,
+  "top": [
+   [
+    "Online Walkie Talkie Pro",
+    747
+   ],
+   [
+    "Online Walkie Talkie Lite",
+    39
+   ],
+   [
+    "Walkie Talkie - All Talk App",
+    93423
+   ],
+   [
+    "Talk Hit! Walkie Talkie",
+    6007
+   ],
+   [
+    "Zello Walkie Talkie",
+    35806
+   ]
+  ]
+ },
+ "live radio": {
+  "pos": null,
+  "n": 193,
+  "top": [
+   [
+    "TuneIn Radio: Music & Sports",
+    1128916
+   ],
+   [
+    "iHeart: Radio, Music, Podcasts",
+    651339
+   ],
+   [
+    "Live Radio: Online FM",
+    11
+   ],
+   [
+    "myTuner Radio - Live Stations",
+    245951
+   ],
+   [
+    "Simple Radio - FM AM Stations",
+    537064
+   ]
+  ]
+ },
+ "sdr receiver": {
+  "pos": 73,
+  "n": 180,
+  "top": [
+   [
+    "Echo: Global SDR Receiver",
+    37
+   ],
+   [
+    "SwR - Global Radio",
+    13
+   ],
+   [
+    "CoronaSDR: RTL-SDR Client",
+    10
+   ],
+   [
+    "UberSDR",
+    5
+   ],
+   [
+    "qFT8: Amateur Radio, SWL & SDR",
+    3
+   ]
+  ]
+ },
+ "radio receiver": {
+  "pos": null,
+  "n": 170,
+  "top": [
+   [
+    "Radio - Receiver",
+    1133
+   ],
+   [
+    "RadioApp - A Simple Radio App",
+    70220
+   ],
+   [
+    "SwR - Global Radio",
+    13
+   ],
+   [
+    "Radio Tuner - Live FM Stations",
+    4039
+   ],
+   [
+    "Simple Radio - FM AM Stations",
+    537064
+   ]
+  ]
+ },
+ "walkie talkie wifi": {
+  "pos": 29,
+  "n": 162,
+  "top": [
+   [
+    "Mini Walkie Talkie",
+    5
+   ],
+   [
+    "TalkieTalkie - LAN Walkie",
+    0
+   ],
+   [
+    "Walkie Talkie CB",
+    66
+   ],
+   [
+    "Walkie Talkie 2015 (Light)",
+    3
+   ],
+   [
+    "Walkie Talkie - All Talk App",
+    93423
+   ]
+  ]
+ },
+ "cb radio chat": {
+  "pos": 57,
+  "n": 163,
+  "top": [
+   [
+    "CB Radio Chat",
+    121
+   ],
+   [
+    "CB TALK",
+    172
+   ],
+   [
+    "Global Chaos CB Radio",
+    5
+   ],
+   [
+    "CB",
+    64
+   ],
+   [
+    "Online Walkie Talkie Pro",
+    747
+   ]
+  ]
+ },
+ "ptt walkie talkie": {
+  "pos": 19,
+  "n": 177,
+  "top": [
+   [
+    "Zello Walkie Talkie",
+    35806
+   ],
+   [
+    "ZeroTalk - Walkie Talkie PTT",
+    0
+   ],
+   [
+    "Online Walkie Talkie Pro",
+    747
+   ],
+   [
+    "AT&T Enhanced PTT/ FirstNet RR",
+    82
+   ],
+   [
+    "Walkie Talkie - All Talk App",
+    93423
+   ]
+  ]
+ },
+ "offline chat": {
+  "pos": null,
+  "n": 166,
+  "top": [
+   [
+    "myFriend Offline Chat",
+    2
+   ],
+   [
+    "bitchat mesh",
+    548
+   ],
+   [
+    "Crisis Connect: Offline Chat",
+    0
+   ],
+   [
+    "Peerly Local - Offline Chat",
+    0
+   ],
+   [
+    "TutChat: Offline Chat",
+    0
+   ]
+  ]
+ },
+ "walkie talkie internet": {
+  "pos": 15,
+  "n": 157,
+  "top": [
+   [
+    "Zello Walkie Talkie",
+    35806
+   ],
+   [
+    "DirectTalk (Walkie Talkie P2P)",
+    10
+   ],
+   [
+    "Voxer Walkie Talkie Messenger",
+    1940
+   ],
+   [
+    "Talk Hit! Walkie Talkie",
+    6007
+   ],
+   [
+    "Walkie Talkie Standard",
+    8772
+   ]
+  ]
+ },
+ "walkie talkie long range": {
+  "pos": 14,
+  "n": 161,
+  "top": [
+   [
+    "Zello Walkie Talkie",
+    35806
+   ],
+   [
+    "Walkie Talkie - All Talk App",
+    93423
+   ],
+   [
+    "Talk Hit! Walkie Talkie",
+    6007
+   ],
+   [
+    "Voxer Walkie Talkie Messenger",
+    1940
+   ],
+   [
+    "Walkie Talkie Standard",
+    8772
+   ]
+  ]
+ },
+ "walkie talkie iphone": {
+  "pos": 52,
+  "n": 160,
+  "top": [
+   [
+    "Walkie Talkie - All Talk App",
+    93423
+   ],
+   [
+    "Walkie-Talkie Classic",
+    1
+   ],
+   [
+    "Walkie-Talkie - Friends Chat",
+    1969
+   ],
+   [
+    "Zello Walkie Talkie",
+    35806
+   ],
+   [
+    "Voxer Walkie Talkie Messenger",
+    1940
+   ]
+  ]
+ },
+ "kiwisdr": {
+  "pos": 9,
+  "n": 181,
+  "top": [
+   [
+    "Ham Listening",
+    0
+   ],
+   [
+    "KiwiTuner",
+    0
+   ],
+   [
+    "Echo: Global SDR Receiver",
+    37
+   ],
+   [
+    "qFT8: Amateur Radio, SWL & SDR",
+    3
+   ],
+   [
+    "Shortwave SDR Radio: GlobalSDR",
+    5
+   ]
+  ]
+ },
+ "hf radio": {
+  "pos": 44,
+  "n": 182,
+  "top": [
+   [
+    "HamSphere 5.0",
+    8
+   ],
+   [
+    "SwR - Global Radio",
+    13
+   ],
+   [
+    "qFT8: Amateur Radio, SWL & SDR",
+    3
+   ],
+   [
+    "Ham Listening",
+    0
+   ],
+   [
+    "Ham Radio Toolbox",
+    214
+   ]
+  ]
+ }
+}

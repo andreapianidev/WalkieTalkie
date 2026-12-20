@@ -42,6 +42,9 @@ struct PaywallView: View {
     // MARK: - State
 
     @State private var selectedProductID: String = ProductID.yearly.rawValue
+    /// Vero quando lo Store ha finito di rispondere (con i tentativi): da li'
+    /// un piano che non e' arrivato non si mostra piu' in attesa.
+    @State private var catalogoRisposto = false
     @State private var showErrorAlert: Bool = false
     @State private var errorMessage: String = ""
     @State private var isPurchasing: Bool = false
@@ -139,7 +142,7 @@ struct PaywallView: View {
         return percent > 0 ? percent : nil
     }
 
-    /// "€155,48" — il costo annuo pagando a settimana, formattato nella valuta
+    /// "€155,48": il costo annuo pagando a settimana, formattato nella valuta
     /// del prodotto così da restare coerente con `displayPrice`.
     private var weeklyYearlyEquivalentText: String? {
         guard let weekly = weeklyProduct, let total = yearlyCostIfPaidWeekly else { return nil }
@@ -245,15 +248,6 @@ struct PaywallView: View {
             // Conferma di comparsa: solo da qui un trigger proattivo si consuma.
             PaywallTriggerManager.shared.paywallDidAppear(trigger: trigger)
             Analytics.logEvent("paywall_shown", parameters: ["trigger": trigger])
-            // Chi ha gia' chiuso due volte senza comprare ha detto no
-            // all'abbonamento: alla terza trova selezionato il "per sempre",
-            // che da solo fa due terzi degli incassi pur stando in terza fila.
-            if PaywallTriggerManager.shared.metrics.dismissed >= 2 {
-                selectedProductID = ProductID.lifetimeID
-            }
-            if iap.products.isEmpty {
-                Task { try? await iap.loadProducts() }
-            }
             // Staggered hero entrance — una sola animazione, niente loop.
             withAnimation(.spring(response: 0.55, dampingFraction: 0.85).delay(0.05)) {
                 heroAppeared = true
@@ -273,6 +267,18 @@ struct PaywallView: View {
                 PaywallTriggerManager.shared.recordDismissedWithoutPurchase(
                     trigger: trigger, selectedProductID: selectedProductID)
             }
+        }
+        .task {
+            // Chi ha gia' chiuso due volte senza comprare ha detto no
+            // all'abbonamento: alla terza trova selezionato il "per sempre",
+            // che da solo fa due terzi degli incassi pur stando in terza fila.
+            if PaywallTriggerManager.shared.metrics.dismissed >= 2 {
+                selectedProductID = ProductID.lifetimeID
+            }
+            await iap.loadMissingProducts()
+            catalogoRisposto = true
+            selectedProductID = PianiPaywall.acceso(preferito: selectedProductID,
+                                                    caricati: Set(iap.products.map(\.id)))
         }
         .task(id: yearlyProduct?.id) {
             await refreshTrialEligibility()
@@ -497,59 +503,69 @@ struct PaywallView: View {
     /// piccolo sotto il bottone. Preselezionato resta l'annuale.
     private var planRows: some View {
         VStack(spacing: 10) {
-            planRow(
-                title: "paywall.plan.weekly".localized,
-                product: weeklyProduct,
-                periodSuffix: "paywall.plan.weekly_suffix".localized,
-                productID: ProductID.weekly.rawValue
-            ) { EmptyView() }
+            if mostra(ProductID.weekly.rawValue) {
+                planRow(
+                    title: "paywall.plan.weekly".localized,
+                    product: weeklyProduct,
+                    periodSuffix: "paywall.plan.weekly_suffix".localized,
+                    productID: ProductID.weekly.rawValue
+                ) { EmptyView() }
+            }
 
-            planRow(
-                title: "paywall.plan.yearly".localized,
-                product: yearlyProduct,
-                periodSuffix: "paywall.plan.yearly_suffix".localized,
-                productID: ProductID.yearly.rawValue
-            ) {
-                if let percent = yearlySavingsPercent {
-                    Text(String(format: "paywall.badge.save".localized, percent))
-                        .font(.system(size: 10, weight: .heavy, design: .rounded))
-                        .tracking(0.8)
-                        .foregroundColor(.white)
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 3)
-                        .background(Capsule().fill(successColor))
+            if mostra(ProductID.yearly.rawValue) {
+                planRow(
+                    title: "paywall.plan.yearly".localized,
+                    product: yearlyProduct,
+                    periodSuffix: "paywall.plan.yearly_suffix".localized,
+                    productID: ProductID.yearly.rawValue
+                ) {
+                    if let percent = yearlySavingsPercent {
+                        Text(String(format: "paywall.badge.save".localized, percent))
+                            .font(.system(size: 10, weight: .heavy, design: .rounded))
+                            .tracking(0.8)
+                            .foregroundColor(.white)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 3)
+                            .background(Capsule().fill(successColor))
+                    }
                 }
             }
 
-            planRow(
-                title: "paywall.plan.lifetime".localized,
-                product: lifetimeProduct,
-                periodSuffix: "paywall.plan.lifetime_suffix".localized,
-                productID: ProductID.lifetimeID
-            ) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("paywall.plan.lifetime_detail".localized)
-                        .font(.system(size: 12, weight: .semibold))
-                    if let compare = lifetimeComparisonText {
-                        Text(compare)
-                            .font(.system(size: 11))
-                            .opacity(0.75)
+            if mostra(ProductID.lifetimeID) {
+                planRow(
+                    title: "paywall.plan.lifetime".localized,
+                    product: lifetimeProduct,
+                    periodSuffix: "paywall.plan.lifetime_suffix".localized,
+                    productID: ProductID.lifetimeID
+                ) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("paywall.plan.lifetime_detail".localized)
+                            .font(.system(size: 12, weight: .semibold))
+                        if let compare = lifetimeComparisonText {
+                            Text(compare)
+                                .font(.system(size: 11))
+                                .opacity(0.75)
+                        }
                     }
+                    .fixedSize(horizontal: false, vertical: true)
                 }
-                .fixedSize(horizontal: false, vertical: true)
             }
         }
         .padding(.top, 4)
     }
 
-    /// "€39,99 una volta, invece di €19,99 ogni anno", dai prezzi di StoreKit.
+    private func mostra(_ id: String) -> Bool {
+        PianiPaywall.visibile(id, caricati: Set(iap.products.map(\.id)), risposto: catalogoRisposto)
+    }
+
+    /// "€39,99 una volta, invece di €9,99 ogni anno", dai prezzi di StoreKit.
     private var lifetimeComparisonText: String? {
         guard let lifetime = lifetimeProduct?.displayPrice,
               let yearly = yearlyProduct?.displayPrice else { return nil }
         return String(format: "paywall.compare.lifetime_vs_yearly".localized, lifetime, yearly)
     }
 
-    /// Ancoraggio del prezzo: da solo "€19,99 all'anno" non dice niente, accanto
+    /// Ancoraggio del prezzo: da solo "€9,99 all'anno" non dice niente, accanto
     /// a quanto costerebbe la stessa cosa pagata a settimana diventa un confronto.
     /// Compare solo se entrambi i prodotti sono caricati, così una paywall aperta
     /// offline non mostra una frase monca.
@@ -572,7 +588,7 @@ struct PaywallView: View {
         }
     }
 
-    /// "3 giorni gratis, poi €19,99 all'anno". La durata arriva dall'offerta
+    /// "3 giorni gratis, poi €9,99 all'anno". La durata arriva dall'offerta
     /// StoreKit, non da una costante: l'offerta vive su App Store Connect e può
     /// cambiare senza passare da qui.
     @ViewBuilder

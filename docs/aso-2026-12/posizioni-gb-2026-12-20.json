@@ -1,0 +1,314 @@
+{
+ "walkie talkie": {
+  "pos": 20,
+  "n": 166,
+  "top": [
+   [
+    "Walkie Talkie - All Talk App",
+    4138
+   ],
+   [
+    "Walkie Talkie Intercom App",
+    40
+   ],
+   [
+    "buz - Friends, One Tap Away",
+    3231
+   ],
+   [
+    "Zello Walkie Talkie",
+    1846
+   ],
+   [
+    "ten ten - your friends, on tap",
+    21623
+   ]
+  ]
+ },
+ "walkie talkie offline": {
+  "pos": 17,
+  "n": 166,
+  "top": [
+   [
+    "Walkie Talkie Offline",
+    3
+   ],
+   [
+    "Walkie Talkie - All Talk App",
+    4139
+   ],
+   [
+    "Zello Walkie Talkie",
+    1846
+   ],
+   [
+    "DirectTalk (Walkie Talkie P2P)",
+    4
+   ],
+   [
+    "Offline Walkie Talkie",
+    0
+   ]
+  ]
+ },
+ "two way radio": {
+  "pos": 3,
+  "n": 165,
+  "top": [
+   [
+    "Two Way : Walkie Talkie",
+    20
+   ],
+   [
+    "Zello Walkie Talkie",
+    1846
+   ],
+   [
+    "Talky: Walkie Talkie, CB Radio",
+    1
+   ],
+   [
+    "Walkie Talkie Intercom App",
+    40
+   ],
+   [
+    "Online Walkie Talkie Pro",
+    49
+   ]
+  ]
+ },
+ "cb radio": {
+  "pos": 21,
+  "n": 174,
+  "top": [
+   [
+    "CB TALK",
+    117
+   ],
+   [
+    "CitizenBand Radio",
+    1
+   ],
+   [
+    "CB Radio Live",
+    0
+   ],
+   [
+    "CB Radio Chat",
+    25
+   ],
+   [
+    "CB",
+    9
+   ]
+  ]
+ },
+ "bluetooth walkie talkie": {
+  "pos": 8,
+  "n": 163,
+  "top": [
+   [
+    "DirectTalk (Walkie Talkie P2P)",
+    4
+   ],
+   [
+    "Zello Walkie Talkie",
+    1846
+   ],
+   [
+    "Walkie Talkie - All Talk App",
+    4139
+   ],
+   [
+    "Voxer Walkie Talkie Messenger",
+    54
+   ],
+   [
+    "Talk Hit! Walkie Talkie",
+    494
+   ]
+  ]
+ },
+ "walkie talkie cruise": {
+  "pos": 69,
+  "n": 166,
+  "top": [
+   [
+    "Voxer Walkie Talkie Messenger",
+    54
+   ],
+   [
+    "Zello Walkie Talkie",
+    1846
+   ],
+   [
+    "Royal Caribbean International",
+    42081
+   ],
+   [
+    "buz - Friends, One Tap Away",
+    3231
+   ],
+   [
+    "Walkie Talkie: Talk to Friends",
+    37
+   ]
+  ]
+ },
+ "walkie talkie wifi": {
+  "pos": 47,
+  "n": 152,
+  "top": [
+   [
+    "Walkie Talkie - All Talk App",
+    4139
+   ],
+   [
+    "Walkie Talkie 2015 (Light)",
+    2
+   ],
+   [
+    "TalkieTalkie - LAN Walkie",
+    0
+   ],
+   [
+    "Mini Walkie Talkie",
+    0
+   ],
+   [
+    "Walkie Talkie CB",
+    11
+   ]
+  ]
+ },
+ "online walkie talkie": {
+  "pos": 48,
+  "n": 151,
+  "top": [
+   [
+    "Online Walkie Talkie Pro",
+    49
+   ],
+   [
+    "Walkie Talkie - All Talk App",
+    4139
+   ],
+   [
+    "Talk Hit! Walkie Talkie",
+    494
+   ],
+   [
+    "Online Walkie Talkie Lite",
+    4
+   ],
+   [
+    "Zello Walkie Talkie",
+    1846
+   ]
+  ]
+ },
+ "walkie talkie skiing": {
+  "pos": null,
+  "n": 151,
+  "top": [
+   [
+    "bergfex: Ski, Pistes & Tracker",
+    1472
+   ],
+   [
+    "Aleck Connect",
+    0
+   ],
+   [
+    "LIVALL Skiing",
+    3
+   ],
+   [
+    "Carv Digital Ski Coach",
+    858
+   ],
+   [
+    "Paradiski YUGE",
+    1806
+   ]
+  ]
+ },
+ "walkie talkie festival": {
+  "pos": null,
+  "n": 148,
+  "top": [
+   [
+    "Zello Walkie Talkie",
+    1846
+   ],
+   [
+    "Talk Hit! Walkie Talkie",
+    494
+   ],
+   [
+    "Walkie Talkie PTT · Trailcall",
+    0
+   ],
+   [
+    "Boomtown Festival",
+    3032
+   ],
+   [
+    "Walkie Talkie Standard",
+    1297
+   ]
+  ]
+ },
+ "push to talk": {
+  "pos": null,
+  "n": 170,
+  "top": [
+   [
+    "Zello Walkie Talkie",
+    1846
+   ],
+   [
+    "international Push to Talk",
+    9
+   ],
+   [
+    "Walkie Talkie: Talk to Friends",
+    37
+   ],
+   [
+    "GroupTalk Push to Talk",
+    3
+   ],
+   [
+    "Push-to-talk",
+    0
+   ]
+  ]
+ },
+ "intercom": {
+  "pos": 153,
+  "n": 188,
+  "top": [
+   [
+    "Intercom Conversations",
+    37
+   ],
+   [
+    "My Intratone",
+    2053
+   ],
+   [
+    "Intercom App Type B",
+    58
+   ],
+   [
+    "WAVE Intercom",
+    9
+   ],
+   [
+    "Speaker Intercom",
+    1
+   ]
+  ]
+ }
+}

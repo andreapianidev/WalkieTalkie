@@ -1,0 +1,314 @@
+{
+ "walkie talkie": {
+  "pos": 12,
+  "n": 165,
+  "top": [
+   [
+    "Walkie Talkie - All Talk App",
+    1847
+   ],
+   [
+    "ten ten - your friends, on tap",
+    7171
+   ],
+   [
+    "Zello Walkie Talkie",
+    484
+   ],
+   [
+    "Walkie Talkie Offline",
+    0
+   ],
+   [
+    "Walkie-Talkie - Friends Chat",
+    21
+   ]
+  ]
+ },
+ "walkie talkie offline": {
+  "pos": 34,
+  "n": 165,
+  "top": [
+   [
+    "Walkie Talkie Offline",
+    0
+   ],
+   [
+    "Walkie Talkie - All Talk App",
+    1847
+   ],
+   [
+    "Offline Walkie Talkie",
+    0
+   ],
+   [
+    "Zello Walkie Talkie",
+    484
+   ],
+   [
+    "Online Walkie Talkie Pro",
+    18
+   ]
+  ]
+ },
+ "two way radio": {
+  "pos": 6,
+  "n": 186,
+  "top": [
+   [
+    "Two Way : Walkie Talkie",
+    8
+   ],
+   [
+    "Online Walkie Talkie Pro",
+    18
+   ],
+   [
+    "Walkie Talkie Intercom App",
+    24
+   ],
+   [
+    "Zello Walkie Talkie",
+    484
+   ],
+   [
+    "Two Way Direct",
+    0
+   ]
+  ]
+ },
+ "cb radio": {
+  "pos": 73,
+  "n": 176,
+  "top": [
+   [
+    "CB TALK",
+    7
+   ],
+   [
+    "Online Walkie Talkie Pro",
+    18
+   ],
+   [
+    "Digital CB",
+    0
+   ],
+   [
+    "Police Scanner Radio & Fire",
+    14991
+   ],
+   [
+    "CB Radio Chat",
+    8
+   ]
+  ]
+ },
+ "bluetooth walkie talkie": {
+  "pos": 5,
+  "n": 169,
+  "top": [
+   [
+    "Walkie Talkie - All Talk App",
+    1847
+   ],
+   [
+    "Zello Walkie Talkie",
+    484
+   ],
+   [
+    "DirectTalk (Walkie Talkie P2P)",
+    2
+   ],
+   [
+    "Mini Walkie Talkie",
+    1
+   ],
+   [
+    "Talky: Walkie Talkie, CB Radio",
+    0
+   ]
+  ]
+ },
+ "walkie talkie cruise": {
+  "pos": 88,
+  "n": 162,
+  "top": [
+   [
+    "Royal Caribbean International",
+    48415
+   ],
+   [
+    "Voxer Walkie Talkie Messenger",
+    71
+   ],
+   [
+    "Zello Walkie Talkie",
+    484
+   ],
+   [
+    "Walkie Talkie: Talk to Friends",
+    12
+   ],
+   [
+    "Walkie Talkie Standard",
+    1123
+   ]
+  ]
+ },
+ "walkie talkie wifi": {
+  "pos": 68,
+  "n": 155,
+  "top": [
+   [
+    "Mini Walkie Talkie",
+    1
+   ],
+   [
+    "Walkie Talkie 2015 (Light)",
+    0
+   ],
+   [
+    "Walkie Talkie CB",
+    6
+   ],
+   [
+    "Walkie Talkie Standard",
+    1123
+   ],
+   [
+    "Walkie Talkie - All Talk App",
+    1847
+   ]
+  ]
+ },
+ "online walkie talkie": {
+  "pos": 57,
+  "n": 149,
+  "top": [
+   [
+    "Online Walkie Talkie Pro",
+    18
+   ],
+   [
+    "Talk Hit! Walkie Talkie",
+    257
+   ],
+   [
+    "Walkie Talkie - All Talk App",
+    1847
+   ],
+   [
+    "Online Walkie Talkie Lite",
+    3
+   ],
+   [
+    "Walkie-Talkie - Friends Chat",
+    21
+   ]
+  ]
+ },
+ "walkie talkie skiing": {
+  "pos": null,
+  "n": 156,
+  "top": [
+   [
+    "Falls Creek",
+    913
+   ],
+   [
+    "Perisher",
+    2530
+   ],
+   [
+    "Slopes: Ski & Snowboard",
+    3200
+   ],
+   [
+    "Mt Buller Live",
+    1014
+   ],
+   [
+    "Walkie Talkie CB",
+    6
+   ]
+  ]
+ },
+ "walkie talkie festival": {
+  "pos": null,
+  "n": 142,
+  "top": [
+   [
+    "Walkie Talkie Standard",
+    1123
+   ],
+   [
+    "Zello Walkie Talkie",
+    484
+   ],
+   [
+    "Talk Hit! Walkie Talkie",
+    257
+   ],
+   [
+    "No Signal Walkie Talkie",
+    0
+   ],
+   [
+    "Online Walkie Talkie Pro",
+    18
+   ]
+  ]
+ },
+ "push to talk": {
+  "pos": null,
+  "n": 169,
+  "top": [
+   [
+    "Zello Walkie Talkie",
+    484
+   ],
+   [
+    "Talk Hit! Walkie Talkie",
+    257
+   ],
+   [
+    "ToooAir PTT",
+    2
+   ],
+   [
+    "Walkie Talkie: Talk to Friends",
+    12
+   ],
+   [
+    "Airwave - Push To Talk (PTT)",
+    0
+   ]
+  ]
+ },
+ "intercom": {
+  "pos": 137,
+  "n": 185,
+  "top": [
+   [
+    "Intercom Conversations",
+    23
+   ],
+   [
+    "Intercom App Type B",
+    2175
+   ],
+   [
+    "Speaker Intercom",
+    2
+   ],
+   [
+    "Unity Intercom",
+    6
+   ],
+   [
+    "WAVE Intercom",
+    2
+   ]
+  ]
+ }
+}

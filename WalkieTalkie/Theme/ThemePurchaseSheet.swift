@@ -95,9 +95,7 @@ struct ThemePurchaseSheet: View {
             Analytics.logEvent("themes_pack_sheet_shown", parameters: [
                 "trigger_theme": theme.rawValue
             ])
-            if iap.products.isEmpty {
-                Task { try? await iap.loadProducts() }
-            }
+            Task { await iap.loadMissingProducts() }
         }
         .alert("paywall.error_title".localized, isPresented: $showErrorAlert) {
             Button("OK", role: .cancel) {}

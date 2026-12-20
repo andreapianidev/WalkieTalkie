@@ -35,9 +35,9 @@ enum ProductID: String, CaseIterable {
     /// ha fatto credere il contrario a chi leggeva il codice. Anche
     /// `Talky.storekit` portava 14.99 e ora e' allineato.
     ///
-    /// A €39,99 il "per sempre" vale due anni di abbonamento annuale (€19,99),
-    /// che e' il rapporto che si vuole: chi resta paga meno, chi non vuole
-    /// abbonarsi ha una strada.
+    /// L'annuale e' a €9,99 in area euro (verificato su App Store Connect il
+    /// 20/12/26; €19,99 lo pagano solo gli abbonati con il prezzo vecchio
+    /// conservato): il "per sempre" vale quattro anni di annuale.
     static let lifetimeID = "app.immaginet.talky.pro.lifetime"
 
     /// Tutti gli ID prodotto (subscription + non-consumable) per `Product.products(for:)`.
