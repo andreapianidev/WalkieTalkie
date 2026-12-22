@@ -112,21 +112,17 @@ final class StoreShotsUITests: XCTestCase {
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         let fine = Date().addingTimeInterval(attesa)
         while Date() < fine {
-            let avviso = springboard.alerts.firstMatch
-            if avviso.exists {
-                // Il tasto che concede, nella lingua del simulatore: col tasto
-                // sbagliato il microfono resta negato e Talky copre la scena CB
-                // col suo avviso (successo in malese, primo giro del 20/12).
-                let tasti = avviso.buttons.allElementsBoundByIndex
-                let no = ["Don", "Jangan", "Nie ", "Tidak", "Не ", "عدم", "لا "]
-                let si = tasti.first { t in !no.contains { t.label.contains($0) } }
-                (si ?? tasti.last)?.tap()
-            }
+            accettaSeCe(springboard)
             sleep(2)
             // CB e HF: appena c'e' la cascata, il tempo di riempirla e si scatta.
             // I ricevitori sono di volontari, qualcuno non risponde.
             if scena == "cb" || scena == "hf", cascata() {
-                sleep(25)
+                // L'avviso delle notifiche puo' arrivare proprio adesso.
+                for _ in 0 ..< 12 {
+                    sleep(2)
+                    accettaSeCe(springboard)
+                }
+                sleep(1)
                 break
             }
         }
@@ -136,6 +132,19 @@ final class StoreShotsUITests: XCTestCase {
         foto.lifetime = .keepAlways
         add(foto)
         app.terminate()
+    }
+
+    private func accettaSeCe(_ springboard: XCUIApplication) {
+        let avviso = springboard.alerts.firstMatch
+        if avviso.exists {
+            // Il tasto che concede, nella lingua del simulatore: col tasto
+            // sbagliato il microfono resta negato e Talky copre la scena CB
+            // col suo avviso (successo in malese, primo giro del 20/12).
+            let tasti = avviso.buttons.allElementsBoundByIndex
+            let no = ["Don", "Jangan", "Nie ", "Tidak", "Не ", "عدم", "لا "]
+            let si = tasti.first { t in !no.contains { t.label.contains($0) } }
+            (si ?? tasti.last)?.tap()
+        }
     }
 
     /// La cascata dello spettro si riconosce dal colore, uguale in ogni lingua:

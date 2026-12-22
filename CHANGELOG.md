@@ -117,7 +117,7 @@ Analytics and Crashlytics. No Pro tier, no Live Activities, one base theme.
 
 ## macTalky (macOS)
 
-### [4.3.2] (176), with Talky iOS 4.3.2
+### [4.3.2] (177), with Talky iOS 4.3.2
 
 Carries 4.3.1 too, which was prepared but never submitted for the Mac.
 
@@ -312,7 +312,7 @@ Sandboxed, no ads, no tracking.
 
 ## Talky iOS
 
-### [4.3.2] (176), with macTalky 4.3.2
+### [4.3.2] (177), with macTalky 4.3.2
 
 #### Added
 - **Russian and Arabic**, on iPhone, iPad, Apple Watch and widgets. In Arabic the interface
