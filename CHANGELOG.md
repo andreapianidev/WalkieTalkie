@@ -314,6 +314,13 @@ Sandboxed, no ads, no tracking.
 
 ## Talky iOS
 
+### [4.3.3] (178), in progress
+
+#### Fixed
+- The Talky Pro page no longer comes back seconds after you close it. The page
+  opened with the wrong origin, so Talky took it for a failed opening and tried
+  again.
+
 ### [4.3.2] (177), with macTalky 4.3.2
 
 #### Added

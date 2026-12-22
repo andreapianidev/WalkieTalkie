@@ -13,11 +13,7 @@ struct SettingsView: View {
     @EnvironmentObject private var themeManager: ThemeManager
     @State private var showingInstructions = false
     @State private var showingPerformance = false
-    @State private var showPaywall = false
-    /// Provenienza dell'apertura. Prima era la costante "settings_manual" per
-    /// ogni sorgente, quindi nei dati le funzioni bloccate erano indistinguibili
-    /// fra loro e dal tocco volontario sul banner Pro.
-    @State private var paywallTrigger = "settings_manual"
+    @State private var paywall: PaywallOpening?
     @State private var didLogSettingsRewardImpression = false
     @State private var showThemeSelector = false
     @State private var showHistory = false
@@ -85,8 +81,8 @@ struct SettingsView: View {
             }
         }
         .background(Color("BackgroundColor"))
-        .fullScreenCover(isPresented: $showPaywall) {
-            PaywallView(trigger: paywallTrigger)
+        .fullScreenCover(item: $paywall) { opening in
+            PaywallView(trigger: opening.trigger)
         }
         .sheet(isPresented: $showThemeSelector) {
             ThemeSelectorView(onLockedTap: { tappedTheme in
@@ -426,9 +422,8 @@ struct SettingsView: View {
     /// strumentazione, che è quello che serve per sapere quale funzione bloccata
     /// porta davvero all'acquisto.
     private func presentPaywall(_ trigger: String) {
-        paywallTrigger = trigger
         PaywallTriggerManager.shared.noteReactivePresentation(trigger)
-        showPaywall = true
+        paywall = PaywallOpening(trigger: trigger)
     }
 
     private func proRow(icon: String, title: String, subtitle: String, action: @escaping () -> Void) -> some View {

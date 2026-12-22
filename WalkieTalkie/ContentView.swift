@@ -30,11 +30,8 @@ struct ContentView: View {
     @State private var frequencyChangeAnimation = false
     @State private var showBrowser = false
     @State private var showSleepTimer = false
-    @State private var showPaywall = false
-    /// Da dove è stato aperto il paywall. Serve alla strumentazione: senza,
-    /// ogni apertura risulterebbe "radio_pro_station" e i quattro trigger nuovi
-    /// sarebbero indistinguibili nei dati.
-    @State private var paywallTrigger = "radio_pro_station"
+    /// Il paywall a schermo e da dove è stato aperto.
+    @State private var paywall: PaywallOpening?
     @State private var showModeSwitchHint = false
     @AppStorage("isOnboardingComplete") private var isOnboardingComplete = false
     
@@ -336,7 +333,7 @@ struct ContentView: View {
             for _ in 0..<15 {
                 try? await Task.sleep(nanoseconds: 2_000_000_000)
                 guard WhatsNew.isPending else { return }
-                var busy = showPaywall || adManager.isPaywallVisible || adManager.appOpen.isPresenting
+                var busy = paywall != nil || adManager.isPaywallVisible || adManager.appOpen.isPresenting
                     || showBrowser || showSleepTimer
                     || showLiveChannels || isTransmitting || multipeerManager.isReceiving
                 if #available(iOS 16.0, *) { busy = busy || LiveRadio.shared.isTalking }
@@ -1262,14 +1259,14 @@ struct ContentView: View {
             SleepTimerSheet(onUnlockTap: {
                 showSleepTimer = false
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
-                    showPaywall = true
+                    paywall = PaywallOpening(trigger: "sleep_timer")
                 }
             })
         }
-        .fullScreenCover(isPresented: $showPaywall, onDismiss: {
+        .fullScreenCover(item: $paywall, onDismiss: {
             radioManager.blockedByPaywall = false
-        }) {
-            PaywallView(trigger: paywallTrigger)
+        }) { opening in
+            PaywallView(trigger: opening.trigger)
         }
         .onChange(of: isRadioMode) { radio in
             // La radio partita da un widget mette l'app in modalita' radio
@@ -1285,8 +1282,7 @@ struct ContentView: View {
         .onReceive(radioManager.$blockedByPaywall) { blocked in
             // Se la radio segnala paywall e il browser non è in primo piano, mostralo qui.
             if blocked && !showBrowser {
-                paywallTrigger = "radio_pro_station"
-                showPaywall = true
+                paywall = PaywallOpening(trigger: "radio_pro_station")
             }
         }
         .onReceive(NotificationCenter.default.publisher(for: PaywallTriggerManager.presentRequest)) { note in
@@ -1295,19 +1291,18 @@ struct ContentView: View {
             // paywall o un foglio aperto non si sovrappone niente: il trigger
             // non risulta mostrato, quindi PaywallTriggerManager lo riprova.
             let trigger = note.userInfo?["trigger"] as? String ?? "unknown"
-            guard !showPaywall, !showBrowser, !showSleepTimer, !showWhatsNew else {
-                PaywallFlowLog.log("paywall \(trigger) non aperto: schermata modale gia' aperta (paywall=\(showPaywall), browser=\(showBrowser), timer=\(showSleepTimer))")
+            guard paywall == nil, !showBrowser, !showLiveChannels, !showSleepTimer, !showWhatsNew else {
+                PaywallFlowLog.log("paywall \(trigger) non aperto: schermata modale gia' aperta (paywall=\(paywall != nil), browser=\(showBrowser), canali=\(showLiveChannels), timer=\(showSleepTimer))")
                 return
             }
-            paywallTrigger = trigger
-            showPaywall = true
+            paywall = PaywallOpening(trigger: trigger)
         }
         .onReceive(NotificationCenter.default.publisher(for: PaywallTriggerManager.presentFailed)) { _ in
-            // `showPaywall` a true senza paywall a schermo bloccherebbe ogni
+            // `paywall` pieno senza paywall a schermo bloccherebbe ogni
             // apertura successiva, anche quelle chieste dall'utente. Se invece
             // un paywall è davvero visibile non si tocca.
-            if showPaywall && !adManager.isPaywallVisible {
-                showPaywall = false
+            if paywall != nil && !adManager.isPaywallVisible {
+                paywall = nil
             }
         }
         .onAppear {
