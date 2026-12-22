@@ -321,10 +321,10 @@
 "recordings.delete_all_message" = "การกระทำนี้ย้อนกลับไม่ได้";
 "recordings.cancel" = "ยกเลิก";
 "recordings.pro_feature" = "ฟีเจอร์ Pro";
-"recordings.paywall_message" = "ปลดล็อก Talky Pro เพื่อบันทึกและฟังซ้ำทั้งเสียงที่คุณส่งและที่ได้รับ";
+"recordings.paywall_message" = "ปลดล็อก Talky Pro เพื่อบันทึกและฟังซ้ำเสียงที่คุณส่ง";
 "recordings.unlock_pro" = "ปลดล็อก Pro";
 "recordings.empty_title" = "ไม่มีการบันทึก";
-"recordings.empty_message" = "เสียงที่คุณส่งและที่ได้รับจะแสดงที่นี่";
+"recordings.empty_message" = "เสียงที่คุณส่งจะแสดงที่นี่";
 "recordings.privacy_notice" = "การบันทึกถูกเก็บไว้บนอุปกรณ์ของคุณเท่านั้น คุณเป็นผู้รับผิดชอบการใช้งานให้เป็นไปตามกฎหมายความเป็นส่วนตัวในท้องถิ่น";
 "recordings.own_transmission" = "การส่งสัญญาณของคุณ";
 

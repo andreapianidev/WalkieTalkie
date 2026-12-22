@@ -321,10 +321,10 @@
 "recordings.delete_all_message" = "이 작업은 되돌릴 수 없습니다.";
 "recordings.cancel" = "취소";
 "recordings.pro_feature" = "Pro 기능";
-"recordings.paywall_message" = "내 송신과 받은 송신을 녹음하고 다시 들으려면 Talky Pro를 잠금 해제하세요.";
+"recordings.paywall_message" = "내 송신을 녹음하고 다시 들으려면 Talky Pro를 잠금 해제하세요.";
 "recordings.unlock_pro" = "Pro 잠금 해제";
 "recordings.empty_title" = "녹음 없음";
-"recordings.empty_message" = "보낸 송신과 받은 송신이 여기에 표시됩니다.";
+"recordings.empty_message" = "보낸 송신이 여기에 표시됩니다.";
 "recordings.privacy_notice" = "녹음은 이 기기에만 저장됩니다. 현지 개인정보 보호법에 맞게 사용할 책임은 본인에게 있습니다.";
 "recordings.own_transmission" = "내 송신";
 

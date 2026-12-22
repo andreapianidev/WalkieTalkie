@@ -16,12 +16,13 @@ final class TransmissionHistoryManager: ObservableObject {
 
     @Published var entries: [TransmissionEntry] = []
 
-    /// Stima byte/secondo per audio PCM 16-bit 16kHz mono.
-    private let bytesPerSecond: Double = 32000.0
     /// Numero massimo di entry mantenute (le più vecchie vengono droppate).
     private let maxEntries = 500
     private let logger = Logger.shared
-    private let fileName = "transmission_history.json"
+    private let fileName = "receptions.json"
+    /// Fino alla 4.3.2 le date si scrivevano in ISO 8601 e si rileggevano come numeri:
+    /// nessun riavvio ha mai ritrovato questo file, che ha anche le durate sbagliate.
+    private let unreadableFileName = "transmission_history.json"
 
     private init() {
         loadFromDisk()
@@ -31,7 +32,7 @@ final class TransmissionHistoryManager: ObservableObject {
 
     /// Registra una nuova ricezione, la prepende alla lista e persiste su disco.
     func recordReception(peerName: String, dataSize: Int) {
-        let duration = Double(dataSize) / bytesPerSecond
+        let duration = AudioManager.seconds(ofPCM: dataSize)
         let entry = TransmissionEntry(
             peerName: peerName,
             timestamp: Date(),
@@ -67,12 +68,16 @@ final class TransmissionHistoryManager: ObservableObject {
     }
 
     private func loadFromDisk() {
+        if let old = fileURL?.deletingLastPathComponent().appendingPathComponent(unreadableFileName) {
+            try? FileManager.default.removeItem(at: old)
+        }
         guard let url = fileURL, FileManager.default.fileExists(atPath: url.path) else {
             return
         }
         do {
             let data = try Data(contentsOf: url)
             let decoder = JSONDecoder()
+            decoder.dateDecodingStrategy = .iso8601
             let loaded = try decoder.decode([TransmissionEntry].self, from: data)
             self.entries = loaded
             logger.logInfo("History: caricate \(loaded.count) entry da disco")

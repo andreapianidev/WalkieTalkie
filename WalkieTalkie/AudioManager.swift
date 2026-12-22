@@ -79,6 +79,12 @@ class AudioManager: ObservableObject {
         hasAudioPermission = status == .granted
     }
     
+    /// Quanto dura un messaggio: Float32 mono alla frequenza della sessione, la stessa con cui si suona.
+    static func seconds(ofPCM bytes: Int) -> TimeInterval {
+        let rate = AVAudioSession.sharedInstance().sampleRate
+        return Double(bytes) / (4 * (rate > 0 ? rate : 48_000))
+    }
+
     func playReceivedAudio(_ data: Data) {
         // Il chiamante (MultipeerManager) invoca questo metodo da una coda globale
         // di background. Le mutazioni dei player (playbackAudioEngine,

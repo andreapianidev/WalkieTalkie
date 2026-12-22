@@ -166,14 +166,7 @@ struct RecordingsListView: View {
     }
 
     private func subtitle(for recording: AudioRecording) -> String {
-        "\(relativeTime(recording.timestamp)) - \(formatDuration(recording.durationSeconds))"
-    }
-
-    private func relativeTime(_ date: Date) -> String {
-        let formatter = RelativeDateTimeFormatter()
-        formatter.unitsStyle = .short
-        formatter.locale = Locale(identifier: "it_IT")
-        return formatter.localizedString(for: date, relativeTo: Date())
+        "\(recording.timestamp.ago) - \(formatDuration(recording.durationSeconds))"
     }
 
     private func formatDuration(_ seconds: TimeInterval) -> String {

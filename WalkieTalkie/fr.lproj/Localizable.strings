@@ -321,10 +321,10 @@
 "recordings.delete_all_message" = "Cette action est irréversible.";
 "recordings.cancel" = "Annuler";
 "recordings.pro_feature" = "Fonction Pro";
-"recordings.paywall_message" = "Débloquez Talky Pro pour enregistrer et réécouter vos transmissions et celles reçues.";
+"recordings.paywall_message" = "Débloquez Talky Pro pour enregistrer vos transmissions et les réécouter.";
 "recordings.unlock_pro" = "Débloquer Pro";
 "recordings.empty_title" = "Aucun enregistrement";
-"recordings.empty_message" = "Vos transmissions et celles reçues apparaîtront ici.";
+"recordings.empty_message" = "Vos transmissions apparaîtront ici.";
 "recordings.privacy_notice" = "Les enregistrements sont stockés uniquement sur votre appareil. Vous êtes responsable de leur usage conformément aux lois locales sur la vie privée.";
 "recordings.own_transmission" = "Votre transmission";
 

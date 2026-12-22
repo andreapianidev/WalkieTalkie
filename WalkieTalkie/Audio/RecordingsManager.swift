@@ -20,7 +20,7 @@ struct AudioRecording: Identifiable, Codable {
     let timestamp: Date
     let type: RecordingType
     let peerName: String?
-    let durationSeconds: TimeInterval
+    var durationSeconds: TimeInterval
     let fileSize: Int
 }
 
@@ -39,9 +39,8 @@ final class RecordingsManager: ObservableObject {
     /// Numero massimo di registrazioni conservate. Le più vecchie vengono droppate.
     private let maxRecordings = 100
 
-    /// Sample rate stimato per il PCM Float32 mono utilizzato: 8000 frame/s -> 32000 bytes/s.
-    /// (Float32 = 4 byte, mono, 8kHz nominale lato trasmissione.)
-    private let bytesPerSecond: Double = 32000
+    /// Fino alla 4.3.2 la durata si calcolava su 8 kHz, ma l'audio e' a 48: usciva sei volte tanto.
+    private let wrongBytesPerSecond: Double = 32_000
 
     private let logger = Logger.shared
     private let fileManager = FileManager.default
@@ -87,15 +86,6 @@ final class RecordingsManager: ObservableObject {
     }
 
     // MARK: - Public API
-
-    /// DEPRECATA per motivi di privacy: registrare audio di altri peer senza il loro
-    /// consenso esplicito viola guidelines App Store + GDPR. La funzione è no-op
-    /// permanente. Mantenuta solo come stub per compatibilità con eventuali call site
-    /// non ancora rimossi. Eliminare quando confermato che nessun chiamante esiste.
-    @available(*, deprecated, message: "Privacy: non si registrano voci di terzi. Usa saveTransmittedAudio per le proprie trasmissioni.")
-    func saveReceivedAudio(_ data: Data, peerName: String) {
-        // no-op intenzionale
-    }
 
     /// Salva audio trasmesso. No-op se non Pro.
     func saveTransmittedAudio(_ data: Data) {
@@ -165,7 +155,7 @@ final class RecordingsManager: ObservableObject {
             return
         }
 
-        let duration = Double(data.count) / bytesPerSecond
+        let duration = AudioManager.seconds(ofPCM: data.count)
         let recording = AudioRecording(
             id: id,
             filename: filename,
@@ -209,6 +199,10 @@ final class RecordingsManager: ObservableObject {
             let loaded = try decoder.decode([AudioRecording].self, from: data)
             // Filtra entry il cui file non esiste più
             recordings = loaded.filter { fileManager.fileExists(atPath: fileURL(for: $0.filename).path) }
+            for i in recordings.indices {
+                let wrong = Double(recordings[i].fileSize) / wrongBytesPerSecond
+                if abs(recordings[i].durationSeconds - wrong) < 0.01 { recordings[i].durationSeconds = wrong / 6 }
+            }
             // Garantisci ordine newest first
             recordings.sort { $0.timestamp > $1.timestamp }
             logger.logAudioInfo("Index registrazioni caricato: \(recordings.count) entries")

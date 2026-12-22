@@ -321,10 +321,10 @@
 "recordings.delete_all_message" = "此操作无法撤销。";
 "recordings.cancel" = "取消";
 "recordings.pro_feature" = "Pro 功能";
-"recordings.paywall_message" = "解锁 Talky Pro，录下并回放你发出的和收到的通话。";
+"recordings.paywall_message" = "解锁 Talky Pro，录下并回放你发出的通话。";
 "recordings.unlock_pro" = "解锁 Pro";
 "recordings.empty_title" = "没有录音";
-"recordings.empty_message" = "你发出的和收到的通话会显示在这里。";
+"recordings.empty_message" = "你发出的通话会显示在这里。";
 "recordings.privacy_notice" = "录音只保存在你的设备上。你需自行负责在符合当地隐私法律的前提下使用它们。";
 "recordings.own_transmission" = "你的通话";
 

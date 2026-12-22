@@ -321,10 +321,10 @@
 "recordings.delete_all_message" = "この操作は取り消せません。";
 "recordings.cancel" = "キャンセル";
 "recordings.pro_feature" = "Pro機能";
-"recordings.paywall_message" = "自分と相手の通信を録音して聴き返すにはTalky Proを解放してください。";
+"recordings.paywall_message" = "自分の送信を録音して聴き返すにはTalky Proを解放してください。";
 "recordings.unlock_pro" = "Proを解放";
 "recordings.empty_title" = "録音はありません";
-"recordings.empty_message" = "送信した通信と受信した通信がここに表示されます。";
+"recordings.empty_message" = "送信した通信がここに表示されます。";
 "recordings.privacy_notice" = "録音はこの端末にのみ保存されます。各地域のプライバシー法に従って利用する責任はご本人にあります。";
 "recordings.own_transmission" = "あなたの送信";
 

@@ -321,10 +321,10 @@
 "recordings.delete_all_message" = "Bu işlem geri alınamaz.";
 "recordings.cancel" = "İptal";
 "recordings.pro_feature" = "Pro özelliği";
-"recordings.paywall_message" = "Kendi yayınlarını ve gelenleri kaydedip yeniden dinlemek için Talky Pro'nun kilidini aç.";
+"recordings.paywall_message" = "Kendi yayınlarını kaydedip yeniden dinlemek için Talky Pro'nun kilidini aç.";
 "recordings.unlock_pro" = "Pro'nun kilidini aç";
 "recordings.empty_title" = "Kayıt yok";
-"recordings.empty_message" = "Gönderdiğin ve aldığın yayınlar burada görünecek.";
+"recordings.empty_message" = "Gönderdiğin yayınlar burada görünecek.";
 "recordings.privacy_notice" = "Kayıtlar yalnızca cihazında saklanır. Yerel gizlilik yasalarına uygun kullanımdan sen sorumlusun.";
 "recordings.own_transmission" = "Senin yayının";
 

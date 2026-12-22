@@ -321,10 +321,10 @@
 "recordings.delete_all_message" = "Tindakan ini tidak bisa dibatalkan.";
 "recordings.cancel" = "Batal";
 "recordings.pro_feature" = "Fitur Pro";
-"recordings.paywall_message" = "Buka Talky Pro untuk merekam dan memutar ulang transmisimu dan yang kamu terima.";
+"recordings.paywall_message" = "Buka Talky Pro untuk merekam transmisimu dan memutarnya lagi.";
 "recordings.unlock_pro" = "Buka Pro";
 "recordings.empty_title" = "Belum ada rekaman";
-"recordings.empty_message" = "Transmisimu dan yang kamu terima akan muncul di sini.";
+"recordings.empty_message" = "Transmisimu akan muncul di sini.";
 "recordings.privacy_notice" = "Rekaman hanya disimpan di perangkatmu. Kamu bertanggung jawab memakainya sesuai hukum privasi setempat.";
 "recordings.own_transmission" = "Transmisimu";
 
