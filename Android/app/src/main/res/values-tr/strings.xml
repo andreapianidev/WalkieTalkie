@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="notification_channel_name">Arka planda Talky</string>
-    <string name="notification_channel_description">Radyo ve telsiz arka planda çalışıyor</string>
     <string name="notification_title">Talky çalışıyor</string>
     <string name="notification_transmitting">Telsiz yayını sürüyor</string>
-    <string name="notification_radio_playing">Radyo: %1$s</string>
     <string name="notification_walkie_ready">Telsiz %1$s kanalında dinliyor</string>
     <string name="notification_radio_ready">Radyo hazır</string>
     <string name="notification_stop">Durdur</string>

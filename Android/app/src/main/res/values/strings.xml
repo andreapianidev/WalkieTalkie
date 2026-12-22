@@ -5,11 +5,8 @@
     <string name="app_name" translatable="false">Talky</string>
 
     <!-- Foreground service notification -->
-    <string name="notification_channel_name">Talky in the background</string>
-    <string name="notification_channel_description">Radio and walkie-talkie running in the background</string>
     <string name="notification_title">Talky is running</string>
     <string name="notification_transmitting">Walkie-talkie transmission in progress</string>
-    <string name="notification_radio_playing">Radio: %1$s</string>
     <string name="notification_walkie_ready">Walkie listening on channel %1$s</string>
     <string name="notification_radio_ready">Radio ready</string>
     <string name="notification_stop">Stop</string>

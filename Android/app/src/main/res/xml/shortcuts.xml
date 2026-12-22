@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_walkie"
+        android:shortcutId="walkie"
+        android:shortcutShortLabel="@string/shortcut_walkie">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="talky://walkie/channel"
+            android:targetClass="com.immaginet.talky.MainActivity"
+            android:targetPackage="com.immaginet.talky.android" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_radio"
+        android:shortcutId="radio"
+        android:shortcutShortLabel="@string/shortcut_radio">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="talky://radio"
+            android:targetClass="com.immaginet.talky.MainActivity"
+            android:targetPackage="com.immaginet.talky.android" />
+    </shortcut>
+</shortcuts>

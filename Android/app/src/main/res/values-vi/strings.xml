@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="notification_channel_name">Talky chạy nền</string>
-    <string name="notification_channel_description">Radio và bộ đàm đang chạy nền</string>
     <string name="notification_title">Talky đang chạy</string>
     <string name="notification_transmitting">Đang truyền bộ đàm</string>
-    <string name="notification_radio_playing">Radio: %1$s</string>
     <string name="notification_walkie_ready">Bộ đàm đang nghe trên kênh %1$s</string>
     <string name="notification_radio_ready">Radio đã sẵn sàng</string>
     <string name="notification_stop">Dừng</string>

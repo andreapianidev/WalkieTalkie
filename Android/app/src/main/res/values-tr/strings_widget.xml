@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shortcut_walkie">Telsiz</string>
+    <string name="shortcut_radio">Dünya radyosu</string>
+    <string name="channel_walkie">Telsiz</string>
+    <string name="channel_radio">Radyo ve canlı dinleme</string>
+    <string name="channel_talker">Biri konuşuyor</string>
+    <string name="notification_next_station">Sonraki istasyon</string>
+    <string name="notification_mute">Sesi kapat</string>
+    <string name="notification_unmute">Sesi aç</string>
+</resources>

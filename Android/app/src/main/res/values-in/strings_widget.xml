@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shortcut_walkie">Walkie-talkie</string>
+    <string name="shortcut_radio">Radio dunia</string>
+    <string name="channel_walkie">Walkie-talkie</string>
+    <string name="channel_radio">Radio dan siaran langsung</string>
+    <string name="channel_talker">Seseorang sedang bicara</string>
+    <string name="notification_next_station">Stasiun berikutnya</string>
+    <string name="notification_mute">Bisukan</string>
+    <string name="notification_unmute">Bunyikan</string>
+</resources>

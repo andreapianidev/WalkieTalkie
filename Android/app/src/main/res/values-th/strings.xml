@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="notification_channel_name">Talky ที่ทำงานเบื้องหลัง</string>
-    <string name="notification_channel_description">วิทยุและวิทยุสื่อสารกำลังทำงานเบื้องหลัง</string>
     <string name="notification_title">Talky กำลังทำงาน</string>
     <string name="notification_transmitting">กำลังส่งสัญญาณวิทยุสื่อสาร</string>
-    <string name="notification_radio_playing">วิทยุ: %1$s</string>
     <string name="notification_walkie_ready">กำลังฟังอยู่ที่ช่อง %1$s</string>
     <string name="notification_radio_ready">วิทยุพร้อมแล้ว</string>
     <string name="notification_stop">หยุด</string>

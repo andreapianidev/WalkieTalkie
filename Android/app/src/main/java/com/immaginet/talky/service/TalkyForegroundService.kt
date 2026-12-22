@@ -1,43 +1,78 @@
 package com.immaginet.talky.service
 
 import android.Manifest
+import android.app.ActivityManager
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Service
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.media.AudioManager
 import android.os.Binder
-import android.os.Build
 import android.os.IBinder
 import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
+import android.util.Log
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.snapshots.ObserverHandle
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
+import androidx.core.content.edit
+import androidx.core.net.toUri
 import com.immaginet.talky.MainActivity
 import com.immaginet.talky.R
 import com.immaginet.talky.net.CrossPlatformWalkieManager
 import com.immaginet.talky.net.TransmissionStartResult
 import com.immaginet.talky.permissions.WalkiePermissionPolicy
+import com.immaginet.talky.pro.ProStore
 import com.immaginet.talky.radio.RadioManager
 import com.immaginet.talky.radio.RadioStation
+import com.immaginet.talky.widget.PropagationRefresh
+import com.immaginet.talky.widget.RadioShelf
+import com.immaginet.talky.widget.TalkyWidgets
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 
 class TalkyForegroundService : Service() {
     companion object {
-        private const val NOTIFICATION_CHANNEL_ID = "talky_background"
         private const val NOTIFICATION_ID = 1001
         private const val ACTION_STOP = "com.immaginet.talky.action.STOP_BACKGROUND"
+        private const val ACTION_PLAY = "com.immaginet.talky.action.PLAY_STATION"
+        private const val ACTION_STOP_RADIO = "com.immaginet.talky.action.STOP_RADIO"
+        private const val ACTION_STOP_PLAYBACK = "com.immaginet.talky.action.STOP_PLAYBACK"
+        private const val ACTION_NEXT = "com.immaginet.talky.action.NEXT_STATION"
+        private const val ACTION_MUTE = "com.immaginet.talky.action.TOGGLE_MUTE"
+        private const val EXTRA_STATION = "station_id"
+        private const val PREFS = "talky_service"
+        private const val CHANNEL = "walkie_channel"
         private const val WAKE_LOCK_TIMEOUT_MS = 10 * 60 * 1000L
         private const val WAKE_LOCK_REFRESH_MS = 9 * 60 * 1000L
 
-        fun intent(applicationContext: android.content.Context): Intent =
+        fun intent(applicationContext: Context): Intent =
             Intent(applicationContext, TalkyForegroundService::class.java)
+
+        fun playIntent(context: Context, stationId: Int): Intent = intent(context)
+            .setAction(ACTION_PLAY)
+            // Due PendingIntent con soli extra diversi sarebbero lo stesso.
+            .setData("talky://radio/play/$stationId".toUri())
+            .putExtra(EXTRA_STATION, stationId)
+
+        fun stopRadioIntent(context: Context): Intent = intent(context).setAction(ACTION_STOP_RADIO)
     }
 
     inner class LocalBinder : Binder() {
@@ -54,6 +89,20 @@ class TalkyForegroundService : Service() {
         updateWakeLock()
     }
     private var walkieStarted = false
+    private var appVisible = false
+    private var recordingDeclared = false
+    private var audioWasActive = false
+    private var mutedHere = false
+    private val works = LinkedHashSet<BackgroundWork>()
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    private var snapshotWrites: ObserverHandle? = null
+    private lateinit var talkerAlerts: TalkerAlerts
+    private val stopWhenIdle = Runnable {
+        if (!appVisible && !isStopped && !state().keepsAlive) {
+            ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
+            stopSelf()
+        }
+    }
     private var resourcesClosed = false
     private lateinit var wakeLock: PowerManager.WakeLock
 
@@ -81,8 +130,8 @@ class TalkyForegroundService : Service() {
 
     override fun onCreate() {
         super.onCreate()
-        createNotificationChannel()
-        updateForegroundNotification(isTransmitting = false)
+        createNotificationChannels()
+        talkerAlerts = TalkerAlerts(this)
         wakeLock = getSystemService(PowerManager::class.java)
             .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "$packageName:talky_background")
             .apply {
@@ -95,26 +144,62 @@ class TalkyForegroundService : Service() {
                 runOnMainThread {
                     if (resourcesClosed || isStopped) return@runOnMainThread
                     radioStatus = status
-                    updateWakeLock()
-                    updateForegroundNotification(isTransmitting)
+                    onRadioChanged()
                 }
             }
         }
-        configurePermissions(
-            microphoneGranted = hasPermission(Manifest.permission.RECORD_AUDIO),
-            networkGranted = hasNearbyPermission()
-        )
+        observeWalkie()
+        observePurchases()
     }
 
-    override fun onBind(intent: Intent?): IBinder = binder
+    override fun onBind(intent: Intent?): IBinder {
+        onAppVisible()
+        return binder
+    }
+
+    override fun onRebind(intent: Intent?) = onAppVisible()
+
+    override fun onUnbind(intent: Intent?): Boolean {
+        appVisible = false
+        checkIdle()
+        return true
+    }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        if (intent?.action == ACTION_STOP) {
+        if (intent?.action == ACTION_STOP || isStopped) {
+            // startForegroundService esige startForeground anche per chi si ferma subito.
+            updateForegroundNotification()
             stopAll()
+            // Un comando arrivato a servizio gia' spento non deve lasciarlo in primo piano.
+            ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
+            stopSelf()
             return START_NOT_STICKY
         }
-        updateForegroundNotification(isTransmitting)
+        // Intent null: il sistema ha ucciso il processo e riavvia il servizio da solo.
+        if (intent == null) resumeWalkie()
+        updateForegroundNotification()
+        when (intent?.action) {
+            ACTION_PLAY -> playFromShortcut(intent.getIntExtra(EXTRA_STATION, -1))
+            ACTION_STOP_RADIO -> stopRadio()
+            ACTION_STOP_PLAYBACK -> stopPlaying()
+            ACTION_NEXT -> playNext()
+            ACTION_MUTE -> toggleMute()
+        }
+        if (intent == null || intent.action != null) checkIdle()
         return START_STICKY
+    }
+
+    /** Aggancia o aggiorna un'altra sorgente che deve restare viva in background. */
+    fun hold(work: BackgroundWork) {
+        if (resourcesClosed || isStopped) return
+        works.add(work)
+        updateForegroundNotification()
+    }
+
+    fun release(work: BackgroundWork) {
+        if (resourcesClosed || !works.remove(work)) return
+        updateForegroundNotification()
+        checkIdle()
     }
 
     fun configurePermissions(microphoneGranted: Boolean, networkGranted: Boolean) {
@@ -131,21 +216,22 @@ class TalkyForegroundService : Service() {
             walkieStarted = false
         }
         updateWakeLock()
-        updateForegroundNotification(isTransmitting)
+        updateForegroundNotification()
     }
 
     fun setChannel(channel: String) {
         if (resourcesClosed || isStopped || !permissionPolicy.canReceive) return
         walkieManager.setChannel(channel)
+        getSharedPreferences(PREFS, MODE_PRIVATE).edit { putString(CHANNEL, channel) }
         walkieStarted = true
-        updateForegroundNotification(isTransmitting = false)
+        updateForegroundNotification()
     }
 
     fun restartWalkie() {
         if (resourcesClosed || isStopped || !permissionPolicy.canReceive) return
         walkieManager.restart()
         walkieStarted = true
-        updateForegroundNotification(isTransmitting = false)
+        updateForegroundNotification()
     }
 
     fun startTransmitting(): TransmissionStartResult {
@@ -164,13 +250,13 @@ class TalkyForegroundService : Service() {
         if (resourcesClosed || isStopped) return
         stopTransmitting()
         radioManager.playStation(station)
-        updateForegroundNotification(isTransmitting = false)
+        updateForegroundNotification()
     }
 
     fun stopRadio() {
         if (resourcesClosed || isStopped) return
         radioManager.stop()
-        updateForegroundNotification(isTransmitting = false)
+        updateForegroundNotification()
     }
 
     fun stopAll() {
@@ -190,97 +276,248 @@ class TalkyForegroundService : Service() {
         if (resourcesClosed) return
         resourcesClosed = true
         isTransmitting = false
+        // Il muto e' del telefono intero: non si lascia dietro.
+        if (mutedHere) toggleMute()
+        works.toList().forEach { it.stop() }
+        works.clear()
+        scope.cancel()
+        snapshotWrites?.dispose()
+        talkerAlerts.clear()
+        RadioShelf.saveOnAir(applicationContext, null)
         walkieManager.setTransmissionStateListener(null)
         runCatching { walkieManager.stopTransmitting() }
         runCatching { radioManager.close() }
         runCatching { walkieManager.close() }
         mainHandler.removeCallbacks(wakeLockRefresh)
+        mainHandler.removeCallbacks(stopWhenIdle)
         if (::wakeLock.isInitialized && wakeLock.isHeld) {
             runCatching { wakeLock.release() }
         }
         walkieStarted = false
     }
 
-    private fun updateForegroundNotification(isTransmitting: Boolean) {
-        val canUseMicrophoneType = isTransmitting && permissionPolicy.microphoneGranted
-        ServiceCompat.startForeground(
-            this,
-            NOTIFICATION_ID,
-            buildNotification(isTransmitting),
-            TalkyForegroundTypePolicy.types(
-                isTransmitting = canUseMicrophoneType,
-                isRadioActive = radioStatus.isPlaying || radioStatus.isBuffering
-            )
+    private fun onAppVisible() {
+        appVisible = true
+        talkerAlerts.clear()
+        // Dopo uno stop per inattivita' il solo bind non basta: deve restare avviato.
+        if (!isStopped) ContextCompat.startForegroundService(this, intent(applicationContext))
+    }
+
+    private fun resumeWalkie() {
+        configurePermissions(
+            microphoneGranted = hasPermission(Manifest.permission.RECORD_AUDIO),
+            networkGranted = hasNearbyPermission()
+        )
+        getSharedPreferences(PREFS, MODE_PRIVATE).getString(CHANNEL, null)?.let(::setChannel)
+    }
+
+    // Rimandato: cambiando stazione il lettore passa per "fermo" prima di ripartire.
+    private fun checkIdle() {
+        mainHandler.removeCallbacks(stopWhenIdle)
+        mainHandler.post(stopWhenIdle)
+    }
+
+    private fun onRadioChanged() {
+        val active = radioStatus.isPlaying || radioStatus.isBuffering
+        RadioShelf.saveOnAir(applicationContext, radioManager.getCurrentStationId().takeIf { active })
+        updateWakeLock()
+        // Il primo stato arriva dentro onCreate, prima ancora di startForeground.
+        if (active || audioWasActive) updateForegroundNotification()
+        if (!active && audioWasActive) checkIdle()
+        audioWasActive = active
+    }
+
+    /** Stazione chiesta da widget o tile: quella chiusa non parte, il widget torna col lucchetto. */
+    private fun playFromShortcut(stationId: Int) {
+        val station = RadioShelf.station(stationId) ?: return
+        val shelf = RadioShelf.read(this)
+        if (shelf.locked(station, TalkyWidgets.hasPro(this), System.currentTimeMillis())) {
+            TalkyWidgets.refresh(this)
+            return
+        }
+        works.toList().forEach { it.stop() }
+        playStation(station)
+    }
+
+    private fun playNext() {
+        val next = RadioShelf.read(this).next(
+            radioManager.getCurrentStationId(), TalkyWidgets.hasPro(this), System.currentTimeMillis()
+        )
+        next?.let(::playStation)
+    }
+
+    /** Stop della notifica con la radio o un ascolto in corso: il walkie resta com'era. */
+    private fun stopPlaying() {
+        works.toList().forEach { it.stop() }
+        stopRadio()
+    }
+
+    private fun toggleMute() {
+        val audio = getSystemService(AudioManager::class.java)
+        audio.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_TOGGLE_MUTE, 0)
+        mutedHere = audio.isStreamMute(AudioManager.STREAM_MUSIC)
+        if (!resourcesClosed) updateForegroundNotification()
+    }
+
+    private fun observeWalkie() {
+        // Senza un'Activity nessuno notifica le scritture dello stato Compose fatte dalla rete.
+        snapshotWrites = Snapshot.registerGlobalWriteObserver {
+            mainHandler.post { Snapshot.sendApplyNotifications() }
+        }
+        scope.launch {
+            snapshotFlow { walkieManager.remoteAudioActive }.drop(1).collect { receiving ->
+                if (receiving && !appVisible) talkerAlerts.incoming(null, openAppIntent())
+                updateForegroundNotification()
+            }
+        }
+        scope.launch {
+            snapshotFlow { walkieManager.discoveredPeers.size }.drop(1).collect {
+                updateForegroundNotification()
+            }
+        }
+    }
+
+    private fun observePurchases() {
+        ProStore.start(applicationContext)
+        scope.launch {
+            ProStore.ownership.map { it.isPro }.distinctUntilChanged().drop(1).collect {
+                TalkyWidgets.hasPro(applicationContext)
+                TalkyWidgets.refresh(applicationContext)
+                PropagationRefresh.now(applicationContext)
+            }
+        }
+    }
+
+    private fun state(): ServiceState {
+        val listening = walkieStarted && permissionPolicy.canReceive
+        val station = if (radioStatus.isPlaying || radioStatus.isBuffering) radioStatus.stationName else null
+        val work = works.lastOrNull()
+        return ServiceState(
+            transmitting = isTransmitting,
+            receiving = listening && walkieManager.remoteAudioActive,
+            channel = if (!listening) null else channelLabel(walkieManager.currentChannel),
+            peers = walkieManager.discoveredPeers.size,
+            station = station,
+            dial = station?.let { RadioShelf.station(radioManager.getCurrentStationId())?.displayLabel }.orEmpty(),
+            buffering = radioStatus.isBuffering,
+            work = work?.let { it.title to it.detail },
+            muted = getSystemService(AudioManager::class.java).isStreamMute(AudioManager.STREAM_MUSIC)
         )
     }
 
-    private fun buildNotification(isTransmitting: Boolean): Notification {
-        val openAppIntent = PendingIntent.getActivity(
-            this,
-            0,
-            Intent(this, MainActivity::class.java),
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-        )
-        val stopIntent = PendingIntent.getService(
-            this,
-            1,
-            intent(applicationContext).setAction(ACTION_STOP),
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-        )
-        val content = when {
-            isTransmitting -> getString(R.string.notification_transmitting)
-            radioStatus.isPlaying -> getString(
-                R.string.notification_radio_playing,
-                radioStatus.stationName
-            )
-            permissionPolicy.canReceive && ::walkieManager.isInitialized -> getString(
-                R.string.notification_walkie_ready,
-                walkieManager.currentChannel
-            )
-            else -> getString(R.string.notification_radio_ready)
+    // I canali privati hanno come nome un'impronta della password: si dice solo "Privato".
+    private fun channelLabel(channel: String): NoticeText =
+        if (channel == "public" || Regex("ch[1-8]").matches(channel)) {
+            NoticeText.Plain(channel)
+        } else {
+            NoticeText.Res(R.string.channel_private)
         }
 
-        return NotificationCompat.Builder(this, NOTIFICATION_CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_launcher_foreground)
-            .setContentTitle(getString(R.string.notification_title))
-            .setContentText(content)
-            .setContentIntent(openAppIntent)
+    private fun updateForegroundNotification() {
+        if (resourcesClosed && !isStopped) return
+        val state = if (resourcesClosed) ServiceState() else state()
+        val recording = TalkyForegroundTypePolicy.mayRecord(
+            wanted = state.transmitting || works.any { it.usesMicrophone },
+            granted = hasPermission(Manifest.permission.RECORD_AUDIO),
+            appVisible = appVisible || isAppOnScreen(),
+            alreadyRecording = recordingDeclared
+        )
+        val notification = buildNotification(ServiceNotice.of(state))
+        val playing = state.station != null || works.isNotEmpty() || state.receiving
+        val listening = state.channel != null
+        recordingDeclared = startInForeground(
+            notification, TalkyForegroundTypePolicy.types(listening, playing, recording)
+        ) && recording
+        if (!recordingDeclared && recording) {
+            startInForeground(notification, TalkyForegroundTypePolicy.types(listening, playing, false))
+        }
+    }
+
+    /** Falso se Android nega il tipo o l'avvio dal background: mai un crash. */
+    private fun startInForeground(notification: Notification, types: Int): Boolean = try {
+        ServiceCompat.startForeground(this, NOTIFICATION_ID, notification, types)
+        true
+    } catch (refused: SecurityException) {
+        Log.w("Talky", "startForeground negato", refused)
+        false
+    } catch (refused: IllegalStateException) {
+        Log.w("Talky", "startForeground dal background negato", refused)
+        false
+    }
+
+    private fun isAppOnScreen(): Boolean {
+        val process = ActivityManager.RunningAppProcessInfo()
+        ActivityManager.getMyMemoryState(process)
+        return process.importance <= ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND
+    }
+
+    private fun openAppIntent(): PendingIntent = PendingIntent.getActivity(
+        this,
+        0,
+        Intent(this, MainActivity::class.java),
+        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+    )
+
+    private fun commandIntent(action: String): PendingIntent = PendingIntent.getService(
+        this,
+        1,
+        intent(applicationContext).setAction(action),
+        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+    )
+
+    private fun buildNotification(notice: ServiceNotice): Notification {
+        val builder = NotificationCompat.Builder(this, notice.channel.id)
+            .setSmallIcon(
+                if (notice.channel == NoticeChannel.RADIO) R.drawable.ic_shortcut_radio
+                else R.drawable.ic_shortcut_walkie
+            )
+            .setContentTitle(notice.title.read(this))
+            .setContentText(notice.text.read(this))
+            .setContentIntent(openAppIntent())
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setCategory(NotificationCompat.CATEGORY_SERVICE)
-            .addAction(
-                android.R.drawable.ic_menu_close_clear_cancel,
-                getString(R.string.notification_stop),
-                stopIntent
-            )
-            .build()
+            .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
+        notice.actions.forEach { action ->
+            val (label, command) = when (action) {
+                NoticeAction.STOP -> R.string.notification_stop to ACTION_STOP
+                NoticeAction.STOP_PLAYBACK -> R.string.notification_stop to ACTION_STOP_PLAYBACK
+                NoticeAction.NEXT -> R.string.notification_next_station to ACTION_NEXT
+                NoticeAction.MUTE -> R.string.notification_mute to ACTION_MUTE
+                NoticeAction.UNMUTE -> R.string.notification_unmute to ACTION_MUTE
+            }
+            builder.addAction(0, getString(label), commandIntent(command))
+        }
+        return builder.build()
     }
 
-    private fun createNotificationChannel() {
-        val channel = NotificationChannel(
-            NOTIFICATION_CHANNEL_ID,
-            getString(R.string.notification_channel_name),
-            NotificationManager.IMPORTANCE_LOW
-        ).apply {
-            description = getString(R.string.notification_channel_description)
-            setShowBadge(false)
-        }
-        getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
+    private fun createNotificationChannels() {
+        val manager = getSystemService(NotificationManager::class.java)
+        fun channel(id: String, name: Int, importance: Int) =
+            NotificationChannel(id, getString(name), importance).apply { setShowBadge(false) }
+        manager.createNotificationChannels(
+            listOf(
+                channel(NoticeChannel.WALKIE.id, R.string.channel_walkie, NotificationManager.IMPORTANCE_LOW),
+                channel(NoticeChannel.RADIO.id, R.string.channel_radio, NotificationManager.IMPORTANCE_LOW),
+                channel(TalkerAlerts.CHANNEL_ID, R.string.channel_talker, NotificationManager.IMPORTANCE_DEFAULT)
+            )
+        )
+        // Il canale unico fino alla 1.4.
+        manager.deleteNotificationChannel("talky_background")
     }
 
     private fun hasPermission(permission: String): Boolean =
         ContextCompat.checkSelfPermission(this, permission) == PackageManager.PERMISSION_GRANTED
 
-    private fun hasNearbyPermission(): Boolean =
-        Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
-            hasPermission(Manifest.permission.NEARBY_WIFI_DEVICES)
+    private fun hasNearbyPermission(): Boolean = hasPermission(Manifest.permission.NEARBY_WIFI_DEVICES)
 
     private fun onTransmissionStateChanged(active: Boolean) {
         runOnMainThread {
             if (resourcesClosed || isStopped) return@runOnMainThread
             isTransmitting = active
             updateWakeLock()
-            updateForegroundNotification(active)
+            updateForegroundNotification()
+            if (!active) checkIdle()
         }
     }
 

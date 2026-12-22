@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shortcut_walkie">Bộ đàm</string>
+    <string name="shortcut_radio">Radio thế giới</string>
+    <string name="channel_walkie">Bộ đàm</string>
+    <string name="channel_radio">Radio và nghe trực tiếp</string>
+    <string name="channel_talker">Có người đang nói</string>
+    <string name="notification_next_station">Đài tiếp theo</string>
+    <string name="notification_mute">Tắt tiếng</string>
+    <string name="notification_unmute">Bật tiếng</string>
+</resources>

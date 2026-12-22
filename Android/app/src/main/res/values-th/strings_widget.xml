@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shortcut_walkie">วิทยุสื่อสาร</string>
+    <string name="shortcut_radio">วิทยุทั่วโลก</string>
+    <string name="channel_walkie">วิทยุสื่อสาร</string>
+    <string name="channel_radio">วิทยุและการฟังสด</string>
+    <string name="channel_talker">มีคนกำลังพูด</string>
+    <string name="notification_next_station">สถานีถัดไป</string>
+    <string name="notification_mute">ปิดเสียง</string>
+    <string name="notification_unmute">เปิดเสียง</string>
+</resources>

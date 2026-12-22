@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shortcut_walkie">무전기</string>
+    <string name="shortcut_radio">세계 라디오</string>
+    <string name="channel_walkie">무전기</string>
+    <string name="channel_radio">라디오 및 실시간 청취</string>
+    <string name="channel_talker">누군가 말하고 있어요</string>
+    <string name="notification_next_station">다음 방송국</string>
+    <string name="notification_mute">음소거</string>
+    <string name="notification_unmute">음소거 해제</string>
+</resources>

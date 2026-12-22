@@ -42,6 +42,80 @@
             android:exported="false"
             android:foregroundServiceType="connectedDevice|mediaPlayback|microphone" />
 
+        <receiver
+            android:name=".widget.ChannelWidgetReceiver"
+            android:exported="false"
+            android:label="@string/wid_w_channel_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/talky_widget_channel" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.PresetsWidgetReceiver"
+            android:exported="false"
+            android:label="@string/wid_w_presets_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/talky_widget_presets" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.OnAirWidgetReceiver"
+            android:exported="false"
+            android:label="@string/wid_w_onair_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/talky_widget_on_air" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.PropagationWidgetReceiver"
+            android:exported="false"
+            android:label="@string/wid_w_prop_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/talky_widget_propagation" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.SunWidgetReceiver"
+            android:exported="false"
+            android:label="@string/wid_w_sun_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/talky_widget_sun" />
+        </receiver>
+
+        <service
+            android:name=".widget.RadioTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_shortcut_radio"
+            android:label="@string/header_radio_idle"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.TOGGLEABLE_TILE"
+                android:value="true" />
+        </service>
+
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -52,6 +126,9 @@
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
         </activity>
     </application>
 

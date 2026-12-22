@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="notification_channel_name">Talky im Hintergrund</string>
-    <string name="notification_channel_description">Radio und Funkgerät laufen im Hintergrund</string>
     <string name="notification_title">Talky läuft</string>
     <string name="notification_transmitting">Funkübertragung läuft</string>
-    <string name="notification_radio_playing">Radio: %1$s</string>
     <string name="notification_walkie_ready">Funk hört auf Kanal %1$s</string>
     <string name="notification_radio_ready">Radio bereit</string>
     <string name="notification_stop">Stoppen</string>

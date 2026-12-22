@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shortcut_walkie">Рация</string>
+    <string name="shortcut_radio">Радио мира</string>
+    <string name="channel_walkie">Рация</string>
+    <string name="channel_radio">Радио и прямой эфир</string>
+    <string name="channel_talker">Кто-то говорит</string>
+    <string name="notification_next_station">Следующая станция</string>
+    <string name="notification_mute">Без звука</string>
+    <string name="notification_unmute">Включить звук</string>
+</resources>

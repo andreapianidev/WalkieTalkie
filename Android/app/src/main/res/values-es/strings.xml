@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="notification_channel_name">Talky en segundo plano</string>
-    <string name="notification_channel_description">Radio y walkie-talkie activos en segundo plano</string>
     <string name="notification_title">Talky activo</string>
     <string name="notification_transmitting">Transmisión de walkie-talkie en curso</string>
-    <string name="notification_radio_playing">Radio: %1$s</string>
     <string name="notification_walkie_ready">Walkie escuchando en el canal %1$s</string>
     <string name="notification_radio_ready">Radio lista</string>
     <string name="notification_stop">Detener</string>
