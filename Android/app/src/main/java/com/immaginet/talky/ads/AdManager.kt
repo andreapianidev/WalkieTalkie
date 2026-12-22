@@ -75,7 +75,7 @@ object AdManager {
 
     var paywallVisible = false
 
-    /** Falso senza ID AdMob veri, senza consenso o da Pro: le offerte "guarda un video" non si mostrano. */
+    /** Falso in debug, senza consenso o da Pro: le offerte "guarda un video" non si mostrano. */
     val rewardAvailable: Boolean get() = canRequestAds && !ProStore.isPro
 
     private val rewarded = FullScreenSlot<RewardedAd>("rewarded", FrequencyCap.FULL_SCREEN_MAX_AGE_MS) { onLoaded, onFailed ->
@@ -116,10 +116,7 @@ object AdManager {
         Passes.load(activity)
         appContext = activity.applicationContext
         if (!hasSeenOnboarding(activity)) appOpenBlocked = true
-        // Senza ID AdMob reali non c'è niente da mostrare: saltare qui evita di
-        // chiedere il consenso GDPR, di inizializzare l'SDK e di precaricare
-        // annunci che nessuno vedrà. `canRequestAds` resta false, quindi
-        // AdBanner non disegna nulla. Lo stesso per chi ha Pro.
+        // `canRequestAds` resta falso: nessun modulo di consenso e nessun annuncio.
         if (!AdConfig.isConfigured || ProStore.isPro) {
             privacyFlow.complete(Unit)
             return
