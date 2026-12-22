@@ -1,0 +1,22 @@
+<resources>
+    <string name="pro_renewal_weekly">%1$s per minggu. Diperpanjang otomatis sampai Anda membatalkannya di Google Play.</string>
+    <string name="pro_renewal_yearly">%1$s per tahun. Diperpanjang otomatis sampai Anda membatalkannya di Google Play.</string>
+    <string name="pro_renewal_trial_weekly">Uji coba gratis %1$d hari, lalu %2$s per minggu. Diperpanjang otomatis sampai Anda membatalkannya di Google Play. Batalkan sebelum uji coba berakhir dan Anda tidak membayar apa pun.</string>
+    <string name="pro_renewal_trial_yearly">Uji coba gratis %1$d hari, lalu %2$s per tahun. Diperpanjang otomatis sampai Anda membatalkannya di Google Play. Batalkan sebelum uji coba berakhir dan Anda tidak membayar apa pun.</string>
+    <string name="pro_renewal_once">Sekali bayar %1$s. Tidak ada yang diperpanjang.</string>
+    <string name="pro_themes_footer">Pembayaran ditangani Google Play. Paket tema tidak diperpanjang.</string>
+    <string name="pro_store_unavailable_title">Belum bisa membeli sekarang</string>
+    <string name="pro_store_unavailable_body">Talky Pro saat ini tidak bisa dibeli dari salinan aplikasi ini. Periksa koneksi, dan pastikan Talky dipasang dari Google Play dengan akun Anda. Semua yang gratis tetap berfungsi.</string>
+    <string name="pro_open_play">Buka Google Play</string>
+    <string name="pro_pending">Pembayaran Anda tertunda. Akses terbuka begitu Google Play mengonfirmasinya.</string>
+    <string name="pro_plan_change_scheduled">Selesai. Paket baru dimulai pada perpanjangan berikutnya.</string>
+    <string name="pro_manage_subscription">Kelola langganan</string>
+    <string name="pro_lifetime_cancel_subscription">Anda memiliki Talky Pro selamanya, tetapi langganan Anda masih diperpanjang. Batalkan di Google Play agar tidak membayar dua kali.</string>
+    <string name="pro_current_plan">Paket Anda saat ini</string>
+    <string name="pro_support_body">Saya pengembang independen dan kode Talky terbuka di GitHub. Pro bukan tembok di sekeliling aplikasi: ini kontribusi untuk server dan jam kerja menambah stasiun serta fitur. Kalau belum waktunya, tetap pakai Talky gratis, aplikasinya tetap gratis.</string>
+    <string name="pro_perk_themes_detail">Semua tema warna untuk walkie.</string>
+    <string name="pro_perk_widgets_detail">Widget Propagasi serta Matahari dan band, dengan data SFI, Kp, dan band yang nyata.</string>
+    <string name="pro_perk_widgets_where">Sentuh lama layar utama, ketuk Widget, cari Talky</string>
+    <string name="ads_privacy_choices">Pilihan privasi</string>
+    <string name="ads_reward_unavailable">Belum ada video saat ini. Coba lagi nanti.</string>
+</resources>

@@ -1,0 +1,22 @@
+<resources>
+    <string name="pro_renewal_weekly">Haftalık %1$s. Google Play\'de iptal edene kadar otomatik yenilenir.</string>
+    <string name="pro_renewal_yearly">Yıllık %1$s. Google Play\'de iptal edene kadar otomatik yenilenir.</string>
+    <string name="pro_renewal_trial_weekly">%1$d günlük ücretsiz deneme, sonra haftalık %2$s. Google Play\'de iptal edene kadar otomatik yenilenir. Deneme bitmeden iptal edersen hiçbir şey ödemezsin.</string>
+    <string name="pro_renewal_trial_yearly">%1$d günlük ücretsiz deneme, sonra yıllık %2$s. Google Play\'de iptal edene kadar otomatik yenilenir. Deneme bitmeden iptal edersen hiçbir şey ödemezsin.</string>
+    <string name="pro_renewal_once">Tek seferlik %1$s ödeme. Hiçbir şey yenilenmez.</string>
+    <string name="pro_themes_footer">Ödeme Google Play tarafından alınır. Tema paketi yenilenmez.</string>
+    <string name="pro_store_unavailable_title">Şu anda satın alınamıyor</string>
+    <string name="pro_store_unavailable_body">Talky Pro şu anda uygulamanın bu kopyasından satın alınamıyor. Bağlantını ve Talky\'nin hesabınla Google Play\'den yüklendiğini kontrol et. Ücretsiz olan her şey çalışmaya devam eder.</string>
+    <string name="pro_open_play">Google Play\'i aç</string>
+    <string name="pro_pending">Ödemen beklemede. Google Play onaylar onaylamaz açılır.</string>
+    <string name="pro_plan_change_scheduled">Tamam. Yeni plan bir sonraki yenilemede başlar.</string>
+    <string name="pro_manage_subscription">Aboneliği yönet</string>
+    <string name="pro_lifetime_cancel_subscription">Talky Pro ömür boyu senin ama aboneliğin hâlâ yenileniyor. İki kez ödememek için Google Play\'den iptal et.</string>
+    <string name="pro_current_plan">Mevcut planın</string>
+    <string name="pro_support_body">Bağımsız bir geliştiriciyim ve Talky\'nin kodu GitHub\'da herkese açık. Pro, uygulamanın etrafına örülmüş bir duvar değil: sunuculara ve yeni istasyonlar ile özellikler için harcanan saatlere bir katkı. Şimdi sırası değilse Talky\'yi ücretsiz kullanmaya devam et, ücretsiz kalacak.</string>
+    <string name="pro_perk_themes_detail">Telsizin tüm renk temaları.</string>
+    <string name="pro_perk_widgets_detail">Gerçek SFI, Kp ve bant verileriyle Yayılım ve Güneş ve bantlar widget\'ları.</string>
+    <string name="pro_perk_widgets_where">Ana ekrana basılı tut, Widget\'lar\'a dokun, Talky\'yi ara</string>
+    <string name="ads_privacy_choices">Gizlilik seçenekleri</string>
+    <string name="ads_reward_unavailable">Şu anda video yok. Daha sonra tekrar dene.</string>
+</resources>

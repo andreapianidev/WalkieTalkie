@@ -1,0 +1,22 @@
+<resources>
+    <string name="pro_renewal_weekly">%1$s أسبوعياً. يتجدد تلقائياً إلى أن تلغيه من Google Play.</string>
+    <string name="pro_renewal_yearly">%1$s سنوياً. يتجدد تلقائياً إلى أن تلغيه من Google Play.</string>
+    <string name="pro_renewal_trial_weekly">تجربة مجانية لمدة %1$d أيام، ثم %2$s أسبوعياً. يتجدد تلقائياً إلى أن تلغيه من Google Play. ألغِ قبل انتهاء التجربة ولن تدفع شيئاً.</string>
+    <string name="pro_renewal_trial_yearly">تجربة مجانية لمدة %1$d أيام، ثم %2$s سنوياً. يتجدد تلقائياً إلى أن تلغيه من Google Play. ألغِ قبل انتهاء التجربة ولن تدفع شيئاً.</string>
+    <string name="pro_renewal_once">دفعة واحدة قدرها %1$s. لا شيء يتجدد.</string>
+    <string name="pro_themes_footer">يتولى Google Play عملية الدفع. حزمة السمات لا تتجدد.</string>
+    <string name="pro_store_unavailable_title">لا يمكن الشراء الآن</string>
+    <string name="pro_store_unavailable_body">لا يمكن شراء Talky Pro الآن من هذه النسخة من التطبيق. تحقق من الاتصال ومن أن Talky مثبت من Google Play بحسابك. كل ما هو مجاني يواصل العمل.</string>
+    <string name="pro_open_play">فتح Google Play</string>
+    <string name="pro_pending">دفعتك قيد الانتظار. يُفتح المحتوى فور تأكيد Google Play لها.</string>
+    <string name="pro_plan_change_scheduled">تم. تبدأ الخطة الجديدة عند التجديد القادم.</string>
+    <string name="pro_manage_subscription">إدارة الاشتراك</string>
+    <string name="pro_lifetime_cancel_subscription">أنت تملك Talky Pro للأبد، لكن اشتراكك ما زال يتجدد. ألغِه من Google Play حتى لا تدفع مرتين.</string>
+    <string name="pro_current_plan">خطتك الحالية</string>
+    <string name="pro_support_body">أنا مطور مستقل وكود Talky منشور للعموم على GitHub. ‏Pro ليس سوراً حول التطبيق، بل مساهمة تغطي الخوادم والساعات المبذولة في إضافة المحطات والميزات. إن لم يكن الوقت مناسباً فواصل استخدام Talky مجاناً، وسيبقى مجانياً.</string>
+    <string name="pro_perk_themes_detail">كل سمات الألوان للووكي توكي.</string>
+    <string name="pro_perk_widgets_detail">أداتا انتشار الموجات والشمس والنطاقات، ببيانات حقيقية لـ SFI وKp والنطاقات.</string>
+    <string name="pro_perk_widgets_where">اضغط مطولاً على الشاشة الرئيسية، ثم اضغط على الأدوات وابحث عن Talky</string>
+    <string name="ads_privacy_choices">خيارات الخصوصية</string>
+    <string name="ads_reward_unavailable">لا يوجد فيديو متاح الآن. حاول لاحقاً.</string>
+</resources>

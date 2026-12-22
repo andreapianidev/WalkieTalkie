@@ -1,0 +1,22 @@
+<resources>
+    <string name="pro_renewal_weekly">%1$s tygodniowo. Odnawia się automatycznie, dopóki nie anulujesz w Google Play.</string>
+    <string name="pro_renewal_yearly">%1$s rocznie. Odnawia się automatycznie, dopóki nie anulujesz w Google Play.</string>
+    <string name="pro_renewal_trial_weekly">Bezpłatny okres próbny (dni: %1$d), potem %2$s tygodniowo. Odnawia się automatycznie, dopóki nie anulujesz w Google Play. Anuluj przed końcem próby, a nic nie zapłacisz.</string>
+    <string name="pro_renewal_trial_yearly">Bezpłatny okres próbny (dni: %1$d), potem %2$s rocznie. Odnawia się automatycznie, dopóki nie anulujesz w Google Play. Anuluj przed końcem próby, a nic nie zapłacisz.</string>
+    <string name="pro_renewal_once">Jedna płatność: %1$s. Nic się nie odnawia.</string>
+    <string name="pro_themes_footer">Płatność obsługuje Google Play. Pakiet motywów się nie odnawia.</string>
+    <string name="pro_store_unavailable_title">Teraz nie można kupić</string>
+    <string name="pro_store_unavailable_body">Z tej kopii aplikacji nie można teraz kupić Talky Pro. Sprawdź połączenie i czy Talky zainstalowano z Google Play na twoim koncie. Wszystko, co darmowe, działa dalej.</string>
+    <string name="pro_open_play">Otwórz Google Play</string>
+    <string name="pro_pending">Płatność oczekuje. Dostęp odblokuje się, gdy tylko Google Play ją potwierdzi.</string>
+    <string name="pro_plan_change_scheduled">Gotowe. Nowy plan zacznie się przy następnym odnowieniu.</string>
+    <string name="pro_manage_subscription">Zarządzaj subskrypcją</string>
+    <string name="pro_lifetime_cancel_subscription">Masz Talky Pro na zawsze, ale subskrypcja nadal się odnawia. Anuluj ją w Google Play, żeby nie płacić dwa razy.</string>
+    <string name="pro_current_plan">Twój obecny plan</string>
+    <string name="pro_support_body">Jestem niezależnym programistą, a kod Talky jest publiczny na GitHubie. Pro to nie mur wokół aplikacji, tylko wkład na serwery i godziny poświęcone na nowe stacje i funkcje. Jeśli to nie ten moment, korzystaj dalej z Talky za darmo, pozostanie darmowe.</string>
+    <string name="pro_perk_themes_detail">Wszystkie motywy kolorystyczne walkie-talkie.</string>
+    <string name="pro_perk_widgets_detail">Widżety Propagacja oraz Słońce i pasma, z prawdziwymi danymi SFI, Kp i pasm.</string>
+    <string name="pro_perk_widgets_where">Przytrzymaj ekran główny, kliknij Widżety i wyszukaj Talky</string>
+    <string name="ads_privacy_choices">Ustawienia prywatności</string>
+    <string name="ads_reward_unavailable">Teraz nie ma dostępnego filmu. Spróbuj później.</string>
+</resources>

@@ -1,0 +1,22 @@
+<resources>
+    <string name="pro_renewal_weekly">%1$s por semana. Renova automaticamente até você cancelar no Google Play.</string>
+    <string name="pro_renewal_yearly">%1$s por ano. Renova automaticamente até você cancelar no Google Play.</string>
+    <string name="pro_renewal_trial_weekly">Teste grátis de %1$d dias, depois %2$s por semana. Renova automaticamente até você cancelar no Google Play. Cancele antes do fim do teste e não pague nada.</string>
+    <string name="pro_renewal_trial_yearly">Teste grátis de %1$d dias, depois %2$s por ano. Renova automaticamente até você cancelar no Google Play. Cancele antes do fim do teste e não pague nada.</string>
+    <string name="pro_renewal_once">Um único pagamento de %1$s. Nada se renova.</string>
+    <string name="pro_themes_footer">O pagamento é processado pelo Google Play. O pacote de temas não se renova.</string>
+    <string name="pro_store_unavailable_title">Não dá para comprar agora</string>
+    <string name="pro_store_unavailable_body">O Talky Pro não pode ser comprado por esta cópia do app agora. Verifique a conexão e se o Talky foi instalado pelo Google Play com a sua conta. Tudo o que é grátis continua funcionando.</string>
+    <string name="pro_open_play">Abrir o Google Play</string>
+    <string name="pro_pending">Seu pagamento está pendente. O acesso é liberado assim que o Google Play confirmar.</string>
+    <string name="pro_plan_change_scheduled">Pronto. O novo plano começa na próxima renovação.</string>
+    <string name="pro_manage_subscription">Gerenciar assinatura</string>
+    <string name="pro_lifetime_cancel_subscription">Você tem o Talky Pro para sempre, mas sua assinatura ainda se renova. Cancele no Google Play para não pagar duas vezes.</string>
+    <string name="pro_current_plan">Seu plano atual</string>
+    <string name="pro_support_body">Sou um desenvolvedor independente e o código do Talky é público no GitHub. O Pro não é um muro em volta do app: é uma contribuição que cobre os servidores e as horas gastas adicionando estações e recursos. Se agora não for a hora, continue usando o Talky de graça, ele segue grátis.</string>
+    <string name="pro_perk_themes_detail">Todos os temas de cores do walkie.</string>
+    <string name="pro_perk_widgets_detail">Os widgets Propagação e Sol e bandas, com dados reais de SFI, Kp e bandas.</string>
+    <string name="pro_perk_widgets_where">Toque e segure a tela inicial, toque em Widgets e procure Talky</string>
+    <string name="ads_privacy_choices">Opções de privacidade</string>
+    <string name="ads_reward_unavailable">Nenhum vídeo disponível agora. Tente mais tarde.</string>
+</resources>

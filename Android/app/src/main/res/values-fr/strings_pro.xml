@@ -1,0 +1,22 @@
+<resources>
+    <string name="pro_renewal_weekly">%1$s par semaine. Renouvellement automatique jusqu\'à résiliation dans Google Play.</string>
+    <string name="pro_renewal_yearly">%1$s par an. Renouvellement automatique jusqu\'à résiliation dans Google Play.</string>
+    <string name="pro_renewal_trial_weekly">Essai gratuit de %1$d jours, puis %2$s par semaine. Renouvellement automatique jusqu\'à résiliation dans Google Play. Résiliez avant la fin de l\'essai et vous ne payez rien.</string>
+    <string name="pro_renewal_trial_yearly">Essai gratuit de %1$d jours, puis %2$s par an. Renouvellement automatique jusqu\'à résiliation dans Google Play. Résiliez avant la fin de l\'essai et vous ne payez rien.</string>
+    <string name="pro_renewal_once">Un seul paiement de %1$s. Rien ne se renouvelle.</string>
+    <string name="pro_themes_footer">Le paiement est géré par Google Play. Le pack de thèmes ne se renouvelle pas.</string>
+    <string name="pro_store_unavailable_title">Achat impossible pour le moment</string>
+    <string name="pro_store_unavailable_body">Talky Pro ne peut pas être acheté depuis cette copie de l\'app pour le moment. Vérifiez la connexion et que Talky a été installé depuis Google Play avec votre compte. Tout ce qui est gratuit continue de fonctionner.</string>
+    <string name="pro_open_play">Ouvrir Google Play</string>
+    <string name="pro_pending">Votre paiement est en attente. Le déblocage se fera dès que Google Play l\'aura confirmé.</string>
+    <string name="pro_plan_change_scheduled">C\'est fait. La nouvelle formule commence au prochain renouvellement.</string>
+    <string name="pro_manage_subscription">Gérer l\'abonnement</string>
+    <string name="pro_lifetime_cancel_subscription">Vous avez Talky Pro à vie, mais votre abonnement se renouvelle encore. Résiliez-le dans Google Play pour ne pas payer deux fois.</string>
+    <string name="pro_current_plan">Votre formule actuelle</string>
+    <string name="pro_support_body">Je suis un développeur indépendant et le code de Talky est public sur GitHub. Pro n\'est pas un mur autour de l\'app : c\'est une contribution qui couvre les serveurs et les heures passées à ajouter des stations et des fonctions. Si ce n\'est pas le moment, continuez à utiliser Talky gratuitement, il reste gratuit.</string>
+    <string name="pro_perk_themes_detail">Tous les thèmes de couleur du talkie-walkie.</string>
+    <string name="pro_perk_widgets_detail">Les widgets Propagation et Soleil et bandes, avec de vraies données SFI, Kp et de bandes.</string>
+    <string name="pro_perk_widgets_where">Touchez l\'écran d\'accueil de façon prolongée, touchez Widgets, cherchez Talky</string>
+    <string name="ads_privacy_choices">Choix de confidentialité</string>
+    <string name="ads_reward_unavailable">Aucune vidéo disponible pour le moment. Réessayez plus tard.</string>
+</resources>

@@ -1,0 +1,23 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="pro_renewal_weekly">%1$s per week. Renews automatically until you cancel it in Google Play.</string>
+    <string name="pro_renewal_yearly">%1$s per year. Renews automatically until you cancel it in Google Play.</string>
+    <!-- La prova piu' corta di Google Play e' di 3 giorni: il singolare non si presenta. -->
+    <string name="pro_renewal_trial_weekly" tools:ignore="PluralsCandidate">Free trial of %1$d days, then %2$s per week. Renews automatically until you cancel it in Google Play. Cancel before the trial ends and you pay nothing.</string>
+    <string name="pro_renewal_trial_yearly" tools:ignore="PluralsCandidate">Free trial of %1$d days, then %2$s per year. Renews automatically until you cancel it in Google Play. Cancel before the trial ends and you pay nothing.</string>
+    <string name="pro_renewal_once">One payment of %1$s. Nothing renews.</string>
+    <string name="pro_themes_footer">Payment is handled by Google Play. The themes pack does not renew.</string>
+    <string name="pro_store_unavailable_title">Can\'t buy right now</string>
+    <string name="pro_store_unavailable_body">Talky Pro can\'t be bought from this copy of the app right now. Check your connection, and that Talky was installed from Google Play with your account. Everything free keeps working.</string>
+    <string name="pro_open_play">Open Google Play</string>
+    <string name="pro_pending">Your payment is pending. It unlocks as soon as Google Play confirms it.</string>
+    <string name="pro_plan_change_scheduled">Done. The new plan starts at your next renewal.</string>
+    <string name="pro_manage_subscription">Manage subscription</string>
+    <string name="pro_lifetime_cancel_subscription">You own Talky Pro forever, but your subscription still renews. Cancel it in Google Play so you don\'t pay twice.</string>
+    <string name="pro_current_plan">Your current plan</string>
+    <string name="pro_support_body">I\'m an independent developer and Talky\'s code is public on GitHub. Pro isn\'t a wall around the app: it\'s a contribution that covers the servers and the hours spent adding stations and features. If now isn\'t the right time, keep using Talky for free, it stays free.</string>
+    <string name="pro_perk_themes_detail">All the color themes for the walkie.</string>
+    <string name="pro_perk_widgets_detail">Propagation and Sun &amp; bands widgets, with real SFI, Kp and band data.</string>
+    <string name="pro_perk_widgets_where">Touch and hold the Home screen, tap Widgets, search for Talky</string>
+    <string name="ads_privacy_choices">Privacy choices</string>
+    <string name="ads_reward_unavailable">No video available right now. Try again later.</string>
+</resources>

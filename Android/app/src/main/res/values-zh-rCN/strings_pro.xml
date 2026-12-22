@@ -1,0 +1,22 @@
+<resources>
+    <string name="pro_renewal_weekly">每周%1$s。自动续订，直到你在 Google Play 中取消。</string>
+    <string name="pro_renewal_yearly">每年%1$s。自动续订，直到你在 Google Play 中取消。</string>
+    <string name="pro_renewal_trial_weekly">免费试用%1$d天，之后每周%2$s。自动续订，直到你在 Google Play 中取消。试用结束前取消则无需付费。</string>
+    <string name="pro_renewal_trial_yearly">免费试用%1$d天，之后每年%2$s。自动续订，直到你在 Google Play 中取消。试用结束前取消则无需付费。</string>
+    <string name="pro_renewal_once">一次性支付%1$s，不会续订。</string>
+    <string name="pro_themes_footer">付款由 Google Play 处理。主题包不会续订。</string>
+    <string name="pro_store_unavailable_title">目前无法购买</string>
+    <string name="pro_store_unavailable_body">目前无法从这个应用副本购买 Talky Pro。请检查网络连接，并确认 Talky 是用你的账号从 Google Play 安装的。所有免费功能照常使用。</string>
+    <string name="pro_open_play">打开 Google Play</string>
+    <string name="pro_pending">你的付款正在处理中。Google Play 确认后立即解锁。</string>
+    <string name="pro_plan_change_scheduled">已完成。新方案将在下次续订时开始。</string>
+    <string name="pro_manage_subscription">管理订阅</string>
+    <string name="pro_lifetime_cancel_subscription">你已永久拥有 Talky Pro，但订阅仍在续订。请在 Google Play 中取消，以免重复付费。</string>
+    <string name="pro_current_plan">你当前的方案</string>
+    <string name="pro_support_body">我是一名独立开发者，Talky 的代码在 GitHub 上公开。Pro 并不是围住应用的墙，而是对服务器费用以及添加电台和功能所花时间的支持。如果现在不合适，就继续免费使用 Talky，它仍然免费。</string>
+    <string name="pro_perk_themes_detail">对讲机的全部颜色主题。</string>
+    <string name="pro_perk_widgets_detail">传播状况与太阳和波段小组件，显示真实的 SFI、Kp 和波段数据。</string>
+    <string name="pro_perk_widgets_where">长按主屏幕，点按“小部件”，搜索 Talky</string>
+    <string name="ads_privacy_choices">隐私选项</string>
+    <string name="ads_reward_unavailable">目前没有可播放的视频，请稍后再试。</string>
+</resources>

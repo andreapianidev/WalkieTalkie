@@ -1,0 +1,22 @@
+<resources>
+    <string name="pro_renewal_weekly">%1$s ต่อสัปดาห์ ต่ออายุอัตโนมัติจนกว่าคุณจะยกเลิกใน Google Play</string>
+    <string name="pro_renewal_yearly">%1$s ต่อปี ต่ออายุอัตโนมัติจนกว่าคุณจะยกเลิกใน Google Play</string>
+    <string name="pro_renewal_trial_weekly">ทดลองใช้ฟรี %1$d วัน จากนั้น %2$s ต่อสัปดาห์ ต่ออายุอัตโนมัติจนกว่าคุณจะยกเลิกใน Google Play ยกเลิกก่อนหมดช่วงทดลองแล้วไม่ต้องจ่าย</string>
+    <string name="pro_renewal_trial_yearly">ทดลองใช้ฟรี %1$d วัน จากนั้น %2$s ต่อปี ต่ออายุอัตโนมัติจนกว่าคุณจะยกเลิกใน Google Play ยกเลิกก่อนหมดช่วงทดลองแล้วไม่ต้องจ่าย</string>
+    <string name="pro_renewal_once">ชำระครั้งเดียว %1$s ไม่มีการต่ออายุ</string>
+    <string name="pro_themes_footer">Google Play เป็นผู้ดำเนินการชำระเงิน ชุดธีมไม่มีการต่ออายุ</string>
+    <string name="pro_store_unavailable_title">ตอนนี้ยังซื้อไม่ได้</string>
+    <string name="pro_store_unavailable_body">ตอนนี้ซื้อ Talky Pro จากแอปสำเนานี้ไม่ได้ ตรวจสอบการเชื่อมต่อ และตรวจว่าติดตั้ง Talky จาก Google Play ด้วยบัญชีของคุณ ส่วนที่ใช้ฟรียังใช้งานได้ตามปกติ</string>
+    <string name="pro_open_play">เปิด Google Play</string>
+    <string name="pro_pending">การชำระเงินของคุณรอดำเนินการ จะปลดล็อกทันทีที่ Google Play ยืนยัน</string>
+    <string name="pro_plan_change_scheduled">เรียบร้อย แพ็กเกจใหม่จะเริ่มในการต่ออายุครั้งถัดไป</string>
+    <string name="pro_manage_subscription">จัดการการสมัครสมาชิก</string>
+    <string name="pro_lifetime_cancel_subscription">คุณเป็นเจ้าของ Talky Pro ตลอดไปแล้ว แต่การสมัครสมาชิกยังต่ออายุอยู่ ยกเลิกใน Google Play เพื่อไม่ให้จ่ายซ้ำ</string>
+    <string name="pro_current_plan">แพ็กเกจปัจจุบันของคุณ</string>
+    <string name="pro_support_body">ฉันเป็นนักพัฒนาอิสระ และโค้ดของ Talky เปิดเผยบน GitHub Pro ไม่ใช่กำแพงรอบแอป แต่เป็นการสนับสนุนค่าเซิร์ฟเวอร์และเวลาที่ใช้เพิ่มสถานีกับฟีเจอร์ ถ้ายังไม่ถึงเวลา ก็ใช้ Talky ฟรีต่อไปได้ แอปยังคงฟรี</string>
+    <string name="pro_perk_themes_detail">ธีมสีทั้งหมดของวิทยุสื่อสาร</string>
+    <string name="pro_perk_widgets_detail">วิดเจ็ตการแพร่กระจายคลื่น และดวงอาทิตย์กับย่านความถี่ พร้อมข้อมูล SFI, Kp และย่านความถี่จริง</string>
+    <string name="pro_perk_widgets_where">แตะหน้าจอหลักค้างไว้ แตะวิดเจ็ต แล้วค้นหา Talky</string>
+    <string name="ads_privacy_choices">ตัวเลือกความเป็นส่วนตัว</string>
+    <string name="ads_reward_unavailable">ตอนนี้ไม่มีวิดีโอ ลองใหม่ภายหลัง</string>
+</resources>

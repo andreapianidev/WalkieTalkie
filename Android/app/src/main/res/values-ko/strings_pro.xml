@@ -1,0 +1,22 @@
+<resources>
+    <string name="pro_renewal_weekly">주 %1$s. Google Play에서 해지할 때까지 자동으로 갱신됩니다.</string>
+    <string name="pro_renewal_yearly">연 %1$s. Google Play에서 해지할 때까지 자동으로 갱신됩니다.</string>
+    <string name="pro_renewal_trial_weekly">%1$d일 무료 체험 후 주 %2$s. Google Play에서 해지할 때까지 자동으로 갱신됩니다. 체험이 끝나기 전에 해지하면 비용이 없습니다.</string>
+    <string name="pro_renewal_trial_yearly">%1$d일 무료 체험 후 연 %2$s. Google Play에서 해지할 때까지 자동으로 갱신됩니다. 체험이 끝나기 전에 해지하면 비용이 없습니다.</string>
+    <string name="pro_renewal_once">%1$s 한 번만 결제합니다. 갱신되지 않습니다.</string>
+    <string name="pro_themes_footer">결제는 Google Play에서 처리합니다. 테마 팩은 갱신되지 않습니다.</string>
+    <string name="pro_store_unavailable_title">지금은 구매할 수 없습니다</string>
+    <string name="pro_store_unavailable_body">지금은 이 앱 사본에서 Talky Pro를 구매할 수 없습니다. 연결 상태와, 내 계정으로 Google Play에서 Talky를 설치했는지 확인하세요. 무료 기능은 계속 작동합니다.</string>
+    <string name="pro_open_play">Google Play 열기</string>
+    <string name="pro_pending">결제가 대기 중입니다. Google Play에서 확인하는 즉시 잠금이 해제됩니다.</string>
+    <string name="pro_plan_change_scheduled">완료되었습니다. 새 요금제는 다음 갱신부터 시작됩니다.</string>
+    <string name="pro_manage_subscription">정기 결제 관리</string>
+    <string name="pro_lifetime_cancel_subscription">Talky Pro를 평생 소장 중이지만 정기 결제가 아직 갱신됩니다. 두 번 내지 않도록 Google Play에서 해지하세요.</string>
+    <string name="pro_current_plan">현재 요금제</string>
+    <string name="pro_support_body">저는 1인 개발자이며 Talky의 코드는 GitHub에 공개되어 있습니다. Pro는 앱을 둘러싼 벽이 아니라 서버 비용과 방송국, 기능을 더하는 시간을 위한 후원입니다. 지금이 때가 아니라면 계속 무료로 쓰세요. 무료로 남습니다.</string>
+    <string name="pro_perk_themes_detail">무전기의 모든 색상 테마.</string>
+    <string name="pro_perk_widgets_detail">실제 SFI, Kp, 밴드 데이터를 보여 주는 전파 상태와 태양 및 밴드 위젯.</string>
+    <string name="pro_perk_widgets_where">홈 화면을 길게 누르고 위젯을 탭한 뒤 Talky를 검색하세요</string>
+    <string name="ads_privacy_choices">개인정보 보호 선택</string>
+    <string name="ads_reward_unavailable">지금은 볼 수 있는 동영상이 없습니다. 나중에 다시 시도하세요.</string>
+</resources>

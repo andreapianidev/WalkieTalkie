@@ -1,0 +1,22 @@
+<resources>
+    <string name="pro_renewal_weekly">%1$s mỗi tuần. Tự động gia hạn cho đến khi bạn hủy trong Google Play.</string>
+    <string name="pro_renewal_yearly">%1$s mỗi năm. Tự động gia hạn cho đến khi bạn hủy trong Google Play.</string>
+    <string name="pro_renewal_trial_weekly">Dùng thử miễn phí %1$d ngày, sau đó %2$s mỗi tuần. Tự động gia hạn cho đến khi bạn hủy trong Google Play. Hủy trước khi hết hạn dùng thử thì bạn không phải trả gì.</string>
+    <string name="pro_renewal_trial_yearly">Dùng thử miễn phí %1$d ngày, sau đó %2$s mỗi năm. Tự động gia hạn cho đến khi bạn hủy trong Google Play. Hủy trước khi hết hạn dùng thử thì bạn không phải trả gì.</string>
+    <string name="pro_renewal_once">Thanh toán một lần %1$s. Không gia hạn gì cả.</string>
+    <string name="pro_themes_footer">Google Play xử lý thanh toán. Gói giao diện không gia hạn.</string>
+    <string name="pro_store_unavailable_title">Hiện chưa mua được</string>
+    <string name="pro_store_unavailable_body">Hiện không thể mua Talky Pro từ bản ứng dụng này. Hãy kiểm tra kết nối, và chắc chắn Talky được cài từ Google Play bằng tài khoản của bạn. Mọi tính năng miễn phí vẫn hoạt động.</string>
+    <string name="pro_open_play">Mở Google Play</string>
+    <string name="pro_pending">Khoản thanh toán đang chờ xử lý. Sẽ mở khóa ngay khi Google Play xác nhận.</string>
+    <string name="pro_plan_change_scheduled">Xong. Gói mới bắt đầu từ lần gia hạn tiếp theo.</string>
+    <string name="pro_manage_subscription">Quản lý gói đăng ký</string>
+    <string name="pro_lifetime_cancel_subscription">Bạn đã sở hữu Talky Pro vĩnh viễn nhưng gói đăng ký vẫn đang gia hạn. Hãy hủy trong Google Play để không trả hai lần.</string>
+    <string name="pro_current_plan">Gói hiện tại của bạn</string>
+    <string name="pro_support_body">Tôi là nhà phát triển độc lập và mã nguồn của Talky được công khai trên GitHub. Pro không phải bức tường quanh ứng dụng: đó là đóng góp cho máy chủ và thời gian bỏ ra để thêm đài và tính năng. Nếu chưa phải lúc, cứ tiếp tục dùng Talky miễn phí, ứng dụng vẫn miễn phí.</string>
+    <string name="pro_perk_themes_detail">Tất cả giao diện màu cho bộ đàm.</string>
+    <string name="pro_perk_widgets_detail">Tiện ích Truyền sóng và Mặt trời và băng tần, với dữ liệu SFI, Kp và băng tần thật.</string>
+    <string name="pro_perk_widgets_where">Chạm và giữ màn hình chính, chạm Tiện ích, tìm Talky</string>
+    <string name="ads_privacy_choices">Tùy chọn quyền riêng tư</string>
+    <string name="ads_reward_unavailable">Hiện không có video. Hãy thử lại sau.</string>
+</resources>

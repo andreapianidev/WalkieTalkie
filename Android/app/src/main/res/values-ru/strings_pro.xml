@@ -1,0 +1,22 @@
+<resources>
+    <string name="pro_renewal_weekly">%1$s в неделю. Продлевается автоматически, пока вы не отмените подписку в Google Play.</string>
+    <string name="pro_renewal_yearly">%1$s в год. Продлевается автоматически, пока вы не отмените подписку в Google Play.</string>
+    <string name="pro_renewal_trial_weekly">Бесплатный пробный период (дней: %1$d), затем %2$s в неделю. Продлевается автоматически, пока вы не отмените подписку в Google Play. Отмените до конца пробного периода и ничего не заплатите.</string>
+    <string name="pro_renewal_trial_yearly">Бесплатный пробный период (дней: %1$d), затем %2$s в год. Продлевается автоматически, пока вы не отмените подписку в Google Play. Отмените до конца пробного периода и ничего не заплатите.</string>
+    <string name="pro_renewal_once">Один платёж %1$s. Ничего не продлевается.</string>
+    <string name="pro_themes_footer">Оплата проходит через Google Play. Набор тем не продлевается.</string>
+    <string name="pro_store_unavailable_title">Сейчас купить нельзя</string>
+    <string name="pro_store_unavailable_body">Из этой копии приложения сейчас нельзя купить Talky Pro. Проверьте соединение и что Talky установлено из Google Play под вашим аккаунтом. Всё бесплатное продолжает работать.</string>
+    <string name="pro_open_play">Открыть Google Play</string>
+    <string name="pro_pending">Платёж ожидает подтверждения. Доступ откроется, как только Google Play его подтвердит.</string>
+    <string name="pro_plan_change_scheduled">Готово. Новый тариф начнётся со следующего продления.</string>
+    <string name="pro_manage_subscription">Управление подпиской</string>
+    <string name="pro_lifetime_cancel_subscription">У вас Talky Pro навсегда, но подписка всё ещё продлевается. Отмените её в Google Play, чтобы не платить дважды.</string>
+    <string name="pro_current_plan">Ваш текущий тариф</string>
+    <string name="pro_support_body">Я независимый разработчик, а код Talky открыт на GitHub. Pro не стена вокруг приложения, а вклад в серверы и часы работы над новыми станциями и функциями. Если сейчас не время, пользуйтесь Talky бесплатно и дальше, он остаётся бесплатным.</string>
+    <string name="pro_perk_themes_detail">Все цветовые темы рации.</string>
+    <string name="pro_perk_widgets_detail">Виджеты «Прохождение» и «Солнце и диапазоны» с настоящими данными SFI, Kp и диапазонов.</string>
+    <string name="pro_perk_widgets_where">Удерживайте главный экран, нажмите «Виджеты» и найдите Talky</string>
+    <string name="ads_privacy_choices">Настройки конфиденциальности</string>
+    <string name="ads_reward_unavailable">Сейчас нет доступного видео. Попробуйте позже.</string>
+</resources>

@@ -59,5 +59,21 @@ object AdConfig {
      * di test nel manifest con quello vero. Non serve toccare altro.
      */
     val isConfigured: Boolean
-        get() = !BuildConfig.DEBUG && !isPlaceholder(LIVE_APP_ID) && !isPlaceholder(LIVE_BANNER)
+        get() = !BuildConfig.DEBUG &&
+            listOf(LIVE_APP_ID, LIVE_BANNER, LIVE_INTERSTITIAL, LIVE_REWARDED, LIVE_APP_OPEN).none(::isPlaceholder)
+
+    /** Gli stessi limiti di `AdConfig.FrequencyCap` su iPhone. */
+    object FrequencyCap {
+        const val APP_OPEN_MAX_AGE_MS = 4L * 3600 * 1000
+        const val APP_OPEN_RESUME_DELAY_MS = 1_200L
+        const val APP_OPEN_MIN_INTERVAL_MS = 240_000L
+
+        /** Interstitial e rewarded scadono dopo un'ora: si buttano un po' prima. */
+        const val FULL_SCREEN_MAX_AGE_MS = 55L * 60 * 1000
+        const val INTERSTITIAL_IDLE_DELAY_MS = 2_500L
+        const val INTERSTITIAL_MIN_INTERVAL_MS = 180_000L
+        const val INTERSTITIAL_DAILY_MAX = 5
+        const val REMOVE_ADS_REWARD_MS = 3_600_000L
+        const val REWARD_PILL_MS = 8_000L
+    }
 }

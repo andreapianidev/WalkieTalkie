@@ -1,0 +1,22 @@
+<resources>
+    <string name="pro_renewal_weekly">週%1$s。Google Playで解約するまで自動更新されます。</string>
+    <string name="pro_renewal_yearly">年%1$s。Google Playで解約するまで自動更新されます。</string>
+    <string name="pro_renewal_trial_weekly">%1$d日間の無料トライアル後、週%2$s。Google Playで解約するまで自動更新されます。トライアル終了前に解約すれば料金はかかりません。</string>
+    <string name="pro_renewal_trial_yearly">%1$d日間の無料トライアル後、年%2$s。Google Playで解約するまで自動更新されます。トライアル終了前に解約すれば料金はかかりません。</string>
+    <string name="pro_renewal_once">%1$sの1回払いです。自動更新はありません。</string>
+    <string name="pro_themes_footer">お支払いはGoogle Playが処理します。テーマパックは自動更新されません。</string>
+    <string name="pro_store_unavailable_title">現在は購入できません</string>
+    <string name="pro_store_unavailable_body">このアプリのコピーからは現在Talky Proを購入できません。通信状況と、お使いのアカウントでGoogle PlayからTalkyをインストールしたかをご確認ください。無料の機能は引き続き使えます。</string>
+    <string name="pro_open_play">Google Playを開く</string>
+    <string name="pro_pending">お支払いは保留中です。Google Playで確認されしだい利用できます。</string>
+    <string name="pro_plan_change_scheduled">完了しました。新しいプランは次回の更新から始まります。</string>
+    <string name="pro_manage_subscription">定期購入を管理</string>
+    <string name="pro_lifetime_cancel_subscription">Talky Proは永久に使えますが、定期購入はまだ更新されます。二重に支払わないようGoogle Playで解約してください。</string>
+    <string name="pro_current_plan">現在のプラン</string>
+    <string name="pro_support_body">私は個人開発者で、TalkyのコードはGitHubで公開しています。Proはアプリを囲う壁ではなく、サーバー代と、放送局や機能を追加する時間を支える応援です。今でなければ、そのまま無料でお使いください。無料のままです。</string>
+    <string name="pro_perk_themes_detail">ウォーキートーキーのすべてのカラーテーマ。</string>
+    <string name="pro_perk_widgets_detail">実際のSFI、Kp、バンドのデータを表示する「電波伝搬」と「太陽とバンド」のウィジェット。</string>
+    <string name="pro_perk_widgets_where">ホーム画面を長押しし、「ウィジェット」をタップしてTalkyを検索</string>
+    <string name="ads_privacy_choices">プライバシーの設定</string>
+    <string name="ads_reward_unavailable">現在再生できる動画がありません。あとでもう一度お試しください。</string>
+</resources>
