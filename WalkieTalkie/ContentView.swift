@@ -281,8 +281,9 @@ struct ContentView: View {
     }
 
     /// L'ultima scelta dell'onboarding: "Ho un amico vicino" resta sul walkie
-    /// locale, "Sono da solo" accende la CB dal vivo (la radio su iOS 15, dove
-    /// l'ascolto dal vivo non c'e').
+    /// locale, "Sono da solo" fa partire una radio del suo Paese. Fino alla 4.3.2
+    /// accendeva la CB, che col silenziatore acceso suona solo quando qualcuno
+    /// parla: chi provava Talky da solo poteva trovare silenzio.
     private func applyOnboardingStartPath() {
         guard let path = OnboardingStartPath.consume() else { return }
         selectedTab = 0
@@ -291,15 +292,11 @@ struct ContentView: View {
             if isRadioMode { switchMode(toRadio: false) }
         case .solo:
             skipModeHintThisSession = true
-            if let listenCBAction {
-                listenCBAction()
-            } else {
-                switchMode(toRadio: true)
-            }
+            switchMode(toRadio: true)
         }
     }
 
-    /// Dalla scheda d'aiuto di Esplora e dall'onboarding: walkie acceso, banda CB.
+    /// Dalla scheda d'aiuto di Esplora: walkie acceso, banda CB.
     private var listenCBAction: (() -> Void)? {
         guard #available(iOS 16.0, *) else { return nil }
         return {
@@ -477,7 +474,11 @@ struct ContentView: View {
         if newRadioMode {
             multipeerManager.stopTransmitting()
             stopLiveBand()
-            radioManager.playStation(radioManager.resumeStation)
+            if radioManager.lastStationId == nil {
+                radioManager.playFirstStation()
+            } else {
+                radioManager.playStation(radioManager.resumeStation)
+            }
         } else {
             radioManager.stopRadio()
             // Radio ferma: qui l'interstitial puo' davvero passare il gate.
