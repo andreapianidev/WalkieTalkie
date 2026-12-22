@@ -19,7 +19,8 @@ data class PaywallMemory(
     val transmissions: Int = 0,
     val fired: Set<String> = emptySet(),
     val lastShownMs: Long? = null,
-    val dismissed: Int = 0
+    val dismissed: Int = 0,
+    val shown: Int = 0
 )
 
 /** Quando la paywall puo' aprirsi, come `PaywallTriggerManager` su iPhone. */
@@ -45,7 +46,8 @@ object PaywallRules {
     /** La paywall e' comparsa davvero: solo adesso il traguardo si consuma. */
     fun shown(source: String, memory: PaywallMemory, nowMs: Long): PaywallMemory = memory.copy(
         fired = if (source in proactive) memory.fired + source else memory.fired,
-        lastShownMs = nowMs
+        lastShownMs = nowMs,
+        shown = memory.shown + 1
     )
 }
 
@@ -56,6 +58,7 @@ object PaywallGate {
     private const val FIRED = "paywall_fired"
     private const val LAST_SHOWN = "paywall_last_shown"
     private const val DISMISSED = "paywall_dismissed"
+    private const val SHOWN = "paywall_shown_total"
 
     private val opened = MutableSharedFlow<String>(extraBufferCapacity = 1)
     val requests: SharedFlow<String> = opened
@@ -79,7 +82,8 @@ object PaywallGate {
             transmissions = stored.getInt(TRANSMISSIONS, 0),
             fired = stored.getStringSet(FIRED, null).orEmpty().toSet(),
             lastShownMs = if (stored.contains(LAST_SHOWN)) stored.getLong(LAST_SHOWN, 0) else null,
-            dismissed = stored.getInt(DISMISSED, 0)
+            dismissed = stored.getInt(DISMISSED, 0),
+            shown = stored.getInt(SHOWN, 0)
         )
     }
 
@@ -120,6 +124,7 @@ object PaywallGate {
         if (source == asked) {
             asked = null
             remember(PaywallRules.shown(source, memory, System.currentTimeMillis()))
+            FirebaseManager.trackEvent("paywall_triggered", mapOf("trigger" to source, "shown_total" to memory.shown))
         }
         FirebaseManager.trackEvent("paywall_shown", mapOf("trigger" to source))
     }
@@ -139,6 +144,7 @@ object PaywallGate {
             putInt(TRANSMISSIONS, updated.transmissions)
             putStringSet(FIRED, updated.fired)
             putInt(DISMISSED, updated.dismissed)
+            putInt(SHOWN, updated.shown)
             updated.lastShownMs?.let { putLong(LAST_SHOWN, it) }
         }
     }
