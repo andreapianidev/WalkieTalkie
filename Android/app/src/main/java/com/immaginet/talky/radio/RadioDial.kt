@@ -91,7 +91,7 @@ fun RadioDial(
         deck = { room ->
             Scope(radio, status, Modifier.height(room.scope))
             Readings(radio, status, volume)
-            status.error?.let { StatusLine(it, Lamp.red) } ?: status.trackTitle?.let {
+            status.error?.let { StatusLine(stringResource(it), Lamp.red) } ?: status.trackTitle?.let {
                 StatusLine(it, LocalPalette.current.text, R.drawable.ic_ui_volume_up)
             }
         },
@@ -107,7 +107,7 @@ private fun StationCard(status: RadioManager.RadioStatus) {
         title = "${stringResource(R.string.ios_station)}: ${status.station?.name ?: stringResource(R.string.ios_no_station)}",
         status = "${stringResource(R.string.ios_genre)}: ${status.station?.genre ?: none}",
         statusColor = palette.text.copy(alpha = 0.8f),
-        detail = "${stringResource(R.string.ios_country)}: ${status.stationCountry.ifEmpty { none }}",
+        detail = "${stringResource(R.string.ios_country)}: ${status.station?.countryName() ?: none}",
         lamp = if (status.isPlaying) Lamp.green else Lamp.red,
         busy = stringResource(R.string.ios_buffering).takeIf { status.isBuffering }
     )
@@ -143,7 +143,7 @@ private fun StationDisplay(status: RadioManager.RadioStatus, peers: Int, compact
                     CircularProgressIndicator(Modifier.size(11.dp), palette.lcd, strokeWidth = 1.5.dp)
                     Text(" " + stringResource(R.string.ios_buffering), color = palette.lcd, fontSize = 11.sp, maxLines = 1)
                 } else {
-                    Text(status.stationCountry, color = palette.onInstrument.copy(alpha = 0.8f), fontSize = 12.sp, maxLines = 1)
+                    Text(status.station?.countryName().orEmpty(), color = palette.onInstrument.copy(alpha = 0.8f), fontSize = 12.sp, maxLines = 1)
                 }
                 Row(Modifier.weight(1f), Arrangement.End) { MeterLamps(0, spacing = 8.dp) }
             }
@@ -237,7 +237,7 @@ private fun Readings(radio: RadioManager, status: RadioManager.RadioStatus, volu
     }
     DialReadings(
         listOf(
-            DialReading(stringResource(R.string.ios_radio_info_country), status.stationCountry.ifEmpty { none }),
+            DialReading(stringResource(R.string.ios_radio_info_country), status.station?.countryName() ?: none),
             DialReading(stringResource(R.string.ios_radio_info_genre), status.station?.genre ?: none),
             DialReading(stringResource(R.string.ios_radio_info_bitrate), kbps?.let { stringResource(R.string.radio_kbps, it) } ?: none),
             DialReading(stringResource(R.string.ios_radio_info_state), stringResource(state), lit = status.isPlaying && !status.isBuffering),

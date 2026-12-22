@@ -174,7 +174,7 @@ class TalkyForegroundService : Service() {
         private set
 
     var radioStatus by mutableStateOf(
-        RadioManager.RadioStatus(false, "", "", false, null)
+        RadioManager.RadioStatus(false, "", false, null)
     )
         private set
 

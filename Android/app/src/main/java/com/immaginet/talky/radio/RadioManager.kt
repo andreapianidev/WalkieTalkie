@@ -8,6 +8,7 @@ import android.net.Network
 import android.os.Handler
 import android.os.Looper
 import androidx.annotation.OptIn
+import androidx.annotation.StringRes
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
 import androidx.media3.common.ForwardingSimpleBasePlayer
@@ -61,9 +62,8 @@ class RadioManager(context: Context) : Closeable {
     data class RadioStatus(
         val isPlaying: Boolean,
         val stationName: String,
-        val stationCountry: String,
         val isBuffering: Boolean,
-        val error: String?,
+        @param:StringRes val error: Int?,
         val station: RadioStation? = null,
         /** Il brano che lo stream dichiara (ICY o ID3); molte stazioni non lo mandano. */
         val trackTitle: String? = null
@@ -85,7 +85,7 @@ class RadioManager(context: Context) : Closeable {
     /** Scadenza (epoch ms) del pass guadagnato con un video su una stazione, se c'e'. */
     var passUntil: (Int) -> Long? = { null }
 
-    private val published = MutableStateFlow(RadioStatus(false, "", "", false, null))
+    private val published = MutableStateFlow(RadioStatus(false, "", false, null))
     val status: StateFlow<RadioStatus> = published
     private var listener: ((RadioStatus) -> Unit)? = null
 
@@ -96,7 +96,7 @@ class RadioManager(context: Context) : Closeable {
 
     private var station: RadioStation? = null
     private var trackTitle: String? = null
-    private var error: String? = null
+    private var error: Int? = null
     private val reconnect = Reconnect()
     private var retryPending = false
     private var waitingForNetwork = false
@@ -322,7 +322,7 @@ class RadioManager(context: Context) : Closeable {
         if (toTry.isNotEmpty() && connectivity.activeNetwork != null) return tryNext(toTry)
         if (connectivity.activeNetwork == null) {
             waitingForNetwork = true
-            error = appContext.getString(R.string.radio_error_offline)
+            error = R.string.radio_error_offline
         } else {
             val wait = reconnect.nextDelayMs()
             if (wait != null) {
@@ -330,7 +330,7 @@ class RadioManager(context: Context) : Closeable {
                 handler.postDelayed(retry, wait)
             } else {
                 if (!reconnect.hasPlayed) library.failedToStart(station.id)
-                error = appContext.getString(R.string.radio_error_stream)
+                error = R.string.radio_error_stream
             }
         }
         publish()
@@ -344,7 +344,6 @@ class RadioManager(context: Context) : Closeable {
         val next = RadioStatus(
             isPlaying = playing,
             stationName = current?.name.orEmpty(),
-            stationCountry = current?.countryName().orEmpty(),
             isBuffering = buffering,
             error = error,
             station = current,

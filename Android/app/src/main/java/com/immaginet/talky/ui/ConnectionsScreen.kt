@@ -1,6 +1,5 @@
 package com.immaginet.talky.ui
 
-import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -15,6 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -39,7 +39,7 @@ fun ConnectionsScreen(
         TalkyCard {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text("${stringResource(R.string.ios_device)}: ${Build.MODEL}", color = palette.text, fontWeight = FontWeight.Bold)
+                    Text("${stringResource(R.string.ios_device)}: ${phoneName(LocalContext.current)}", color = palette.text, fontWeight = FontWeight.Bold)
                     Text("${stringResource(R.string.ios_connected_devices)}: ${peers.size}", color = palette.textSecondary)
                 }
                 StateDot(peers.isNotEmpty(), stringResource(if (peers.isEmpty()) R.string.ios_offline else R.string.ios_online))

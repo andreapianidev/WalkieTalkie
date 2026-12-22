@@ -44,7 +44,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
@@ -414,7 +413,7 @@ fun TalkyHome(
                                 receiving = receiving,
                                 poweredOn = poweredOn,
                                 searching = poweredOn && service.permissionPolicy.canReceive,
-                                status = walkie.status,
+                                status = stringResource(walkie.status),
                                 error = if (walkie.onLocalNetwork) null else stringResource(R.string.walkie_pairing_no_wifi_title),
                                 peers = peers,
                                 talker = walkie.talker
@@ -542,7 +541,7 @@ private fun liveSlots(
     return LiveSlots(
         status = { LiveBandStatus(receiver) },
         head = { LiveBandHead(receiver, it.compact, poweredOn, onNeedPro) },
-        deck = { LiveBandDeck(receiver, it.scope) }
+        deck = { LiveBandDeck(receiver, it.liveScope(receiver)) }
     )
 }
 
@@ -572,7 +571,7 @@ private fun ModeHeader(mode: AppMode, station: String?, onSelect: (AppMode) -> U
                 val pill = RoundedCornerShape(8.dp)
                 Row(
                     modifier = Modifier
-                        .then(if (on) Modifier.shadow(2.dp, pill).background(Color.White.copy(alpha = 0.85f), pill) else Modifier)
+                        .then(if (on) Modifier.background(Color.White.copy(alpha = 0.85f), pill) else Modifier)
                         .clip(pill)
                         .selectable(selected = on, role = Role.Tab) { onSelect(entry) }
                         .heightIn(min = 36.dp)

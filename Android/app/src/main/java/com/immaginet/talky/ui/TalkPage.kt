@@ -17,12 +17,24 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import com.immaginet.talky.live.LiveBand
 
 /** Quanto spazio c'e': schermi bassi e tablet cambiano le misure degli strumenti. */
-class Room(val compact: Boolean, val wide: Boolean, private val tall: Boolean, val tiny: Boolean) {
+class Room(val compact: Boolean, val wide: Boolean, private val tall: Boolean, val tiny: Boolean, private val height: Dp) {
     val scope get() = scopeHeight(compact, wide || tall)
+
+    /**
+     * Sugli schermi piu' corti di quanto serve lo spettro si abbassa, perche' le letture restino sopra la barra.
+     * La CB ha una fila di tasti in piu' della HF.
+     */
+    fun liveScope(band: LiveBand): Dp {
+        if (wide || tall) return scope
+        val page = if (band == LiveBand.CB) 826.dp else 768.dp
+        return (scope - (page - height).coerceAtLeast(0.dp)).coerceAtLeast(104.dp)
+    }
 }
 
 /**
@@ -44,7 +56,8 @@ fun TalkPage(
             compact = maxHeight < if (wide) 480.dp else 640.dp,
             wide = wide,
             tall = maxWidth >= 600.dp && maxHeight >= 860.dp,
-            tiny = !wide && maxHeight < 500.dp
+            tiny = !wide && maxHeight < 500.dp,
+            height = maxHeight
         )
         val viewport = maxHeight
         val gap = if (room.compact) 8.dp else 12.dp

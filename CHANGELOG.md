@@ -24,7 +24,29 @@ releases and from the git history, so they are less detailed than what follows.
 
 ## Talky Android
 
-### [1.4] (13) · unreleased
+### [1.5] (26) · unreleased, the first version for Google Play
+
+#### Added
+- Same structure, screens and texts as on iPhone, in 18 languages, Arabic from
+  right to left included, on phones and tablets.
+- Talky Pro (weekly, yearly, forever) and the themes pack through Google Play,
+  with the iPhone prices country by country.
+- Private rooms that keep ringing with the app closed, live CB with SCAN, HF,
+  widgets, a Quick Settings tile, propagation, recordings, themes.
+- Ads through AdMob with Google's consent form, never for Pro users.
+
+#### Changed
+- Android 10 is enough now (it was 13).
+- The walkie shows the name given to the phone, not the factory model code.
+- On short screens the live spectrum gives up some height, so that the readings
+  are no longer cut by the tab bar.
+
+#### Fixed
+- Changing language with the app open left the country of the station, the walkie
+  status and the radio errors in the previous language.
+- The selected segment in the header had a lighter rectangle behind the text.
+
+### [1.4] (13)
 
 #### Added (versionCode 6 to 11, with iOS and Mac 4.0)
 - **Usage statistics and crash reports now actually arrive.** Until 1.3 the

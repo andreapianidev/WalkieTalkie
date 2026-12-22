@@ -15,6 +15,7 @@ import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
 import androidx.annotation.RequiresApi
+import androidx.annotation.StringRes
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -77,7 +78,9 @@ class CrossPlatformWalkieManager(
     var currentChannel by mutableStateOf(PrivateChannels.of(appContext).channelId)
         private set
 
-    var status by mutableStateOf(appContext.getString(R.string.status_stopped))
+    /** La risorsa, non il testo: la lingua puo' cambiare con la rete accesa. */
+    @get:StringRes
+    var status by mutableIntStateOf(R.string.status_stopped)
         private set
 
     var isConnected by mutableStateOf(false)
@@ -172,7 +175,7 @@ class CrossPlatformWalkieManager(
         if (link != null) return
         multicastLock.acquire()
         link = Talky1Link(uid, deviceName, currentChannel, linkListener()).also { port = it.start() }
-        status = appContext.getString(R.string.status_advertising)
+        status = R.string.status_advertising
         onLocalNetwork = connectivity.getNetworkCapabilities(connectivity.activeNetwork)?.let {
             it.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) ||
                 it.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET)
@@ -224,7 +227,7 @@ class CrossPlatformWalkieManager(
         connectedCount = 0
         isConnected = false
         failedPeer = null
-        status = appContext.getString(R.string.status_stopped)
+        status = R.string.status_stopped
     }
 
     fun setTransmissionStateListener(listener: ((Boolean) -> Unit)?) {

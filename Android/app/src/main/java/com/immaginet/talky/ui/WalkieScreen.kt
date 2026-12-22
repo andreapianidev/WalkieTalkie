@@ -1,6 +1,8 @@
 package com.immaginet.talky.ui
 
+import android.content.Context
 import android.os.Build
+import android.provider.Settings
 import android.view.SoundEffectConstants
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
@@ -37,6 +39,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
@@ -150,11 +153,15 @@ fun WalkieScreen(
     )
 }
 
+/** Il nome dato al telefono nelle impostazioni, come su iPhone; la sigla del modello solo se manca. */
+internal fun phoneName(context: Context): String =
+    Settings.Global.getString(context.contentResolver, Settings.Global.DEVICE_NAME)?.ifBlank { null } ?: Build.MODEL
+
 @Composable
 private fun LocalStatus(state: WalkieState) {
     val tone = if (state.connected) Lamp.green else Lamp.red
     StatusPanel(
-        title = "${stringResource(R.string.ios_device)}: ${Build.MODEL}",
+        title = "${stringResource(R.string.ios_device)}: ${phoneName(LocalContext.current)}",
         status = "${stringResource(R.string.ios_status)}: ${state.status}",
         statusColor = tone,
         detail = state.error ?: stringResource(R.string.ios_no_error),
