@@ -5,7 +5,11 @@
 # Talky e il loro custode. Si lancia dal Mac: legge le password dal vault e
 # non le scrive mai nel repo, che e' pubblico.
 #   scripts/server/deploy_rooms.sh [host]
+#   SOLO_CUSTODE=1 scripts/server/deploy_rooms.sh    aggiorna il custode senza riavviare
+#       mumble-server: chi e' in una stanza non se ne accorge. La configurazione di
+#       mumble-server si scrive lo stesso e vale dal riavvio successivo.
 set -euo pipefail
+SOLO_CUSTODE=${SOLO_CUSTODE:-}
 HOST=${1:-ubuntu@oracle-vm-2.tail28fc24.ts.net}
 set -a; source ~/.secrets/talky-mumble.env; set +a
 DIR=$(cd "$(dirname "$0")" && pwd)
@@ -20,7 +24,7 @@ scp -q ~/.secrets/talky-fcm-service-account.json "$HOST:/tmp/talky-fcm.json"
 scp -q ~/.secrets/talky-mumble-server.pem "$HOST:/tmp/talky-server.pem"
 ssh "$HOST" "sudo bash -s" <<REMOTE
 set -e
-DEBIAN_FRONTEND=noninteractive apt-get install -y -q mumble-server python3-jwt python3-cryptography curl >/dev/null
+[ -n "$SOLO_CUSTODE" ] || DEBIAN_FRONTEND=noninteractive apt-get install -y -q mumble-server python3-jwt python3-cryptography curl >/dev/null
 ini=/etc/mumble/mumble-server.ini
 # Una chiave che manca va prima di [Ice]: in coda al file finirebbe nella
 # sezione di Ice e il server non la leggerebbe.
@@ -59,10 +63,12 @@ setkv username '[^ <>]+'
 mkdir -p /etc/systemd/system/mumble-server.service.d
 printf '[Service]\nMemoryMax=150M\nCPUQuota=50%%\n' > /etc/systemd/system/mumble-server.service.d/talky-limits.conf
 systemctl daemon-reload
-systemctl restart mumble-server
-sleep 2
-mumble-server -ini \$ini -supw "$TALKY_MUMBLE_SUPERUSER_PASSWORD" >/dev/null 2>&1 || true
-systemctl restart mumble-server
+if [ -z "$SOLO_CUSTODE" ]; then
+  systemctl restart mumble-server
+  sleep 2
+  mumble-server -ini \$ini -supw "$TALKY_MUMBLE_SUPERUSER_PASSWORD" >/dev/null 2>&1 || true
+  systemctl restart mumble-server
+fi
 
 # La lista di sicurezza Oracle lascia passare solo la 22, e l'SSH pubblico e'
 # spento (si entra da Tailscale): la 22 pubblica va al server Mumble.
