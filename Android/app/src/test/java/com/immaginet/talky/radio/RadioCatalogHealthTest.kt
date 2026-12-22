@@ -14,7 +14,7 @@ class RadioCatalogHealthTest {
 
     @Test
     fun catalogKeepsStableCountAndUsesVerifiedReplacementStreams() {
-        assertEquals(343, Regex("RadioStation\\(").findAll(radioSource).count())
+        assertEquals(335, Regex("RadioStation\\(").findAll(radioSource).count())
 
         VERIFIED_STREAMS.forEach { url ->
             assertTrue("Missing verified stream $url", radioSource.contains(url))

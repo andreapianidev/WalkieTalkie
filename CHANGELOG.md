@@ -24,7 +24,7 @@ releases and from the git history, so they are less detailed than what follows.
 
 ## Talky Android
 
-### [1.4] (11) · unreleased
+### [1.4] (13) · unreleased
 
 #### Added (versionCode 6 to 11, with iOS and Mac 4.0)
 - **Usage statistics and crash reports now actually arrive.** Until 1.3 the
@@ -46,6 +46,8 @@ releases and from the git history, so they are less detailed than what follows.
   voice of whoever is talking.
 - Indonesian and Polish.
 - Four duplicate stations replaced (same ids), and RTL 102.5 plays again.
+- `versionCode` 13: three radio hosts no station uses any more are no longer
+  allowed to stream over plain http. First build prepared for Google Play.
 
 #### Removed
 - 8 radio stations that no longer exist (same list as iOS 3.2 build 114). `versionCode` 4 → 5.

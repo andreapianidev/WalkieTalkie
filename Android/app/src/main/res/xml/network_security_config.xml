@@ -2,11 +2,9 @@
 <network-security-config>
     <base-config cleartextTrafficPermitted="false" />
     <domain-config cleartextTrafficPermitted="true">
-        <domain includeSubdomains="false">103.24.105.90</domain>
         <domain includeSubdomains="false">195.150.20.242</domain>
         <domain includeSubdomains="false">195.23.85.126</domain>
         <domain includeSubdomains="false">195.95.206.17</domain>
-        <domain includeSubdomains="false">198.15.94.34</domain>
         <domain includeSubdomains="false">22653.live.streamtheworld.com</domain>
         <domain includeSubdomains="false">23543.live.streamtheworld.com</domain>
         <domain includeSubdomains="false">26593.live.streamtheworld.com</domain>
@@ -100,7 +98,6 @@
         <domain includeSubdomains="false">streams.90s90s.de</domain>
         <domain includeSubdomains="false">streams.extrafm.hr</domain>
         <domain includeSubdomains="false">ur58.lorini.net</domain>
-        <domain includeSubdomains="false">us3.internet-radio.com</domain>
         <domain includeSubdomains="false">wdr-1live-live.icecast.wdr.de</domain>
         <domain includeSubdomains="false">wma01.fluidstream.net</domain>
         <domain includeSubdomains="false">wma08.fluidstream.net</domain>
