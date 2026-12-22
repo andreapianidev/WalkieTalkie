@@ -1,0 +1,26 @@
+<resources>
+    <string name="ui_ptt_description">ปุ่มกดเพื่อพูด</string>
+    <string name="ui_ptt_start">เริ่มพูด</string>
+    <string name="ui_ptt_stop">หยุดพูด</string>
+    <string name="ui_channel_public">สาธารณะ</string>
+    <string name="ui_channel_numbered">ช่อง %1$d</string>
+    <string name="ui_home">กลับไปช่องสาธารณะ</string>
+    <string name="ui_previous">ก่อนหน้า</string>
+    <string name="ui_next">ถัดไป</string>
+    <string name="ui_power">เปิดปิด</string>
+    <string name="ui_play">เล่น</string>
+    <string name="ui_pause">หยุดชั่วคราว</string>
+    <string name="ui_volume_up">เพิ่มเสียง</string>
+    <string name="ui_volume_down">ลดเสียง</string>
+    <string name="ui_manage_subscription_subtitle">แก้ไขหรือยกเลิกใน Google Play</string>
+    <string name="ui_instruction_connect">อุปกรณ์ในเครือข่าย Wi-Fi เดียวกันที่เปิด Talky อยู่จะหากันเจอเอง ไม่ต้องกดยอมรับอะไร</string>
+    <string name="ui_ob_p1_title">วิทยุสื่อสารและวิทยุทั่วโลกในโทรศัพท์ของคุณ</string>
+    <string name="ui_ob_two_talky_wifi">โทรศัพท์ทั้งสองเครื่องต้องมี Talky และใช้ Wi-Fi เครือข่ายเดียวกัน</string>
+    <string name="ui_ob_widgets_subtitle">ช่อง การแพร่คลื่น และดวงอาทิตย์ มองเห็นได้ตลอด</string>
+    <string name="ui_ob_channel_keys">เปลี่ยนช่องด้วยปุ่มลูกศรใต้หน้าจอ</string>
+    <string name="ui_ob_step_wait">รอสักครู่ อุปกรณ์ทั้งสองจะจับคู่กันเอง</string>
+    <string name="ui_ob_permission_title">ไมโครโฟนและอุปกรณ์ใกล้เคียง</string>
+    <string name="ui_ob_nearby">อุปกรณ์ใกล้เคียง</string>
+    <string name="ui_ob_nearby_why">ให้ Talky ค้นหาโทรศัพท์เครื่องอื่นในเครือข่าย Wi-Fi ของคุณ</string>
+    <string name="ui_explore_found">พบอุปกรณ์: %1$d</string>
+</resources>

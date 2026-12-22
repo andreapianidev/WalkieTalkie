@@ -1,0 +1,26 @@
+<resources>
+    <string name="ui_ptt_description">Przycisk nadawania</string>
+    <string name="ui_ptt_start">Zacznij mówić</string>
+    <string name="ui_ptt_stop">Przestań mówić</string>
+    <string name="ui_channel_public">Publiczny</string>
+    <string name="ui_channel_numbered">Kanał %1$d</string>
+    <string name="ui_home">Wróć do kanału publicznego</string>
+    <string name="ui_previous">Poprzedni</string>
+    <string name="ui_next">Następny</string>
+    <string name="ui_power">Zasilanie</string>
+    <string name="ui_play">Odtwórz</string>
+    <string name="ui_pause">Pauza</string>
+    <string name="ui_volume_up">Głośniej</string>
+    <string name="ui_volume_down">Ciszej</string>
+    <string name="ui_manage_subscription_subtitle">Zmień lub anuluj w Google Play</string>
+    <string name="ui_instruction_connect">Urządzenia w tej samej sieci Wi-Fi z otwartą aplikacją Talky same się znajdują: nie trzeba niczego akceptować.</string>
+    <string name="ui_ob_p1_title">Walkie-talkie i radio z całego świata w telefonie</string>
+    <string name="ui_ob_two_talky_wifi">Oba telefony muszą mieć Talky i być w tej samej sieci Wi-Fi.</string>
+    <string name="ui_ob_widgets_subtitle">Kanał, propagacja i słońce zawsze na widoku</string>
+    <string name="ui_ob_channel_keys">Zmieniaj kanał strzałkami pod wyświetlaczem.</string>
+    <string name="ui_ob_step_wait">Poczekaj kilka sekund: urządzenia same się połączą.</string>
+    <string name="ui_ob_permission_title">Mikrofon i urządzenia w pobliżu</string>
+    <string name="ui_ob_nearby">Urządzenia w pobliżu</string>
+    <string name="ui_ob_nearby_why">Pozwala aplikacji Talky znaleźć inne telefony w Twojej sieci Wi-Fi.</string>
+    <string name="ui_explore_found">Znalezione urządzenia: %1$d</string>
+</resources>

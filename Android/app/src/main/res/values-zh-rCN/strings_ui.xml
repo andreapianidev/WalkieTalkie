@@ -1,0 +1,26 @@
+<resources>
+    <string name="ui_ptt_description">通话按钮</string>
+    <string name="ui_ptt_start">开始讲话</string>
+    <string name="ui_ptt_stop">停止讲话</string>
+    <string name="ui_channel_public">公共</string>
+    <string name="ui_channel_numbered">频道 %1$d</string>
+    <string name="ui_home">返回公共频道</string>
+    <string name="ui_previous">上一个</string>
+    <string name="ui_next">下一个</string>
+    <string name="ui_power">电源</string>
+    <string name="ui_play">播放</string>
+    <string name="ui_pause">暂停</string>
+    <string name="ui_volume_up">调高音量</string>
+    <string name="ui_volume_down">调低音量</string>
+    <string name="ui_manage_subscription_subtitle">在 Google Play 上修改或取消</string>
+    <string name="ui_instruction_connect">在同一 Wi-Fi 下打开 Talky 的设备会自动发现彼此，无需确认。</string>
+    <string name="ui_ob_p1_title">手机里的对讲机和全球电台</string>
+    <string name="ui_ob_two_talky_wifi">两部手机都需要安装 Talky，并连接同一个 Wi-Fi。</string>
+    <string name="ui_ob_widgets_subtitle">频道、电波传播和太阳活动随时可见</string>
+    <string name="ui_ob_channel_keys">用屏幕下方的箭头键切换频道。</string>
+    <string name="ui_ob_step_wait">等几秒钟，两台设备会自动连接。</string>
+    <string name="ui_ob_permission_title">麦克风和附近设备</string>
+    <string name="ui_ob_nearby">附近设备</string>
+    <string name="ui_ob_nearby_why">让 Talky 找到 Wi-Fi 网络中的其他手机。</string>
+    <string name="ui_explore_found">发现的设备：%1$d</string>
+</resources>

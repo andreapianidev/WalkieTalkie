@@ -1,0 +1,26 @@
+<resources>
+    <string name="ui_ptt_description">送話ボタン</string>
+    <string name="ui_ptt_start">話し始める</string>
+    <string name="ui_ptt_stop">話し終える</string>
+    <string name="ui_channel_public">パブリック</string>
+    <string name="ui_channel_numbered">チャンネル %1$d</string>
+    <string name="ui_home">パブリックチャンネルに戻る</string>
+    <string name="ui_previous">前へ</string>
+    <string name="ui_next">次へ</string>
+    <string name="ui_power">電源</string>
+    <string name="ui_play">再生</string>
+    <string name="ui_pause">一時停止</string>
+    <string name="ui_volume_up">音量を上げる</string>
+    <string name="ui_volume_down">音量を下げる</string>
+    <string name="ui_manage_subscription_subtitle">Google Playで変更または解約</string>
+    <string name="ui_instruction_connect">同じWi-FiでTalkyを開いている端末は自動で見つかります。承認の操作は不要です。</string>
+    <string name="ui_ob_p1_title">スマホがトランシーバーと世界のラジオに</string>
+    <string name="ui_ob_two_talky_wifi">両方のスマホにTalkyが必要で、同じWi-Fiにつないでください。</string>
+    <string name="ui_ob_widgets_subtitle">チャンネル、電波伝搬、太陽の状況をいつでも確認</string>
+    <string name="ui_ob_channel_keys">画面下の矢印ボタンでチャンネルを切り替えます。</string>
+    <string name="ui_ob_step_wait">数秒お待ちください。2台は自動でつながります。</string>
+    <string name="ui_ob_permission_title">マイクと付近のデバイス</string>
+    <string name="ui_ob_nearby">付近のデバイス</string>
+    <string name="ui_ob_nearby_why">Wi-Fi上のほかのスマホをTalkyが見つけるために使います。</string>
+    <string name="ui_explore_found">見つかったデバイス: %1$d</string>
+</resources>

@@ -2,6 +2,7 @@
 package com.immaginet.talky.review
 
 import android.app.Activity
+import androidx.core.content.edit
 import android.content.Context
 import androidx.activity.ComponentActivity
 import androidx.lifecycle.Lifecycle
@@ -39,7 +40,7 @@ object ReviewPrompt {
     /** Una trasmissione chiusa mentre almeno un altro Talky era collegato. */
     fun recordTransmission(activity: Activity) {
         val p = prefs(activity)
-        p.edit().putInt(TRANSMISSIONS, p.getInt(TRANSMISSIONS, 0) + 1).apply()
+        p.edit { putInt(TRANSMISSIONS, p.getInt(TRANSMISSIONS, 0) + 1) }
         askIfAppropriate(activity)
     }
 
@@ -47,10 +48,10 @@ object ReviewPrompt {
     fun recordRadioListen(activity: Activity) {
         val p = prefs(activity)
         val days = (p.getStringSet(RADIO_DAYS, emptySet()) ?: emptySet()) + LocalDate.now().toString()
-        p.edit()
-            .putInt(RADIO_LISTENS, p.getInt(RADIO_LISTENS, 0) + 1)
-            .putStringSet(RADIO_DAYS, days)
-            .apply()
+        p.edit {
+            putInt(RADIO_LISTENS, p.getInt(RADIO_LISTENS, 0) + 1)
+            putStringSet(RADIO_DAYS, days)
+        }
         askIfAppropriate(activity)
     }
 
@@ -69,10 +70,10 @@ object ReviewPrompt {
 
         // Segnato prima di chiedere: se Google decide di non mostrare nulla
         // non si riprova a ogni trasmissione.
-        p.edit()
-            .putLong(LAST_DATE, System.currentTimeMillis())
-            .putString(LAST_VERSION, BuildConfig.VERSION_NAME)
-            .apply()
+        p.edit {
+            putLong(LAST_DATE, System.currentTimeMillis())
+            putString(LAST_VERSION, BuildConfig.VERSION_NAME)
+        }
 
         val manager = ReviewManagerFactory.create(activity)
         manager.requestReviewFlow().addOnCompleteListener { request ->

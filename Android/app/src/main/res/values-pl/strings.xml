@@ -9,37 +9,10 @@
     <string name="notification_radio_ready">Radio gotowe</string>
     <string name="notification_stop">Stop</string>
 
-    <string name="ob_p1_title">Krótkofalówka w Twoim telefonie</string>
-    <string name="ob_p1_body">W górach, na festiwalu, na zatłoczonym placu: rozmawiaj z osobami obok bez pośrednictwa internetu.</string>
-
-    <string name="ob_p2_title">Jedna sieć Wi-Fi, bez kont</string>
-    <string name="ob_p2_body">Talky samo znajduje inne urządzenia z Talky: Androida, iPhone\'a, iPada, Maca. Bez serwera, bez rejestracji, bez numeru telefonu.</string>
-    <string name="ob_p2_wifi">Wszystkie urządzenia muszą być w tej samej sieci Wi-Fi: głos idzie przez sieć lokalną, nigdy przez internet.</string>
-
-    <string name="ob_p3_title">Przytrzymaj, aby mówić</string>
-    <string name="ob_p3_body">Jak w prawdziwej krótkofalówce: przytrzymaj duży środkowy przycisk, aby mówić, puść, aby słuchać.</string>
-    <string name="ob_p3_rule">Na jednym kanale mówi tylko jedna osoba naraz.</string>
-
-    <string name="ob_p4_title">Gotowy? Tylko 3 kroki</string>
-    <string name="ob_p4_step1">Otwórz Talky na drugim urządzeniu w pobliżu, w tej samej sieci Wi-Fi</string>
-    <string name="ob_p4_step2">Poczekaj kilka sekund: urządzenia połączą się same i pojawią w sekcji „Urządzenia”. Nie trzeba niczego akceptować</string>
-    <string name="ob_p4_step3">Przytrzymaj środkowy przycisk, aby mówić, puść, aby słuchać</string>
-    <string name="ob_p4_channel_note">Wszyscy zaczynają na kanale publicznym. Aby rozmowa została w Twojej grupie, otwórz „Prywatny” i użyj tego samego hasła na każdym urządzeniu, działa też z iPhone\'em i Makiem.</string>
-
-    <string name="ob_continue">Dalej</string>
-    <string name="ob_back">Wstecz</string>
-    <string name="ob_start">Zaczynamy</string>
-    <string name="ob_skip">Pomiń</string>
-
     <string name="app_starting">Uruchamiam Talky…</string>
-    <string name="mode_walkie">KRÓTKOFALÓWKA</string>
     <string name="mode_radio">RADIO ZE ŚWIATA</string>
-    <string name="header_radio_idle">Radio</string>
-    <string name="header_channel">Kanał: %1$s</string>
     <string name="channel_private">Prywatny</string>
     <string name="channel_private_caps">PRYWATNY</string>
-    <string name="freq_unit_mhz">MHz</string>
-    <string name="freq_unit_channel">KAN.</string>
 
     <string name="private_dialog_title">Kanał z hasłem</string>
     <string name="private_dialog_body">Użyj tego samego hasła na iPhonie, Macu i Androidzie, aby dołączyć do tego samego kanału.</string>
@@ -49,23 +22,11 @@
     <string name="private_dialog_join">Dołącz</string>
     <string name="private_dialog_cancel">Anuluj</string>
 
-    <string name="rx_in_progress">ODBIÓR</string>
-    <string name="ptt_tx">TX</string>
-    <string name="ptt_idle">PTT</string>
-    <string name="ptt_badge_on_air">NA ANTENIE</string>
-    <string name="ptt_badge_rx">RX</string>
-    <string name="ptt_badge_press">NACIŚNIJ</string>
-    <string name="ptt_badge_none">---</string>
-    <string name="ptt_hint_transmitting">NADAWANIE… PUŚĆ, ABY ZAKOŃCZYĆ</string>
-    <string name="ptt_hint_receiving">Odbiór…</string>
     <string name="ptt_hint_ready">Przytrzymaj, aby mówić</string>
-    <string name="ptt_hint_waiting">Czekam na połączenie…</string>
 
-    <string name="peers_title">Urządzenia</string>
     <string name="peers_empty">Czekam na iPhone\'a, Maca lub Androida w tej samej sieci Wi-Fi.</string>
 
     <string name="log_title">Dziennik</string>
-    <string name="log_restart">Uruchom ponownie</string>
 
     <string name="radio_select_station">Wybierz stację</string>
     <string name="radio_buffering">Buforowanie…</string>
@@ -78,21 +39,5 @@
     <string name="status_stopped">Zatrzymano</string>
 
     <!-- Scrivimi e recensione -->
-    <string name="contact_title">Napisz do mnie</string>
-    <string name="contact_subtitle">Jestem Andrea i tworzę Talky. Czytam każdą wiadomość i odpisuję osobiście.</string>
-    <string name="contact_bug">Zgłoś problem</string>
-    <string name="contact_idea">Zaproponuj funkcję</string>
-    <string name="contact_chat">Po prostu się przywitaj</string>
     <string name="contact_rate">Oceń Talky w Google Play</string>
-    <string name="contact_subject_bug">problem</string>
-    <string name="contact_subject_idea">pomysł</string>
-    <string name="contact_subject_chat">wiadomość</string>
-    <string name="contact_no_mail_body">Możesz napisać do mnie na %1$s z dowolnej aplikacji pocztowej.</string>
-    <string name="contact_close">Zamknij</string>
-    <string name="contact_note_bug">Co nie działa? Opisz, co się działo, kiedy wystąpił problem.</string>
-    <string name="contact_note_idea">Czego brakuje Ci w Talky?</string>
-    <string name="contact_note_chat">Napisz tutaj swoją wiadomość.</string>
-    <string name="contact_send">Wyślij</string>
-    <string name="contact_note_short">Najpierw napisz kilka słów: z pustego maila nie dowiem się, czego potrzebujesz.</string>
-    <string name="contact_cancel">Anuluj</string>
 </resources>

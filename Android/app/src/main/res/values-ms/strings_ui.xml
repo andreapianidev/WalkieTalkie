@@ -1,0 +1,26 @@
+<resources>
+    <string name="ui_ptt_description">Butang untuk bercakap</string>
+    <string name="ui_ptt_start">Mula bercakap</string>
+    <string name="ui_ptt_stop">Berhenti bercakap</string>
+    <string name="ui_channel_public">Awam</string>
+    <string name="ui_channel_numbered">Saluran %1$d</string>
+    <string name="ui_home">Kembali ke saluran awam</string>
+    <string name="ui_previous">Sebelumnya</string>
+    <string name="ui_next">Seterusnya</string>
+    <string name="ui_power">Kuasa</string>
+    <string name="ui_play">Main</string>
+    <string name="ui_pause">Jeda</string>
+    <string name="ui_volume_up">Naikkan kelantangan</string>
+    <string name="ui_volume_down">Rendahkan kelantangan</string>
+    <string name="ui_manage_subscription_subtitle">Ubah atau batalkan di Google Play</string>
+    <string name="ui_instruction_connect">Peranti pada rangkaian Wi-Fi yang sama dengan Talky dibuka akan saling menemui sendiri: tiada apa yang perlu diterima.</string>
+    <string name="ui_ob_p1_title">Walkie-talkie dan radio dunia dalam telefon anda</string>
+    <string name="ui_ob_two_talky_wifi">Kedua-dua telefon perlukan Talky dan rangkaian Wi-Fi yang sama.</string>
+    <string name="ui_ob_widgets_subtitle">Saluran, perambatan dan matahari sentiasa kelihatan</string>
+    <string name="ui_ob_channel_keys">Tukar saluran dengan butang anak panah di bawah paparan.</string>
+    <string name="ui_ob_step_wait">Tunggu beberapa saat: kedua-dua peranti akan berhubung sendiri.</string>
+    <string name="ui_ob_permission_title">Mikrofon dan peranti berdekatan</string>
+    <string name="ui_ob_nearby">Peranti berdekatan</string>
+    <string name="ui_ob_nearby_why">Membolehkan Talky mencari telefon lain pada rangkaian Wi-Fi anda.</string>
+    <string name="ui_explore_found">Peranti ditemui: %1$d</string>
+</resources>

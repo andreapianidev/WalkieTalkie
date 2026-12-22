@@ -1,0 +1,26 @@
+<resources>
+    <string name="ui_ptt_description">눌러서 말하기 버튼</string>
+    <string name="ui_ptt_start">말하기 시작</string>
+    <string name="ui_ptt_stop">말하기 끝내기</string>
+    <string name="ui_channel_public">공개</string>
+    <string name="ui_channel_numbered">채널 %1$d</string>
+    <string name="ui_home">공개 채널로 돌아가기</string>
+    <string name="ui_previous">이전</string>
+    <string name="ui_next">다음</string>
+    <string name="ui_power">전원</string>
+    <string name="ui_play">재생</string>
+    <string name="ui_pause">일시정지</string>
+    <string name="ui_volume_up">음량 높이기</string>
+    <string name="ui_volume_down">음량 낮추기</string>
+    <string name="ui_manage_subscription_subtitle">Google Play에서 변경 또는 해지</string>
+    <string name="ui_instruction_connect">같은 Wi-Fi에서 Talky를 연 기기는 서로 자동으로 찾습니다. 수락할 것이 없습니다.</string>
+    <string name="ui_ob_p1_title">휴대폰 속 무전기와 세계 라디오</string>
+    <string name="ui_ob_two_talky_wifi">두 휴대폰 모두 Talky가 필요하고 같은 Wi-Fi에 연결해야 합니다.</string>
+    <string name="ui_ob_widgets_subtitle">채널, 전파 상태, 태양 정보를 한눈에</string>
+    <string name="ui_ob_channel_keys">화면 아래 화살표 버튼으로 채널을 바꾸세요.</string>
+    <string name="ui_ob_step_wait">몇 초 기다리면 두 기기가 자동으로 연결됩니다.</string>
+    <string name="ui_ob_permission_title">마이크 및 근처 기기</string>
+    <string name="ui_ob_nearby">근처 기기</string>
+    <string name="ui_ob_nearby_why">Talky가 Wi-Fi에 있는 다른 휴대폰을 찾을 수 있게 합니다.</string>
+    <string name="ui_explore_found">찾은 기기: %1$d</string>
+</resources>

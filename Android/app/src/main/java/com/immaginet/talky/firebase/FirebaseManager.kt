@@ -1,10 +1,16 @@
 package com.immaginet.talky.firebase
 
+import android.content.Context
 import android.os.Bundle
+import androidx.core.content.edit
 import com.google.firebase.FirebaseApp
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.crashlytics.FirebaseCrashlytics
 
+/**
+ * Gli eventi hanno i nomi di iOS. Nei parametri mai nomi di dispositivi o di
+ * persone, ne' canali privati.
+ */
 object FirebaseManager {
 
     private var analytics: FirebaseAnalytics? = null
@@ -14,32 +20,24 @@ object FirebaseManager {
         FirebaseCrashlytics.getInstance().setCrashlyticsCollectionEnabled(true)
     }
 
-    fun trackEvent(eventName: String, params: Map<String, String> = emptyMap()) {
+    fun trackEvent(eventName: String, params: Map<String, Any> = emptyMap()) {
         val bundle = Bundle().apply {
-            params.forEach { (key, value) -> putString(key, value) }
+            params.forEach { (key, value) ->
+                if (value is Int) putLong(key, value.toLong()) else putString(key, value.toString())
+            }
         }
         analytics?.logEvent(eventName, bundle)
     }
 
-    fun trackRadioUsage(stationName: String, country: String) {
-        trackEvent("radio_station_played", mapOf(
-            "station_name" to stationName,
-            "country" to country
-        ))
-    }
-
-    fun trackPTTUsed(channel: String) {
-        trackEvent("ptt_transmission", mapOf(
-            "channel" to channel
-        ))
+    /** Gli eventi "first_" partono una volta per installazione. */
+    fun once(context: Context, eventName: String, params: Map<String, Any> = emptyMap()) {
+        val prefs = context.getSharedPreferences("talky_first_events", Context.MODE_PRIVATE)
+        if (prefs.getBoolean(eventName, false)) return
+        prefs.edit { putBoolean(eventName, true) }
+        trackEvent(eventName, params)
     }
 
     fun recordNonFatal(error: Throwable) {
         FirebaseCrashlytics.getInstance().recordException(error)
-    }
-
-    fun setUserId(userId: String) {
-        FirebaseCrashlytics.getInstance().setUserId(userId)
-        analytics?.setUserId(userId)
     }
 }
