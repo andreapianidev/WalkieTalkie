@@ -1,0 +1,460 @@
+package com.immaginet.talky.live.rooms
+
+import android.Manifest
+import android.content.Context
+import android.content.pm.PackageManager
+import android.os.Build
+import com.immaginet.talky.pro.ProStore
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.runInterruptible
+import kotlinx.coroutines.withContext
+import java.io.File
+import java.time.LocalDate
+import java.util.Locale
+import androidx.core.content.edit
+
+enum class LinkState { IDLE, CONNECTING, ONLINE, FAILED }
+
+data class PocServer(val server: MumbleServer, val users: Int)
+
+data class RoomsState(
+    /** La banda e' accesa: stanza o POC pubblico. */
+    val active: Boolean = false,
+    val room: TalkyRoom? = null,
+    val lastRoom: TalkyRoom? = null,
+    val inRoom: Boolean = false,
+    val link: LinkState = LinkState.IDLE,
+    val problem: LiveProblem? = null,
+    val servers: List<PocServer> = emptyList(),
+    /** Il server pubblico scelto da chi usa Talky: ci si collega solo dopo una scelta. */
+    val chosen: MumbleServer? = null,
+    val scouting: Boolean = false,
+    val channelName: String = "",
+    val talker: String? = null,
+    val audience: Int? = null,
+    val level: Float = 0f,
+    val canTalk: Boolean = false,
+    val talking: Boolean = false,
+    val micDenied: Boolean = false,
+    /** null con Pro e nelle stanze, dove non si conta. */
+    val freeSecondsLeft: Int? = null,
+    val outOfFreeTime: Boolean = false,
+    /** Fermato perche' l'app e' andata in background senza Pro. */
+    val suspended: Boolean = false,
+    /** Perche' proporre Pro: "room", "free_time" o "background". Si consuma con [Rooms.proShown]. */
+    val proPrompt: String? = null
+)
+
+/**
+ * Stanze private e canali POC pubblici (la parte POC di LiveRadio.swift). Si usa dal thread
+ * principale. Il servizio in primo piano la tiene viva e la chiude con [close].
+ */
+class Rooms(
+    context: Context,
+    private val isPro: () -> Boolean = { ProStore.isPro },
+    /** Segnalazione di un server: id e motivo, per le statistiche. */
+    private val onReport: (server: String, reason: String) -> Unit = { _, _ -> }
+) {
+    private val appContext = context.applicationContext
+    private val prefs = appContext.getSharedPreferences("talky_rooms", Context.MODE_PRIVATE)
+    val manners = MumbleManners(prefs)
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    private val directoryCache = File(appContext.cacheDir, "mumble.xml")
+
+    private val current = MutableStateFlow(RoomsState(lastRoom = manners.lastRoom))
+    val state: StateFlow<RoomsState> = current.asStateFlow()
+
+    private var client: MumbleClient? = null
+    private var player: VoicePlayer? = null
+    private var mic: MumbleMic? = null
+    /** Cambia a ogni collegamento: gli eventi di quello vecchio si ignorano. */
+    @Volatile private var generation = 0
+    private var wasOnline = false
+    private var retried = false
+    private var listening: Job? = null
+    private var scout: Job? = null
+    private var scoutedAt = 0L
+    /** Server che non hanno risposto: non tornano in lista finche' non si aggiorna. */
+    private val badServers = mutableSetOf<String>()
+
+    init {
+        scope.launch { ProStore.ownership.collect { entitlementsChanged() } }
+    }
+
+    private val value get() = current.value
+
+    private fun change(edit: RoomsState.() -> RoomsState) = current.update { it.edit() }
+
+    /** Si entra nella schermata POC: si torna sul server scelto, o si legge la lista senza entrare. */
+    fun openPoc() {
+        if (value.active) {
+            // Puo' essere cominciato un giorno nuovo con i minuti di ieri finiti.
+            entitlementsChanged()
+            if (value.room == null && value.chosen == null && stale()) scoutPoc()
+            return
+        }
+        change { copy(active = true, suspended = false) }
+        refreshFreeTime()
+        if (value.outOfFreeTime && value.room == null) {
+            change { copy(proPrompt = "free_time") }
+            return
+        }
+        if (value.room != null || value.chosen != null) connect()
+        if (value.room == null && (value.servers.isEmpty() || stale())) scoutPoc()
+    }
+
+    /** Spegne la banda: si passa a un'altra banda o si scollega. */
+    fun stop() {
+        scout?.cancel()
+        disconnect()
+        change { copy(active = false, room = null, suspended = false, scouting = false, link = LinkState.IDLE, problem = null) }
+    }
+
+    /** Via dal server pubblico scelto, restando sulla lista. */
+    fun leaveServer() {
+        disconnect()
+        change { copy(chosen = null, link = LinkState.IDLE, problem = null) }
+    }
+
+    fun close() {
+        stop()
+        scope.cancel()
+    }
+
+    fun select(server: MumbleServer) {
+        change { copy(chosen = server, room = null) }
+        refreshFreeTime()
+        if (value.outOfFreeTime) {
+            disconnect()
+            change { copy(link = LinkState.IDLE, proPrompt = "free_time") }
+            return
+        }
+        change { copy(active = true, suspended = false) }
+        retried = false
+        connect()
+    }
+
+    fun rescan() {
+        disconnect()
+        badServers.clear()
+        change { copy(active = true, room = null, chosen = null, servers = emptyList(), link = LinkState.IDLE, problem = null) }
+        scoutPoc()
+    }
+
+    /** Aprire una stanza e' di Talky Pro; entrarci con un invito no. */
+    fun createRoom() {
+        if (!isPro()) {
+            change { copy(proPrompt = "room") }
+            return
+        }
+        joinRoom(TalkyRoom.make())
+    }
+
+    fun joinRoom(room: TalkyRoom) {
+        scout?.cancel()
+        manners.lastRoom = room
+        change { copy(active = true, room = room, lastRoom = room, suspended = false, scouting = false) }
+        refreshFreeTime()
+        retried = false
+        connect()
+    }
+
+    /** Fuori dalla stanza, di nuovo sui canali pubblici, dove i minuti si contano. */
+    fun leaveRoom() {
+        if (value.room == null) return
+        disconnect()
+        change { copy(room = null, link = LinkState.IDLE, problem = null) }
+        refreshFreeTime()
+        if (value.outOfFreeTime) {
+            change { copy(proPrompt = "free_time") }
+            return
+        }
+        resume()
+    }
+
+    fun proShown() = change { copy(proPrompt = null) }
+
+    /** L'app va in background senza Pro: l'ascolto si ferma, la scelta resta. */
+    fun suspendForBackground() {
+        if (!value.active || value.suspended || isPro()) return
+        scout?.cancel()
+        disconnect()
+        change { copy(suspended = true, scouting = false, link = LinkState.IDLE) }
+    }
+
+    fun resumeFromBackground() {
+        if (!value.suspended) return
+        refreshFreeTime()
+        if (value.outOfFreeTime && value.room == null) return
+        change { copy(suspended = false, proPrompt = "background") }
+        resume()
+    }
+
+    /** Pro comprato o scaduto, o giorno nuovo: se l'ascolto era fermo per i minuti, riparte. */
+    fun entitlementsChanged() {
+        val wasOut = value.outOfFreeTime
+        refreshFreeTime()
+        if (wasOut && !value.outOfFreeTime && value.active) {
+            if (value.proPrompt == "free_time") proShown()
+            resume()
+        }
+    }
+
+    fun hasMicPermission() =
+        appContext.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
+
+    fun micRefused() = change { copy(micDenied = true) }
+
+    /** Tasto premuto: microfono acceso finche' non si rilascia. */
+    fun startTalking() {
+        val from = client ?: return
+        if (!value.canTalk || value.talking || !manners.rulesAccepted) return
+        if (!hasMicPermission()) {
+            micRefused()
+            return
+        }
+        val over = from.beginTalking() ?: return
+        player?.muted = true
+        change { copy(talking = true, micDenied = false) }
+        if (value.room != null) from.keeperTalk()
+        mic = MumbleMic(
+            from.voiceBitRate(),
+            onPacket = { from.sendVoice(it, over) },
+            onEnd = { failed ->
+                from.endTalking(over)
+                if (failed) scope.launch { stopTalking() }
+            }
+        )
+    }
+
+    /** Rilascio, gesto annullato, app in background o parola tolta dal server. */
+    fun stopTalking() {
+        if (!value.talking) return
+        mic?.stop()
+        mic = null
+        player?.muted = false
+        change { copy(talking = false) }
+    }
+
+    /** Chi parla adesso non si sente piu', qui e nei collegamenti futuri. */
+    fun muteTalker() {
+        val server = currentServer() ?: return
+        val name = client?.cutTalker() ?: return
+        manners.block(name, server.id)
+        change { copy(talker = null) }
+    }
+
+    /** Silenzia chi parla, registra la segnalazione e il server non compare piu' fra i canali. */
+    fun report(reason: String) {
+        val server = value.chosen ?: return
+        muteTalker()
+        onReport(server.id, reason)
+        manners.hide(server.id)
+        disconnect()
+        change {
+            val rest = servers.filterNot { it.server == server }
+            copy(
+                servers = rest, chosen = null, link = if (rest.isEmpty()) LinkState.FAILED else LinkState.IDLE,
+                problem = if (rest.isEmpty()) LiveProblem.DOWN else null
+            )
+        }
+    }
+
+    private fun currentServer() = if (value.room != null) TalkyRoom.SERVER else value.chosen
+
+    private fun resume() {
+        when {
+            value.room != null || value.chosen != null -> connect()
+            value.servers.isEmpty() -> scoutPoc()
+        }
+    }
+
+    private fun connect() {
+        disconnect()
+        val room = value.room
+        val server = currentServer() ?: return
+        if (!value.active || value.suspended) return
+        val gen = generation
+        wasOnline = false
+        change {
+            copy(link = LinkState.CONNECTING, problem = null, audience = null, channelName = room?.display.orEmpty())
+        }
+        val voice = VoicePlayer { level -> current.update { it.copy(level = level) } }.also { player = it }
+        client = MumbleClient(
+            server, "", manners.nickname, room, Build.VERSION.RELEASE,
+            isBlocked = { manners.isBlocked(it, server.id) },
+            onEvent = { event ->
+                if (event is MumbleEvent.Voice) {
+                    if (gen == generation) voice.feed(event.opus)
+                } else {
+                    scope.launch(Dispatchers.Main) { if (gen == generation) handle(event) }
+                }
+            }
+        ).also { it.connect() }
+    }
+
+    private fun handle(event: MumbleEvent) {
+        when (event) {
+            MumbleEvent.Online -> {
+                wasOnline = true
+                change { copy(link = LinkState.ONLINE, problem = null) }
+                countListening()
+            }
+            is MumbleEvent.Refused -> failed(event.problem, refused = true)
+            is MumbleEvent.Dropped -> failed(event.problem, refused = false)
+            is MumbleEvent.Talker -> change { copy(talker = event.name, level = if (event.name == null) 0f else level) }
+            is MumbleEvent.Audience -> change { copy(audience = event.count) }
+            is MumbleEvent.Channel -> change { copy(channelName = room?.display ?: event.name) }
+            is MumbleEvent.MayTalk -> {
+                change { copy(canTalk = event.allowed) }
+                if (!event.allowed) stopTalking()
+            }
+            is MumbleEvent.InRoom -> change { copy(inRoom = event.inside) }
+            is MumbleEvent.Voice -> Unit
+        }
+    }
+
+    private fun failed(problem: LiveProblem, refused: Boolean) {
+        val inRoom = value.room != null
+        if (Reconnect.retry(inRoom, refused, wasOnline, retried)) {
+            retried = true
+            disconnect()
+            change { copy(link = LinkState.CONNECTING) }
+            val gen = generation
+            scope.launch {
+                delay(Reconnect.DELAY_MS)
+                if (gen == generation) connect()
+            }
+            return
+        }
+        retried = false
+        disconnect()
+        if (inRoom) {
+            // La stanza non si sostituisce con un canale pubblico.
+            change { copy(link = LinkState.FAILED, problem = LiveProblem.DOWN) }
+            return
+        }
+        // Il server esce dalla lista; su un altro si va solo se lo sceglie chi usa Talky.
+        val bad = value.chosen ?: return
+        badServers += bad.id
+        change {
+            copy(servers = servers.filterNot { it.server == bad }, chosen = null, link = LinkState.FAILED, problem = problem)
+        }
+    }
+
+    private fun disconnect() {
+        stopTalking()
+        generation++
+        listening?.cancel()
+        listening = null
+        client?.disconnect()
+        client = null
+        // Un decoder nuovo a ogni collegamento: uno andato in errore non resta muto per sempre.
+        player?.release()
+        player = null
+        change { copy(canTalk = false, inRoom = false, talker = null, level = 0f, audience = null) }
+    }
+
+    /** Conta solo l'ascolto vero, collegati e in linea. Nelle stanze non si conta. */
+    private fun countListening() {
+        if (listening != null) return
+        listening = scope.launch {
+            while (true) {
+                delay(CLOCK_STEP * 1000L)
+                if (value.link != LinkState.ONLINE || value.room != null || isPro()) continue
+                val today = LocalDate.now().toString()
+                val day = listeningDay().spend(today, CLOCK_STEP)
+                prefs.edit {
+                    putString(ListeningDay.DAY_KEY, day.day)
+                    putInt(ListeningDay.USED_KEY, day.used)
+                }
+                val left = day.secondsLeft(today)
+                change { copy(freeSecondsLeft = left) }
+                if (left == 0) {
+                    disconnect()
+                    change { copy(link = LinkState.IDLE, outOfFreeTime = true, proPrompt = "free_time") }
+                }
+            }
+        }
+    }
+
+    private fun listeningDay() = ListeningDay(
+        prefs.getString(ListeningDay.DAY_KEY, "").orEmpty(),
+        prefs.getInt(ListeningDay.USED_KEY, 0)
+    )
+
+    private fun refreshFreeTime() {
+        val left = if (isPro() || value.room != null) null else listeningDay().secondsLeft(LocalDate.now().toString())
+        change { copy(freeSecondsLeft = left, outOfFreeTime = left == 0) }
+    }
+
+    private fun stale() = System.currentTimeMillis() - scoutedAt > SCOUT_TTL
+
+    /** Server con qualcuno collegato, col ping senza connessione. Qui non si entra da nessuna parte. */
+    private fun scoutPoc() {
+        scout?.cancel()
+        change { copy(scouting = true, link = if (client == null) LinkState.CONNECTING else link, problem = null) }
+        scout = scope.launch {
+            val ordered = withContext(Dispatchers.IO) {
+                val hidden = manners.hiddenServers
+                MumbleDirectory.order(
+                    MumbleDirectory.fetch(directoryCache).filter { it.id !in hidden },
+                    Locale.getDefault().country
+                )
+            }
+            val found = mutableListOf<PocServer>()
+            for (batch in ordered.take(MAX_PINGED).chunked(PING_BATCH)) {
+                found += withContext(Dispatchers.IO) {
+                    coroutineScope {
+                        batch.map { server ->
+                            async {
+                                runInterruptible { MumbleDirectory.users(server) }
+                                    ?.takeIf { it > 0 }
+                                    ?.let { PocServer(server, it) }
+                            }
+                        }.awaitAll().filterNotNull()
+                    }
+                }
+                publish(found)
+                if (found.size >= ENOUGH) break
+            }
+            scoutedAt = System.currentTimeMillis()
+            change {
+                copy(
+                    scouting = false,
+                    link = if (client != null) link else if (servers.isEmpty()) LinkState.FAILED else LinkState.IDLE,
+                    problem = if (client == null && servers.isEmpty()) LiveProblem.DOWN else problem
+                )
+            }
+        }
+    }
+
+    /** Il server scelto resta in lista anche se il ping non lo ritrova. */
+    private fun publish(found: List<PocServer>) = change {
+        var list = found.filter { it.server.id !in badServers }.sortedByDescending { it.users }
+        val kept = servers.firstOrNull { it.server == chosen }
+        if (kept != null && list.none { it.server == kept.server }) list = list + kept
+        copy(servers = list)
+    }
+
+    private companion object {
+        const val CLOCK_STEP = 5
+        const val SCOUT_TTL = 600_000L
+        const val PING_BATCH = 12
+        const val MAX_PINGED = 96
+        const val ENOUGH = 20
+    }
+}
