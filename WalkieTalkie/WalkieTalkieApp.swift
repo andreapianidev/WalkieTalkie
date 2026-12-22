@@ -94,7 +94,7 @@ struct WalkieTalkieApp: App {
                     if let link = UserDefaults.standard.string(forKey: "screenshotOpen"), let url = URL(string: link) {
                         LiveActivityDeepLink.handle(url)
                     }
-                    // `screenshotResta promo|winback`: l'offerta a chi lascia Pro,
+                    // `screenshotResta promo|winback|motivo`: l'offerta a chi lascia Pro,
                     // con prezzi finti (`screenshotPairing` sta in ContentView).
                     if let tipo = UserDefaults.standard.string(forKey: "screenshotResta") {
                         resta.mostraPerProva(tipo)
@@ -129,7 +129,7 @@ struct WalkieTalkieApp: App {
                 proponiResta()
             }
             .sheet(isPresented: Binding(get: { resta.proposta != nil },
-                                        set: { if !$0 { resta.rifiuta() } })) {
+                                        set: { if !$0 { resta.chiudi() } })) {
                 RestaScheda(offerta: resta)
             }
             .onOpenURL { url in

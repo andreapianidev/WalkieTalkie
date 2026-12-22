@@ -57,3 +57,17 @@
 "resta.note" = "首年一次付清，之後以每年 %@ 續訂。可隨時在 Apple 帳號設定中取消。";
 "resta.error.server" = "目前無法準備此優惠。請稍後再試：你沒有被收費。";
 "resta.error.buy" = "購買未完成，你沒有被收費。請稍後再試。";
+
+"resta.why.title" = "為什麼要離開？";
+"resta.why.subtitle" = "只要一下子，能幫我把 Talky 做得更好。";
+"resta.why.price" = "價格太貴";
+"resta.why.rarely" = "太少用了";
+"resta.why.nobody" = "沒有可以通話的人";
+"resta.why.broken" = "有功能不正常";
+"resta.why.once" = "我比較想一次買斷";
+"resta.why.other" = "其他原因";
+"resta.why.placeholder" = "願意的話，多說一點";
+"resta.why.send" = "傳送";
+"resta.why.skip" = "略過";
+"resta.why.note" = "你的郵件會開啟，回答已經寫好，直接傳送即可。底部可以看到 App 版本、裝置和語言。";
+"resta.why.thanks" = "謝謝，每則回答我都會看。";

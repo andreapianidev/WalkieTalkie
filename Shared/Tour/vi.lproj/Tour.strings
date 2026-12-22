@@ -57,3 +57,17 @@
 "resta.note" = "Bạn trả một lần cho năm đầu tiên, sau đó gia hạn với giá %@ mỗi năm. Hủy bất cứ lúc nào trong cài đặt Tài khoản Apple.";
 "resta.error.server" = "Hiện tôi không thể chuẩn bị ưu đãi. Hãy thử lại sau ít phút: bạn chưa bị tính phí.";
 "resta.error.buy" = "Giao dịch mua không thành công và bạn chưa bị tính phí. Hãy thử lại sau ít phút.";
+
+"resta.why.title" = "Vì sao bạn rời đi?";
+"resta.why.subtitle" = "Chỉ mất một giây và giúp tôi cải thiện Talky.";
+"resta.why.price" = "Giá quá cao";
+"resta.why.rarely" = "Tôi dùng quá ít";
+"resta.why.nobody" = "Tôi không có ai để nói chuyện";
+"resta.why.broken" = "Có gì đó không hoạt động";
+"resta.why.once" = "Tôi thích trả một lần";
+"resta.why.other" = "Lý do khác";
+"resta.why.placeholder" = "Kể thêm cho tôi nếu bạn muốn";
+"resta.why.send" = "Gửi";
+"resta.why.skip" = "Bỏ qua";
+"resta.why.note" = "Ứng dụng email của bạn sẽ mở với câu trả lời đã viết sẵn: chỉ cần gửi. Ở cuối, bạn sẽ thấy phiên bản ứng dụng, thiết bị và ngôn ngữ.";
+"resta.why.thanks" = "Cảm ơn bạn, tôi đọc mọi câu trả lời.";

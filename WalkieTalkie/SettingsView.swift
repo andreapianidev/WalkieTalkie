@@ -168,7 +168,7 @@ struct SettingsView: View {
                             radius: 4)
                 Text((iapManager.isProUser ? "settings.pro.title_active" : "settings.pro.title").localized)
                     .font(.system(size: 11, weight: .heavy, design: .rounded))
-                    .tracking(3.5)
+                    .spaziata(3.5)
                     .foregroundColor(Color("PrimaryTextColor").opacity(0.8))
                 Spacer()
             }

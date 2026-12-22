@@ -41,7 +41,7 @@ struct MenuBarPanel: View {
             VStack(alignment: .leading, spacing: 1) {
                 Text(channels.currentChannelName?.uppercased() ?? MacString.publicChannel.text)
                     .font(.vfd(12, weight: .heavy))
-                    .kerning(1.6)
+                    .spaziata(1.6)
                     .foregroundStyle(Talky.amber)
                 Text(MacString.count(engine.connectedPeerCount, one: .peersLinkedOne, many: .peersLinkedMany))
                     .font(.vfd(9))
@@ -80,7 +80,7 @@ struct MenuBarPanel: View {
                 VStack(spacing: 1) {
                     Text(active ? MacString.onAir.text : receiving ? MacString.receiving.text : MacString.holdToTalk.text)
                         .font(.vfd(12, weight: .heavy))
-                        .kerning(1.8)
+                        .spaziata(1.8)
                     if active {
                         Text(String(format: "%04.1f s", engine.transmitElapsed))
                             .font(.vfd(9))
@@ -126,7 +126,7 @@ struct MenuBarPanel: View {
                         .lineLimit(1)
                     Text(radio.isBuffering ? MacString.tuning.text : station.genre.uppercased())
                         .font(.vfd(8))
-                        .kerning(1.2)
+                        .spaziata(1.2)
                         .foregroundStyle(Talky.dim)
                 } else {
                     Text(MacString.radioStandby.text)
@@ -134,7 +134,7 @@ struct MenuBarPanel: View {
                         .foregroundStyle(Talky.dim)
                     Text(MacString.stationsCount.format(radio.radioStations.count))
                         .font(.vfd(8))
-                        .kerning(1.2)
+                        .spaziata(1.2)
                         .foregroundStyle(Talky.dim.opacity(0.7))
                 }
             }

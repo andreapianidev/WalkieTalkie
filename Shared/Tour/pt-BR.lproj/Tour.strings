@@ -57,3 +57,17 @@
 "resta.note" = "Você paga uma vez pelo primeiro ano e depois a assinatura renova por %@ ao ano. Cancele quando quiser nos ajustes da sua Conta Apple.";
 "resta.error.server" = "Não consigo preparar a oferta agora. Tente de novo daqui a pouco: nada foi cobrado.";
 "resta.error.buy" = "A compra não foi concluída e nada foi cobrado. Tente de novo daqui a pouco.";
+
+"resta.why.title" = "Por que você vai sair?";
+"resta.why.subtitle" = "Leva um segundo e me ajuda a melhorar o Talky.";
+"resta.why.price" = "Custa caro demais";
+"resta.why.rarely" = "Uso muito pouco";
+"resta.why.nobody" = "Não tenho com quem falar";
+"resta.why.broken" = "Algo não funciona";
+"resta.why.once" = "Prefiro pagar uma vez só";
+"resta.why.other" = "Outro motivo";
+"resta.why.placeholder" = "Conte mais, se quiser";
+"resta.why.send" = "Enviar";
+"resta.why.skip" = "Pular";
+"resta.why.note" = "Seu e-mail abre com a resposta já escrita: é só enviar. No final você vê a versão do app, o aparelho e o idioma.";
+"resta.why.thanks" = "Valeu, eu leio todas as respostas.";

@@ -187,7 +187,7 @@
 "dark_mode_description" = "استخدام السمة الداكنة لواجهة التطبيق";
 
 // MARK: - Etere.AI
-"etere_app_title" = "Etere.AI: مستقبِل الموجات القصيرة";
+"etere_app_title" = "‏Etere.AI: مستقبِل الموجات القصيرة";
 "etere_app_description" = "جهاز راديو كلاسيكي لـ iPhone وMac. استمع إلى الموجات القصيرة من 0 إلى 30 ميغاهرتز عبر مئات أجهزة الاستقبال حول العالم: هواة الراديو على SSB وCW، والإذاعات الدولية، والطيف والشلال مباشرة.";
 "download_etere_app" = "تنزيل Etere.AI";
 "etere_banner_detail" = "موجات قصيرة من حول العالم";
@@ -256,8 +256,8 @@
 "paywall.plan.yearly" = "سنوي";
 "paywall.plan.yearly_suffix" = "/سنة";
 "paywall.badge.save" = "وفّر %d%%";
-"paywall.compare.weekly_vs_yearly" = "%1$@ في السنة. بالدفع الأسبوعي ستدفع %2$@.";
-"paywall.trial.badge" = "%1$d أيام مجانًا، ثم %2$@ في السنة";
+"paywall.compare.weekly_vs_yearly" = "‏%1$@ في السنة. بالدفع الأسبوعي ستدفع %2$@.";
+"paywall.trial.badge" = "‏%1$d أيام مجانًا، ثم %2$@ في السنة";
 "paywall.cta.start" = "ابدأ Talky Pro";
 "paywall.cta.trial" = "جرّب مجانًا لمدة %d أيام";
 "paywall.apple_footer" = "يتجدد الاشتراك تلقائيًا. يمكنك الإلغاء في أي وقت من إعدادات Apple ID. يُخصم المبلغ من Apple ID عند تأكيد الشراء.";
@@ -355,7 +355,7 @@
 
 // Settings - Pro section
 "settings.pro.title" = "Talky Pro";
-"settings.pro.title_active" = "Talky Pro نشط";
+"settings.pro.title_active" = "‏Talky Pro نشط";
 "settings.pro.manage_subscription" = "إدارة الاشتراك";
 "settings.pro.manage_subscription_subtitle" = "عدّل أو ألغِ من Apple ID";
 "settings.pro.unlock" = "افتح Talky Pro";
@@ -443,7 +443,7 @@
 
 /* Pass stazione a 24 ore (rewarded) e chiarimento sullo streaming */
 "radio.streaming_disclaimer" = "تُبث المحطات عبر الإنترنت: لا يحتوي iPhone على مستقبِل FM.";
-"radio.now_playing_album" = "Talky · راديو الإنترنت";
+"radio.now_playing_album" = "‏Talky · راديو الإنترنت";
 "station_locked.message" = "هذه المحطة جزء من Talky Pro. يمكنك أيضًا الاستماع إليها 3 ساعات بمشاهدة فيديو قصير.";
 "station_locked.watch_video" = "استمع 3 ساعات مقابل فيديو";
 "station_locked.go_pro" = "افتح كل شيء مع Pro";
@@ -498,8 +498,8 @@
 "live_cb_out_of_band" = "خارج CB: اكتب ترددًا بين 26.965 و27.855 ميغاهرتز";
 "live_cb_dx_call" = "تردد نداء SSB DX";
 "live_cb_channels" = "40 قناة";
-"live_cb_footer" = "CB حقيقي من أقرب أجهزة استقبال KiwiSDR العامة إليك. تسمع من يرسل عندما يفتح الانتشار النطاق، عادةً في النهار. مع تشغيل كاتم الضوضاء يبقى الهسيس صامتًا بين الرسائل.";
-"live_pan_over_noise" = "%d ديسيبل فوق الضوضاء";
+"live_cb_footer" = "‏CB حقيقي من أقرب أجهزة استقبال KiwiSDR العامة إليك. تسمع من يرسل عندما يفتح الانتشار النطاق، عادةً في النهار. مع تشغيل كاتم الضوضاء يبقى الهسيس صامتًا بين الرسائل.";
+"live_pan_over_noise" = "‏%d ديسيبل فوق الضوضاء";
 "live_pan_noise_only" = "ضوضاء فقط";
 "live_pan_waiting" = "بانتظار الطيف";
 "live_free_time_up" = "انتهت الدقائق المجانية لليوم. اضغط لمتابعة الاستماع.";
@@ -552,8 +552,8 @@
 "invite_then" = "بعد التثبيت افتح Talky على الهاتفين وابقَ في «استكشاف».";
 "invite_message" = "لنتحدث عبر Talky، اللاسلكي الذي يعمل دون إنترنت: %@";
 "pairing_help_title" = "لا تجد الجهاز الآخر؟ تحقق مما يلي:";
-"pairing_help_step_open" = "Talky مفتوح على الجهاز الآخر أيضًا، على الشاشة نفسها.";
-"pairing_help_step_radios" = "Wi-Fi وBluetooth مفعّلان على الجهازين. لا حاجة إلى الاتصال بشبكة.";
+"pairing_help_step_open" = "‏Talky مفتوح على الجهاز الآخر أيضًا، على الشاشة نفسها.";
+"pairing_help_step_radios" = "‏Wi-Fi وBluetooth مفعّلان على الجهازين. لا حاجة إلى الاتصال بشبكة.";
 "pairing_help_step_channel" = "القناة نفسها على الجهازين: العامة أو كلمة المرور الخاصة نفسها.";
 "pairing_help_step_close" = "الجهازان قريبان، في حدود 20 مترًا تقريبًا، عند الاتصال الأول.";
 "pairing_help_step_permission" = "«الشبكة المحلية» مفعّلة لـ Talky: الإعدادات > Talky > الشبكة المحلية.";
@@ -612,7 +612,7 @@
 "paywall.plan.lifetime" = "للأبد";
 "paywall.plan.lifetime_suffix" = "مرة واحدة";
 "paywall.plan.lifetime_detail" = "ادفع مرة واحدة، لك للأبد";
-"paywall.compare.lifetime_vs_yearly" = "%1$@ مرة واحدة بدلًا من %2$@ كل سنة";
+"paywall.compare.lifetime_vs_yearly" = "‏%1$@ مرة واحدة بدلًا من %2$@ كل سنة";
 "paywall.cta.lifetime" = "افتح للأبد";
 "pairing_listen_cb" = "في الأثناء، استمع إلى CB مباشرة";
 "mode_switch_try_radio" = "استمع إلى الراديو";
@@ -659,7 +659,7 @@
 "pairing_fail_timeout_body" = "لا يظهر الطلب إلا إذا كان Talky مفتوحًا على الهاتف الآخر في المقدمة والشاشة غير مقفلة. افتحه هناك ثم اضغط «حاول مجددًا».";
 "pairing_fail_handshake_title" = "لم يكتمل الاتصال بـ %@";
 "pairing_fail_handshake_body" = "وافق الهاتفان، لكن الاتصال انقطع أثناء الربط، عادةً بسبب المسافة أو الجدران. اقتربا واضغط «حاول مجددًا».";
-"pairing_fail_lost_title" = "%@ لم يعد قريبًا";
+"pairing_fail_lost_title" = "‏%@ لم يعد قريبًا";
 "pairing_fail_lost_body" = "اختفى الهاتف الآخر من البحث: ربما أُغلق Talky هناك أو قُفلت الشاشة أو خرج الهاتف من النطاق.";
 "pairing_help_step_foreground" = "على الهاتف الآخر يبقى Talky مفتوحًا في المقدمة والشاشة غير مقفلة: في الخلفية أو مع قفل الشاشة لا يستطيع الرد.";
 "pairing_help_step_version" = "على الهاتفين أحدث إصدار من Talky من App Store.";

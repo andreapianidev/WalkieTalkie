@@ -57,3 +57,17 @@
 "resta.note" = "Kamu bayar sekali untuk tahun pertama, lalu diperpanjang seharga %@ per tahun. Batalkan kapan saja di pengaturan Akun Apple.";
 "resta.error.server" = "Aku belum bisa menyiapkan penawaran ini sekarang. Coba lagi sebentar lagi: kamu tidak dikenai biaya.";
 "resta.error.buy" = "Pembelian tidak berhasil dan kamu tidak dikenai biaya. Coba lagi sebentar lagi.";
+
+"resta.why.title" = "Kenapa kamu berhenti?";
+"resta.why.subtitle" = "Cuma sebentar dan membantuku menyempurnakan Talky.";
+"resta.why.price" = "Terlalu mahal";
+"resta.why.rarely" = "Terlalu jarang kupakai";
+"resta.why.nobody" = "Tidak ada teman bicara";
+"resta.why.broken" = "Ada yang tidak berfungsi";
+"resta.why.once" = "Lebih suka bayar sekali";
+"resta.why.other" = "Alasan lain";
+"resta.why.placeholder" = "Ceritakan lebih lanjut, kalau mau";
+"resta.why.send" = "Kirim";
+"resta.why.skip" = "Lewati";
+"resta.why.note" = "Emailmu akan terbuka dengan jawaban yang sudah tertulis: tinggal kirim. Di bagian bawah ada versi aplikasi, perangkat, dan bahasa.";
+"resta.why.thanks" = "Terima kasih, aku membaca semua jawaban.";

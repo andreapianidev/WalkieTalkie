@@ -73,7 +73,7 @@ struct RadioView: View {
                 Spacer()
                 Text(MacString.stationsCount.format(radio.radioStations.count))
                     .font(.vfd(10, weight: .bold))
-                    .kerning(1.4)
+                    .spaziata(1.4)
                     .foregroundStyle(Talky.dim)
             }
 
@@ -163,7 +163,7 @@ struct RadioView: View {
                                     HStack {
                                         Text("\(group.stations.first?.flagEmoji ?? "🌍")  \(RadioStation.countryName(for: group.country).uppercased())")
                                             .font(.vfd(10, weight: .bold))
-                                            .kerning(1.8)
+                                            .spaziata(1.8)
                                             .foregroundStyle(Talky.dim)
                                         Spacer()
                                     }
@@ -207,7 +207,7 @@ struct RadioView: View {
                         .lineLimit(1)
                     Text(station.quality == .unknown ? station.displayLabel : "\(station.displayLabel) · \(station.quality.rawValue)")
                         .font(.vfd(9))
-                        .kerning(0.8)
+                        .spaziata(0.8)
                         .foregroundStyle(Talky.dim)
                 }
 
@@ -259,7 +259,7 @@ struct RadioView: View {
                              ? MacString.tuning.text
                              : "\(station.genre.uppercased()) · \(station.countryName.uppercased())")
                             .font(.vfd(9))
-                            .kerning(1.4)
+                            .spaziata(1.4)
                             .foregroundStyle(Talky.dim)
                     } else {
                         Text(MacString.standby.text)
@@ -267,7 +267,7 @@ struct RadioView: View {
                             .foregroundStyle(Talky.dim)
                         Text(radio.lastError ?? MacString.selectStation.text)
                             .font(.vfd(9))
-                            .kerning(1.4)
+                            .spaziata(1.4)
                             .foregroundStyle(radio.lastError == nil ? Talky.dim : Talky.alarm)
                             .lineLimit(1)
                     }

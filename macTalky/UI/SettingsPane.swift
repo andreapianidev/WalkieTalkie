@@ -228,7 +228,7 @@ struct SettingsPane: View {
     /// Mail verso Andrea con il testo scritto in NoteSheet e versione, sistema e
     /// modello in fondo: chi segnala un problema non deve sapere quali dati
     /// servono, e non si chiedono dopo.
-    fileprivate static func mailURL(topic: String, note: String) -> URL {
+    static func mailURL(topic: String, note: String) -> URL {
         let info = Bundle.main.infoDictionary
         let version = "\(info?["CFBundleShortVersionString"] as? String ?? "?") (\(info?["CFBundleVersion"] as? String ?? "?"))"
         var size = 0

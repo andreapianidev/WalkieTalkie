@@ -57,3 +57,17 @@
 "resta.note" = "İlk yıl için bir kez ödersin, sonra yıllık %@ ile yenilenir. Apple Hesabı ayarlarından istediğin zaman iptal edebilirsin.";
 "resta.error.server" = "Teklifi şu anda hazırlayamıyorum. Biraz sonra tekrar dene: senden ücret alınmadı.";
 "resta.error.buy" = "Satın alma tamamlanmadı ve senden ücret alınmadı. Biraz sonra tekrar dene.";
+
+"resta.why.title" = "Neden ayrılıyorsun?";
+"resta.why.subtitle" = "Bir saniye sürer ve Talky'yi geliştirmeme yardım eder.";
+"resta.why.price" = "Çok pahalı";
+"resta.why.rarely" = "Çok az kullanıyorum";
+"resta.why.nobody" = "Konuşacak kimsem yok";
+"resta.why.broken" = "Bir şey çalışmıyor";
+"resta.why.once" = "Tek sefer ödemek isterim";
+"resta.why.other" = "Başka bir neden";
+"resta.why.placeholder" = "İstersen biraz daha anlat";
+"resta.why.send" = "Gönder";
+"resta.why.skip" = "Atla";
+"resta.why.note" = "E-posta uygulaman, cevap yazılmış halde açılır: göndermen yeterli. En altta uygulama sürümünü, cihazı ve dili görürsün.";
+"resta.why.thanks" = "Teşekkürler, her cevabı okuyorum.";

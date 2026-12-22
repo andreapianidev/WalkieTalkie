@@ -57,3 +57,17 @@
 "resta.note" = "You pay once for the first year, then it renews at %@ a year. Cancel anytime in your Apple Account settings.";
 "resta.error.server" = "I can't prepare the offer right now. Try again in a little while: you haven't been charged.";
 "resta.error.buy" = "The purchase didn't go through and you haven't been charged. Try again in a little while.";
+
+"resta.why.title" = "Why are you leaving?";
+"resta.why.subtitle" = "It takes a second and helps me improve Talky.";
+"resta.why.price" = "It costs too much";
+"resta.why.rarely" = "I use it too little";
+"resta.why.nobody" = "I have nobody to talk to";
+"resta.why.broken" = "Something doesn't work";
+"resta.why.once" = "I'd rather pay once";
+"resta.why.other" = "Another reason";
+"resta.why.placeholder" = "Tell me more, if you like";
+"resta.why.send" = "Send";
+"resta.why.skip" = "Skip";
+"resta.why.note" = "Your email opens with the answer already written: just send it. At the bottom you'll see the app version, device and language.";
+"resta.why.thanks" = "Thank you, I read every answer.";

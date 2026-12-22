@@ -42,7 +42,7 @@ struct PaywallView: View {
                     VStack(spacing: 6) {
                         Text("TALKY PRO")
                             .font(.vfd(26, weight: .heavy))
-                            .kerning(4)
+                            .spaziata(4)
                             .foregroundStyle(Talky.amber)
                             .shadow(color: Talky.amberDeep.opacity(0.7), radius: 10)
                         Text(MacString.onePurchase.text)
@@ -59,7 +59,7 @@ struct PaywallView: View {
                             if iap.isProUser {
                                 Text(Tour.text("tour.yourpro.title").uppercased())
                                     .font(.vfd(11, weight: .bold))
-                                    .kerning(1.6)
+                                    .spaziata(1.6)
                                     .foregroundStyle(Talky.amber)
                             }
                             ForEach(ProPerk.here) { perk in
@@ -149,7 +149,7 @@ struct PaywallView: View {
                     if iap.hasLifetime {
                         Text(MacString.yoursForever.text)
                             .font(.vfd(10, weight: .bold))
-                            .kerning(1.4)
+                            .spaziata(1.4)
                             .foregroundStyle(Talky.signal)
                     }
 
@@ -231,7 +231,7 @@ struct PaywallView: View {
                     .foregroundStyle(Talky.amber)
                 Text(MacString.devNoteTitle.text)
                     .font(.vfd(9, weight: .bold))
-                    .kerning(1.6)
+                    .spaziata(1.6)
                     .foregroundStyle(Talky.dim)
             }
 
@@ -293,7 +293,7 @@ struct PaywallView: View {
             VStack(spacing: 6) {
                 Text(title)
                     .font(.vfd(10, weight: .bold))
-                    .kerning(1.6)
+                    .spaziata(1.6)
                     .foregroundStyle(highlight ? Talky.coal : Talky.dim)
                 Text(product.displayPrice)
                     .font(.vfd(20, weight: .heavy))

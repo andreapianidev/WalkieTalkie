@@ -1,6 +1,6 @@
 /* Talky Pro: cosa comprende e dove si trova. Le stesse chiavi in tutte le 16 lingue. */
 
-"tour.perk.live.title" = "HF وCB وPOC دون حد يومي";
+"tour.perk.live.title" = "‏HF وCB وPOC دون حد يومي";
 "tour.perk.live.detail" = "دون Pro يتوقف الاستماع المباشر بعد 5 دقائق يوميًا. مع Pro يعمل كما تشاء، مع SCAN التلقائي وحتى والشاشة مطفأة.";
 "tour.perk.widgets.title" = "كل الأدوات";
 "tour.perk.widgets.detail" = "الانتشار، والشمس والنطاقات، وأدوات شاشة القفل، مع بيانات حقيقية لـ SFI وKp والنطاقات.";
@@ -23,9 +23,9 @@
 "tour.perk.sleep.detail" = "يتوقف الراديو من تلقاء نفسه بعد الوقت الذي تختاره.";
 "tour.perk.eq.title" = "المعادل";
 "tour.perk.eq.detail" = "اضبط صوت الراديو كما تحب.";
-"tour.perk.devices.title" = "iPhone وiPad وMac";
+"tour.perk.devices.title" = "‏iPhone وiPad وMac";
 "tour.perk.devices.detail" = "شراء واحد يعمل على كل الأجهزة بحساب Apple نفسه. إن لم يظهر Pro على جهاز آخر فاستخدم «استعادة المشتريات».";
-"tour.yourpro.title" = "Talky Pro الخاص بك";
+"tour.yourpro.title" = "‏Talky Pro الخاص بك";
 "tour.yourpro.subtitle" = "كل هذا مفتوح. إليك ما يفعله وأين تجده.";
 "tour.yourpro.thanks" = "شكرًا لك. يصنع Talky شخص واحد وشيفرته متاحة للجميع: شراؤك يبقيه مستمرًا.";
 "tour.yourpro.done" = "فهمت";
@@ -57,3 +57,17 @@
 "resta.note" = "تدفع مرة واحدة عن السنة الأولى، ثم يتجدد بسعر %@ في السنة. ألغِ في أي وقت من إعدادات حساب Apple.";
 "resta.error.server" = "لا أستطيع تجهيز العرض الآن. حاول بعد قليل: لم يُخصم منك شيء.";
 "resta.error.buy" = "لم تكتمل عملية الشراء ولم يُخصم منك شيء. حاول بعد قليل.";
+
+"resta.why.title" = "لماذا المغادرة؟";
+"resta.why.subtitle" = "لن يستغرق الأمر سوى ثانية، ويساعدني على تحسين Talky.";
+"resta.why.price" = "السعر مرتفع جدًا";
+"resta.why.rarely" = "استخدامي له قليل جدًا";
+"resta.why.nobody" = "لا يوجد من أتحدث معه";
+"resta.why.broken" = "هناك شيء لا يعمل";
+"resta.why.once" = "أفضّل الدفع مرة واحدة";
+"resta.why.other" = "سبب آخر";
+"resta.why.placeholder" = "يمكنك إضافة تفاصيل إن شئت";
+"resta.why.send" = "إرسال";
+"resta.why.skip" = "تخطٍّ";
+"resta.why.note" = "سيُفتح بريدك والإجابة مكتوبة مسبقًا: يكفي إرسالها. ستجد في الأسفل إصدار التطبيق والجهاز واللغة.";
+"resta.why.thanks" = "شكرًا، أقرأ كل الإجابات.";

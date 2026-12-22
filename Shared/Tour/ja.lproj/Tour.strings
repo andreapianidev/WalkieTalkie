@@ -57,3 +57,17 @@
 "resta.note" = "最初の1年分を一括で支払い、その後は年額%@で更新されます。Appleアカウントの設定からいつでも解約できます。";
 "resta.error.server" = "今はオファーを準備できません。少し時間をおいてもう一度お試しください。料金は請求されていません。";
 "resta.error.buy" = "購入は完了せず、料金は請求されていません。少し時間をおいてもう一度お試しください。";
+
+"resta.why.title" = "解約の理由は？";
+"resta.why.subtitle" = "すぐ終わります。Talkyの改善に役立てます。";
+"resta.why.price" = "料金が高すぎる";
+"resta.why.rarely" = "あまり使わない";
+"resta.why.nobody" = "話す相手がいない";
+"resta.why.broken" = "うまく動かない機能がある";
+"resta.why.once" = "買い切りがいい";
+"resta.why.other" = "その他の理由";
+"resta.why.placeholder" = "よければ詳しく教えてください";
+"resta.why.send" = "送信";
+"resta.why.skip" = "スキップ";
+"resta.why.note" = "回答が入力された状態でメールが開くので、送信するだけです。末尾でアプリのバージョン、デバイス、言語を確認できます。";
+"resta.why.thanks" = "ありがとうございます。回答はすべて読んでいます。";

@@ -286,7 +286,7 @@ struct PanelLabel: View {
     var body: some View {
         Text(text.uppercased(with: MacString.locale))
             .font(.vfd(10, weight: .bold))
-            .kerning(2.2)
+            .spaziata(2.2)
             .foregroundStyle(Talky.dim)
     }
 }
@@ -296,7 +296,7 @@ struct ProBadge: View {
     var body: some View {
         Text("PRO")
             .font(.vfd(9, weight: .heavy))
-            .kerning(1)
+            .spaziata(1)
             .foregroundStyle(Talky.coal)
             .padding(.horizontal, 6)
             .padding(.vertical, 2)

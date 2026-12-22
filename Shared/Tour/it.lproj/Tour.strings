@@ -57,3 +57,17 @@
 "resta.note" = "Paghi una volta il primo anno, poi si rinnova a %@ l'anno. Puoi disdire quando vuoi nelle impostazioni del tuo account Apple.";
 "resta.error.server" = "Adesso non riesco a preparare l'offerta. Riprova tra poco: non ti è stato addebitato niente.";
 "resta.error.buy" = "L'acquisto non è andato a buon fine e non ti è stato addebitato niente. Riprova tra poco.";
+
+"resta.why.title" = "Perché lasci Talky Pro?";
+"resta.why.subtitle" = "Ci vuole un secondo e mi aiuta a migliorare Talky.";
+"resta.why.price" = "Costa troppo";
+"resta.why.rarely" = "Lo uso troppo poco";
+"resta.why.nobody" = "Non ho nessuno con cui parlare";
+"resta.why.broken" = "Qualcosa non funziona";
+"resta.why.once" = "Preferisco pagare una volta sola";
+"resta.why.other" = "Un altro motivo";
+"resta.why.placeholder" = "Raccontami di più, se ti va";
+"resta.why.send" = "Invia";
+"resta.why.skip" = "Salta";
+"resta.why.note" = "Si apre la tua mail con la risposta già scritta: basta inviarla. In fondo vedi versione dell'app, dispositivo e lingua.";
+"resta.why.thanks" = "Grazie, leggo tutte le risposte.";

@@ -98,5 +98,12 @@ do {
     verifica(try! JSONDecoder().decode(Resta.Memoria.self, from: dati) == m, "memoria salvata e riletta uguale")
 }
 
+// Il motivo: serve una scelta, e "un altro motivo" da solo non dice niente.
+verifica(!Resta.inviabile(nil, testo: "ciao"), "nessuna scelta: Invia spento")
+verifica(Resta.inviabile(.price, testo: ""), "scelta pronta senza testo: si invia")
+verifica(!Resta.inviabile(.other, testo: "  \n "), "altro motivo vuoto: Invia spento")
+verifica(Resta.inviabile(.other, testo: "troppi annunci"), "altro motivo raccontato: si invia")
+verifica(Resta.ripulisci("  a\n") == "a", "testo senza spazi attorno")
+
 print("\(fatti - falliti) su \(fatti) prove dell'offerta superate")
 exit(falliti == 0 ? 0 : 1)

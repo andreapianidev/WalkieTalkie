@@ -38,6 +38,62 @@ final class StoreShotsUITests: XCTestCase {
         }
     }
 
+    /// La domanda a chi rifiuta l'offerta: dal "No, grazie" ai motivi, fino
+    /// all'avviso senza posta (il simulatore non ha un account). Le foto si
+    /// guardano, non vanno nella scheda.
+    func testMotivoDisdetta() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-screenshotMode", "YES", "-isOnboardingComplete", "YES",
+                               "-talky_seen_mode_switch_hint", "YES", "-hasSeenFirstRunCoach", "<true/>",
+                               "-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-screenshotResta", "promo"]
+        app.launch()
+        let no = app.buttons["No, thanks"]
+        XCTAssertTrue(no.waitForExistence(timeout: 30))
+        concedi()
+        no.tap()
+        XCTAssertTrue(app.staticTexts["Why are you leaving?"].waitForExistence(timeout: 5))
+        let invia = app.buttons["Send"]
+        XCTAssertFalse(invia.isEnabled, "senza una scelta non si invia")
+        app.buttons["Another reason"].tap()
+        XCTAssertFalse(invia.isEnabled, "un altro motivo va raccontato")
+        app.buttons["I use it too little"].tap()
+        XCTAssertTrue(invia.isEnabled)
+        foto("prova-motivo-en")
+        if !invia.isHittable { app.swipeUp() }
+        invia.tap()
+        XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 10), "senza posta si copia il messaggio")
+        foto("prova-motivo-senza-posta")
+        app.alerts.firstMatch.buttons.element(boundBy: 0).tap()
+        app.terminate()
+
+        for (lingua, regione) in [("de", "de_DE"), ("ar", "ar_SA"), ("th", "th_TH")] {
+            app.launchArguments = ["-screenshotMode", "YES", "-isOnboardingComplete", "YES",
+                                   "-talky_seen_mode_switch_hint", "YES", "-hasSeenFirstRunCoach", "<true/>",
+                                   "-AppleLanguages", "(\(lingua))", "-AppleLocale", regione, "-screenshotResta", "motivo"]
+            app.launch()
+            sleep(5)
+            foto("prova-motivo-\(lingua)")
+            app.terminate()
+        }
+    }
+
+    private func foto(_ nome: String) {
+        let f = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        f.name = "\(UIDevice.current.userInterfaceIdiom == .pad ? "ipad" : "iphone")-\(nome)"
+        f.lifetime = .keepAlways
+        add(f)
+    }
+
+    /// Gli avvisi di sistema del primo avvio, se ci sono, si accettano.
+    private func concedi() {
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        for _ in 0..<4 {
+            let avviso = springboard.alerts.firstMatch
+            guard avviso.waitForExistence(timeout: 2) else { return }
+            avviso.buttons.allElementsBoundByIndex.first { !$0.label.contains("Don") }?.tap()
+        }
+    }
+
     private func scatta(_ formato: String, _ scheda: String, _ n: Int, _ scena: String,
                         _ l: (lingua: String, regione: String), _ extra: [String], attesa: TimeInterval) {
         let app = XCUIApplication()

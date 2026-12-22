@@ -8,6 +8,9 @@
 //  ad abbonamento scaduto e' la win-back `talky_winback_50`, che Apple propone
 //  solo a chi ne ha diritto e non chiede firme.
 //
+//  Chi risponde "No, grazie" trova nella stessa scheda una domanda: perche' se
+//  ne va. La risposta parte dalla sua mail, come i moduli di "Scrivimi".
+//
 //  Quando proporla lo decide `Resta` (RestaRegole.swift), provato senza
 //  StoreKit; qui si legge lo stato dell'abbonamento e si compra.
 
@@ -29,7 +32,12 @@ final class RestaOfferta: ObservableObject {
     /// Eventi Firebase su iPhone; sul Mac, senza Firebase, non fa niente.
     static var registra: (String, [String: Any]) -> Void = { _, _ in }
 
+    enum Passo { case offerta, motivo, grazie }
+
     @Published var proposta: Resta.Proposta?
+    @Published private(set) var passo = Passo.offerta
+    @Published var motivo: Resta.Motivo?
+    @Published var racconto = ""
     @Published private(set) var annuale: Product?
     @Published private(set) var prezzoOfferta = ""
     /// Il prezzo a cui l'annuale si rinnova dopo il primo anno.
@@ -66,19 +74,48 @@ final class RestaOfferta: ObservableObject {
         prezzoPieno = annuale.displayPrice
         daSettimanale = settimanale
         errore = nil
+        passo = .offerta
+        motivo = nil
+        racconto = ""
         proposta = trovata
         memoria.mostrata = Date()
         salva()
         Self.registra("retention_offer_shown", ["kind": trovata.tipo])
     }
 
-    /// Chiusa senza comprare: per questa scadenza non torna piu'.
+    /// "No, grazie": per questa scadenza l'offerta non torna piu', e la scheda
+    /// passa alla domanda.
     func rifiuta() {
-        guard let proposta else { return }
+        guard let proposta, passo == .offerta else { return }
         memoria.rifiutate.append(proposta.chiave)
         salva()
         Self.registra("retention_offer_dismissed", ["kind": proposta.tipo])
-        self.proposta = nil
+        errore = nil
+        passo = .motivo
+    }
+
+    /// Scheda chiusa, a qualunque passo. Trascinarla via sull'offerta vale come
+    /// un rifiuto.
+    func chiudi() {
+        rifiuta()
+        proposta = nil
+    }
+
+    /// Il motivo da mandare ad Andrea, come nei moduli di "Scrivimi": la scelta,
+    /// il racconto se c'e', e la sigla del motivo leggibile in ogni lingua.
+    var messaggio: String {
+        guard let proposta, let motivo else { return "" }
+        let scelta = Self.testo(motivo.chiave)
+        let testo = Resta.ripulisci(racconto)
+        let piano = daSettimanale ? "weekly" : "yearly"
+        return (testo.isEmpty ? scelta : "\(scelta)\n\n\(testo)") + "\n\n[\(motivo.rawValue), \(piano), \(proposta.tipo)]"
+    }
+
+    /// La mail e' partita, o e' passata all'app di posta.
+    func motivoInviato() {
+        guard let proposta, let motivo else { return }
+        Self.registra("retention_reason_sent", ["reason": motivo.rawValue, "kind": proposta.tipo])
+        passo = .grazie
     }
 
     func accetta() async {
@@ -195,14 +232,18 @@ final class RestaOfferta: ObservableObject {
         return Firma(keyId: keyId, nonce: nonce, signature: signature, timestamp: timestamp)
     }
 
-    #if DEBUG && targetEnvironment(simulator)
-    /// `-screenshotResta promo|winback`: la scheda con prezzi d'esempio, per
+    #if DEBUG
+    /// `-screenshotResta promo|winback|motivo`: la scheda con prezzi d'esempio, per
     /// vederla e misurarla nel simulatore senza un abbonamento vero.
     func mostraPerProva(_ tipo: String) {
         prezzoOfferta = "9,99 €"
         prezzoPieno = "19,99 €"
         daSettimanale = tipo == "promo"
         proposta = tipo == "winback" ? .torna(scaduto: Date()) : .resta(scade: Date().addingTimeInterval(5 * 86_400))
+        if tipo == "motivo" {
+            motivo = .rarely
+            passo = .motivo
+        }
     }
     #endif
 

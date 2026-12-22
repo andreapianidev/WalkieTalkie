@@ -34,7 +34,7 @@ struct WalkieView: View {
                         .frame(width: 260)
                     Text(pttHint)
                         .font(.vfd(10))
-                        .kerning(1.2)
+                        .spaziata(1.2)
                         .foregroundStyle(Talky.dim)
                 }
 
@@ -71,13 +71,13 @@ struct WalkieView: View {
                             .foregroundStyle(Talky.amber)
                         Text(channels.currentChannelName?.uppercased() ?? MacString.publicChannel.text)
                             .font(.vfd(20, weight: .heavy))
-                            .kerning(2.5)
+                            .spaziata(2.5)
                             .foregroundStyle(Talky.amber)
                             .shadow(color: Talky.amberDeep.opacity(0.7), radius: 7)
                     }
                     Text(MacString.clickToChange.text)
                         .font(.vfd(8))
-                        .kerning(1.6)
+                        .spaziata(1.6)
                         .foregroundStyle(Talky.dim.opacity(0.7))
                 }
                 .frame(minWidth: 220)
@@ -145,7 +145,7 @@ struct WalkieView: View {
                     .font(.system(size: 42, weight: .bold))
                 Text(active ? MacString.onAir.text : receiving ? MacString.receiving.text : "TALK")
                     .font(.vfd(15, weight: .heavy))
-                    .kerning(3)
+                    .spaziata(3)
                 if active {
                     Text(String(format: "%04.1f s", engine.transmitElapsed))
                         .font(.vfd(11))

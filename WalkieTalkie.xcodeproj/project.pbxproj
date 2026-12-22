@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		03F0E614C4B2D270ECFF5455 /* StoreShotsUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCA6B46356D8814378A81A7B /* StoreShotsUITests.swift */; };
 		075B298FE0620E65197509C4 /* RadioActivityIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C551762A4B3B4876D1D82D9 /* RadioActivityIntents.swift */; };
+		13828C5551353F79F8B22DF5 /* WatchShotsUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1AC5162ADF577C26C7FADCD /* WatchShotsUITests.swift */; };
 		17F3E2C649BCC4FAC9E289EB /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BF43F363B62470FE32498236 /* Foundation.framework */; };
 		23EB805AC99AC312EDE7C734 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FF9362EF68DFA63C12B35B2E /* Foundation.framework */; };
 		3139482DCE76045CD0086042 /* LiveActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60175A0DECAEE66CF00A380D /* LiveActivityAttributes.swift */; };
@@ -28,6 +29,7 @@
 		7A11E0AD2000000000000001 /* TalkyMacWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 7A11E0AD2000000000000002 /* TalkyMacWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		7A11E0AD3000000000000003 /* TalkyWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 7A11E0AD3000000000000001 /* TalkyWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		7A11E0AD3000000000000004 /* TalkyWatchWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 7A11E0AD3000000000000002 /* TalkyWatchWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		8EE5D2C9F39BF0C008B81A3A /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7339E0A6FDF535107C24A532 /* Foundation.framework */; };
 		F0CDD5A6615BC718E37E644C /* WalkieActivityWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F075F67B33A8227815C8701 /* WalkieActivityWidget.swift */; };
 /* End PBXBuildFile section */
 
@@ -59,6 +61,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = 7A11E0AD3000000000000020;
 			remoteInfo = TalkyWatchWidgets;
+		};
+		D64FE5375C0B325366A66563 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6771A2952E22DD6A00DF7071 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7A11E0AD3000000000000010;
+			remoteInfo = TalkyWatch;
 		};
 		E2FCA7C1D506035F44A82860 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -123,10 +132,13 @@
 		62D9515E1F90B36B55033938 /* TalkyLiveActivitiesBundle.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TalkyLiveActivitiesBundle.swift; sourceTree = "<group>"; };
 		6771A29D2E22DD6A00DF7071 /* Talky.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Talky.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		67D60EA3301E76EF00AAD95B /* macTalky.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = macTalky.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7339E0A6FDF535107C24A532 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/WatchOS.platform/Developer/SDKs/WatchOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		7A11E0AD2000000000000002 /* TalkyMacWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = TalkyMacWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		7A11E0AD3000000000000001 /* TalkyWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TalkyWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		7A11E0AD3000000000000002 /* TalkyWatchWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = TalkyWatchWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		7F075F67B33A8227815C8701 /* WalkieActivityWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WalkieActivityWidget.swift; sourceTree = "<group>"; };
+		825423C730E3812B4EFBEC75 /* TalkyWatchShots.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TalkyWatchShots.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1AC5162ADF577C26C7FADCD /* WatchShotsUITests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchShotsUITests.swift; sourceTree = "<group>"; };
 		BCA6B46356D8814378A81A7B /* StoreShotsUITests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StoreShotsUITests.swift; sourceTree = "<group>"; };
 		BF43F363B62470FE32498236 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		C1B26E212D5F5CBF3E80262D /* TalkyLiveActivities.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = TalkyLiveActivities.appex; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -323,6 +335,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		ED5D3D0B0E82954FE33EC42B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8EE5D2C9F39BF0C008B81A3A /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -341,6 +361,7 @@
 			isa = PBXGroup;
 			children = (
 				8F73F59EA4DB694A17141C6B /* iOS */,
+				A961158B9A0E84F3B1D2DA6A /* watchOS */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -368,6 +389,7 @@
 				7A11E0AD300000000000000B /* TalkyWatch */,
 				7A11E0AD300000000000000C /* TalkyWatchWidgets */,
 				65A858AF76549F930E434AE4 /* TalkyStoreShots */,
+				D2E708500B35945D1283AD4B /* TalkyWatchShots */,
 			);
 			sourceTree = "<group>";
 		};
@@ -381,6 +403,7 @@
 				7A11E0AD3000000000000001 /* TalkyWatch.app */,
 				7A11E0AD3000000000000002 /* TalkyWatchWidgets.appex */,
 				13F2F54CDFA46BCA8FC62488 /* TalkyStoreShots.xctest */,
+				825423C730E3812B4EFBEC75 /* TalkyWatchShots.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -407,9 +430,44 @@
 			name = iOS;
 			sourceTree = "<group>";
 		};
+		A961158B9A0E84F3B1D2DA6A /* watchOS */ = {
+			isa = PBXGroup;
+			children = (
+				7339E0A6FDF535107C24A532 /* Foundation.framework */,
+			);
+			name = watchOS;
+			sourceTree = "<group>";
+		};
+		D2E708500B35945D1283AD4B /* TalkyWatchShots */ = {
+			isa = PBXGroup;
+			children = (
+				A1AC5162ADF577C26C7FADCD /* WatchShotsUITests.swift */,
+			);
+			name = TalkyWatchShots;
+			path = TalkyWatchShots;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		14528F9BD75E2EB10AD6C79E /* TalkyWatchShots */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E8A991075E2E2C5342D61ACB /* Build configuration list for PBXNativeTarget "TalkyWatchShots" */;
+			buildPhases = (
+				779D42132EFBE4C2CF7B310A /* Sources */,
+				ED5D3D0B0E82954FE33EC42B /* Frameworks */,
+				28340AF41CA9A3A1F4B6784A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A83758CC72B60AF90A72F3D2 /* PBXTargetDependency */,
+			);
+			name = TalkyWatchShots;
+			productName = TalkyWatchShots;
+			productReference = 825423C730E3812B4EFBEC75 /* TalkyWatchShots.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 		6771A29C2E22DD6A00DF7071 /* WalkieTalkie */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 6771A2A82E22DD6D00DF7071 /* Build configuration list for PBXNativeTarget "WalkieTalkie" */;
@@ -595,6 +653,9 @@
 				LastSwiftUpdateCheck = 2700;
 				LastUpgradeCheck = 2600;
 				TargetAttributes = {
+					14528F9BD75E2EB10AD6C79E = {
+						TestTargetID = 7A11E0AD3000000000000010;
+					};
 					6771A29C2E22DD6A00DF7071 = {
 						CreatedOnToolsVersion = 26.0;
 					};
@@ -649,6 +710,7 @@
 				7A11E0AD3000000000000010 /* TalkyWatch */,
 				7A11E0AD3000000000000020 /* TalkyWatchWidgets */,
 				A1C7D2DE189AFCFB26F2A5F4 /* TalkyStoreShots */,
+				14528F9BD75E2EB10AD6C79E /* TalkyWatchShots */,
 			);
 		};
 /* End PBXProject section */
@@ -662,6 +724,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		16B52280FC203C8CF9A10BCB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		28340AF41CA9A3A1F4B6784A /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -730,6 +799,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		779D42132EFBE4C2CF7B310A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				13828C5551353F79F8B22DF5 /* WatchShotsUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		7A11E0AD2000000000000006 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -781,6 +858,12 @@
 			target = 7A11E0AD3000000000000020 /* TalkyWatchWidgets */;
 			targetProxy = 7A11E0AD3000000000000006 /* PBXContainerItemProxy */;
 		};
+		A83758CC72B60AF90A72F3D2 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = TalkyWatch;
+			target = 7A11E0AD3000000000000010 /* TalkyWatch */;
+			targetProxy = D64FE5375C0B325366A66563 /* PBXContainerItemProxy */;
+		};
 		B10625AA6B239CA3F97A8FA4 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = TalkyLiveActivities;
@@ -820,7 +903,7 @@
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_ENTITLEMENTS = TalkyLiveActivities.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 174;
+				CURRENT_PROJECT_VERSION = 175;
 				DEVELOPMENT_TEAM = ERAK83QBBM;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = TalkyLiveActivities/Info.plist;
@@ -975,7 +1058,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = "Talky-iOS.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 174;
+				CURRENT_PROJECT_VERSION = 175;
 				DEVELOPMENT_TEAM = ERAK83QBBM;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -1018,7 +1101,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = "Talky-iOS.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 174;
+				CURRENT_PROJECT_VERSION = 175;
 				DEVELOPMENT_TEAM = ERAK83QBBM;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -1062,7 +1145,7 @@
 				CODE_SIGN_ENTITLEMENTS = "Talky-Mac.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 174;
+				CURRENT_PROJECT_VERSION = 175;
 				DEVELOPMENT_TEAM = ERAK83QBBM;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -1105,7 +1188,7 @@
 				CODE_SIGN_ENTITLEMENTS = "Talky-Mac.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 174;
+				CURRENT_PROJECT_VERSION = 175;
 				DEVELOPMENT_TEAM = ERAK83QBBM;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -1145,7 +1228,7 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = TalkyMacWidgets.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 174;
+				CURRENT_PROJECT_VERSION = 175;
 				DEVELOPMENT_TEAM = ERAK83QBBM;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -1175,7 +1258,7 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = TalkyMacWidgets.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 174;
+				CURRENT_PROJECT_VERSION = 175;
 				DEVELOPMENT_TEAM = ERAK83QBBM;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -1205,7 +1288,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 174;
+				CURRENT_PROJECT_VERSION = 175;
 				DEVELOPMENT_TEAM = ERAK83QBBM;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -1237,7 +1320,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 174;
+				CURRENT_PROJECT_VERSION = 175;
 				DEVELOPMENT_TEAM = ERAK83QBBM;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -1268,7 +1351,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 174;
+				CURRENT_PROJECT_VERSION = 175;
 				DEVELOPMENT_TEAM = ERAK83QBBM;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "TalkyWatchWidgets-Info.plist";
@@ -1297,7 +1380,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 174;
+				CURRENT_PROJECT_VERSION = 175;
 				DEVELOPMENT_TEAM = ERAK83QBBM;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "TalkyWatchWidgets-Info.plist";
@@ -1318,6 +1401,23 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+		8AC20E89C2545731CACD639F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = ERAK83QBBM;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.Andrea-Piani.WalkieTalkie.WatchShots";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_TARGET_NAME = TalkyWatch;
 				WATCHOS_DEPLOYMENT_TARGET = 10.0;
 			};
 			name = Release;
@@ -1347,7 +1447,7 @@
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_ENTITLEMENTS = TalkyLiveActivities.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 174;
+				CURRENT_PROJECT_VERSION = 175;
 				DEVELOPMENT_TEAM = ERAK83QBBM;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = TalkyLiveActivities/Info.plist;
@@ -1370,6 +1470,23 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B55339A91FA6192008CF32A1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = ERAK83QBBM;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.Andrea-Piani.WalkieTalkie.WatchShots";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_TARGET_NAME = TalkyWatch;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
 			};
 			name = Debug;
 		};
@@ -1435,6 +1552,15 @@
 			buildConfigurations = (
 				95B3E3631E906736059C63A4 /* Release */,
 				2CB705CE2B5528279611FC8F /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E8A991075E2E2C5342D61ACB /* Build configuration list for PBXNativeTarget "TalkyWatchShots" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8AC20E89C2545731CACD639F /* Release */,
+				B55339A91FA6192008CF32A1 /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

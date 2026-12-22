@@ -148,7 +148,7 @@ struct ContentView: View {
             .interactiveDismissDisabled()
         }
         .sheet(isPresented: Binding(get: { resta.proposta != nil },
-                                    set: { if !$0 { resta.rifiuta() } })) {
+                                    set: { if !$0 { resta.chiudi() } })) {
             RestaScheda(offerta: resta)
                 .preferredColorScheme(.dark)
                 .tint(Talky.amber)
@@ -190,12 +190,12 @@ struct ContentView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text("macTALKY")
                     .font(.vfd(19, weight: .heavy))
-                    .kerning(3)
+                    .spaziata(3)
                     .foregroundStyle(Talky.amber)
                     .shadow(color: Talky.amberDeep.opacity(0.6), radius: 8)
                 Text(MacString.fieldConsole.text)
                     .font(.vfd(8, weight: .semibold))
-                    .kerning(2.4)
+                    .spaziata(2.4)
                     .foregroundStyle(Talky.dim)
             }
             .padding(.top, 48)
@@ -225,7 +225,7 @@ struct ContentView: View {
                 }
                 Text(backdrop.title.uppercased(with: MacString.locale))
                     .font(.vfd(8, weight: .semibold))
-                    .kerning(1.6)
+                    .spaziata(1.6)
                     .foregroundStyle(Talky.dim.opacity(0.8))
             }
             .padding(.horizontal, 20)
@@ -238,7 +238,7 @@ struct ContentView: View {
                         StatusLamp(color: Talky.signal, on: engine.isNetworkActive)
                         Text(engine.isNetworkActive ? MacString.linkActive.text : MacString.linkDown.text)
                             .font(.vfd(10, weight: .bold))
-                            .kerning(1.2)
+                            .spaziata(1.2)
                             .foregroundStyle(engine.isNetworkActive ? Talky.signal : Talky.dim)
                         Spacer()
                     }
@@ -261,7 +261,7 @@ struct ContentView: View {
                                 .foregroundStyle(Talky.amber)
                             Text("TALKY PRO")
                                 .font(.vfd(10, weight: .bold))
-                                .kerning(1.5)
+                                .spaziata(1.5)
                                 .foregroundStyle(Talky.amber)
                         }
                     }
@@ -347,7 +347,7 @@ struct ContentView: View {
                     .frame(width: 18)
                 Text(item.title.uppercased(with: MacString.locale))
                     .font(.vfd(12, weight: .bold))
-                    .kerning(1.6)
+                    .spaziata(1.6)
                 Spacer()
                 StatusLamp(color: item == .walkie ? Talky.signal : Talky.amber, on: lampOn)
             }

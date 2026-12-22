@@ -37,6 +37,25 @@ nonisolated struct Resta {
         }
     }
 
+    /// Perche' se ne va, chiesto dopo il "No, grazie". Il nome finisce in fondo
+    /// alla mail e negli eventi: non dipende dalla lingua.
+    enum Motivo: String, CaseIterable, Identifiable {
+        case price, rarely, nobody, broken, once, other
+
+        var id: String { rawValue }
+        var chiave: String { "resta.why.\(rawValue)" }
+    }
+
+    static func ripulisci(_ testo: String) -> String {
+        testo.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    /// Basta una scelta; con "un altro motivo" ci vuole anche due parole.
+    static func inviabile(_ motivo: Motivo?, testo: String) -> Bool {
+        guard let motivo else { return false }
+        return motivo != .other || ripulisci(testo).count >= 3
+    }
+
     struct Memoria: Codable, Equatable {
         var controllo: Date?
         var mostrata: Date?

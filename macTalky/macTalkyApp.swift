@@ -52,6 +52,15 @@ final class AppBootstrap {
                 window.setFrame(NSRect(x: p[0], y: p[1], width: p[2], height: p[3]), display: true)
             }
         }
+        #if DEBUG
+        if let tipo = UserDefaults.standard.string(forKey: "screenshotResta") {
+            RestaOfferta.shared.mostraPerProva(tipo)
+        }
+        // `-mac_live cb`, con `-mac_start_section live`: la CB gia' accesa.
+        if UserDefaults.standard.string(forKey: "mac_live") == "cb" {
+            LiveRadio.shared.start(.cb)
+        }
+        #endif
     }
 }
 

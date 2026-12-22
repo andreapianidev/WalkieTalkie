@@ -117,6 +117,32 @@ Analytics and Crashlytics. No Pro tier, no Live Activities, one base theme.
 
 ## macTalky (macOS)
 
+### [4.3.2] (175), with Talky iOS 4.3.2
+
+Carries 4.3.1 too, which was prepared but never submitted for the Mac.
+
+#### Added
+- **Russian and Arabic**, on the Mac app and its widgets. In Arabic the interface
+  reads right to left; the frequency display and the playback controls keep
+  their usual layout. Talky now speaks 18 languages.
+- **A question for whoever leaves Talky Pro.** After "No, thanks" on the
+  half-price offer, one screen asks why, with ready answers and room for your
+  own words. The answer opens in your mail app, like the "Write to me" forms:
+  nothing leaves until you send it, and "Skip" closes the question.
+
+#### Fixed
+- The paywall asks the App Store again, up to three times, for a plan that did
+  not arrive.
+- Arabic labels are no longer letter-spaced: the letters of a word came apart.
+- Algeria and Tunisia have their flag and their name in your language in the
+  station list.
+
+### [4.3] (168), on the Mac App Store
+
+#### Added
+- **Half price for whoever turned off renewal** of Talky Pro yearly, for one
+  year, at most once every 7 days and never in the first session.
+
 ### [4.1.2] (160), sent for review on 18 November 2026
 
 First Mac release after 4.0.1: it carries the 4.1.1 entry below.
@@ -283,6 +309,46 @@ Sandboxed, no ads, no tracking.
 ---
 
 ## Talky iOS
+
+### [4.3.2] (175), with macTalky 4.3.2
+
+#### Added
+- **Russian and Arabic**, on iPhone, iPad, Apple Watch and widgets. In Arabic the interface
+  reads right to left; the frequency display and the playback controls keep
+  their usual layout. Talky now speaks 18 languages.
+- **A question for whoever leaves Talky Pro.** After "No, thanks" on the
+  half-price offer, one screen asks why, with ready answers and room for your
+  own words. The answer opens in your mail app, like the "Write to me" forms:
+  nothing leaves until you send it, and "Skip" closes the question.
+
+#### Fixed
+- Algeria and Tunisia have their flag and their name in your language in the
+  station list.
+
+### [4.3.1] (173), on the App Store
+
+#### Fixed
+- **Buying Talky Pro is more reliable.** When the App Store returned only some
+  of the plans, the missing one stayed on "..." for the whole session. Talky now
+  asks again up to three times, and the selected plan always has a price.
+- **No "microphone permission required" before iOS has asked.**
+- The text of the talk button stays inside the circle in Polish and Malay.
+
+### [4.3] (168), on the App Store
+
+#### Added
+- **Pairing that retries by itself.** An invite without an answer is sent again
+  up to three times, and Explore shows the step each phone is at. If it still
+  fails, a card says why and what to check.
+- **Half price for whoever turned off renewal** of Talky Pro yearly, for one
+  year, at most once every 7 days and never in the first session.
+
+#### Changed
+- No opening ad in the session of the installation.
+
+#### Fixed
+- The app no longer closes after a while alone in Explore, and the first phone
+  found shows up at once.
 
 ### [4.2] (Xcode Cloud build 251), sent for review on 18 November 2026
 

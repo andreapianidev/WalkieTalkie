@@ -158,14 +158,14 @@ struct LiveView: View {
                     StatusLamp(color: statusColor, on: live.isOn)
                     Text(live.isOn ? statusText : MacString.standby.text)
                         .font(.vfd(10, weight: .bold))
-                        .kerning(1.2)
+                        .spaziata(1.2)
                         .foregroundStyle(live.isOn ? statusColor : Talky.dim)
                         .lineLimit(1)
                     Spacer()
                     if band != .poc {
                         Text(MacString.listenOnly.text)
                             .font(.vfd(9, weight: .bold))
-                            .kerning(1.4)
+                            .spaziata(1.4)
                             .foregroundStyle(Talky.dim)
                     }
                 }

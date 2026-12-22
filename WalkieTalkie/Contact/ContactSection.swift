@@ -79,11 +79,11 @@ enum Contact {
         return "\(trimmed)\n\n---\nTalky \(appVersion) · iOS \(UIDevice.current.systemVersion) · \(machine) · \(lang) · \(tier)"
     }
 
-    static func mailtoURL(for topic: ContactTopic, note: String) -> URL? {
+    static func mailtoURL(subject: String, note: String) -> URL? {
         var c = URLComponents()
         c.scheme = "mailto"
         c.path = address
-        c.queryItems = [URLQueryItem(name: "subject", value: topic.subject),
+        c.queryItems = [URLQueryItem(name: "subject", value: subject),
                         URLQueryItem(name: "body", value: body(note))]
         return c.url
     }
@@ -156,9 +156,7 @@ private struct ContactNote: View {
     let topic: ContactTopic
     @Environment(\.dismiss) private var dismiss
     @State private var note = ""
-    @State private var mailing = false
-    @State private var sent = false
-    @State private var showNoMail = false
+    @State private var sending = false
     @FocusState private var focused: Bool
 
     private var ready: Bool {
@@ -197,17 +195,46 @@ private struct ContactNote: View {
                     Button("cancel".localized) { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("contact_send".localized) { send() }
+                    Button("contact_send".localized) { sending = true }
                         .disabled(!ready)
                 }
             }
             .onAppear { focused = true }
         }
         .navigationViewStyle(.stack)
-        // Si chiude il messaggio solo a mail andata, e solo dopo che il foglio
-        // della mail se n'e' andato: chiudere i due insieme lascia SwiftUI a meta'.
-        .sheet(isPresented: $mailing, onDismiss: { if sent { dismiss() } }) {
-            MailComposer(subject: topic.subject, body: Contact.body(note)) { sent = $0 }
+        .contactMail(isPresented: $sending, subject: topic.subject, note: note) { dismiss() }
+    }
+}
+
+extension View {
+    /// La mail ad Andrea con il testo gia' dentro, per i moduli di "Scrivimi" e
+    /// per chi lascia Talky Pro (RestaScheda). `onSent` arriva solo a mail
+    /// andata, e solo dopo che il suo foglio se n'e' andato: chiudere due fogli
+    /// insieme lascia SwiftUI a meta'.
+    func contactMail(isPresented: Binding<Bool>, subject: String, note: String,
+                     onSent: @escaping () -> Void) -> some View {
+        modifier(ContactMail(requested: isPresented, subject: subject, note: note, onSent: onSent))
+    }
+}
+
+private struct ContactMail: ViewModifier {
+    @Binding var requested: Bool
+    let subject: String
+    let note: String
+    let onSent: () -> Void
+    @State private var mailing = false
+    @State private var sent = false
+    @State private var showNoMail = false
+
+    func body(content: Content) -> some View {
+        content
+        .onChange(of: requested) { now in
+            guard now else { return }
+            requested = false
+            send()
+        }
+        .sheet(isPresented: $mailing, onDismiss: { if sent { onSent() } }) {
+            MailComposer(subject: subject, body: Contact.body(note)) { sent = $0 }
                 .ignoresSafeArea()
         }
         .alert("contact_no_mail_title".localized, isPresented: $showNoMail) {
@@ -223,13 +250,14 @@ private struct ContactNote: View {
 
     private func send() {
         if MFMailComposeViewController.canSendMail() {
+            sent = false
             mailing = true
-        } else if let url = Contact.mailtoURL(for: topic, note: note) {
+        } else if let url = Contact.mailtoURL(subject: subject, note: note) {
             // Gmail o un'altra app di posta impostata come predefinita. Si prova
             // ad aprire invece di chiedere `canOpenURL`, che senza dichiarare lo
             // schema in Info.plist risponde no anche quando un'app c'e'.
             UIApplication.shared.open(url) { opened in
-                if opened { dismiss() } else { showNoMail = true }
+                if opened { onSent() } else { showNoMail = true }
             }
         } else {
             showNoMail = true

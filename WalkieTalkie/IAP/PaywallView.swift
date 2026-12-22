@@ -321,7 +321,7 @@ struct PaywallView: View {
                     .shadow(color: isAppDark ? brand.opacity(0.6) : .clear, radius: 4)
                 Text("paywall.brand_label".localized)
                     .font(.system(size: 11, weight: .heavy, design: .rounded))
-                    .tracking(3.5)
+                    .spaziata(3.5)
                     .foregroundColor(ink)
             }
 
@@ -442,7 +442,7 @@ struct PaywallView: View {
 
                 Text("paywall.support.eyebrow".localized)
                     .font(.system(size: 10, weight: .heavy, design: .rounded))
-                    .tracking(2.0)
+                    .spaziata(2.0)
                     .foregroundColor(inkSecondary)
             }
 
@@ -522,7 +522,7 @@ struct PaywallView: View {
                     if let percent = yearlySavingsPercent {
                         Text(String(format: "paywall.badge.save".localized, percent))
                             .font(.system(size: 10, weight: .heavy, design: .rounded))
-                            .tracking(0.8)
+                            .spaziata(0.8)
                             .foregroundColor(.white)
                             .padding(.horizontal, 8)
                             .padding(.vertical, 3)

@@ -57,3 +57,17 @@
 "resta.note" = "Anda membayar sekali untuk tahun pertama, kemudian ia diperbaharui pada %@ setahun. Batalkan bila-bila masa dalam tetapan Akaun Apple anda.";
 "resta.error.server" = "Saya tidak dapat menyediakan tawaran ini sekarang. Cuba lagi sebentar lagi: anda tidak dicaj.";
 "resta.error.buy" = "Pembelian tidak berjaya dan anda tidak dicaj. Cuba lagi sebentar lagi.";
+
+"resta.why.title" = "Mengapa anda berhenti?";
+"resta.why.subtitle" = "Sekejap sahaja dan membantu saya menambah baik Talky.";
+"resta.why.price" = "Terlalu mahal";
+"resta.why.rarely" = "Saya jarang guna";
+"resta.why.nobody" = "Tiada orang untuk berbual";
+"resta.why.broken" = "Ada yang tidak berfungsi";
+"resta.why.once" = "Saya pilih bayar sekali";
+"resta.why.other" = "Sebab lain";
+"resta.why.placeholder" = "Ceritakan lagi, jika mahu";
+"resta.why.send" = "Hantar";
+"resta.why.skip" = "Langkau";
+"resta.why.note" = "E-mel anda dibuka dengan jawapan yang sudah ditulis: hantar sahaja. Di bahagian bawah anda akan lihat versi aplikasi, peranti dan bahasa.";
+"resta.why.thanks" = "Terima kasih, saya baca semua jawapan.";

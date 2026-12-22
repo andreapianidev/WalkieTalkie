@@ -98,7 +98,7 @@ struct RadioStation: Identifiable {
         "Irlanda": "🇮🇪", "Capo Verde": "🇨🇻", "Groenlandia": "🇬🇱", "Bermuda": "🇧🇲",
         "Giamaica": "🇯🇲", "Bahamas": "🇧🇸", "Trinidad": "🇹🇹", "Senegal": "🇸🇳",
         "Canada": "🇨🇦", "Cina": "🇨🇳", "Taiwan": "🇹🇼", "Arabia Saudita": "🇸🇦", "Emirati Arabi Uniti": "🇦🇪",
-        "Venezuela": "🇻🇪",
+        "Venezuela": "🇻🇪", "Algeria": "🇩🇿", "Tunisia": "🇹🇳",
         "Internet": "🌐"
     ]
 }
