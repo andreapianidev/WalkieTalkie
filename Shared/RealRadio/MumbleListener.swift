@@ -21,28 +21,16 @@ nonisolated struct MumbleServer: Sendable, Equatable, Hashable, Codable, Identif
 
 @available(iOS 16.0, macOS 13.0, *)
 nonisolated enum MumbleDirectory {
-    // publist.mumble.info/v1/list e' quello che chiede il client 1.5; a ottobre
-    // 2026 rispondeva 501 a corpo vuoto, mentre list2.cgi dava lo stesso XML.
-    static let sources = [
-        URL(string: "https://publist.mumble.info/v1/list")!,
-        URL(string: "https://mumble.info/list2.cgi")!
-    ]
+    /// Quello che chiede il client 1.5. A chi non accetta gzip risponde 501 a
+    /// corpo vuoto (curl da solo, per esempio): URLSession lo accetta sempre.
+    static let source = URL(string: "https://publist.mumble.info/v1/list")!
 
     static func fetch() async throws -> [MumbleServer] {
-        var lastError: Error = LinkError.timeout
-        for url in sources {
-            do {
-                let (data, response) = try await URLSession.shared.data(from: url)
-                guard (response as? HTTPURLResponse)?.statusCode == 200 else { continue }
-                let list = parse(data)
-                guard !list.isEmpty else { continue }
-                if let json = try? JSONEncoder().encode(list) { try? json.write(to: cacheFile, options: .atomic) }
-                return list
-            } catch {
-                lastError = error
-            }
-        }
-        throw lastError
+        let (data, response) = try await URLSession.shared.data(from: source)
+        let list = parse(data)
+        guard (response as? HTTPURLResponse)?.statusCode == 200, !list.isEmpty else { throw LinkError.timeout }
+        if let json = try? JSONEncoder().encode(list) { try? json.write(to: cacheFile, options: .atomic) }
+        return list
     }
 
     static func cached() -> [MumbleServer] {

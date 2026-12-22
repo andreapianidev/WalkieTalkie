@@ -9,35 +9,37 @@ import java.net.DatagramSocket
 import java.net.HttpURLConnection
 import java.net.InetSocketAddress
 import java.net.URL
+import java.util.zip.GZIPInputStream
 import javax.xml.parsers.SAXParserFactory
 import kotlin.random.Random
 
 /** L'elenco pubblico di mumble.info. */
 object MumbleDirectory {
-    // publist.mumble.info/v1/list e' quello che chiede il client 1.5; a ottobre 2026 rispondeva
-    // 501 a corpo vuoto, mentre list2.cgi dava lo stesso XML.
-    private val SOURCES = listOf("https://publist.mumble.info/v1/list", "https://mumble.info/list2.cgi")
+    /** Quello che chiede il client 1.5. A chi non accetta gzip risponde 501 a corpo vuoto. */
+    private const val SOURCE = "https://publist.mumble.info/v1/list"
 
     /** Dalla rete, altrimenti l'ultima copia. Blocca: fuori dal thread principale. */
     fun fetch(cache: File): List<MumbleServer> {
-        for (url in SOURCES) {
+        try {
+            val connection = URL(SOURCE).openConnection() as HttpURLConnection
+            connection.connectTimeout = TIMEOUT
+            connection.readTimeout = TIMEOUT
+            connection.setRequestProperty("Accept-Encoding", "gzip")
             try {
-                val connection = URL(url).openConnection() as HttpURLConnection
-                connection.connectTimeout = TIMEOUT
-                connection.readTimeout = TIMEOUT
-                try {
-                    if (connection.responseCode != 200) continue
-                    val xml = connection.inputStream.use { it.readBytes() }
+                if (connection.responseCode == 200) {
+                    val body = connection.inputStream
+                    val xml = (if (connection.contentEncoding == "gzip") GZIPInputStream(body) else body).use { it.readBytes() }
                     val list = parse(xml)
-                    if (list.isEmpty()) continue
-                    runCatching { cache.writeBytes(xml) }
-                    return list
-                } finally {
-                    connection.disconnect()
+                    if (list.isNotEmpty()) {
+                        runCatching { cache.writeBytes(xml) }
+                        return list
+                    }
                 }
-            } catch (_: IOException) {
-                // Si prova la fonte successiva.
+            } finally {
+                connection.disconnect()
             }
+        } catch (_: IOException) {
+            // Senza rete vale l'ultima copia.
         }
         return runCatching { parse(cache.readBytes()) }.getOrDefault(emptyList())
     }
