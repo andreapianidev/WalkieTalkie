@@ -4,6 +4,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Test
+import java.io.File
 import java.util.concurrent.CopyOnWriteArrayList
 
 /**
@@ -70,6 +71,22 @@ class RoomsLiveTest {
             a.client.disconnect()
             b.client.disconnect()
             Thread.sleep(1_000)
+        }
+    }
+
+    /** Solo elenco e ping: in nessun server pubblico si entra. */
+    @Test
+    fun publicListAndPingAnswer() {
+        assumeTrue(System.getenv("TALKY_LIVE") == "1")
+        val cache = File.createTempFile("mumble", ".xml")
+        try {
+            val servers = MumbleDirectory.fetch(cache)
+            val asked = MumbleDirectory.order(servers, "IT").take(24)
+            val answers = asked.mapNotNull { MumbleDirectory.users(it) }
+            println("POC: ${servers.size} server in elenco, ${answers.size}/${asked.size} al ping, ${answers.count { it > 0 }} con persone")
+            assertTrue(answers.isNotEmpty())
+        } finally {
+            cache.delete()
         }
     }
 
