@@ -4,7 +4,13 @@ Text for Play Console, App content, "Foreground service permissions". All types 
 `TalkyForegroundService`. The service declares a type only while that activity is really running, shows an
 ongoing notification with a Stop action, and stops itself when nothing is left to keep alive.
 
-Test setup for the videos: two Android 13+ phones with Talky on the same Wi-Fi network, microphone, nearby
+Declared on 22 December 2026 with these uses and videos (site repository, `sito-web/talky/google-play/`):
+
+- connectedDevice, continuous data transfer: https://www.andreapiani.com/talky/google-play/connected-device.mp4
+- mediaPlayback, media playback: https://www.andreapiani.com/talky/google-play/media-playback.mp4
+- microphone, background audio input: https://www.andreapiani.com/talky/google-play/microphone.mp4
+
+Test setup for the videos: two Android 10+ phones with Talky on the same Wi-Fi network, microphone, nearby
 devices and notification permissions granted.
 
 ## connectedDevice (`FOREGROUND_SERVICE_CONNECTED_DEVICE`)

@@ -24,7 +24,7 @@ releases and from the git history, so they are less detailed than what follows.
 
 ## Talky Android
 
-### [1.5] (26) · unreleased, the first version for Google Play
+### [1.5] (26) · sent to Google Play review on 2026-12-22, first version there
 
 #### Added
 - Same structure, screens and texts as on iPhone, in 18 languages, Arabic from
