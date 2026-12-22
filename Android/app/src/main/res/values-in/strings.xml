@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="notification_channel_name">Talky di latar belakang</string>
-    <string name="notification_channel_description">Radio dan walkie talkie berjalan di latar belakang</string>
     <string name="notification_title">Talky sedang berjalan</string>
     <string name="notification_transmitting">Sedang mengirim lewat walkie talkie</string>
-    <string name="notification_radio_playing">Radio: %1$s</string>
     <string name="notification_walkie_ready">Walkie mendengarkan di saluran %1$s</string>
     <string name="notification_radio_ready">Radio siap</string>
     <string name="notification_stop">Berhenti</string>

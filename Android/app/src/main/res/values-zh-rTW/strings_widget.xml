@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shortcut_walkie">對講機</string>
+    <string name="shortcut_radio">世界電台</string>
+    <string name="channel_walkie">對講機</string>
+    <string name="channel_radio">電台與即時收聽</string>
+    <string name="channel_talker">有人正在說話</string>
+    <string name="notification_next_station">下一個電台</string>
+    <string name="notification_mute">靜音</string>
+    <string name="notification_unmute">取消靜音</string>
+</resources>

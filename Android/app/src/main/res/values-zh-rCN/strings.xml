@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="notification_channel_name">后台运行的 Talky</string>
-    <string name="notification_channel_description">电台和对讲正在后台运行</string>
     <string name="notification_title">Talky 正在运行</string>
     <string name="notification_transmitting">对讲发送中</string>
-    <string name="notification_radio_playing">电台：%1$s</string>
     <string name="notification_walkie_ready">对讲正在频道 %1$s 上收听</string>
     <string name="notification_radio_ready">电台已就绪</string>
     <string name="notification_stop">停止</string>

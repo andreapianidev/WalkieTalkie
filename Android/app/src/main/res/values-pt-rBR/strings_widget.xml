@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shortcut_walkie">Walkie-talkie</string>
+    <string name="shortcut_radio">Rádio do mundo</string>
+    <string name="channel_walkie">Walkie-talkie</string>
+    <string name="channel_radio">Rádio e escuta ao vivo</string>
+    <string name="channel_talker">Alguém está falando</string>
+    <string name="notification_next_station">Próxima estação</string>
+    <string name="notification_mute">Silenciar</string>
+    <string name="notification_unmute">Ativar som</string>
+</resources>

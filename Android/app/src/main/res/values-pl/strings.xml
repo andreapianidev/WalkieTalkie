@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="notification_channel_name">Talky w tle</string>
-    <string name="notification_channel_description">Radio i krótkofalówka działają w tle</string>
     <string name="notification_title">Talky działa</string>
     <string name="notification_transmitting">Trwa nadawanie przez krótkofalówkę</string>
-    <string name="notification_radio_playing">Radio: %1$s</string>
     <string name="notification_walkie_ready">Krótkofalówka nasłuchuje na kanale %1$s</string>
     <string name="notification_radio_ready">Radio gotowe</string>
     <string name="notification_stop">Stop</string>

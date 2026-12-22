@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="notification_channel_name">백그라운드의 Talky</string>
-    <string name="notification_channel_description">라디오와 무전기가 백그라운드에서 실행 중</string>
     <string name="notification_title">Talky 실행 중</string>
     <string name="notification_transmitting">무전 송신 중</string>
-    <string name="notification_radio_playing">라디오: %1$s</string>
     <string name="notification_walkie_ready">채널 %1$s에서 수신 대기 중</string>
     <string name="notification_radio_ready">라디오 준비됨</string>
     <string name="notification_stop">중지</string>

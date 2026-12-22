@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shortcut_walkie">トランシーバー</string>
+    <string name="shortcut_radio">世界のラジオ</string>
+    <string name="channel_walkie">トランシーバー</string>
+    <string name="channel_radio">ラジオとライブ受信</string>
+    <string name="channel_talker">誰かが話しています</string>
+    <string name="notification_next_station">次の局</string>
+    <string name="notification_mute">ミュート</string>
+    <string name="notification_unmute">ミュート解除</string>
+</resources>

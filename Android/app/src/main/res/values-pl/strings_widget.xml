@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shortcut_walkie">Krótkofalówka</string>
+    <string name="shortcut_radio">Radio ze świata</string>
+    <string name="channel_walkie">Krótkofalówka</string>
+    <string name="channel_radio">Radio i nasłuch na żywo</string>
+    <string name="channel_talker">Ktoś mówi</string>
+    <string name="notification_next_station">Następna stacja</string>
+    <string name="notification_mute">Wycisz</string>
+    <string name="notification_unmute">Włącz dźwięk</string>
+</resources>

@@ -90,7 +90,10 @@ dependencies {
     implementation(libs.play.review)
     implementation(libs.play.billing)
     implementation(libs.androidx.glance.appwidget)
+    implementation(libs.androidx.work.runtime)
     testImplementation(libs.junit)
+    // org.json di Android nei test JVM e' un guscio vuoto.
+    testImplementation(libs.org.json)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.espresso.core)

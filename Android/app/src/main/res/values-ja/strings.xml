@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="notification_channel_name">バックグラウンドのTalky</string>
-    <string name="notification_channel_description">ラジオとトランシーバーがバックグラウンドで動作中</string>
     <string name="notification_title">Talky 動作中</string>
     <string name="notification_transmitting">トランシーバー送信中</string>
-    <string name="notification_radio_playing">ラジオ: %1$s</string>
     <string name="notification_walkie_ready">チャンネル %1$s で受信待機中</string>
     <string name="notification_radio_ready">ラジオ準備完了</string>
     <string name="notification_stop">停止</string>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shortcut_walkie">جهاز اللاسلكي</string>
+    <string name="shortcut_radio">راديو العالم</string>
+    <string name="channel_walkie">جهاز اللاسلكي</string>
+    <string name="channel_radio">الراديو والاستماع المباشر</string>
+    <string name="channel_talker">شخص ما يتحدث</string>
+    <string name="notification_next_station">المحطة التالية</string>
+    <string name="notification_mute">كتم الصوت</string>
+    <string name="notification_unmute">تشغيل الصوت</string>
+</resources>
