@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="radio_streaming_note">放送局はFMではなくインターネットで配信されます。</string>
+    <string name="radio_error_stream">この放送局は現在応答していません。</string>
+    <string name="radio_error_offline">インターネット接続がありません。接続が戻り次第、Talkyが再試行します。</string>
+    <string name="radio_eq_unavailable">この端末にはイコライザーがありません。</string>
+    <string name="radio_play">再生</string>
+    <string name="radio_volume_down">音量を下げる</string>
+    <string name="radio_volume_up">音量を上げる</string>
+    <string name="radio_clear_search">検索をクリア</string>
+    <string name="radio_minutes">%1$d分</string>
+    <string name="radio_hours">%1$d時間</string>
+    <string name="radio_previous_station">前の放送局</string>
+    <string name="radio_next_station">次の放送局</string>
+    <string name="radio_stop_playing">停止</string>
+</resources>

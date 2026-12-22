@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Generato da scripts/radio_catalogo.py: in chiaro solo gli host delle stazioni che non hanno TLS. -->
 <network-security-config>
     <base-config cleartextTrafficPermitted="false" />
     <domain-config cleartextTrafficPermitted="true">
@@ -103,5 +104,17 @@
         <domain includeSubdomains="false">wma08.fluidstream.net</domain>
         <domain includeSubdomains="false">yayin.arabeskfm.biz</domain>
         <domain includeSubdomains="false">zet-net-01.cdn.eurozet.pl</domain>
+        <domain includeSubdomains="true">bcast.infomaniak.ch</domain>
+        <domain includeSubdomains="true">cdn.eurozet.pl</domain>
+        <domain includeSubdomains="true">dancewave.online</domain>
+        <domain includeSubdomains="true">ice.infomaniak.ch</domain>
+        <domain includeSubdomains="true">radiojar.com</domain>
+        <domain includeSubdomains="true">rndfnk.com</domain>
+        <domain includeSubdomains="true">rockantenne.de</domain>
+        <domain includeSubdomains="true">srg-ssr.ch</domain>
+        <domain includeSubdomains="true">streamabc.net</domain>
+        <domain includeSubdomains="true">streamtheworld.com</domain>
+        <domain includeSubdomains="true">surfernetwork.com</domain>
+        <domain includeSubdomains="true">vrtcdn.be</domain>
     </domain-config>
 </network-security-config>

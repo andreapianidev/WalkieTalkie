@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="radio_streaming_note">Stations stream over the internet, not over FM.</string>
+    <string name="radio_error_stream">This station is not answering right now.</string>
+    <string name="radio_error_offline">No internet connection. Talky tries again as soon as it is back.</string>
+    <string name="radio_eq_unavailable">This phone does not offer an equalizer.</string>
+    <string name="radio_play">Play</string>
+    <string name="radio_volume_down">Volume down</string>
+    <string name="radio_volume_up">Volume up</string>
+    <string name="radio_clear_search">Clear search</string>
+    <string name="radio_minutes">%1$d min</string>
+    <string name="radio_hours">%1$d h</string>
+    <string name="radio_on_air" translatable="false">ON AIR</string>
+    <string name="radio_off" translatable="false">OFF</string>
+    <string name="radio_kbps" translatable="false">%1$d kbps</string>
+    <string name="radio_previous_station">Previous station</string>
+    <string name="radio_next_station">Next station</string>
+    <string name="radio_stop_playing">Stop</string>
+</resources>

@@ -92,6 +92,9 @@ dependencies {
     implementation(libs.play.billing)
     implementation(libs.androidx.glance.appwidget)
     implementation(libs.androidx.work.runtime)
+    implementation(libs.androidx.media3.exoplayer)
+    implementation(libs.androidx.media3.exoplayer.hls)
+    implementation(libs.androidx.media3.session)
     testImplementation(libs.junit)
     // org.json di Android nei test JVM e' un guscio vuoto.
     testImplementation(libs.org.json)

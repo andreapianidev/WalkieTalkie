@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="radio_streaming_note">방송국은 FM이 아닌 인터넷으로 송출됩니다.</string>
+    <string name="radio_error_stream">지금 이 방송국이 응답하지 않습니다.</string>
+    <string name="radio_error_offline">인터넷 연결이 없습니다. 연결되면 Talky가 다시 시도합니다.</string>
+    <string name="radio_eq_unavailable">이 휴대폰은 이퀄라이저를 제공하지 않습니다.</string>
+    <string name="radio_play">재생</string>
+    <string name="radio_volume_down">음량 줄이기</string>
+    <string name="radio_volume_up">음량 높이기</string>
+    <string name="radio_clear_search">검색 지우기</string>
+    <string name="radio_minutes">%1$d분</string>
+    <string name="radio_hours">%1$d시간</string>
+    <string name="radio_previous_station">이전 방송국</string>
+    <string name="radio_next_station">다음 방송국</string>
+    <string name="radio_stop_playing">정지</string>
+</resources>

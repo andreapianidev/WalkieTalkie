@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="radio_streaming_note">Станции вещают через интернет, а не в FM.</string>
+    <string name="radio_error_stream">Эта станция сейчас не отвечает.</string>
+    <string name="radio_error_offline">Нет подключения к интернету. Talky повторит попытку, как только оно появится.</string>
+    <string name="radio_eq_unavailable">На этом телефоне нет эквалайзера.</string>
+    <string name="radio_play">Воспроизвести</string>
+    <string name="radio_volume_down">Тише</string>
+    <string name="radio_volume_up">Громче</string>
+    <string name="radio_clear_search">Очистить поиск</string>
+    <string name="radio_minutes">%1$d мин</string>
+    <string name="radio_hours">%1$d ч</string>
+    <string name="radio_previous_station">Предыдущая станция</string>
+    <string name="radio_next_station">Следующая станция</string>
+    <string name="radio_stop_playing">Стоп</string>
+</resources>

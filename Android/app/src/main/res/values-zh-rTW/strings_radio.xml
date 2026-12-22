@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="radio_streaming_note">電台透過網際網路播放，而非 FM。</string>
+    <string name="radio_error_stream">此電台目前沒有回應。</string>
+    <string name="radio_error_offline">沒有網路連線。網路恢復後 Talky 會重試。</string>
+    <string name="radio_eq_unavailable">此手機未提供等化器。</string>
+    <string name="radio_play">播放</string>
+    <string name="radio_volume_down">調低音量</string>
+    <string name="radio_volume_up">調高音量</string>
+    <string name="radio_clear_search">清除搜尋</string>
+    <string name="radio_minutes">%1$d 分鐘</string>
+    <string name="radio_hours">%1$d 小時</string>
+    <string name="radio_previous_station">上一個電台</string>
+    <string name="radio_next_station">下一個電台</string>
+    <string name="radio_stop_playing">停止</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="radio_streaming_note">Stacje nadają przez internet, nie przez FM.</string>
+    <string name="radio_error_stream">Ta stacja teraz nie odpowiada.</string>
+    <string name="radio_error_offline">Brak połączenia z internetem. Talky spróbuje ponownie, gdy wróci.</string>
+    <string name="radio_eq_unavailable">Ten telefon nie ma korektora dźwięku.</string>
+    <string name="radio_play">Odtwórz</string>
+    <string name="radio_volume_down">Ciszej</string>
+    <string name="radio_volume_up">Głośniej</string>
+    <string name="radio_clear_search">Wyczyść wyszukiwanie</string>
+    <string name="radio_minutes">%1$d min</string>
+    <string name="radio_hours">%1$d godz.</string>
+    <string name="radio_previous_station">Poprzednia stacja</string>
+    <string name="radio_next_station">Następna stacja</string>
+    <string name="radio_stop_playing">Zatrzymaj</string>
+</resources>

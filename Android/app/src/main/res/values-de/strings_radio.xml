@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="radio_streaming_note">Die Sender kommen über das Internet, nicht über UKW.</string>
+    <string name="radio_error_stream">Dieser Sender antwortet gerade nicht.</string>
+    <string name="radio_error_offline">Keine Internetverbindung. Talky versucht es erneut, sobald sie wieder da ist.</string>
+    <string name="radio_eq_unavailable">Dieses Telefon bietet keinen Equalizer.</string>
+    <string name="radio_play">Abspielen</string>
+    <string name="radio_volume_down">Leiser</string>
+    <string name="radio_volume_up">Lauter</string>
+    <string name="radio_clear_search">Suche löschen</string>
+    <string name="radio_minutes">%1$d Min.</string>
+    <string name="radio_hours">%1$d Std.</string>
+    <string name="radio_previous_station">Vorheriger Sender</string>
+    <string name="radio_next_station">Nächster Sender</string>
+    <string name="radio_stop_playing">Stopp</string>
+</resources>

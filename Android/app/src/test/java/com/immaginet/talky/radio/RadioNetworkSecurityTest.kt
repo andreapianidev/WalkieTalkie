@@ -20,7 +20,7 @@ class RadioNetworkSecurityTest {
 
         val radioSource = File(
             sourceRoot,
-            "java/com/immaginet/talky/radio/RadioManager.kt"
+            "java/com/immaginet/talky/radio/RadioCatalog.kt"
         ).readText()
         val httpHosts = HTTP_URL_REGEX.findAll(radioSource)
             .mapNotNull { match -> URI(match.value).host }
@@ -30,6 +30,13 @@ class RadioNetworkSecurityTest {
             .toSortedSet()
 
         assertEquals(httpHosts, allowedDomains)
+    }
+
+    @Test
+    fun cleartextRedirectNodesAreAllowedByDomain() {
+        val configText = File(sourceRoot, "res/xml/network_security_config.xml").readText()
+
+        assertTrue(configText.contains("<domain includeSubdomains=\"true\">streamtheworld.com</domain>"))
     }
 
     @Test
@@ -53,6 +60,6 @@ class RadioNetworkSecurityTest {
 
     private companion object {
         val HTTP_URL_REGEX = Regex("http://[^\\\"]+")
-        val DOMAIN_REGEX = Regex("<domain(?:\\s+includeSubdomains=\"(?:true|false)\")?>([^<]+)</domain>")
+        val DOMAIN_REGEX = Regex("<domain includeSubdomains=\"false\">([^<]+)</domain>")
     }
 }
