@@ -30,4 +30,6 @@
 
     <!-- Scrivimi e recensione -->
     <string name="contact_rate">Google PlayでTalkyを評価</string>
+    <string name="header_channel">チャンネル: %1$s</string>
+    <string name="header_radio_idle">ラジオ</string>
 </resources>

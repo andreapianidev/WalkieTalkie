@@ -30,4 +30,6 @@
 
     <!-- Scrivimi e recensione -->
     <string name="contact_rate">Avalie o Talky no Google Play</string>
+    <string name="header_channel">Canal: %1$s</string>
+    <string name="header_radio_idle">Rádio</string>
 </resources>

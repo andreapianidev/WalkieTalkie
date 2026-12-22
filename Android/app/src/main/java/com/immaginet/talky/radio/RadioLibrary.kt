@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.core.content.edit
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import java.util.Locale
 
 private const val FAVORITES = "favorite_station_ids"
 private const val RECENTS = "recent_station_ids"
@@ -61,10 +62,16 @@ class RadioLibrary(
         .filter { it.id in favorites }
         .sortedWith(compareBy({ recents.indexOf(it.id).let { i -> if (i < 0) Int.MAX_VALUE else i } }, { it.name }))
 
-    /** L'ultima ascoltata se e' ancora raggiungibile, altrimenti la prima. */
+    val hasListened: Boolean get() = recents.isNotEmpty()
+
+    /** Le radio da provare per il primo ascolto, partendo dal Paese del telefono. */
+    fun firstStations(region: String = Locale.getDefault().country): List<RadioStation> =
+        FirstStation.candidates(RadioStation.countryOfRegion(region), stations().reachable(isPro = false))
+
+    /** L'ultima ascoltata se e' ancora raggiungibile, altrimenti una di casa. */
     fun resumeStation(isPro: Boolean): RadioStation? {
         val pool = stations().reachable(isPro)
-        return pool.firstOrNull { it.id == recents.firstOrNull() } ?: pool.firstOrNull()
+        return pool.firstOrNull { it.id == recents.firstOrNull() } ?: firstStations().firstOrNull() ?: pool.firstOrNull()
     }
 
     fun toggleFavorite(id: Int) {

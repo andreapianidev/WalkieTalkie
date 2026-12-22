@@ -30,7 +30,6 @@ private const val LOG_LINES = 20
 fun ConnectionsScreen(
     peers: List<CrossPlatformPeer>,
     searching: Boolean,
-    events: List<String>,
     onRestart: () -> Unit
 ) {
     val palette = LocalPalette.current
@@ -61,14 +60,6 @@ fun ConnectionsScreen(
         }
         Button(onClick = onRestart, modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.ios_restart_discovery))
-        }
-        if (events.isNotEmpty()) {
-            TalkyCard {
-                SectionTitle(stringResource(R.string.log_title))
-                events.takeLast(LOG_LINES).asReversed().forEach {
-                    Text(it, color = palette.textSecondary, style = MaterialTheme.typography.bodySmall)
-                }
-            }
         }
     }
 }

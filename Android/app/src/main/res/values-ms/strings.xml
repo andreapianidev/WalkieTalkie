@@ -30,4 +30,6 @@
 
     <!-- Scrivimi e recensione -->
     <string name="contact_rate">Nilai Talky di Google Play</string>
+    <string name="header_channel">Saluran: %1$s</string>
+    <string name="header_radio_idle">Radio</string>
 </resources>

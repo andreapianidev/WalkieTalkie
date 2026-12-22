@@ -30,4 +30,6 @@
 
     <!-- Scrivimi e recensione -->
     <string name="contact_rate">Google Play에서 Talky 평가</string>
+    <string name="header_channel">채널: %1$s</string>
+    <string name="header_radio_idle">라디오</string>
 </resources>

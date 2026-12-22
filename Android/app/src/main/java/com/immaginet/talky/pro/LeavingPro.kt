@@ -209,6 +209,6 @@ private fun sendReason(context: Context, title: String, note: String) {
         // Nessuna app di posta: quello che ha scritto finisce negli appunti.
         context.getSystemService(ClipboardManager::class.java)
             ?.setPrimaryClip(ClipData.newPlainText("Talky", "$ADDRESS\n\n$body"))
-        Toast.makeText(context, context.getString(R.string.contact_no_mail_body, ADDRESS), Toast.LENGTH_LONG).show()
+        Toast.makeText(context, context.getString(R.string.ios_contact_no_mail_body, ADDRESS), Toast.LENGTH_LONG).show()
     }
 }

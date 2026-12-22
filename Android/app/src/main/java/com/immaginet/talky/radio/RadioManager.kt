@@ -33,6 +33,7 @@ import androidx.media3.session.MediaSession
 import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
 import com.immaginet.talky.R
+import com.immaginet.talky.audio.Silence
 import com.immaginet.talky.pro.ProStore
 import java.io.Closeable
 import java.nio.ByteBuffer
@@ -70,6 +71,7 @@ class RadioManager(context: Context) : Closeable {
 
     companion object {
         val stations: List<RadioStation> get() = radioCatalog
+        private const val FIRST_PATIENCE_MS = 8_000L
     }
 
     private val appContext = context.applicationContext
@@ -101,6 +103,9 @@ class RadioManager(context: Context) : Closeable {
     /** Alcuni indirizzi mentono sul formato: si riprova una volta con l'altro. */
     private var forcedMime: String? = null
     private val retry = Runnable { reload() }
+    /** Le radio ancora da provare per il primo ascolto. */
+    private var toTry: List<RadioStation> = emptyList()
+    private val tooSlow = Runnable { if (!player.isPlaying && player.playWhenReady) tryNext(toTry) }
 
     private val player: ExoPlayer = ExoPlayer.Builder(appContext, renderers())
         .setMediaSourceFactory(
@@ -120,13 +125,16 @@ class RadioManager(context: Context) : Closeable {
         .setWakeMode(C.WAKE_MODE_NETWORK)
         .build()
 
+    private var level = 1f
+
     /** Comandi da blocco schermo, cuffie e auto: avanti e indietro cambiano stazione. */
     val session: MediaSession
 
     var volume: Float
-        get() = player.volume
+        get() = level
         set(value) {
-            player.volume = value.coerceIn(0f, 1f)
+            level = value.coerceIn(0f, 1f)
+            player.volume = Silence.gain(level)
         }
 
     val streamKbps: Int?
@@ -162,6 +170,7 @@ class RadioManager(context: Context) : Closeable {
             .build()
         connectivity.registerDefaultNetworkCallback(networkCallback)
         scope.launch { ProStore.ownership.collect { RadioEqualizer.apply() } }
+        scope.launch { Silence.on.collect { player.volume = Silence.gain(level) } }
         scope.launch {
             SleepTimer.shared.remaining.map { it != null }.distinctUntilChanged().collectLatest { running ->
                 while (running) {
@@ -183,6 +192,7 @@ class RadioManager(context: Context) : Closeable {
             return
         }
         if (station.id == this.station?.id && player.isPlaying) return
+        stopTrying()
         this.station = station
         forcedMime = null
         reconnect.newStation()
@@ -190,8 +200,27 @@ class RadioManager(context: Context) : Closeable {
         load()
     }
 
+    /**
+     * La prima radio di chi non ne ha mai ascoltata una. Se in otto secondi non suona si passa alla
+     * successiva: chi apre Talky per provarlo non deve trovare silenzio.
+     */
+    fun playFirst() = tryNext(library.firstStations())
+
+    private fun tryNext(stations: List<RadioStation>) {
+        val station = stations.firstOrNull() ?: return
+        playStation(station)
+        toTry = stations.drop(1)
+        if (toTry.isNotEmpty()) handler.postDelayed(tooSlow, FIRST_PATIENCE_MS)
+    }
+
+    private fun stopTrying() {
+        toTry = emptyList()
+        handler.removeCallbacks(tooSlow)
+    }
+
     /** Ferma lo stream ma tiene la stazione sul quadrante. */
     fun pause() {
+        stopTrying()
         forgetRetry()
         player.pause()
         player.stop()
@@ -209,6 +238,7 @@ class RadioManager(context: Context) : Closeable {
     }
 
     fun stop() {
+        stopTrying()
         forgetRetry()
         station = null
         trackTitle = null
@@ -289,6 +319,7 @@ class RadioManager(context: Context) : Closeable {
 
     private fun streamLost() {
         val station = station ?: return
+        if (toTry.isNotEmpty() && connectivity.activeNetwork != null) return tryNext(toTry)
         if (connectivity.activeNetwork == null) {
             waitingForNetwork = true
             error = appContext.getString(R.string.radio_error_offline)
@@ -328,6 +359,7 @@ class RadioManager(context: Context) : Closeable {
         override fun onIsPlayingChanged(isPlaying: Boolean) {
             val station = station
             if (isPlaying && station != null) {
+                stopTrying()
                 reconnect.playing()
                 library.played(station.id)
                 error = null

@@ -30,4 +30,6 @@
 
     <!-- Scrivimi e recensione -->
     <string name="contact_rate">在 Google Play 為 Talky 評分</string>
+    <string name="header_channel">頻道：%1$s</string>
+    <string name="header_radio_idle">電台</string>
 </resources>

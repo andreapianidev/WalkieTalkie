@@ -30,4 +30,6 @@
 
     <!-- Scrivimi e recensione -->
     <string name="contact_rate">Talky bei Google Play bewerten</string>
+    <string name="header_channel">Kanal: %1$s</string>
+    <string name="header_radio_idle">Radio</string>
 </resources>

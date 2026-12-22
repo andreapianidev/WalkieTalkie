@@ -3,6 +3,7 @@ package com.immaginet.talky
 import android.Manifest
 import android.content.ComponentName
 import android.content.Context
+import android.content.Intent
 import android.content.ServiceConnection
 import android.content.pm.PackageManager
 import android.os.Bundle
@@ -35,8 +36,12 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
 import com.google.firebase.FirebaseApp
 import com.immaginet.talky.ads.AdManager
+import com.immaginet.talky.ads.Passes
 import com.immaginet.talky.firebase.FirebaseManager
+import com.immaginet.talky.live.LiveRadio
+import com.immaginet.talky.pro.PaywallGate
 import com.immaginet.talky.pro.ProStore
+import com.immaginet.talky.review.ReviewPrompt
 import com.immaginet.talky.service.TalkyForegroundService
 import com.immaginet.talky.settings.TalkySettings
 import com.immaginet.talky.ui.OnboardingScreen
@@ -50,10 +55,14 @@ import com.immaginet.talky.ui.theme.WalkieTalkieAndroidTheme
 class MainActivity : ComponentActivity() {
     private var talkyService by mutableStateOf<TalkyForegroundService?>(null)
     private var bindingActive = false
+    /** Collegamento talky:// ancora da aprire: aspetta la fine dell'onboarding e il servizio. */
+    private var link by mutableStateOf<String?>(null)
 
     private val serviceConnection = object : ServiceConnection {
         override fun onServiceConnected(name: ComponentName?, binder: IBinder?) {
-            talkyService = (binder as? TalkyForegroundService.LocalBinder)?.service
+            talkyService = (binder as? TalkyForegroundService.LocalBinder)?.service?.also {
+                it.rooms.resumeFromBackground()
+            }
         }
 
         override fun onServiceDisconnected(name: ComponentName?) {
@@ -66,14 +75,28 @@ class MainActivity : ComponentActivity() {
         FirebaseManager.init(FirebaseApp.getInstance())
         AdManager.gatherConsentAndInitialize(this)
         ProStore.start(applicationContext)
+        Passes.load(applicationContext)
+        LiveRadio.hasLivePass = { Passes.isLiveActive }
+        LiveRadio.offerPass = { activity, granted -> AdManager.watchForLive(activity, "live", granted) }
+        // Riaperta dalle app recenti porta ancora il vecchio invito: non si rientra nella stanza.
+        val fromRecents = intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0
+        if (savedInstanceState == null && !fromRecents) link = intent.dataString
         ContextCompat.startForegroundService(this, TalkyForegroundService.intent(applicationContext))
         enableEdgeToEdge()
         val settings = TalkySettings(this)
         setContent { TalkyRoot(talkyService, settings) }
     }
 
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        intent.dataString?.let { link = it }
+    }
+
     override fun onStart() {
         super.onStart()
+        ProStore.refresh()
+        AdManager.onForeground(this)
+        LiveRadio.onSolidListen = { ReviewPrompt.recordRadioListen(this) }
         if (!bindingActive) {
             bindingActive = bindService(
                 TalkyForegroundService.intent(applicationContext),
@@ -84,7 +107,13 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onStop() {
+        LiveRadio.onSolidListen = {}
         talkyService?.stopTransmitting()
+        talkyService?.rooms?.stopTalking()
+        if (!isChangingConfigurations) {
+            AdManager.onBackground()
+            talkyService?.rooms?.suspendForBackground()
+        }
         if (bindingActive) {
             unbindService(serviceConnection)
             bindingActive = false
@@ -154,7 +183,8 @@ class MainActivity : ComponentActivity() {
             }
             return
         }
-        TalkyHome(service, settings)
+        LaunchedEffect(Unit) { PaywallGate.registerSession() }
+        TalkyHome(service, settings, link, onLinkOpened = { link = null })
     }
 
     private fun granted(permission: String): Boolean =

@@ -131,6 +131,7 @@ class AudioManager(
                     if (chunk.size < PREROLL_BYTES) Thread.sleep(PREROLL_MS)
                     track = newTrack()
                 }
+                track.setVolume(Silence.gain())
                 track.write(chunk, 0, chunk.size, AudioTrack.WRITE_BLOCKING)
                 queuedBytes.addAndGet(-chunk.size)
             }

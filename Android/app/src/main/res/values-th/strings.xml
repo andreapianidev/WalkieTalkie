@@ -30,4 +30,6 @@
 
     <!-- Scrivimi e recensione -->
     <string name="contact_rate">ให้คะแนน Talky ใน Google Play</string>
+    <string name="header_channel">ช่อง: %1$s</string>
+    <string name="header_radio_idle">วิทยุ</string>
 </resources>

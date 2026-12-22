@@ -97,7 +97,16 @@ class CrossPlatformWalkieManager(
     val discoveredPeers = mutableStateListOf<CrossPlatformPeer>()
     val events = mutableStateListOf<String>()
 
-    private val audioManager = AudioManager(appContext) { active -> main.post { remoteAudioActive = active } }
+    /** Chi si sta sentendo, null quando nessuno parla. */
+    var talker by mutableStateOf<String?>(null)
+        private set
+
+    private val audioManager = AudioManager(appContext) { active ->
+        main.post {
+            if (!active) talker = null
+            remoteAudioActive = active
+        }
+    }
     private var link: Talky1Link? = null
     private var port = 0
     private var onTransmissionStateChanged: ((Boolean) -> Unit)? = null
@@ -275,7 +284,10 @@ class CrossPlatformWalkieManager(
             }
         }
 
-        override fun voice(pcm: ByteArray) = audioManager.play(pcm)
+        override fun voice(pcm: ByteArray, talker: String) {
+            main.post { this@CrossPlatformWalkieManager.talker = talker }
+            audioManager.play(pcm)
+        }
 
         override fun heard(talker: String, pcmBytes: Int) {
             history.add(talker, pcmBytes)

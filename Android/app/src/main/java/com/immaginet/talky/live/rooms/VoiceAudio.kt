@@ -10,6 +10,7 @@ import android.media.MediaFormat
 import android.media.MediaRecorder
 import android.os.Process
 import android.util.Log
+import com.immaginet.talky.audio.Silence
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.util.concurrent.LinkedBlockingQueue
@@ -128,6 +129,7 @@ class VoicePlayer(private val onLevel: (Float) -> Unit) {
                     if (!muted && pcm.isNotEmpty()) {
                         onLevel(level(pcm))
                         loud = true
+                        track.setVolume(Silence.gain())
                         track.write(pcm, 0, pcm.size)
                     }
                 }

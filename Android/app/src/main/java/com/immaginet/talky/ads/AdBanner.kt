@@ -1,11 +1,8 @@
 package com.immaginet.talky.ads
 
-import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
@@ -15,14 +12,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.viewinterop.AndroidView
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdView
-import com.immaginet.talky.R
 import com.immaginet.talky.pro.ProStore
-import com.immaginet.talky.ui.theme.LocalPalette
 
 @Composable
 fun AdBanner(modifier: Modifier = Modifier) {
@@ -35,7 +29,6 @@ fun AdBanner(modifier: Modifier = Modifier) {
     val noAdsUntil by Passes.removeAdsUntil.collectAsState()
     if (ownership.isPro) return
     val context = LocalContext.current
-    val activity = LocalActivity.current
 
     Column(
         modifier = modifier.fillMaxWidth(),
@@ -58,12 +51,6 @@ fun AdBanner(modifier: Modifier = Modifier) {
                 key(adView) {
                     AndroidView(modifier = Modifier.fillMaxWidth(), factory = { adView })
                 }
-            }
-        }
-
-        if (AdManager.privacyOptionsRequired) {
-            TextButton(onClick = { activity?.let(AdManager::showPrivacyOptions) }) {
-                Text(stringResource(R.string.ads_privacy_choices), color = LocalPalette.current.textSecondary)
             }
         }
     }

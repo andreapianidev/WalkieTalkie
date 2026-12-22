@@ -37,4 +37,6 @@
 
     <!-- Scrivimi e recensione -->
     <string name="contact_rate">Oceń Talky w Google Play</string>
+    <string name="header_channel">Kanał: %1$s</string>
+    <string name="header_radio_idle">Radio</string>
 </resources>

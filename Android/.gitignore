@@ -19,3 +19,4 @@ keystore.properties
 # Copia madre in ~/.secrets/talky-android-google-services.json. Il file tracciato
 # app/google-services.json resta un segnaposto e serve solo alle build di debug.
 app/src/release/google-services.json
+app/src/debug/google-services.json

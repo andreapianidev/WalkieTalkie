@@ -1,9 +1,6 @@
 <resources>
-    <string name="notification_channel_name">Talky в фоне</string>
-    <string name="notification_channel_description">Радио и рация работают в фоне</string>
     <string name="notification_title">Talky запущен</string>
     <string name="notification_transmitting">Идёт передача по рации</string>
-    <string name="notification_radio_playing">Радио: %1$s</string>
     <string name="notification_walkie_ready">Рация слушает канал %1$s</string>
     <string name="notification_radio_ready">Радио готово</string>
     <string name="notification_stop">Стоп</string>
@@ -30,4 +27,6 @@
     <string name="status_advertising">Виден · поиск</string>
     <string name="status_stopped">Остановлено</string>
     <string name="contact_rate">Оцените Talky в Google Play</string>
+    <string name="header_channel">Канал: %1$s</string>
+    <string name="header_radio_idle">Радио</string>
 </resources>

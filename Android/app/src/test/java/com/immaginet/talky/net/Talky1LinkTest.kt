@@ -15,7 +15,7 @@ class Talky1LinkTest {
         val heard = mutableListOf<Pair<String, Int>>()
         val listener = object : Talky1Link.Listener {
             override fun peersChanged(visible: List<CrossPlatformPeer>, connected: Int) = Unit
-            override fun voice(pcm: ByteArray) {
+            override fun voice(pcm: ByteArray, talker: String) {
                 voice.add(pcm.size)
             }
 

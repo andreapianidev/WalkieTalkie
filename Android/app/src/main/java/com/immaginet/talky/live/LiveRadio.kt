@@ -7,6 +7,7 @@ import android.content.Context
 import android.os.Bundle
 import android.os.PowerManager
 import androidx.core.content.edit
+import com.immaginet.talky.live.rooms.ListeningDay
 import com.immaginet.talky.pro.ProStore
 import java.io.File
 import java.time.LocalDate
@@ -65,13 +66,15 @@ class LiveRadio private constructor(context: Context) {
     private val prefs = app.getSharedPreferences("talky_live", Context.MODE_PRIVATE)
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
 
+    /** Gli stessi cinque minuti al giorno dei canali POC. */
+    private val listening = app.getSharedPreferences("talky_rooms", Context.MODE_PRIVATE)
     private val freeMinutes = FreeMinutes(object : FreeMinutes.Store {
         override var day: String
-            get() = prefs.getString("free_day", "").orEmpty()
-            set(value) = prefs.edit { putString("free_day", value) }
+            get() = listening.getString(ListeningDay.DAY_KEY, "").orEmpty()
+            set(value) = listening.edit { putString(ListeningDay.DAY_KEY, value) }
         override var usedSeconds: Int
-            get() = prefs.getInt("free_used", 0)
-            set(value) = prefs.edit { putInt("free_used", value) }
+            get() = listening.getInt(ListeningDay.USED_KEY, 0)
+            set(value) = listening.edit { putInt(ListeningDay.USED_KEY, value) }
     }) { LocalDate.now().toString() }
 
     /** Un "non manda lo spettro" vale sei ore: dipende da quanti ascoltano in quel momento. */

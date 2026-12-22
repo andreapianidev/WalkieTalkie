@@ -40,7 +40,7 @@ import androidx.compose.ui.unit.sp
 import com.immaginet.talky.R
 import com.immaginet.talky.ads.AdManager
 import com.immaginet.talky.ads.RewardAdCard
-import com.immaginet.talky.contact.openStorePage
+import com.immaginet.talky.ui.openLink
 import com.immaginet.talky.ui.theme.LocalPalette
 
 private const val REPOSITORY = "https://github.com/andreapianidev/WalkieTalkie"
@@ -120,7 +120,9 @@ fun PaywallScreen(source: String, onClose: () -> Unit) {
             shop.status == ShopStatus.UNAVAILABLE -> Card {
                 Text(stringResource(R.string.pro_store_unavailable_title), color = palette.text, fontWeight = FontWeight.Bold)
                 Text(stringResource(R.string.pro_store_unavailable_body), color = palette.textSecondary, fontSize = 13.sp)
-                AccentButton(stringResource(R.string.pro_open_play), enabled = true) { openStorePage(context) }
+                AccentButton(stringResource(R.string.pro_open_play), enabled = true) {
+                    context.openLink("https://play.google.com/store/apps/details?id=${context.packageName}")
+                }
             }
             else -> {
                 PlanList(shop, selected) { preferred = it }

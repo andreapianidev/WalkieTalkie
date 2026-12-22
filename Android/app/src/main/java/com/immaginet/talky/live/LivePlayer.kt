@@ -6,6 +6,7 @@ import android.media.AudioFocusRequest
 import android.media.AudioFormat
 import android.media.AudioManager
 import android.media.AudioTrack
+import com.immaginet.talky.audio.Silence
 import kotlin.concurrent.thread
 
 /** L'altoparlante dell'ascolto dal vivo. Tutto quello che si sente arriva dal ricevitore. */
@@ -88,8 +89,9 @@ class LivePlayer(context: Context, private val onFocusLost: () -> Unit) {
                     applied = -1f
                     newTrack(rate).also { track = it }
                 }
-                if (applied != volume) {
-                    applied = volume
+                val wanted = Silence.gain(volume)
+                if (applied != wanted) {
+                    applied = wanted
                     out.setVolume(applied)
                 }
                 written += maxOf(0, out.write(chunk, 0, chunk.size))

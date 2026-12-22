@@ -51,6 +51,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.edit
 import com.immaginet.talky.R
 import com.immaginet.talky.firebase.FirebaseManager
+import com.immaginet.talky.pairing.InviteScreen
 import com.immaginet.talky.settings.StartPath
 import com.immaginet.talky.settings.TalkySettings
 import com.immaginet.talky.settings.WhatsNew
@@ -142,7 +143,7 @@ fun OnboardingScreen(settings: TalkySettings, onFinish: () -> Unit) {
 
     if (inviting) {
         BackHandler { inviting = false }
-        ScreenHost(Screen.Invite("onboarding"), settings, onClose = { inviting = false }, onOpen = {})
+        InviteScreen(onClose = { inviting = false })
         return
     }
 

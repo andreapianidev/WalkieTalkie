@@ -49,4 +49,6 @@
 
     <!-- Scrivimi e recensione -->
     <string name="contact_rate">Rate Talky on Google Play</string>
+    <string name="header_channel">Channel: %1$s</string>
+    <string name="header_radio_idle">Radio</string>
 </resources>

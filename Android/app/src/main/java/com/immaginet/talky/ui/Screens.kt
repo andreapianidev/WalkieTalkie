@@ -1,10 +1,37 @@
 package com.immaginet.talky.ui
 
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.immaginet.talky.R
+import com.immaginet.talky.ads.AdManager
+import com.immaginet.talky.channels.PrivateChannelsScreen
+import com.immaginet.talky.history.HistoryScreen
+import com.immaginet.talky.live.LiveBand
+import com.immaginet.talky.live.LiveBandScreen
+import com.immaginet.talky.live.rooms.PocScreen
+import com.immaginet.talky.live.rooms.Rooms
+import com.immaginet.talky.live.rooms.RoomsScreen
+import com.immaginet.talky.pairing.InviteScreen
+import com.immaginet.talky.pairing.PairingHelp
+import com.immaginet.talky.pro.PaywallScreen
+import com.immaginet.talky.pro.ThemesPackSheet
+import com.immaginet.talky.pro.YourProScreen
+import com.immaginet.talky.radio.EqualizerScreen
+import com.immaginet.talky.radio.RadioDial
+import com.immaginet.talky.radio.RadioStation
+import com.immaginet.talky.radio.SleepTimerSheet
+import com.immaginet.talky.radio.StationBrowser
+import com.immaginet.talky.recordings.RecordingsScreen
+import com.immaginet.talky.service.TalkyForegroundService
 import com.immaginet.talky.settings.TalkySettings
+import com.immaginet.talky.ui.theme.LocalPalette
 import java.io.Serializable
 
 /**
@@ -32,15 +59,29 @@ sealed interface Screen : Serializable {
     data object PairingHelp : Screen
 }
 
+/** Fogli dal basso: sotto si continua a vedere la schermata che li ha aperti. */
+val Screen.isSheet: Boolean get() = this is Screen.SleepTimer || this is Screen.ThemesPack
+
+/** Quello che le schermate chiedono alla casa: cambiare banda, sentire una stazione. */
+class HomeActions(
+    val openRooms: () -> Unit,
+    val listenCB: () -> Unit,
+    val tryPoc: () -> Unit,
+    val play: (RadioStation) -> Unit
+)
+
 /** Il punto unico in cui si montano le schermate delle altre parti dell'app. */
 @Composable
 fun ScreenHost(
     screen: Screen,
+    service: TalkyForegroundService,
     settings: TalkySettings,
+    home: HomeActions,
     onClose: () -> Unit,
-    onOpen: (Screen) -> Unit,
-    onTryPoc: () -> Unit = {}
+    onOpen: (Screen) -> Unit
 ) {
+    val activity = LocalActivity.current
+    val radio = service.radioManager
     val onNeedPro: (String) -> Unit = { onOpen(Screen.Paywall(it)) }
     when (screen) {
         Screen.Themes -> ThemesScreen(
@@ -48,29 +89,57 @@ fun ScreenHost(
             onClose = onClose,
             onNeedThemes = { onOpen(Screen.ThemesPack(it)) }
         )
-        Screen.WhatsNew -> WhatsNewScreen(onTry = onTryPoc, onClose = onClose)
-        is Screen.Paywall -> Placeholder(R.string.ios_paywall_title, onClose) // MONTARE: PaywallScreen(screen.source, onClose)
-        is Screen.ThemesPack -> Placeholder(R.string.ios_themes_pack_title, onClose) // MONTARE: ThemesPackSheet(screen.themeId, onClose)
-        Screen.YourPro -> Placeholder(R.string.ios_settings_pro_title, onClose) // MONTARE: YourProScreen(onClose)
-        is Screen.LiveBand -> Placeholder(R.string.ios_live_channels) // MONTARE: LiveBandScreen(screen.band, onNeedPro)
-        Screen.Poc -> Placeholder(R.string.ios_live_channels) // MONTARE: PocScreen(rooms, onNeedPro)
-        Screen.Rooms -> Placeholder(R.string.ios_pairing_open_rooms, onClose) // MONTARE: RoomsScreen(rooms, onNeedPro)
-        Screen.StationBrowser -> Placeholder(R.string.ios_browse_stations, onClose) // MONTARE: StationBrowser
-        Screen.RadioDial -> Placeholder(R.string.ios_radio_fm) // MONTARE: RadioDial
-        Screen.SleepTimer -> Placeholder(R.string.ios_sleep_timer_title, onClose) // MONTARE: SleepTimerSheet
-        Screen.Equalizer -> Placeholder(R.string.ios_settings_personalization_equalizer_title, onClose) // MONTARE: EqualizerScreen
-        Screen.PrivateChannels -> Placeholder(R.string.ios_private_channels_title, onClose) // MONTARE: PrivateChannelsScreen
-        Screen.History -> Placeholder(R.string.ios_settings_personalization_history_title, onClose) // MONTARE: HistoryScreen
-        Screen.Recordings -> Placeholder(R.string.ios_settings_personalization_recordings_title, onClose) // MONTARE: RecordingsScreen
-        is Screen.Invite -> Placeholder(R.string.ios_invite_title, onClose) // MONTARE: InviteScreen
-        Screen.PairingHelp -> Placeholder(R.string.ios_pairing_help_title) // MONTARE: PairingHelp
+        Screen.WhatsNew -> WhatsNewScreen(onTry = home.tryPoc, onClose = onClose)
+        is Screen.Paywall -> PaywallScreen(screen.source, onClose)
+        is Screen.ThemesPack -> ThemesPackSheet(screen.themeId, onClose)
+        Screen.YourPro -> YourProScreen(onClose)
+        is Screen.LiveBand -> LiveBandScreen(if (screen.band == "hf") LiveBand.HF else LiveBand.CB, onNeedPro)
+        Screen.Poc -> PocBand(service.rooms, home.openRooms, onNeedPro)
+        Screen.Rooms -> Column {
+            ScreenBar(stringResource(R.string.ios_pairing_open_rooms), onClose)
+            RoomsScreen(service.rooms, onNeedPro)
+        }
+        Screen.StationBrowser -> StationBrowser(
+            radio, onClose, onNeedPro,
+            onPlay = home.play,
+            onWatchVideo = activity?.let {
+                { station, granted, unavailable -> AdManager.watchForStation(it, station.id, granted, unavailable) }
+            }
+        )
+        Screen.RadioDial -> RadioDial(
+            radio,
+            onBrowse = { onOpen(Screen.StationBrowser) },
+            onSleepTimer = { onOpen(Screen.SleepTimer) },
+            onEqualizer = { onOpen(Screen.Equalizer) },
+            onNeedPro = onNeedPro,
+            onPlay = home.play
+        )
+        Screen.SleepTimer -> SleepTimerSheet(onClose, onNeedPro)
+        Screen.Equalizer -> EqualizerScreen(onClose, onNeedPro)
+        Screen.PrivateChannels -> PrivateChannelsScreen(
+            service.walkieManager.currentChannel, service::setChannel, onClose, onNeedPro
+        )
+        Screen.History -> HistoryScreen(onClose, onNeedPro)
+        Screen.Recordings -> RecordingsScreen(onClose, onNeedPro)
+        is Screen.Invite -> InviteScreen(onClose)
+        Screen.PairingHelp -> PairingHelp(
+            service.walkieManager, onRooms = home.openRooms, onListenCB = home.listenCB
+        )
     }
 }
 
-/** Finche' la schermata vera non c'e': titolo, e chiusura se e' a tutto schermo. */
+/** La banda POC: i canali pubblici, o la stanza se si e' dentro una. */
 @Composable
-private fun Placeholder(title: Int, onClose: (() -> Unit)? = null) {
+private fun PocBand(rooms: Rooms, onRooms: () -> Unit, onNeedPro: (String) -> Unit) {
+    val state by rooms.state.collectAsState()
+    if (state.room != null) {
+        RoomsScreen(rooms, onNeedPro)
+        return
+    }
     Column {
-        if (onClose != null) ScreenBar(stringResource(title), onClose) else SectionTitle(stringResource(title))
+        TextButton(onClick = onRooms) {
+            Text(stringResource(R.string.ios_pairing_open_rooms), color = LocalPalette.current.accent)
+        }
+        PocScreen(rooms, onNeedPro, Modifier.weight(1f))
     }
 }

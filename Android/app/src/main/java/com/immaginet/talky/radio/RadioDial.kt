@@ -244,6 +244,7 @@ fun RadioDial(
                 ) {
                     when {
                         active -> onStop()
+                        station == null && !radio.library.hasListened -> radio.playFirst()
                         station == null -> radio.library.resumeStation(ProStore.isPro)?.let(onPlay)
                         else -> radio.resume()
                     }

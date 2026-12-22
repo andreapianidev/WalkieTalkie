@@ -30,4 +30,6 @@
 
     <!-- Scrivimi e recensione -->
     <string name="contact_rate">Valuta Talky su Google Play</string>
+    <string name="header_channel">Canale: %1$s</string>
+    <string name="header_radio_idle">Radio</string>
 </resources>

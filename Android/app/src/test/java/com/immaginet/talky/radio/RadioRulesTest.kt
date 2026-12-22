@@ -61,6 +61,6 @@ class RadioRulesTest {
     fun `phone region maps to the catalogue country`() {
         assertEquals("UK", RadioStation.countryOfRegion("GB"))
         assertEquals("Germania", RadioStation.countryOfRegion("DE"))
-        assertEquals("Italia", RadioStation.countryOfRegion(""))
+        assertEquals("", RadioStation.countryOfRegion(""))
     }
 }

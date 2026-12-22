@@ -1,9 +1,6 @@
 <resources>
-    <string name="notification_channel_name">Talky في الخلفية</string>
-    <string name="notification_channel_description">الراديو واللاسلكي يعملان في الخلفية</string>
     <string name="notification_title">Talky قيد التشغيل</string>
     <string name="notification_transmitting">جارٍ الإرسال عبر اللاسلكي</string>
-    <string name="notification_radio_playing">الراديو: %1$s</string>
     <string name="notification_walkie_ready">اللاسلكي يستمع على القناة %1$s</string>
     <string name="notification_radio_ready">الراديو جاهز</string>
     <string name="notification_stop">إيقاف</string>
@@ -30,4 +27,6 @@
     <string name="status_advertising">مرئي · جارٍ البحث</string>
     <string name="status_stopped">متوقف</string>
     <string name="contact_rate">قيّم Talky على Google Play</string>
+    <string name="header_channel">القناة: %1$s</string>
+    <string name="header_radio_idle">راديو</string>
 </resources>

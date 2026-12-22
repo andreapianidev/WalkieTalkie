@@ -70,8 +70,8 @@ data class RadioStation(
             return Locale.Builder().setRegion(code).build().getDisplayCountry(locale)
         }
 
-        /** Il paese del telefono con il nome del catalogo; Italia se non c'e', come su iPhone. */
+        /** Il paese del telefono con il nome del catalogo; vuoto se il catalogo non ha radio di li'. */
         fun countryOfRegion(region: String): String =
-            isoCodes.entries.firstOrNull { it.value == region }?.key ?: "Italia"
+            isoCodes.entries.firstOrNull { it.value == region }?.key.orEmpty()
     }
 }

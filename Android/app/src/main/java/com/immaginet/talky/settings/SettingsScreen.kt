@@ -12,7 +12,10 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -20,13 +23,16 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.core.app.NotificationManagerCompat
 import com.immaginet.talky.BuildConfig
 import com.immaginet.talky.R
 import com.immaginet.talky.ads.AdManager
+import com.immaginet.talky.ads.RewardAdCard
 import com.immaginet.talky.contact.ContactSection
 import com.immaginet.talky.firebase.FirebaseManager
 import com.immaginet.talky.pro.Ownership
 import com.immaginet.talky.pro.ProStore
+import com.immaginet.talky.service.TalkerAlerts
 import com.immaginet.talky.ui.LinkRow
 import com.immaginet.talky.ui.Screen
 import com.immaginet.talky.ui.SectionColumn
@@ -47,7 +53,7 @@ fun SettingsScreen(settings: TalkySettings, ownership: Ownership, onOpen: (Scree
     SectionColumn {
         SectionHeader(Icons.ic_ui_settings, stringResource(R.string.ios_settings), stringResource(R.string.ios_configure_app))
         ProSection(ownership.isPro, onOpen)
-        AdsSection(settings, ownership.isPro)
+        AdsSection(ownership.isPro)
         ContactSection(ownership.isPro)
 
         TalkyCard {
@@ -93,11 +99,19 @@ fun SettingsScreen(settings: TalkySettings, ownership: Ownership, onOpen: (Scree
 
         TalkyCard {
             SectionTitle(stringResource(R.string.ios_notifications))
-            LinkRow(
+            var alerts by remember { mutableStateOf(TalkerAlerts.enabled(context)) }
+            SwitchRow(
                 stringResource(R.string.ios_enable_notifications),
-                subtitle = stringResource(R.string.ios_notification_description),
-                onClick = { context.openNotificationSettings() }
-            )
+                stringResource(R.string.ios_notification_description),
+                alerts
+            ) {
+                alerts = it
+                TalkerAlerts.setEnabled(context, it)
+                // Accese qui ma spente nel telefono: si apre la pagina che le riaccende.
+                if (it && !NotificationManagerCompat.from(context).areNotificationsEnabled()) {
+                    context.openNotificationSettings()
+                }
+            }
         }
 
         TalkyCard {
@@ -174,35 +188,12 @@ private fun ProSection(isPro: Boolean, onOpen: (Screen) -> Unit) {
 
 /** Chi ha Pro non ha pubblicita': la sezione non gli offre di toglierla. */
 @Composable
-private fun AdsSection(settings: TalkySettings, isPro: Boolean) {
+private fun AdsSection(isPro: Boolean) {
     val activity = LocalActivity.current
-    if (isPro) return
-    val minutes = TalkySettings.adFreeMinutes(settings.adFreeUntil, System.currentTimeMillis())
-    LaunchedEffect(Unit) { FirebaseManager.trackEvent("rewarded_cta_shown", mapOf("source" to "settings")) }
+    if (isPro || !AdManager.canRequestAds && !AdManager.privacyOptionsRequired) return
     TalkyCard {
         SectionTitle(stringResource(R.string.ios_ads_section_title))
-        if (minutes > 0) {
-            InfoRow(
-                stringResource(R.string.ios_ads_removed_active),
-                stringResource(R.string.ios_ads_removed_remaining, minutes)
-            )
-        } else {
-            LinkRow(
-                stringResource(R.string.ios_watch_ad_remove_ads),
-                subtitle = stringResource(R.string.ios_watch_ad_remove_ads_subtitle),
-                onClick = {
-                    FirebaseManager.trackEvent("rewarded_cta_tapped", mapOf("source" to "settings"))
-                    if (activity != null) {
-                        AdManager.showRewarded(activity) { earned ->
-                            if (earned) {
-                                settings.grantAdFreeHour()
-                                FirebaseManager.trackEvent("rewarded_reward_earned", mapOf("source" to "settings"))
-                            }
-                        }
-                    }
-                }
-            )
-        }
+        RewardAdCard("settings")
         if (AdManager.privacyOptionsRequired) {
             LinkRow(
                 stringResource(R.string.ios_manage_privacy),

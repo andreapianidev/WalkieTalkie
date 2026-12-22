@@ -53,8 +53,8 @@ class Talky1Link(
     interface Listener {
         /** [visible] sono i trovati e i collegati, [connected] quanti hanno fatto HELLO. */
         fun peersChanged(visible: List<CrossPlatformPeer>, connected: Int)
-        /** Un pezzo di voce PCM16 da suonare. */
-        fun voice(pcm: ByteArray)
+        /** Un pezzo di voce PCM16 da suonare, e chi la manda. */
+        fun voice(pcm: ByteArray, talker: String)
         /** Un messaggio e' arrivato per intero. */
         fun heard(talker: String, pcmBytes: Int)
         fun failed(peer: CrossPlatformPeer?, motivo: Motivo?)
@@ -371,12 +371,16 @@ class Talky1Link(
     private fun audio(link: Link, frame: ByteArray) {
         val current = link.inArrivo
         if (current?.doppione == true) return
-        listener.voice(frame)
+        listener.voice(frame, talker(link, current))
         if (current == null) return
         val room = TalkyFrameWriter.MAX_PAYLOAD_BYTES - current.pcm.size()
         if (room > 0) current.pcm.write(frame, 0, minOf(room, frame.size))
         if (!current.flusso && current.pcm.size() >= current.attesi) conclude(link)
     }
+
+    /** Attraverso un ponte parla l'origine, non il telefono collegato. */
+    private fun talker(link: Link, message: InArrivo?): String =
+        message?.trasmissione?.nomeOrigine?.ifEmpty { null } ?: link.peer.name
 
     private fun conclude(link: Link) {
         val done = link.inArrivo ?: return
@@ -385,8 +389,7 @@ class Talky1Link(
             if (!done.doppione) done.trasmissione?.let { memoria.abbandona(it.id) }
             return
         }
-        val talker = done.trasmissione?.nomeOrigine?.ifEmpty { null } ?: link.peer.name
-        listener.heard(talker, done.pcm.size())
+        listener.heard(talker(link, done), done.pcm.size())
         val trasmissione = done.trasmissione ?: return
         // Da qui le altre copie sono doppioni; prima no, perche' se questa si
         // fosse interrotta una copia intera da un altro ponte doveva passare.

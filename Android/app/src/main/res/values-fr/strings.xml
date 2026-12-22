@@ -30,4 +30,6 @@
 
     <!-- Scrivimi e recensione -->
     <string name="contact_rate">Noter Talky sur Google Play</string>
+    <string name="header_channel">Canal : %1$s</string>
+    <string name="header_radio_idle">Radio</string>
 </resources>

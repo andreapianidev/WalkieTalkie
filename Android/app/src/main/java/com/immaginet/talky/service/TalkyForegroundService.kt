@@ -10,7 +10,6 @@ import android.app.Service
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.media.AudioManager
 import android.os.Binder
 import android.os.IBinder
 import android.os.Handler
@@ -28,9 +27,16 @@ import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import androidx.core.net.toUri
+import androidx.media3.common.util.UnstableApi
+import androidx.media3.session.MediaStyleNotificationHelper
 import com.immaginet.talky.MainActivity
 import com.immaginet.talky.R
+import com.immaginet.talky.ads.AdManager
+import com.immaginet.talky.ads.Passes
+import com.immaginet.talky.audio.Silence
 import com.immaginet.talky.firebase.FirebaseManager
+import com.immaginet.talky.live.LiveBand
+import com.immaginet.talky.live.LiveRadio
 import com.immaginet.talky.live.rooms.LinkState
 import com.immaginet.talky.live.rooms.Rooms
 import com.immaginet.talky.net.CrossPlatformWalkieManager
@@ -46,6 +52,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.map
@@ -99,7 +106,6 @@ class TalkyForegroundService : Service() {
     private var appVisible = false
     private var recordingDeclared = false
     private var audioWasActive = false
-    private var mutedHere = false
     private val works = LinkedHashSet<BackgroundWork>()
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var snapshotWrites: ObserverHandle? = null
@@ -121,6 +127,22 @@ class TalkyForegroundService : Service() {
             release(this)
         }
     }
+    private val liveWork = object : BackgroundWork {
+        override val title get() = live.state.value.run {
+            when {
+                band == LiveBand.HF -> hfChannel.name
+                cbChannel != null -> "CB ${getString(R.string.live_ch, cbChannel)}"
+                else -> "CB"
+            }
+        }
+        override val detail get() = live.state.value.tuning.run {
+            "$megahertzText ${getString(R.string.live_mhz)} ${emission.name}"
+        }
+        override fun stop() {
+            live.stop()
+            release(this)
+        }
+    }
     private val dozeRoom = Runnable { if (!appVisible && rooms.bellHung) rooms.doze() }
     private lateinit var wakeLock: PowerManager.WakeLock
 
@@ -137,6 +159,9 @@ class TalkyForegroundService : Service() {
         private set
 
     lateinit var rooms: Rooms
+        private set
+
+    lateinit var live: LiveRadio
         private set
 
     var permissionPolicy by mutableStateOf(
@@ -169,12 +194,21 @@ class TalkyForegroundService : Service() {
                 }
             }
         }
+        Passes.load(this)
+        radioManager.passUntil = { Passes.stations.value[it] }
         observeWalkie()
         observePurchases()
+        observeShelf()
         rooms = Rooms(this, onReport = { server, reason ->
             FirebaseManager.trackEvent("mumble_report", mapOf("server" to server, "reason" to reason))
         })
         observeRooms()
+        live = LiveRadio.of(this)
+        observeLive()
+        AdManager.isListening = {
+            works.isNotEmpty() || isTransmitting || walkieManager.remoteAudioActive
+        }
+        scope.launch { Silence.on.drop(1).collect { updateForegroundNotification() } }
     }
 
     override fun onBind(intent: Intent?): IBinder {
@@ -217,7 +251,7 @@ class TalkyForegroundService : Service() {
             ACTION_STOP_RADIO -> stopRadio()
             ACTION_STOP_PLAYBACK -> stopPlaying()
             ACTION_NEXT -> playNext()
-            ACTION_MUTE -> toggleMute()
+            ACTION_MUTE -> Silence.toggle()
         }
         if (intent == null || intent.action != null) checkIdle()
         return START_STICKY
@@ -310,8 +344,8 @@ class TalkyForegroundService : Service() {
         if (resourcesClosed) return
         resourcesClosed = true
         isTransmitting = false
-        // Il muto e' del telefono intero: non si lascia dietro.
-        if (mutedHere) toggleMute()
+        Silence.lift()
+        AdManager.isListening = { false }
         // Chiuso dal sistema, non da chi usa Talky: la stanza resta la sua e il custode puo' chiamare.
         works.toList().filter { it !== roomWork || isStopped }.forEach { it.stop() }
         works.clear()
@@ -359,6 +393,7 @@ class TalkyForegroundService : Service() {
         RadioShelf.saveOnAir(applicationContext, radioManager.getCurrentStationId().takeIf { active })
         updateWakeLock()
         // Il primo stato arriva dentro onCreate, prima ancora di startForeground.
+        if (active && !audioWasActive && ::live.isInitialized) stopLive()
         if (active || audioWasActive) updateForegroundNotification()
         if (!active && audioWasActive) checkIdle()
         audioWasActive = active
@@ -389,13 +424,6 @@ class TalkyForegroundService : Service() {
         stopRadio()
     }
 
-    private fun toggleMute() {
-        val audio = getSystemService(AudioManager::class.java)
-        audio.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_TOGGLE_MUTE, 0)
-        mutedHere = audio.isStreamMute(AudioManager.STREAM_MUSIC)
-        if (!resourcesClosed) updateForegroundNotification()
-    }
-
     private fun observeWalkie() {
         // Senza un'Activity nessuno notifica le scritture dello stato Compose fatte dalla rete.
         snapshotWrites = Snapshot.registerGlobalWriteObserver {
@@ -403,7 +431,7 @@ class TalkyForegroundService : Service() {
         }
         scope.launch {
             snapshotFlow { walkieManager.remoteAudioActive }.drop(1).collect { receiving ->
-                if (receiving && !appVisible) talkerAlerts.incoming(null, openAppIntent())
+                if (receiving && !appVisible) talkerAlerts.incoming(walkieManager.talker, openAppIntent())
                 updateForegroundNotification()
             }
         }
@@ -424,6 +452,52 @@ class TalkyForegroundService : Service() {
                 if (open == true) hold(roomWork) else release(roomWork)
                 updateWakeLock()
                 restRoomLater()
+            }
+        }
+    }
+
+    private fun observeLive() {
+        scope.launch {
+            live.state.map { state ->
+                listOf(
+                    state.band != null && !state.suspended && !state.outOfFreeTime,
+                    state.band, state.tuning, state.hfIndex
+                )
+            }.distinctUntilChanged().collect { (open) ->
+                if (open == true) hold(liveWork) else release(liveWork)
+            }
+        }
+        // Una sorgente per volta: chi comincia spegne le altre, da qualunque comando sia partito.
+        scope.launch {
+            live.state.map { it.band != null }.distinctUntilChanged().collect { on ->
+                if (on) {
+                    radioManager.pause()
+                    rooms.stop()
+                }
+            }
+        }
+        scope.launch {
+            rooms.state.map { it.active }.distinctUntilChanged().collect { on ->
+                if (on) {
+                    radioManager.pause()
+                    live.stop()
+                }
+            }
+        }
+    }
+
+    /** Spegne bande dal vivo, canali e stanze: si torna al walkie o alla radio. */
+    fun stopLive() {
+        live.stop()
+        rooms.stop()
+    }
+
+    private fun observeShelf() {
+        scope.launch {
+            combine(radioManager.library.shelf, Passes.stations) { _, passes -> passes }.collect { passes ->
+                RadioShelf.saveFavorites(
+                    applicationContext, radioManager.library.presets().map { it.id }, passes
+                )
             }
         }
     }
@@ -452,13 +526,14 @@ class TalkyForegroundService : Service() {
         return ServiceState(
             transmitting = isTransmitting,
             receiving = listening && walkieManager.remoteAudioActive,
+            talker = walkieManager.talker,
             channel = if (!listening) null else channelLabel(walkieManager.currentChannel),
             peers = walkieManager.discoveredPeers.size,
             station = station,
             dial = station?.let { RadioShelf.station(radioManager.getCurrentStationId())?.displayLabel }.orEmpty(),
             buffering = radioStatus.isBuffering,
             work = work?.let { it.title to it.detail },
-            muted = getSystemService(AudioManager::class.java).isStreamMute(AudioManager.STREAM_MUSIC)
+            muted = Silence.on.value
         )
     }
 
@@ -479,7 +554,11 @@ class TalkyForegroundService : Service() {
             appVisible = appVisible || isAppOnScreen(),
             alreadyRecording = recordingDeclared
         )
-        val notification = buildNotification(ServiceNotice.of(state))
+        val notification = buildNotification(
+            ServiceNotice.of(state),
+            radioOnAir = !resourcesClosed && state.station != null && state.work == null &&
+                !state.transmitting && !state.receiving
+        )
         val playing = state.station != null || works.isNotEmpty() || state.receiving
         val listening = state.channel != null
         recordingDeclared = startInForeground(
@@ -522,7 +601,8 @@ class TalkyForegroundService : Service() {
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
     )
 
-    private fun buildNotification(notice: ServiceNotice): Notification {
+    @androidx.annotation.OptIn(UnstableApi::class)
+    private fun buildNotification(notice: ServiceNotice, radioOnAir: Boolean): Notification {
         val builder = NotificationCompat.Builder(this, notice.channel.id)
             .setSmallIcon(
                 if (notice.channel == NoticeChannel.RADIO) R.drawable.ic_shortcut_radio
@@ -545,6 +625,7 @@ class TalkyForegroundService : Service() {
             }
             builder.addAction(0, getString(label), commandIntent(command))
         }
+        if (radioOnAir) builder.setStyle(MediaStyleNotificationHelper.MediaStyle(radioManager.session))
         return builder.build()
     }
 

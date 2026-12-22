@@ -60,9 +60,15 @@ import com.immaginet.talky.AppMode
 import com.immaginet.talky.BuildConfig
 import com.immaginet.talky.R
 import com.immaginet.talky.ads.AdBanner
+import com.immaginet.talky.ads.AdManager
+import com.immaginet.talky.ads.RewardPill
 import com.immaginet.talky.firebase.FirebaseManager
 import com.immaginet.talky.initialAppMode
+import com.immaginet.talky.live.LiveBand
+import com.immaginet.talky.live.rooms.TalkyRoom
 import com.immaginet.talky.net.TransmissionStartResult
+import com.immaginet.talky.pro.LeavingProPrompt
+import com.immaginet.talky.pro.PaywallGate
 import com.immaginet.talky.pro.ProStore
 import com.immaginet.talky.radio.RadioManager
 import com.immaginet.talky.radio.RadioStation
@@ -75,6 +81,7 @@ import com.immaginet.talky.settings.WhatsNew
 import com.immaginet.talky.ui.theme.LocalPalette
 import com.immaginet.talky.ui.theme.ThemeSound
 import com.immaginet.talky.ui.theme.ThemeSounds
+import com.immaginet.talky.widget.TalkyLink
 import kotlinx.coroutines.delay
 import java.util.concurrent.CancellationException
 
@@ -88,11 +95,14 @@ private enum class Tab(@param:StringRes val title: Int, @param:DrawableRes val i
 // Il walkie spento resta spento anche se l'attivita' viene ricreata, finche' vive il processo.
 private var walkieSwitchedOff by mutableStateOf(false)
 
-private const val AD_CLOCK_MS = 30_000L
-
 /** La struttura dell'app come su iPhone: quattro sezioni e le schermate che ci si aprono sopra. */
 @Composable
-fun TalkyHome(service: TalkyForegroundService, settings: TalkySettings) {
+fun TalkyHome(
+    service: TalkyForegroundService,
+    settings: TalkySettings,
+    link: String?,
+    onLinkOpened: () -> Unit
+) {
     val context = LocalContext.current
     val view = LocalView.current
     val activity = LocalActivity.current
@@ -107,9 +117,17 @@ fun TalkyHome(service: TalkyForegroundService, settings: TalkySettings) {
 
     val cameAlone = rememberSaveable { settings.startPath == StartPath.SOLO }
     var tab by rememberSaveable { mutableStateOf(Tab.TALK) }
-    var screen by rememberSaveable { mutableStateOf<Screen?>(null) }
+    // Le schermate aperte una sull'altra: chiusa la paywall si torna a quella che l'ha chiesta.
+    var open by rememberSaveable { mutableStateOf(ArrayList<Screen>()) }
+    fun show(next: Screen) {
+        if (open.lastOrNull() != next) open = ArrayList(open + next)
+    }
+    fun closeTop() {
+        if (open.lastOrNull() == Screen.WhatsNew) settings.seenNotesVersion = WhatsNew.NOTES_VERSION
+        open = ArrayList(open.dropLast(1))
+    }
     var band by rememberSaveable {
-        mutableStateOf(if (cameAlone) WalkieBand.CB else WalkieBand.LOCAL)
+        mutableStateOf(WalkieBand.LOCAL)
     }
     var mode by rememberSaveable {
         mutableStateOf(
@@ -117,9 +135,6 @@ fun TalkyHome(service: TalkyForegroundService, settings: TalkySettings) {
         )
     }
     var micBlocked by rememberSaveable { mutableStateOf(false) }
-
-    val playing = RadioManager.stations.firstOrNull { it.name == radio.stationName }
-    val station = playing ?: RadioManager.stations.firstOrNull { it.id == settings.lastStationId }
 
     val permissions = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { results ->
         val microphone = results[Manifest.permission.RECORD_AUDIO]
@@ -138,6 +153,13 @@ fun TalkyHome(service: TalkyForegroundService, settings: TalkySettings) {
         notifications.launch(Manifest.permission.POST_NOTIFICATIONS)
     }
 
+    fun play(chosen: RadioStation) {
+        view.haptic(settings.haptics)
+        FirebaseManager.once(context, "first_radio_play", mapOf("country" to chosen.country))
+        FirebaseManager.trackEvent("radio_usage", mapOf("station" to chosen.name))
+        service.playStation(chosen)
+    }
+
     fun switchMode(target: AppMode) {
         if (target == mode) return
         view.haptic(settings.haptics)
@@ -145,18 +167,28 @@ fun TalkyHome(service: TalkyForegroundService, settings: TalkySettings) {
         settings.radioMode = target == AppMode.RADIO
         if (target == AppMode.RADIO) {
             service.stopTransmitting()
-            RadioManager.stations.firstOrNull { it.id == settings.lastStationId }?.let(service::playStation)
+            service.stopLive()
+            val library = service.radioManager.library
+            if (library.hasListened) library.resumeStation(ProStore.isPro)?.let(::play) else service.radioManager.playFirst()
         } else {
             service.stopRadio()
+            activity?.let(AdManager::onRadioExit)
         }
     }
 
-    fun play(chosen: RadioStation) {
-        view.haptic(settings.haptics)
-        settings.lastStationId = chosen.id
-        FirebaseManager.once(context, "first_radio_play", mapOf("country" to chosen.country))
-        FirebaseManager.trackEvent("radio_usage", mapOf("station" to chosen.name))
-        service.playStation(chosen)
+    fun selectBand(target: WalkieBand) {
+        service.stopTransmitting()
+        if (target != band) FirebaseManager.trackEvent("frequency_change", mapOf("frequency" to "band_${target.id}"))
+        band = target
+        if (target == WalkieBand.LOCAL) service.stopLive()
+    }
+
+    /** Dentro il walkie, sulla banda chiesta, senza niente aperto sopra. */
+    fun goTo(target: WalkieBand) {
+        open = ArrayList()
+        tab = Tab.TALK
+        switchMode(AppMode.WALKIE)
+        selectBand(target)
     }
 
     fun setPower(on: Boolean) {
@@ -165,6 +197,7 @@ fun TalkyHome(service: TalkyForegroundService, settings: TalkySettings) {
             service.restartWalkie()
         } else {
             service.stopRadio()
+            service.stopLive()
             walkie.suspendNetwork()
         }
     }
@@ -173,9 +206,7 @@ fun TalkyHome(service: TalkyForegroundService, settings: TalkySettings) {
     val actions = WalkieActions(
         selectBand = {
             view.haptic(settings.haptics)
-            service.stopTransmitting()
-            if (it != band) FirebaseManager.trackEvent("frequency_change", mapOf("frequency" to "band_${it.id}"))
-            band = it
+            selectBand(it)
         },
         stepChannel = { delta ->
             view.haptic(settings.haptics)
@@ -185,6 +216,7 @@ fun TalkyHome(service: TalkyForegroundService, settings: TalkySettings) {
                 mapOf("direction" to if (delta > 0) "next" else "prev", "band" to band.id)
             )
             service.setChannel(neighbourChannel(walkie.currentChannel, delta))
+            activity?.let(AdManager::onChannelChange)
         },
         home = {
             view.haptic(settings.haptics)
@@ -224,16 +256,47 @@ fun TalkyHome(service: TalkyForegroundService, settings: TalkySettings) {
                 FirebaseManager.once(context, "first_transmission_success", mapOf("peer_count" to peers.size))
                 if (activity != null) ReviewPrompt.recordTransmission(activity)
                 askNotificationsOnce()
+                PaywallGate.registerTransmission(walkie.connectedCount)
             }
         },
-        privateChannels = { screen = Screen.PrivateChannels }
+        privateChannels = { show(Screen.PrivateChannels) }
     )
 
     // Spento dall'utente: un servizio ripartito da capo non deve riaccendere la rete.
     LaunchedEffect(service) { if (walkieSwitchedOff) walkie.suspendNetwork() }
     LaunchedEffect(Unit) {
+        // "Sono da solo": una radio del suo Paese. La CB tace finche' nessuno parla.
+        if (settings.startPath == StartPath.SOLO) switchMode(AppMode.RADIO)
         settings.startPath = null
-        if (WhatsNew.isPending(BuildConfig.VERSION_NAME, settings.seenNotesVersion)) screen = Screen.WhatsNew
+        if (WhatsNew.isPending(BuildConfig.VERSION_NAME, settings.seenNotesVersion)) show(Screen.WhatsNew)
+        PaywallGate.requests.collect { show(Screen.Paywall(it)) }
+    }
+    LaunchedEffect(transmitting, receiving) { PaywallGate.talking = transmitting || receiving }
+    LaunchedEffect(link) {
+        if (link == null) return@LaunchedEffect
+        onLinkOpened()
+        val room = TalkyRoom.fromLink(link)
+        if (room != null) {
+            goTo(WalkieBand.POC)
+            service.rooms.joinRoom(room)
+            return@LaunchedEffect
+        }
+        when (val target = TalkyLink.parse(link)) {
+            TalkyLink.Walkie -> goTo(WalkieBand.LOCAL)
+            TalkyLink.Radio -> {
+                open = ArrayList()
+                tab = Tab.TALK
+                switchMode(AppMode.RADIO)
+            }
+            TalkyLink.Paywall -> PaywallGate.ask("widget")
+            is TalkyLink.Live -> {
+                goTo(if (target.cb) WalkieBand.CB else WalkieBand.HF)
+                service.live.start(if (target.cb) LiveBand.CB else LiveBand.HF)
+                target.hz?.takeIf { target.cb }?.let(service.live::tuneCB)
+                target.channelId?.let(service.live::selectHF)
+            }
+            null -> Unit
+        }
     }
     LaunchedEffect(receiving) {
         if (receiving) {
@@ -253,8 +316,6 @@ fun TalkyHome(service: TalkyForegroundService, settings: TalkySettings) {
     // Un ascolto conta per la recensione se la stessa stazione suona di fila
     // per ReviewPrompt.RADIO_LISTEN_MS: cambio stazione o stop azzerano.
     LaunchedEffect(radio.isPlaying, radio.stationName) {
-        // Anche le stazioni scelte dall'elenco diventano quella che riparte.
-        playing?.let { settings.lastStationId = it.id }
         if (radio.isPlaying && activity != null) {
             delay(ReviewPrompt.RADIO_LISTEN_MS)
             ReviewPrompt.recordRadioListen(activity)
@@ -262,42 +323,27 @@ fun TalkyHome(service: TalkyForegroundService, settings: TalkySettings) {
         }
     }
 
-    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
-    LaunchedEffect(settings.adFreeUntil) {
-        do {
-            now = System.currentTimeMillis()
-            delay(AD_CLOCK_MS)
-        } while (TalkySettings.adFreeMinutes(settings.adFreeUntil, now) > 0)
-    }
-    val showAds = !ownership.isPro && TalkySettings.adFreeMinutes(settings.adFreeUntil, now) == 0
-    val footer: @Composable () -> Unit = { if (showAds) AdBanner() }
+    val footer: @Composable () -> Unit = { AdBanner() }
 
+    val home = HomeActions(
+        openRooms = { show(Screen.Rooms) },
+        listenCB = { goTo(WalkieBand.CB) },
+        tryPoc = {
+            settings.seenNotesVersion = WhatsNew.NOTES_VERSION
+            goTo(WalkieBand.POC)
+        },
+        play = ::play
+    )
     val host: @Composable (Screen) -> Unit = { target ->
-        ScreenHost(
-            screen = target,
-            settings = settings,
-            onClose = {
-                if (target == Screen.WhatsNew) settings.seenNotesVersion = WhatsNew.NOTES_VERSION
-                screen = null
-            },
-            onOpen = { screen = it },
-            onTryPoc = {
-                settings.seenNotesVersion = WhatsNew.NOTES_VERSION
-                screen = null
-                tab = Tab.TALK
-                switchMode(AppMode.WALKIE)
-                band = WalkieBand.POC
-            }
-        )
+        ScreenHost(target, service, settings, home, onClose = ::closeTop, onOpen = ::show)
     }
 
     var backProgress by remember { mutableFloatStateOf(0f) }
     BackHandler(enabled = tab != Tab.TALK) { tab = Tab.TALK }
-    PredictiveBackHandler(enabled = screen != null) { progress ->
+    PredictiveBackHandler(enabled = open.isNotEmpty()) { progress ->
         try {
             progress.collect { backProgress = it.progress }
-            if (screen == Screen.WhatsNew) settings.seenNotesVersion = WhatsNew.NOTES_VERSION
-            screen = null
+            closeTop()
         } catch (cancelled: CancellationException) {
             throw cancelled
         } finally {
@@ -309,7 +355,7 @@ fun TalkyHome(service: TalkyForegroundService, settings: TalkySettings) {
 
     Box(Modifier.fillMaxSize().safeDrawingPadding()) {
         // Con una schermata aperta sopra, TalkBack non deve leggere quello che sta sotto.
-        Column(Modifier.fillMaxSize().then(if (screen != null) Modifier.clearAndSetSemantics {} else Modifier)) {
+        Column(Modifier.fillMaxSize().then(if (open.isNotEmpty()) Modifier.clearAndSetSemantics {} else Modifier)) {
             Box(Modifier.weight(1f)) {
                 when (tab) {
                     Tab.TALK -> if (mode == AppMode.WALKIE) {
@@ -323,10 +369,9 @@ fun TalkyHome(service: TalkyForegroundService, settings: TalkySettings) {
                                 receiving = receiving,
                                 poweredOn = poweredOn,
                                 status = walkie.status,
-                                error = walkie.transmissionError,
+                                error = if (walkie.onLocalNetwork) null else stringResource(R.string.walkie_pairing_no_wifi_title),
                                 peers = peers,
-                                // MONTARE: nome di chi parla (CrossPlatformWalkieManager.talker)
-                                talker = null
+                                talker = walkie.talker
                             ),
                             actions = actions,
                             liveBand = {
@@ -337,11 +382,6 @@ fun TalkyHome(service: TalkyForegroundService, settings: TalkySettings) {
                     } else {
                         RadioScreen(
                             header = header,
-                            station = station,
-                            status = radio,
-                            onPlay = ::play,
-                            onStop = service::stopRadio,
-                            onOpen = { screen = it },
                             dial = { host(Screen.RadioDial) },
                             footer = footer
                         )
@@ -350,16 +390,15 @@ fun TalkyHome(service: TalkyForegroundService, settings: TalkySettings) {
                         peers = peers,
                         searching = poweredOn && service.permissionPolicy.canReceive,
                         onSearchAgain = { setPower(true) },
-                        onInvite = { screen = Screen.Invite("explore") },
+                        onInvite = { show(Screen.Invite("explore")) },
                         pairingHelp = { host(Screen.PairingHelp) }
                     )
                     Tab.CONNECTIONS -> ConnectionsScreen(
                         peers = peers,
                         searching = poweredOn && service.permissionPolicy.canReceive,
-                        events = walkie.events,
                         onRestart = { setPower(true) }
                     )
-                    Tab.SETTINGS -> SettingsScreen(settings, ownership, onOpen = { screen = it })
+                    Tab.SETTINGS -> SettingsScreen(settings, ownership, onOpen = ::show)
                 }
                 val coach = tab == Tab.TALK && mode == AppMode.WALKIE && band == WalkieBand.LOCAL && !settings.seenCoach
                 if (coach && poweredOn) {
@@ -380,7 +419,7 @@ fun TalkyHome(service: TalkyForegroundService, settings: TalkySettings) {
             }
         }
 
-        if (!settings.seenModeHint && !cameAlone && screen == null &&
+        if (!settings.seenModeHint && !cameAlone && open.isEmpty() &&
             tab == Tab.TALK && mode == AppMode.WALKIE
         ) {
             ModeSwitchHint(
@@ -388,7 +427,6 @@ fun TalkyHome(service: TalkyForegroundService, settings: TalkySettings) {
                     {
                         settings.dismissModeHint()
                         switchMode(AppMode.RADIO)
-                        if (settings.lastStationId < 0) RadioManager.stations.firstOrNull()?.let(::play)
                     }
                 } else {
                     null
@@ -398,7 +436,7 @@ fun TalkyHome(service: TalkyForegroundService, settings: TalkySettings) {
         }
     }
 
-    screen?.let { open ->
+    open.lastOrNull { !it.isSheet }?.let { full ->
         Box(
             Modifier
                 .fillMaxSize()
@@ -410,8 +448,14 @@ fun TalkyHome(service: TalkyForegroundService, settings: TalkySettings) {
                 // Ferma i tocchi: sotto c'e' il tasto per parlare.
                 .pointerInput(Unit) { detectTapGestures { } }
                 .safeDrawingPadding()
-        ) { host(open) }
+        ) { host(full) }
     }
+    open.lastOrNull()?.takeIf { it.isSheet }?.let { host(it) }
+
+    Box(Modifier.fillMaxSize().safeDrawingPadding().padding(bottom = 88.dp), contentAlignment = Alignment.BottomCenter) {
+        if (open.isEmpty()) RewardPill()
+    }
+    LeavingProPrompt()
 
     if (micBlocked) {
         AlertDialog(

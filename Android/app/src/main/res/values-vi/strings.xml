@@ -30,4 +30,6 @@
 
     <!-- Scrivimi e recensione -->
     <string name="contact_rate">Đánh giá Talky trên Google Play</string>
+    <string name="header_channel">Kênh: %1$s</string>
+    <string name="header_radio_idle">Radio</string>
 </resources>
