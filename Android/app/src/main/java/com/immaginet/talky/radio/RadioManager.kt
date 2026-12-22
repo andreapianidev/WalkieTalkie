@@ -424,7 +424,8 @@ class RadioManager(context: Context) : Closeable {
         }
 
         override fun handleSetPlayWhenReady(playWhenReady: Boolean): ListenableFuture<*> {
-            if (playWhenReady) resume() else pause()
+            // Il nome semplice qui e' il pause() di Player, che torna in questa funzione all'infinito.
+            if (playWhenReady) this@RadioManager.resume() else this@RadioManager.pause()
             return Futures.immediateVoidFuture()
         }
 

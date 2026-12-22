@@ -27,6 +27,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.immaginet.talky.R
+import com.immaginet.talky.firebase.FirebaseManager
 import com.immaginet.talky.pro.ProStore
 import com.immaginet.talky.ui.theme.LocalPalette
 import kotlinx.coroutines.delay
@@ -50,6 +51,7 @@ fun RewardAdCard(source: String, modifier: Modifier = Modifier) {
         } while (now < until)
     }
     if (ownership.isPro || !AdManager.canRequestAds) return
+    LaunchedEffect(Unit) { FirebaseManager.trackEvent("rewarded_cta_shown", mapOf("source" to source)) }
 
     val removed = until > now
     val unavailable = stringResource(R.string.ads_reward_unavailable)

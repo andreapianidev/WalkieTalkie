@@ -55,6 +55,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.immaginet.talky.R
+import com.immaginet.talky.firebase.FirebaseManager
 import com.immaginet.talky.ads.AdManager
 import com.immaginet.talky.ads.RewardAdCard
 import com.immaginet.talky.ui.openLink
@@ -204,6 +205,9 @@ private fun Paywall(source: String, onClose: () -> Unit) {
                     enabled = price != null && selected != shop.subscription?.offer && selected !in shop.pending,
                     busy = shop.status == ShopStatus.CONNECTING
                 ) {
+                    if (selected == Offer.LIFETIME) {
+                        FirebaseManager.trackEvent("lifetime_purchase_initiated", mapOf("trigger" to source))
+                    }
                     activity?.let { ProStore.buy(it, selected) }
                 }
                 if (shop.pending.isNotEmpty()) {

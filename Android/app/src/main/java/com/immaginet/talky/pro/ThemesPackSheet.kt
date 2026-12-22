@@ -98,6 +98,7 @@ fun ThemesPackSheet(theme: String?, onClose: () -> Unit, onUnlocked: (String?) -
             Text(stringResource(R.string.ios_theme_purchase_or), color = palette.textSecondary, fontSize = 12.sp)
             OutlinedButton(
                 onClick = {
+                    FirebaseManager.trackEvent("themes_pack_subscribe_tap", mapOf("trigger_theme" to theme.orEmpty()))
                     onClose()
                     PaywallGate.ask("theme_${theme.orEmpty()}")
                 },

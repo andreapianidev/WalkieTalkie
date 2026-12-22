@@ -85,6 +85,8 @@ object ProStore {
 
     // Con il cambio piano differito Google Play risponde OK senza un acquisto nuovo.
     private var deferredChange = false
+    // Google Play non dice quale prodotto e' fallito: si ricorda l'ultimo chiesto.
+    private var asked: Offer? = null
 
     /** Da chiamare una volta sola all'avvio, sul thread principale; le chiamate successive non fanno niente. */
     fun start(context: Context) {
@@ -148,7 +150,8 @@ object ProStore {
             )
         }
 
-        FirebaseManager.trackEvent("purchase_initiated", mapOf("product_id" to offer.productId))
+        trackPurchase("purchase_initiated", offer, mapOf("product_id" to offer.productId))
+        asked = offer
         val result = billing.launchBillingFlow(activity, flow.setProductDetailsParamsList(listOf(line.build())).build())
         if (result.responseCode != BillingResponseCode.OK) onPurchasesUpdated(result, emptyList())
     }
@@ -161,11 +164,25 @@ object ProStore {
             return
         }
         queryPurchases { ok ->
+            if (ok) trackRestore()
             outcome.value = when {
                 !ok -> Notice.RESTORE_FAILED
                 owned.value.isPro || owned.value.hasThemes -> Notice.RESTORED
                 else -> Notice.NOTHING_TO_RESTORE
             }
+        }
+    }
+
+    /** Su iPhone i temi hanno eventi loro: qui gli stessi, o i due imbuti non si confrontano. */
+    private fun trackPurchase(event: String, offer: Offer?, params: Map<String, Any>) =
+        FirebaseManager.trackEvent(if (offer == Offer.THEMES) "themes_pack_$event" else event, params)
+
+    private fun trackRestore() {
+        if (owned.value.isPro) {
+            val product = counter.value.subscription?.offer ?: Offer.LIFETIME
+            FirebaseManager.trackEvent("subscription_restored", mapOf("product_id" to product.productId))
+        } else if (owned.value.hasThemes) {
+            FirebaseManager.trackEvent("themes_pack_restored")
         }
     }
 
@@ -294,8 +311,8 @@ object ProStore {
                     purchases.isNotEmpty() -> Notice.PENDING
                     else -> null
                 }
-                paid.forEach {
-                    FirebaseManager.trackEvent("purchase_completed", mapOf("product_id" to it.productIds.joinToString()))
+                paid.flatMap { it.productIds }.forEach { id ->
+                    trackPurchase("purchase_completed", Offer.entries.find { it.productId == id }, mapOf("product_id" to id))
                 }
                 queryPurchases()
             }
@@ -303,7 +320,7 @@ object ProStore {
             BillingResponseCode.ITEM_ALREADY_OWNED -> restore()
             else -> {
                 Log.w(TAG, "Purchase: ${result.responseCode} ${result.debugMessage}")
-                FirebaseManager.trackEvent("purchase_failed", mapOf("code" to result.responseCode.toString()))
+                trackPurchase("purchase_failed", asked, mapOf("code" to result.responseCode.toString()))
                 outcome.value = Notice.FAILED
             }
         }
@@ -353,6 +370,7 @@ object ProStore {
         client?.acknowledgePurchase(params) { result ->
             if (result.responseCode != BillingResponseCode.OK) {
                 Log.w(TAG, "Acknowledge: ${result.responseCode} ${result.debugMessage}")
+                FirebaseManager.recordNonFatal(IllegalStateException("Acknowledge ${result.responseCode}"))
             }
         }
     }

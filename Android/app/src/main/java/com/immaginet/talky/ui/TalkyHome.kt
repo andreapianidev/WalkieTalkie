@@ -330,12 +330,17 @@ fun TalkyHome(
             FirebaseManager.once(context, "first_reception")
         }
     }
+    var hadPeers by remember { mutableStateOf(false) }
     LaunchedEffect(peers.isNotEmpty()) {
         if (peers.isNotEmpty()) {
             val transport = mapOf("transport" to "talky1")
             FirebaseManager.once(context, "first_peer_found", transport)
             FirebaseManager.once(context, "first_connection_established", transport)
             FirebaseManager.trackEvent("device_connection")
+            hadPeers = true
+        } else if (hadPeers) {
+            FirebaseManager.trackEvent("device_disconnection")
+            hadPeers = false
         }
     }
     // Un ascolto conta per la recensione se la stessa stazione suona di fila
