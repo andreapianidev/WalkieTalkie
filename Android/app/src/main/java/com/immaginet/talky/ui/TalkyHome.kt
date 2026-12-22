@@ -118,7 +118,7 @@ fun TalkyHome(
     val cameAlone = rememberSaveable { settings.startPath == StartPath.SOLO }
     var tab by rememberSaveable { mutableStateOf(Tab.TALK) }
     // Le schermate aperte una sull'altra: chiusa la paywall si torna a quella che l'ha chiesta.
-    var open by rememberSaveable { mutableStateOf(ArrayList<Screen>()) }
+    var open by rememberSaveable { mutableStateOf<List<Screen>>(ArrayList()) }
     fun show(next: Screen) {
         if (open.lastOrNull() != next) open = ArrayList(open + next)
     }

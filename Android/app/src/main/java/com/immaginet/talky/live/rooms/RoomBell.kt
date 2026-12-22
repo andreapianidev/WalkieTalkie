@@ -6,6 +6,8 @@ import androidx.core.content.edit
 import com.google.android.gms.tasks.Task
 import com.google.android.gms.tasks.Tasks
 import com.google.firebase.messaging.FirebaseMessaging
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
 
 /**
  * Il campanello di una stanza: il gettone Firebase che il custode usa per svegliare Talky quando
@@ -34,7 +36,15 @@ class RoomBell(context: Context) {
         forgetting = runCatching { FirebaseMessaging.getInstance().deleteToken() }.getOrNull()
     }
 
-    private companion object {
-        const val ROOM = "bell_room"
+    companion object {
+        private const val ROOM = "bell_room"
+        private val changes = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+
+        /** Firebase ha cambiato il gettone: il custode ha ancora quello vecchio. */
+        val renewed: SharedFlow<Unit> = changes
+
+        fun tokenChanged() {
+            changes.tryEmit(Unit)
+        }
     }
 }

@@ -12,6 +12,9 @@ import com.immaginet.talky.pro.ProStore
 
 /** Il custode delle stanze dice che qualcuno parla: Talky si ricollega e lo fa sentire. */
 class RoomPushService : FirebaseMessagingService() {
+    // Fuori da una stanza collegata non c'e' nessuno da avvisare: il nuovo gettone va al prossimo ingresso.
+    override fun onNewToken(token: String) = RoomBell.tokenChanged()
+
     override fun onMessageReceived(message: RemoteMessage) {
         val speaker = message.data["speaker"] ?: return
         ContextCompat.getMainExecutor(this).execute {

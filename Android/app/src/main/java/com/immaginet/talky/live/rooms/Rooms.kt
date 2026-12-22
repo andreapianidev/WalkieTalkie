@@ -96,6 +96,7 @@ class Rooms(
 
     init {
         scope.launch { ProStore.ownership.collect { entitlementsChanged() } }
+        scope.launch { RoomBell.renewed.collect { hangBell() } }
     }
 
     private val value get() = current.value

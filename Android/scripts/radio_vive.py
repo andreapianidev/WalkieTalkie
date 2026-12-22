@@ -3,7 +3,7 @@
 
     scripts/radio_vive.py
 
-Otto curl alla volta; non tocca il catalogo. Segnala anche i redirect verso
+Trentadue curl alla volta, un minuto circa; non tocca il catalogo. Segnala anche i redirect verso
 host in chiaro, che su Android vanno permessi in network_security_config.xml.
 """
 import re, subprocess, tempfile
@@ -53,7 +53,7 @@ def check(url, depth=0):
 
 def main():
     stations = ROW.findall(CATALOG.read_text(encoding="utf-8"))
-    with ThreadPoolExecutor(8) as pool:
+    with ThreadPoolExecutor(32) as pool:
         results = list(pool.map(lambda s: check(s[3]), stations))
     domains = re.findall(r'includeSubdomains="(true|false)">([^<]+)<', SECURITY.read_text(encoding="utf-8"))
     dead, blocked = [], {}
