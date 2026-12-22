@@ -32,7 +32,7 @@ object PaywallRules {
     // I traguardi sono l'app che interrompe: una volta sola e distanziati. Gli
     // altri sono chi usa l'app che tocca una funzione bloccata, e un tocco che
     // non fa niente per due giorni sembra un'app rotta.
-    private val proactive = setOf(SECOND_SESSION, TWENTIETH_TRANSMISSION)
+    val proactive = setOf(SECOND_SESSION, TWENTIETH_TRANSMISSION)
 
     fun allows(source: String, memory: PaywallMemory, isPro: Boolean, talking: Boolean, nowMs: Long): Boolean {
         if (isPro || talking) return false
@@ -85,6 +85,8 @@ object PaywallGate {
 
     fun ask(source: String) {
         if (!PaywallRules.allows(source, memory, ProStore.isPro, talking, System.currentTimeMillis())) return
+        // Interrompere per vendere quello che qui non si puo' comprare (copia da GitHub, niente Play) non serve a nessuno.
+        if (source in PaywallRules.proactive && ProStore.shop.value.status == ShopStatus.UNAVAILABLE) return
         asked = source
         opened.tryEmit(source)
     }

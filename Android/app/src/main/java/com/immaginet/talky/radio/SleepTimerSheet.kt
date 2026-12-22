@@ -35,7 +35,7 @@ fun SleepTimerSheet(onClose: () -> Unit, onNeedPro: (String) -> Unit) {
     val palette = LocalPalette.current
     val ownership by ProStore.ownership.collectAsState()
     val left by SleepTimer.shared.remaining.collectAsState()
-    ModalBottomSheet(onDismissRequest = onClose, containerColor = palette.surface) {
+    ModalBottomSheet(onDismissRequest = onClose, containerColor = MaterialTheme.colorScheme.surface) {
         Column(
             modifier = Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, bottom = 32.dp),
             horizontalAlignment = Alignment.CenterHorizontally,

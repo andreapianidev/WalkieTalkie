@@ -33,6 +33,7 @@ import com.immaginet.talky.protocol.TalkyProtocol
 import com.immaginet.talky.recordings.RecordingShelf
 import java.io.ByteArrayOutputStream
 import java.io.Closeable
+import java.io.File
 import java.net.Inet4Address
 import java.net.InetAddress
 import java.util.UUID
@@ -62,7 +63,12 @@ class CrossPlatformWalkieManager(
         .apply { setReferenceCounted(false) }
     private val main = Handler(Looper.getMainLooper())
     private val capture = Executors.newSingleThreadExecutor()
-    private val uid = UUID.randomUUID().toString()
+    // Sempre lo stesso: con un'identita' nuova a ogni avvio gli altri vedrebbero anche il Talky di prima
+    // finche' l'annuncio non scade. Fuori dai backup, o due telefoni avrebbero la stessa.
+    private val uid = File(appContext.noBackupFilesDir, "talky-uid").run {
+        if (!exists()) writeText(UUID.randomUUID().toString())
+        readText()
+    }
     private val deviceName = "${Build.MANUFACTURER} ${Build.MODEL}".trim()
     private val serviceName = "Talky Android ${uid.take(4)}"
     private val history = TransmissionLog.of(appContext)

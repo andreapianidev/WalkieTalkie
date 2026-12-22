@@ -27,6 +27,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Text
@@ -271,7 +272,7 @@ internal fun NoticeDialog(notice: Notice?) {
     val palette = LocalPalette.current
     AlertDialog(
         onDismissRequest = ProStore::consumeNotice,
-        containerColor = palette.surface,
+        containerColor = MaterialTheme.colorScheme.surface,
         text = { Text(stringResource(message), color = palette.text) },
         confirmButton = {
             TextButton(onClick = ProStore::consumeNotice) {

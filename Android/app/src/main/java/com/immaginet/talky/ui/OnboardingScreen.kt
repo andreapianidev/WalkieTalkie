@@ -317,7 +317,7 @@ private fun PermissionStep(onDone: () -> Unit) {
     ) {
         Icon(painterResource(R.drawable.ic_ui_mic), null, tint = palette.text, modifier = Modifier.size(72.dp))
         Text(
-            stringResource(R.string.ui_ob_permission_title),
+            stringResource(if (walkiePermissions.size > 1) R.string.ui_ob_permission_title else R.string.ios_onboarding_microphone_permission),
             color = palette.text,
             style = MaterialTheme.typography.headlineMedium,
             fontWeight = FontWeight.Bold,

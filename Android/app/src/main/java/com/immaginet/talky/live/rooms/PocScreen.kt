@@ -131,6 +131,8 @@ fun PocHead(
 fun PocDeck(rooms: Rooms, scopeHeight: Dp, compact: Boolean) {
     val state by rooms.state.collectAsState()
     val none = "--"
+    // Collegati, il tasto viene prima di tutto: anche su un telefono basso si parla senza scorrere.
+    if (state.canTalk) TalkControls(rooms, state, compact)
     SoundScope(
         rooms.soundBands, state.link == LinkState.ONLINE, Modifier.height(if (state.canTalk) minOf(scopeHeight, 132.dp) else scopeHeight),
         tag = state.talker ?: state.room?.display ?: state.channelName,
@@ -142,8 +144,7 @@ fun PocDeck(rooms: Rooms, scopeHeight: Dp, compact: Boolean) {
         state.link == LinkState.ONLINE -> StatusLine(stringResource(R.string.ios_live_silence), Lamp.green, R.drawable.ic_ui_volume_up)
         else -> StatusLine(statusText(state), state.lamp)
     }
-    // Prima delle letture: collegati, il tasto deve stare sullo schermo senza scorrere.
-    TalkControls(rooms, state, compact)
+    if (!state.canTalk) TalkControls(rooms, state, compact)
     DialReadings(
         listOf(
             DialReading(stringResource(R.string.ios_live_server), state.place.ifEmpty { none }),

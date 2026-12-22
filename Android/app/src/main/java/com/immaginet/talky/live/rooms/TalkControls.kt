@@ -27,6 +27,7 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
@@ -162,7 +163,7 @@ internal fun TalkControls(rooms: Rooms, state: RoomsState, compact: Boolean) {
     reported?.let { reason ->
         AlertDialog(
             onDismissRequest = { reported = null },
-            containerColor = palette.surface,
+            containerColor = MaterialTheme.colorScheme.surface,
             text = { Text(stringResource(R.string.ios_mumble_report_done), color = palette.text) },
             confirmButton = {
                 TextButton({ reported = null }) { Text(stringResource(R.string.ios_ok), color = palette.accent) }
@@ -268,7 +269,7 @@ private fun RulesDialog(manners: MumbleManners, onClose: () -> Unit) {
     var nickname by rememberSaveable { mutableStateOf(manners.nickname) }
     AlertDialog(
         onDismissRequest = onClose,
-        containerColor = palette.surface,
+        containerColor = MaterialTheme.colorScheme.surface,
         title = { Text(stringResource(R.string.ios_mumble_rules_title), color = palette.text) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {

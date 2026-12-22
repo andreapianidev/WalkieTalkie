@@ -25,6 +25,7 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -549,7 +550,7 @@ private fun ProDialog(radio: LiveRadio, prompt: ProPrompt, onNeedPro: (String) -
     }
     AlertDialog(
         onDismissRequest = radio::dismissPrompt,
-        containerColor = palette.surface,
+        containerColor = MaterialTheme.colorScheme.surface,
         title = { Text(stringResource(R.string.ios_live_pro_title), color = palette.text) },
         text = { Text(message, color = palette.textSecondary) },
         confirmButton = {
