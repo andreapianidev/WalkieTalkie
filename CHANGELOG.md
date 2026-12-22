@@ -117,7 +117,7 @@ Analytics and Crashlytics. No Pro tier, no Live Activities, one base theme.
 
 ## macTalky (macOS)
 
-### [4.3.2] (175), with Talky iOS 4.3.2
+### [4.3.2] (176), with Talky iOS 4.3.2
 
 Carries 4.3.1 too, which was prepared but never submitted for the Mac.
 
@@ -131,6 +131,8 @@ Carries 4.3.1 too, which was prepared but never submitted for the Mac.
   nothing leaves until you send it, and "Skip" closes the question.
 
 #### Fixed
+- A shortwave or CB receiver that accepts the connection and then says nothing
+  no longer leaves Talky on "Connecting": after 12 seconds it moves to the next.
 - The paywall asks the App Store again, up to three times, for a plan that did
   not arrive.
 - Arabic labels are no longer letter-spaced: the letters of a word came apart.
@@ -310,7 +312,7 @@ Sandboxed, no ads, no tracking.
 
 ## Talky iOS
 
-### [4.3.2] (175), with macTalky 4.3.2
+### [4.3.2] (176), with macTalky 4.3.2
 
 #### Added
 - **Russian and Arabic**, on iPhone, iPad, Apple Watch and widgets. In Arabic the interface
@@ -322,6 +324,8 @@ Sandboxed, no ads, no tracking.
   nothing leaves until you send it, and "Skip" closes the question.
 
 #### Fixed
+- A shortwave or CB receiver that accepts the connection and then says nothing
+  no longer leaves Talky on "Connecting": after 12 seconds it moves to the next.
 - Algeria and Tunisia have their flag and their name in your language in the
   station list.
 

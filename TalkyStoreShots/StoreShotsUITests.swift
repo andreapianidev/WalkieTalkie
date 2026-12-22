@@ -9,7 +9,8 @@ import XCTest
 /// Le lingue sono quelle della variabile SCHERMATE_LINGUE (per esempio
 /// "ms id pl"); senza, quelle del giro in corso: per la 4.3.2 russo e arabo,
 /// le due lingue nuove della scheda (ms, id e pl caricate per la 4.3.1).
-/// Si fanno solo le lingue che mancano, mai quelle gia' caricate.
+/// Si fanno solo le lingue che mancano, mai quelle gia' caricate; per le scene
+/// vale lo stesso, con `scene`.
 final class StoreShotsUITests: XCTestCase {
     /// Lingua della scheda -> lingua e regione dell'app.
     private static let lingue: [String: (lingua: String, regione: String)] = [
@@ -17,6 +18,9 @@ final class StoreShotsUITests: XCTestCase {
         "id": ("id", "id_ID"), "pl": ("pl", "pl_PL"), "en-US": ("en", "en_US"),
         "ru": ("ru", "ru_RU"), "ar-SA": ("ar", "ar_SA"),
     ]
+
+    /// Le scene del giro in corso, fra cb, hf, radio e walkie.
+    private static let scene: Set = ["cb", "hf"]
 
     /// BBC Radio 2, la stessa stazione delle schermate in inglese.
     private static let stazione = "23"
@@ -31,8 +35,8 @@ final class StoreShotsUITests: XCTestCase {
         let formato = UIDevice.current.userInterfaceIdiom == .pad ? "ipad" : "iphone"
         for scheda in scelte {
             guard let l = Self.lingue[scheda] else { continue }
-            scatta(formato, scheda, 1, "cb", l, ["-talky_is_radio_mode", "NO", "-screenshotOpen", "talky://live/cb"], attesa: 75)
-            scatta(formato, scheda, 2, "hf", l, ["-talky_is_radio_mode", "NO", "-screenshotOpen", "talky://live/hf"], attesa: 60)
+            scatta(formato, scheda, 1, "cb", l, ["-talky_is_radio_mode", "NO", "-screenshotOpen", "talky://live/cb"], attesa: 180)
+            scatta(formato, scheda, 2, "hf", l, ["-talky_is_radio_mode", "NO", "-screenshotOpen", "talky://live/hf"], attesa: 180)
             scatta(formato, scheda, 3, "radio", l, ["-talky_is_radio_mode", "YES", "-screenshotStation", Self.stazione], attesa: 15)
             scatta(formato, scheda, 4, "walkie", l, ["-talky_is_radio_mode", "NO"], attesa: 6)
         }
@@ -96,6 +100,7 @@ final class StoreShotsUITests: XCTestCase {
 
     private func scatta(_ formato: String, _ scheda: String, _ n: Int, _ scena: String,
                         _ l: (lingua: String, regione: String), _ extra: [String], attesa: TimeInterval) {
+        guard Self.scene.contains(scena) else { return }
         let app = XCUIApplication()
         app.launchArguments = ["-screenshotMode", "YES", "-isOnboardingComplete", "YES",
                                "-talky_seen_mode_switch_hint", "YES", "-hasSeenFirstRunCoach", "<true/>",
@@ -118,11 +123,36 @@ final class StoreShotsUITests: XCTestCase {
                 (si ?? tasti.last)?.tap()
             }
             sleep(2)
+            // CB e HF: appena c'e' la cascata, il tempo di riempirla e si scatta.
+            // I ricevitori sono di volontari, qualcuno non risponde.
+            if scena == "cb" || scena == "hf", cascata() {
+                sleep(25)
+                break
+            }
         }
+        if scena == "cb" || scena == "hf" { XCTAssertTrue(cascata(), "\(scheda) \(scena): nessun ricevitore con lo spettro") }
         let foto = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         foto.name = "\(formato)-\(scheda)-\(n)-\(scena)"
         foto.lifetime = .keepAlways
         add(foto)
         app.terminate()
+    }
+
+    /// La cascata dello spettro si riconosce dal colore, uguale in ogni lingua:
+    /// il marrone scuro del rumore, che nel resto della schermata non c'e'.
+    private func cascata() -> Bool {
+        guard let foto = XCUIScreen.main.screenshot().image.cgImage else { return false }
+        let w = 100, h = 200
+        var px = [UInt8](repeating: 0, count: w * h * 4)
+        guard let c = CGContext(data: &px, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4,
+                                space: CGColorSpaceCreateDeviceRGB(),
+                                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return false }
+        c.interpolationQuality = .none
+        c.draw(foto, in: CGRect(x: 0, y: 0, width: w, height: h))
+        let marroni = stride(from: 0, to: px.count, by: 4).filter {
+            let (r, g, b) = (Int(px[$0]), Int(px[$0 + 1]), Int(px[$0 + 2]))
+            return (50 ... 190).contains(r) && g > r / 5 && g < r * 7 / 10 && b < r / 3
+        }.count
+        return marroni > w * h / 50
     }
 }

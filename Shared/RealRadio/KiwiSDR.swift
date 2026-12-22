@@ -140,6 +140,10 @@ actor KiwiListener {
     private var ready = false
     private var failed = false
     private var pendingTune: Task<Void, Never>?
+    /// L'ultima volta che il ricevitore ha mandato qualcosa. Alcuni accettano il
+    /// collegamento e poi tacciono: senza un limite si resta in "Connessione".
+    private var heard = ContinuousClock.now
+    private static let silence = Duration.seconds(12)
 
     init(receiver: KiwiReceiver, tuning: Tuning, squelch: Squelch? = nil, spectrumZoom: Int? = nil) {
         self.receiver = receiver
@@ -172,6 +176,7 @@ actor KiwiListener {
             return
         }
         snd.send("SET auth t=kiwi p=")
+        heard = .now
         tasks.append(Task { [weak self] in await self?.pump(snd) })
         tasks.append(Task { [weak self] in
             while !Task.isCancelled {
@@ -313,6 +318,7 @@ actor KiwiListener {
         do {
             for try await message in link.messages {
                 guard case .data(let data) = message, let frame = KiwiFrame.parse(data) else { continue }
+                heard = .now
                 handle(frame)
             }
             lost(.closed)
@@ -405,6 +411,10 @@ actor KiwiListener {
     }
 
     private func keepAlive() {
+        if ContinuousClock.now - heard > Self.silence {
+            lost(.timeout)
+            return
+        }
         snd?.send("SET keepalive")
         if wfReady { wf?.send("SET keepalive") }
     }

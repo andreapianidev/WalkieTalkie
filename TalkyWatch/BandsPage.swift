@@ -53,7 +53,7 @@ struct BandsPage: View {
                     .font(.system(size: 30, weight: .bold, design: .monospaced))
                     .foregroundStyle(report.kp >= 5 ? TalkyDial.color(.closed) : .white)
                 Spacer()
-                Text("SFI \(report.solarFlux)")
+                Text(verbatim: "SFI \(report.solarFlux)")
                     .font(.system(.footnote, design: .monospaced).weight(.semibold))
             }
             if let best = c.bestBand {
