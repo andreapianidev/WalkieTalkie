@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="walkie_invite_qr_android">Пусть наведёт камеру на этот код: откроется Talky в Google Play.</string>
+    <string name="walkie_invite_qr_iphone">Пусть наведёт камеру на этот код: откроется Talky в App Store.</string>
+    <string name="walkie_invite_same_wifi">Android и iPhone должны быть в одной сети Wi-Fi. Bluetooth недостаточно.</string>
+    <string name="walkie_invite_then">После установки откройте Talky на обоих телефонах в одной сети Wi-Fi.</string>
+    <string name="walkie_invite_message">Поговорим через Talky, рацию, которая работает без интернета. Android: %1$s iPhone: %2$s</string>
+    <string name="walkie_pairing_ensure">Проверьте, что на другом устройстве открыт Talky и оно в той же сети Wi-Fi.</string>
+    <string name="walkie_pairing_fail_body">Talky нашёл устройство, но не смог подключиться. Проверьте, что Talky там открыт и вы в одной сети Wi-Fi, и попробуйте снова.</string>
+    <string name="walkie_pairing_denied_body">Разрешение «Устройства поблизости» выключено, поэтому найти устройства нельзя. Откройте настройки, нажмите «Разрешения» и разрешите «Устройства поблизости».</string>
+    <string name="walkie_pairing_no_wifi_title">Нет сети Wi-Fi</string>
+    <string name="walkie_pairing_no_wifi_body">Talky работает по локальной сети. Подключите оба устройства к одной сети Wi-Fi или к точке доступа одного из телефонов.</string>
+    <string name="walkie_pairing_step_wifi">Оба устройства в одной сети Wi-Fi. Bluetooth не нужен и его недостаточно.</string>
+    <string name="walkie_pairing_step_permission">У Talky есть разрешение «Устройства поблизости»: Настройки, Приложения, Talky, Разрешения.</string>
+    <string name="walkie_pairing_step_guest">Гостевые и общественные сети Wi-Fi часто не дают устройствам видеть друг друга: попробуйте точку доступа одного телефона.</string>
+    <string name="walkie_pairing_step_version">У обоих последняя версия Talky из Google Play или App Store.</string>
+    <string name="walkie_pairing_range">Без интернета Talky работает там, куда достаёт ваша сеть Wi-Fi. Если вы дальше, используйте приватную комнату через интернет.</string>
+    <string name="walkie_recordings_paywall">Откройте Talky Pro, чтобы записывать и переслушивать свои передачи.</string>
+    <string name="walkie_recordings_empty">Здесь появятся ваши передачи.</string>
+    <string name="walkie_play">Слушать</string>
+    <string name="walkie_stop">Стоп</string>
+    <string name="walkie_share">Поделиться</string>
+</resources>

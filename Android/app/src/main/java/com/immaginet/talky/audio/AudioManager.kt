@@ -1,156 +1,175 @@
 package com.immaginet.talky.audio
 
-import android.Manifest
+import android.annotation.SuppressLint
 import android.content.Context
-import android.content.pm.PackageManager
 import android.media.AudioAttributes
+import android.media.AudioDeviceInfo
+import android.media.AudioFocusRequest
 import android.media.AudioFormat
-import android.media.AudioManager
 import android.media.AudioRecord
 import android.media.AudioTrack
 import android.media.MediaRecorder
 import android.os.Process
-import androidx.core.content.ContextCompat
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.flow
-import kotlinx.coroutines.withContext
 import java.io.Closeable
-import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.LinkedBlockingQueue
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicInteger
+import android.media.AudioManager as SystemAudio
 
-class AudioManager(context: Context) : Closeable {
+/**
+ * Microfono e altoparlante del walkie, PCM16 mono 48 kHz.
+ *
+ * La voce in arrivo entra in coda e suona su un thread suo: un messaggio
+ * intero di un iPhone e il flusso a pezzi di un Android si accodano allo stesso
+ * modo, senza fermare chi legge dalla rete.
+ */
+class AudioManager(
+    context: Context,
+    private val onReceiving: (Boolean) -> Unit
+) : Closeable {
+    private val system = context.getSystemService(SystemAudio::class.java)
+    private val queue = LinkedBlockingQueue<ByteArray>()
+    private val queuedBytes = AtomicInteger()
+    private val speech = AudioAttributes.Builder()
+        .setUsage(AudioAttributes.USAGE_MEDIA)
+        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+        .build()
 
-    private val appContext = context.applicationContext
+    private val player = Thread(::playQueue, "talky-voice").apply { start() }
 
-    companion object {
-        const val SAMPLE_RATE = 48000
-        const val CHANNEL_CONFIG = AudioFormat.CHANNEL_IN_MONO
-        const val AUDIO_FORMAT = AudioFormat.ENCODING_PCM_16BIT
-        const val CHANNELS = 1
-        const val BUFFER_SIZE_FRAMES = 2048
+    fun play(pcm: ByteArray) {
+        // Oltre un minuto di arretrato meglio perdere un messaggio che sentirlo in ritardo.
+        if (queuedBytes.get() + pcm.size > MAX_QUEUED_BYTES) return
+        queuedBytes.addAndGet(pcm.size)
+        queue.add(pcm)
     }
 
-    private val isCapturing = AtomicBoolean(false)
-    private val isPlaying = AtomicBoolean(false)
-    private var audioRecord: AudioRecord? = null
-    private var audioTrack: AudioTrack? = null
-
-    val bufferSizeBytes: Int by lazy {
-        AudioRecord.getMinBufferSize(SAMPLE_RATE, CHANNEL_CONFIG, AUDIO_FORMAT)
-            .coerceAtLeast(BUFFER_SIZE_FRAMES * 2)
-    }
-
-    val trackBufferSize: Int by lazy {
-        AudioTrack.getMinBufferSize(SAMPLE_RATE, AudioFormat.CHANNEL_OUT_MONO, AUDIO_FORMAT)
-            .coerceAtLeast(BUFFER_SIZE_FRAMES * 2)
-    }
-
-    fun startCapturing(): Flow<ByteArray> = flow {
-        if (isCapturing.getAndSet(true)) return@flow
-
+    /**
+     * Registra finche' [keepGoing], al massimo [maxBytes]. Blocca: va chiamato
+     * fuori dal thread principale.
+     */
+    @SuppressLint("MissingPermission") // controllato da chi preme il tasto
+    fun capture(maxBytes: Int, keepGoing: () -> Boolean, onChunk: (ByteArray) -> Unit) {
+        Process.setThreadPriority(Process.THREAD_PRIORITY_URGENT_AUDIO)
+        val focus = focus(SystemAudio.AUDIOFOCUS_GAIN_TRANSIENT_EXCLUSIVE)
+        val headset = useBluetoothMicrophone()
         var record: AudioRecord? = null
         try {
-            if (ContextCompat.checkSelfPermission(
-                    appContext,
-                    Manifest.permission.RECORD_AUDIO
-                ) != PackageManager.PERMISSION_GRANTED
-            ) {
-                throw SecurityException("Permesso microfono non concesso")
-            }
-
-            val bufferSize = bufferSizeBytes
-            record = AudioRecord(
-                MediaRecorder.AudioSource.MIC,
+            val minimum = AudioRecord.getMinBufferSize(SAMPLE_RATE, AudioFormat.CHANNEL_IN_MONO, ENCODING)
+            val recorder = AudioRecord(
+                if (headset) MediaRecorder.AudioSource.VOICE_COMMUNICATION else MediaRecorder.AudioSource.MIC,
                 SAMPLE_RATE,
-                CHANNEL_CONFIG,
-                AUDIO_FORMAT,
-                bufferSize
-            ).also { audioRecord = it }
-
-            if (record.state != AudioRecord.STATE_INITIALIZED) {
-                throw IllegalStateException("AudioRecord non inizializzato")
-            }
-
-            record.startRecording()
-            Process.setThreadPriority(Process.THREAD_PRIORITY_URGENT_AUDIO)
-
-            val buffer = ByteArray(bufferSize)
-            while (isCapturing.get() && record.recordingState == AudioRecord.RECORDSTATE_RECORDING) {
-                val bytesRead = record.read(buffer, 0, buffer.size)
-                if (bytesRead > 0) {
-                    emit(buffer.copyOf(bytesRead))
-                } else if (bytesRead < 0) {
-                    break
+                AudioFormat.CHANNEL_IN_MONO,
+                ENCODING,
+                maxOf(minimum, CHUNK_BYTES * 2)
+            )
+            record = recorder
+            check(recorder.state == AudioRecord.STATE_INITIALIZED) { "AudioRecord not initialised" }
+            recorder.startRecording()
+            val buffer = ByteArray(CHUNK_BYTES)
+            var sent = 0
+            while (keepGoing() && sent < maxBytes) {
+                val read = recorder.read(buffer, 0, minOf(buffer.size, maxBytes - sent))
+                if (read < 0) break
+                if (read > 0) {
+                    sent += read
+                    onChunk(buffer.copyOf(read))
                 }
             }
         } finally {
-            record?.let { recorder ->
-                if (recorder.recordingState == AudioRecord.RECORDSTATE_RECORDING) {
-                    runCatching { recorder.stop() }
+            record?.release()
+            if (headset) {
+                system.clearCommunicationDevice()
+                system.mode = SystemAudio.MODE_NORMAL
+            }
+            system.abandonAudioFocusRequest(focus)
+        }
+    }
+
+    override fun close() {
+        player.interrupt()
+        queue.clear()
+    }
+
+    /** Con un auricolare Bluetooth si parla nel suo microfono; altrimenti quello del telefono. */
+    private fun useBluetoothMicrophone(): Boolean {
+        val headset = system.availableCommunicationDevices.firstOrNull {
+            it.type == AudioDeviceInfo.TYPE_BLUETOOTH_SCO || it.type == AudioDeviceInfo.TYPE_BLE_HEADSET
+        } ?: return false
+        system.mode = SystemAudio.MODE_IN_COMMUNICATION
+        if (system.setCommunicationDevice(headset)) return true
+        system.mode = SystemAudio.MODE_NORMAL
+        return false
+    }
+
+    private fun focus(gain: Int): AudioFocusRequest =
+        AudioFocusRequest.Builder(gain).setAudioAttributes(speech).build()
+            .also { system.requestAudioFocus(it) }
+
+    private fun playQueue() {
+        Process.setThreadPriority(Process.THREAD_PRIORITY_AUDIO)
+        var track: AudioTrack? = null
+        var focus: AudioFocusRequest? = null
+        try {
+            while (!Thread.currentThread().isInterrupted) {
+                val chunk = if (track == null) {
+                    queue.take()
+                } else {
+                    queue.poll(RemoteAudioPolicy.INACTIVITY_TIMEOUT_MS, TimeUnit.MILLISECONDS)
                 }
-                runCatching { recorder.release() }
+                if (chunk == null) {
+                    track?.release()
+                    track = null
+                    focus?.let(system::abandonAudioFocusRequest)
+                    onReceiving(false)
+                    continue
+                }
+                if (track == null) {
+                    onReceiving(true)
+                    focus = focus(SystemAudio.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
+                    // Un attimo di scorta: i pezzi piccoli di Android arrivano a scatti.
+                    if (chunk.size < PREROLL_BYTES) Thread.sleep(PREROLL_MS)
+                    track = newTrack()
+                }
+                track.write(chunk, 0, chunk.size, AudioTrack.WRITE_BLOCKING)
+                queuedBytes.addAndGet(-chunk.size)
             }
-            audioRecord = null
-            isCapturing.set(false)
+        } catch (_: InterruptedException) {
+            // close()
+        } finally {
+            track?.release()
+            focus?.let(system::abandonAudioFocusRequest)
         }
     }
 
-    fun stopCapturing() {
-        isCapturing.set(false)
-    }
-
-    fun prepareTrack(): AudioTrack {
-        audioTrack?.let { track ->
-            if (track.playState == AudioTrack.PLAYSTATE_PAUSED ||
-                track.playState == AudioTrack.PLAYSTATE_STOPPED
-            ) {
-                track.release()
-            } else {
-                return track
-            }
-        }
-
-        val track = AudioTrack.Builder()
-            .setAudioAttributes(
-                AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_MEDIA)
-                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
-                    .build()
-            )
+    private fun newTrack(): AudioTrack {
+        val minimum = AudioTrack.getMinBufferSize(SAMPLE_RATE, AudioFormat.CHANNEL_OUT_MONO, ENCODING)
+        return AudioTrack.Builder()
+            .setAudioAttributes(speech)
             .setAudioFormat(
                 AudioFormat.Builder()
-                    .setEncoding(AUDIO_FORMAT)
+                    .setEncoding(ENCODING)
                     .setSampleRate(SAMPLE_RATE)
                     .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
                     .build()
             )
-            .setBufferSizeInBytes(trackBufferSize)
+            .setBufferSizeInBytes(maxOf(minimum, CHUNK_BYTES * 2))
             .setTransferMode(AudioTrack.MODE_STREAM)
+            .setPerformanceMode(AudioTrack.PERFORMANCE_MODE_LOW_LATENCY)
             .build()
-
-        track.play()
-        audioTrack = track
-        isPlaying.set(true)
-        return track
+            .apply {
+                // Di suo parte a buffer pieno: un messaggio cortissimo resterebbe muto.
+                setStartThresholdInFrames(1)
+                play()
+            }
     }
 
-    fun writeAudio(data: ByteArray) {
-        val track = audioTrack ?: return
-        if (track.playState != AudioTrack.PLAYSTATE_PLAYING) return
-        track.write(data, 0, data.size, AudioTrack.WRITE_BLOCKING)
-    }
-
-    fun stopPlayback() {
-        isPlaying.set(false)
-        audioTrack?.let { track ->
-            track.stop()
-            track.release()
-        }
-        audioTrack = null
-    }
-
-    override fun close() {
-        stopCapturing()
-        stopPlayback()
+    private companion object {
+        const val SAMPLE_RATE = 48000
+        const val ENCODING = AudioFormat.ENCODING_PCM_16BIT
+        const val CHUNK_BYTES = 4096
+        const val PREROLL_BYTES = SAMPLE_RATE * 2 * 15 / 100
+        const val PREROLL_MS = 120L
+        const val MAX_QUEUED_BYTES = SAMPLE_RATE * 2 * 60
     }
 }

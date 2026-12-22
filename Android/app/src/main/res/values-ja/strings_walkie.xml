@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="walkie_invite_qr_android">相手にカメラでこのコードを読み取ってもらうと、Google PlayでTalkyが開きます。</string>
+    <string name="walkie_invite_qr_iphone">相手にカメラでこのコードを読み取ってもらうと、App StoreでTalkyが開きます。</string>
+    <string name="walkie_invite_same_wifi">AndroidとiPhoneは同じWi-Fiネットワークに接続してください。Bluetoothだけでは使えません。</string>
+    <string name="walkie_invite_then">インストールしたら、同じWi-Fiにつないで両方の端末でTalkyを開いてください。</string>
+    <string name="walkie_invite_message">インターネットなしで使えるトランシーバー、Talkyで話そう。Android: %1$s iPhone: %2$s</string>
+    <string name="walkie_pairing_ensure">相手の端末でTalkyが開いていて、同じWi-Fiにつながっていることを確認してください。</string>
+    <string name="walkie_pairing_fail_body">端末は見つかりましたが接続できませんでした。相手側でTalkyが開いていて同じWi-Fiにつながっていることを確認して、もう一度お試しください。</string>
+    <string name="walkie_pairing_denied_body">「付近のデバイス」の権限がオフのため、端末を検索できません。設定を開き、「権限」をタップして「付近のデバイス」を許可してください。</string>
+    <string name="walkie_pairing_no_wifi_title">Wi-Fiに接続されていません</string>
+    <string name="walkie_pairing_no_wifi_body">Talkyはローカルネットワークで通話します。両方の端末を同じWi-Fiか、どちらかの端末のテザリングに接続してください。</string>
+    <string name="walkie_pairing_step_wifi">両方の端末が同じWi-Fiにつながっている。Bluetoothは不要で、それだけでは使えません。</string>
+    <string name="walkie_pairing_step_permission">Talkyに「付近のデバイス」の権限がある：設定、アプリ、Talky、権限。</string>
+    <string name="walkie_pairing_step_guest">ゲスト用や公衆Wi-Fiでは端末同士が見えないことがよくあります。どちらかの端末のテザリングをお試しください。</string>
+    <string name="walkie_pairing_step_version">両方ともGoogle PlayまたはApp Storeの最新版Talkyを使っている。</string>
+    <string name="walkie_pairing_range">インターネットがない場合、TalkyはWi-Fiの届く範囲で使えます。離れているときはインターネット経由のプライベートルームをご利用ください。</string>
+    <string name="walkie_recordings_paywall">Talky Proを解除すると、自分の送信を録音して聞き直せます。</string>
+    <string name="walkie_recordings_empty">あなたの送信がここに表示されます。</string>
+    <string name="walkie_play">再生</string>
+    <string name="walkie_stop">停止</string>
+    <string name="walkie_share">共有</string>
+</resources>

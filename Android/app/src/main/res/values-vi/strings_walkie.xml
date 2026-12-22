@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="walkie_invite_qr_android">Để họ hướng máy ảnh vào mã này: Talky sẽ mở trên Google Play.</string>
+    <string name="walkie_invite_qr_iphone">Để họ hướng máy ảnh vào mã này: Talky sẽ mở trên App Store.</string>
+    <string name="walkie_invite_same_wifi">Android và iPhone phải dùng chung một mạng Wi-Fi. Chỉ Bluetooth là không đủ.</string>
+    <string name="walkie_invite_then">Sau khi cài đặt, mở Talky trên cả hai điện thoại, cùng một mạng Wi-Fi.</string>
+    <string name="walkie_invite_message">Cùng trò chuyện bằng Talky, bộ đàm hoạt động không cần internet. Android: %1$s iPhone: %2$s</string>
+    <string name="walkie_pairing_ensure">Hãy kiểm tra thiết bị kia đang mở Talky và dùng cùng mạng Wi-Fi.</string>
+    <string name="walkie_pairing_fail_body">Talky đã tìm thấy thiết bị nhưng không kết nối được. Kiểm tra Talky đang mở ở đó và cả hai dùng cùng mạng Wi-Fi, rồi thử lại.</string>
+    <string name="walkie_pairing_denied_body">Quyền Thiết bị ở gần đang tắt nên không thể tìm thấy thiết bị nào. Mở Cài đặt, chạm vào Quyền và cho phép Thiết bị ở gần.</string>
+    <string name="walkie_pairing_no_wifi_title">Không có mạng Wi-Fi</string>
+    <string name="walkie_pairing_no_wifi_body">Talky đàm thoại qua mạng nội bộ. Hãy kết nối cả hai thiết bị vào cùng một Wi-Fi, hoặc điểm phát sóng của một trong hai điện thoại.</string>
+    <string name="walkie_pairing_step_wifi">Cả hai thiết bị dùng cùng mạng Wi-Fi. Không cần Bluetooth và chỉ Bluetooth là không đủ.</string>
+    <string name="walkie_pairing_step_permission">Talky đã có quyền Thiết bị ở gần: Cài đặt, Ứng dụng, Talky, Quyền.</string>
+    <string name="walkie_pairing_step_guest">Wi-Fi cho khách và Wi-Fi công cộng thường chặn các thiết bị nhìn thấy nhau: hãy thử điểm phát sóng của một điện thoại.</string>
+    <string name="walkie_pairing_step_version">Cả hai dùng phiên bản Talky mới nhất từ Google Play hoặc App Store.</string>
+    <string name="walkie_pairing_range">Không có internet, Talky hoạt động trong phạm vi mạng Wi-Fi của bạn. Nếu ở xa hơn, hãy dùng phòng riêng qua internet.</string>
+    <string name="walkie_recordings_paywall">Mở khóa Talky Pro để ghi âm và nghe lại các lượt phát của bạn.</string>
+    <string name="walkie_recordings_empty">Các lượt phát của bạn sẽ hiện ở đây.</string>
+    <string name="walkie_play">Phát</string>
+    <string name="walkie_stop">Dừng</string>
+    <string name="walkie_share">Chia sẻ</string>
+</resources>

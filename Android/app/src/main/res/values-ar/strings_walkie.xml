@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="walkie_invite_qr_android">ليوجّه الكاميرا إلى هذا الرمز: سيفتح Talky على Google Play.</string>
+    <string name="walkie_invite_qr_iphone">ليوجّه الكاميرا إلى هذا الرمز: سيفتح Talky على App Store.</string>
+    <string name="walkie_invite_same_wifi">يجب أن يكون هاتفا Android وiPhone على شبكة Wi-Fi نفسها. البلوتوث لا يكفي.</string>
+    <string name="walkie_invite_then">بعد التثبيت، افتحا Talky على الهاتفين، على شبكة Wi-Fi نفسها.</string>
+    <string name="walkie_invite_message">لنتحدث عبر Talky، جهاز اللاسلكي الذي يعمل بلا إنترنت. Android: %1$s iPhone: %2$s</string>
+    <string name="walkie_pairing_ensure">تأكد من أن Talky مفتوح على الجهاز الآخر وأنه على شبكة Wi-Fi نفسها.</string>
+    <string name="walkie_pairing_fail_body">عثر Talky على الجهاز لكنه لم يتمكن من الاتصال. تأكد من أن Talky مفتوح هناك وأنكما على شبكة Wi-Fi نفسها، ثم أعد المحاولة.</string>
+    <string name="walkie_pairing_denied_body">إذن الأجهزة المجاورة متوقف، لذلك لا يمكن العثور على أي جهاز. افتح الإعدادات، واضغط على الأذونات واسمح بالأجهزة المجاورة.</string>
+    <string name="walkie_pairing_no_wifi_title">لا توجد شبكة Wi-Fi</string>
+    <string name="walkie_pairing_no_wifi_body">يتحدث Talky عبر الشبكة المحلية. صِلا الجهازين بشبكة Wi-Fi نفسها، أو بنقطة اتصال أحد الهاتفين.</string>
+    <string name="walkie_pairing_step_wifi">الجهازان على شبكة Wi-Fi نفسها. البلوتوث غير مطلوب ولا يكفي.</string>
+    <string name="walkie_pairing_step_permission">لدى Talky إذن الأجهزة المجاورة: الإعدادات، التطبيقات، Talky، الأذونات.</string>
+    <string name="walkie_pairing_step_guest">غالبًا ما تمنع شبكات الضيوف والشبكات العامة الأجهزة من رؤية بعضها: جرّبا نقطة اتصال أحد الهاتفين.</string>
+    <string name="walkie_pairing_step_version">لدى كليكما أحدث إصدار من Talky، من Google Play أو App Store.</string>
+    <string name="walkie_pairing_range">بلا إنترنت يصل Talky إلى حيث تصل شبكة Wi-Fi لديكم. إذا كنتم متباعدين، استخدموا غرفة خاصة عبر الإنترنت.</string>
+    <string name="walkie_recordings_paywall">فعّل Talky Pro لتسجيل إرسالاتك وإعادة الاستماع إليها.</string>
+    <string name="walkie_recordings_empty">ستظهر إرسالاتك هنا.</string>
+    <string name="walkie_play">تشغيل</string>
+    <string name="walkie_stop">إيقاف</string>
+    <string name="walkie_share">مشاركة</string>
+</resources>

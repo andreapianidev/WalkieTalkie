@@ -3,6 +3,8 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Walkie: microfono e uscita dell'auricolare Bluetooth -->
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
@@ -41,6 +43,17 @@
             android:name=".service.TalkyForegroundService"
             android:exported="false"
             android:foregroundServiceType="connectedDevice|mediaPlayback|microphone" />
+
+        <!-- Condivisione delle registrazioni del walkie -->
+        <provider
+            android:name=".recordings.RecordingsProvider"
+            android:authorities="${applicationId}.recordings"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/recording_paths" />
+        </provider>
 
         <activity
             android:name=".MainActivity"

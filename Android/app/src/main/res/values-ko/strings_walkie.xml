@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="walkie_invite_qr_android">상대방이 카메라로 이 코드를 비추면 Google Play에서 Talky가 열립니다.</string>
+    <string name="walkie_invite_qr_iphone">상대방이 카메라로 이 코드를 비추면 App Store에서 Talky가 열립니다.</string>
+    <string name="walkie_invite_same_wifi">Android와 iPhone은 같은 Wi-Fi 네트워크에 있어야 합니다. 블루투스만으로는 안 됩니다.</string>
+    <string name="walkie_invite_then">설치한 뒤 같은 Wi-Fi 네트워크에서 두 휴대폰 모두 Talky를 여세요.</string>
+    <string name="walkie_invite_message">인터넷 없이 작동하는 무전기 Talky로 이야기해요. Android: %1$s iPhone: %2$s</string>
+    <string name="walkie_pairing_ensure">상대 기기에서 Talky가 열려 있고 같은 Wi-Fi 네트워크에 있는지 확인하세요.</string>
+    <string name="walkie_pairing_fail_body">기기를 찾았지만 연결하지 못했습니다. 상대 기기에서 Talky가 열려 있고 같은 Wi-Fi에 있는지 확인한 뒤 다시 시도하세요.</string>
+    <string name="walkie_pairing_denied_body">근처 기기 권한이 꺼져 있어 기기를 찾을 수 없습니다. 설정을 열고 권한을 눌러 근처 기기를 허용하세요.</string>
+    <string name="walkie_pairing_no_wifi_title">Wi-Fi 네트워크 없음</string>
+    <string name="walkie_pairing_no_wifi_body">Talky는 로컬 네트워크로 통화합니다. 두 기기를 같은 Wi-Fi 또는 한쪽 휴대폰의 핫스팟에 연결하세요.</string>
+    <string name="walkie_pairing_step_wifi">두 기기가 같은 Wi-Fi 네트워크에 있습니다. 블루투스는 필요 없으며 그것만으로는 안 됩니다.</string>
+    <string name="walkie_pairing_step_permission">Talky에 근처 기기 권한이 있습니다: 설정, 애플리케이션, Talky, 권한.</string>
+    <string name="walkie_pairing_step_guest">게스트용이나 공용 Wi-Fi는 기기끼리 서로 보이지 않게 막는 경우가 많습니다. 한 휴대폰의 핫스팟을 사용해 보세요.</string>
+    <string name="walkie_pairing_step_version">두 기기 모두 Google Play 또는 App Store의 최신 Talky를 사용합니다.</string>
+    <string name="walkie_pairing_range">인터넷이 없으면 Talky는 Wi-Fi가 닿는 범위까지 작동합니다. 더 멀리 있다면 인터넷 비공개 방을 사용하세요.</string>
+    <string name="walkie_recordings_paywall">Talky Pro를 잠금 해제하면 내 송신을 녹음하고 다시 들을 수 있습니다.</string>
+    <string name="walkie_recordings_empty">내 송신이 여기에 표시됩니다.</string>
+    <string name="walkie_play">재생</string>
+    <string name="walkie_stop">중지</string>
+    <string name="walkie_share">공유</string>
+</resources>

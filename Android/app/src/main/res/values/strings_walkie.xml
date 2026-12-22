@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="walkie_invite_qr_android">They point their camera at this code: it opens Talky on Google Play.</string>
+    <string name="walkie_invite_qr_iphone">They point their camera at this code: it opens Talky on the App Store.</string>
+    <string name="walkie_invite_same_wifi">Android and iPhone must be on the same Wi-Fi network. Bluetooth is not enough.</string>
+    <string name="walkie_invite_then">Once it is installed, open Talky on both phones, on the same Wi-Fi network.</string>
+    <string name="walkie_invite_message">Let\'s talk with Talky, the walkie-talkie that works without internet. Android: %1$s iPhone: %2$s</string>
+    <string name="walkie_pairing_ensure">Make sure the other device has Talky open and is on the same Wi-Fi network.</string>
+    <string name="walkie_pairing_fail_body">Talky found it but could not connect. Check that Talky is open there and that both are on the same Wi-Fi network, then try again.</string>
+    <string name="walkie_pairing_denied_body">The Nearby devices permission is off, so no device can be found. Open Settings, tap Permissions and allow Nearby devices.</string>
+    <string name="walkie_pairing_no_wifi_title">No Wi-Fi network</string>
+    <string name="walkie_pairing_no_wifi_body">Talky talks over the local network. Connect both devices to the same Wi-Fi, or to the hotspot of one of the two phones.</string>
+    <string name="walkie_pairing_step_wifi">Both devices are on the same Wi-Fi network. Bluetooth is not needed and is not enough.</string>
+    <string name="walkie_pairing_step_permission">Talky has the Nearby devices permission: Settings, Apps, Talky, Permissions.</string>
+    <string name="walkie_pairing_step_guest">Guest and public Wi-Fi networks often stop devices from seeing each other: try the hotspot of one phone.</string>
+    <string name="walkie_pairing_step_version">Both have the latest version of Talky, from Google Play or the App Store.</string>
+    <string name="walkie_pairing_range">Without internet Talky reaches as far as your Wi-Fi network does. Farther apart, use a private room over internet.</string>
+    <string name="walkie_recordings_paywall">Unlock Talky Pro to record and replay your own transmissions.</string>
+    <string name="walkie_recordings_empty">Your transmissions will appear here.</string>
+    <string name="walkie_play">Play</string>
+    <string name="walkie_stop">Stop</string>
+    <string name="walkie_share">Share</string>
+</resources>

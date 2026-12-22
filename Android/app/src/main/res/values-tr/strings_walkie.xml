@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="walkie_invite_qr_android">Kamerasını bu koda tutsun: Talky, Google Play\'de açılır.</string>
+    <string name="walkie_invite_qr_iphone">Kamerasını bu koda tutsun: Talky, App Store\'da açılır.</string>
+    <string name="walkie_invite_same_wifi">Android ve iPhone aynı Wi-Fi ağında olmalı. Bluetooth yetmez.</string>
+    <string name="walkie_invite_then">Yüklendikten sonra iki telefonda da aynı Wi-Fi ağındayken Talky\'yi açın.</string>
+    <string name="walkie_invite_message">İnternetsiz çalışan telsiz Talky ile konuşalım. Android: %1$s iPhone: %2$s</string>
+    <string name="walkie_pairing_ensure">Diğer cihazda Talky\'nin açık olduğunu ve aynı Wi-Fi ağında olduğunu kontrol edin.</string>
+    <string name="walkie_pairing_fail_body">Talky cihazı buldu ama bağlanamadı. Orada Talky\'nin açık olduğunu ve aynı Wi-Fi ağında olduğunuzu kontrol edip yeniden deneyin.</string>
+    <string name="walkie_pairing_denied_body">Yakındaki cihazlar izni kapalı olduğu için hiçbir cihaz bulunamıyor. Ayarlar\'ı açın, İzinler\'e dokunun ve Yakındaki cihazlar\'a izin verin.</string>
+    <string name="walkie_pairing_no_wifi_title">Wi-Fi ağı yok</string>
+    <string name="walkie_pairing_no_wifi_body">Talky yerel ağ üzerinden konuşur. İki cihazı da aynı Wi-Fi ağına ya da telefonlardan birinin erişim noktasına bağlayın.</string>
+    <string name="walkie_pairing_step_wifi">İki cihaz da aynı Wi-Fi ağında. Bluetooth gerekmez ve yetmez.</string>
+    <string name="walkie_pairing_step_permission">Talky\'nin Yakındaki cihazlar izni var: Ayarlar, Uygulamalar, Talky, İzinler.</string>
+    <string name="walkie_pairing_step_guest">Misafir ve halka açık Wi-Fi ağları çoğu zaman cihazların birbirini görmesini engeller: bir telefonun erişim noktasını deneyin.</string>
+    <string name="walkie_pairing_step_version">İkisinde de Google Play veya App Store\'daki en güncel Talky var.</string>
+    <string name="walkie_pairing_range">İnternet yokken Talky, Wi-Fi ağınızın ulaştığı yere kadar çalışır. Daha uzaktaysanız internet üzerinden özel oda kullanın.</string>
+    <string name="walkie_recordings_paywall">Gönderimlerinizi kaydedip tekrar dinlemek için Talky Pro\'nun kilidini açın.</string>
+    <string name="walkie_recordings_empty">Gönderimleriniz burada görünecek.</string>
+    <string name="walkie_play">Oynat</string>
+    <string name="walkie_stop">Durdur</string>
+    <string name="walkie_share">Paylaş</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="walkie_invite_qr_android">ให้อีกฝ่ายใช้กล้องส่องโค้ดนี้ จะเปิด Talky ใน Google Play</string>
+    <string name="walkie_invite_qr_iphone">ให้อีกฝ่ายใช้กล้องส่องโค้ดนี้ จะเปิด Talky ใน App Store</string>
+    <string name="walkie_invite_same_wifi">Android และ iPhone ต้องอยู่ในเครือข่าย Wi-Fi เดียวกัน ใช้แค่บลูทูธไม่ได้</string>
+    <string name="walkie_invite_then">เมื่อติดตั้งแล้ว ให้เปิด Talky ทั้งสองเครื่องในเครือข่าย Wi-Fi เดียวกัน</string>
+    <string name="walkie_invite_message">มาคุยกันด้วย Talky วิทยุสื่อสารที่ใช้ได้โดยไม่ต้องมีอินเทอร์เน็ต Android: %1$s iPhone: %2$s</string>
+    <string name="walkie_pairing_ensure">ตรวจสอบว่าอีกเครื่องเปิด Talky อยู่และใช้เครือข่าย Wi-Fi เดียวกัน</string>
+    <string name="walkie_pairing_fail_body">Talky พบเครื่องนั้นแต่เชื่อมต่อไม่ได้ ตรวจสอบว่าเปิด Talky อยู่และใช้ Wi-Fi เดียวกัน แล้วลองอีกครั้ง</string>
+    <string name="walkie_pairing_denied_body">สิทธิ์อุปกรณ์ที่อยู่ใกล้เคียงปิดอยู่ จึงค้นหาอุปกรณ์ไม่ได้ เปิดการตั้งค่า แตะสิทธิ์ แล้วอนุญาตอุปกรณ์ที่อยู่ใกล้เคียง</string>
+    <string name="walkie_pairing_no_wifi_title">ไม่มีเครือข่าย Wi-Fi</string>
+    <string name="walkie_pairing_no_wifi_body">Talky สื่อสารผ่านเครือข่ายภายใน ให้เชื่อมต่อทั้งสองเครื่องกับ Wi-Fi เดียวกัน หรือฮอตสปอตของเครื่องใดเครื่องหนึ่ง</string>
+    <string name="walkie_pairing_step_wifi">ทั้งสองเครื่องอยู่ในเครือข่าย Wi-Fi เดียวกัน ไม่ต้องใช้บลูทูธ และใช้แค่บลูทูธไม่ได้</string>
+    <string name="walkie_pairing_step_permission">Talky มีสิทธิ์อุปกรณ์ที่อยู่ใกล้เคียง: การตั้งค่า, แอป, Talky, สิทธิ์</string>
+    <string name="walkie_pairing_step_guest">Wi-Fi สำหรับแขกและ Wi-Fi สาธารณะมักไม่ให้อุปกรณ์มองเห็นกัน ลองใช้ฮอตสปอตของโทรศัพท์เครื่องหนึ่ง</string>
+    <string name="walkie_pairing_step_version">ทั้งสองเครื่องใช้ Talky เวอร์ชันล่าสุดจาก Google Play หรือ App Store</string>
+    <string name="walkie_pairing_range">เมื่อไม่มีอินเทอร์เน็ต Talky ใช้ได้ในระยะของเครือข่าย Wi-Fi หากอยู่ไกลกัน ให้ใช้ห้องส่วนตัวผ่านอินเทอร์เน็ต</string>
+    <string name="walkie_recordings_paywall">ปลดล็อก Talky Pro เพื่อบันทึกและฟังการส่งของคุณซ้ำ</string>
+    <string name="walkie_recordings_empty">การส่งของคุณจะปรากฏที่นี่</string>
+    <string name="walkie_play">เล่น</string>
+    <string name="walkie_stop">หยุด</string>
+    <string name="walkie_share">แชร์</string>
+</resources>

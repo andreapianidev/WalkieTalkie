@@ -94,6 +94,13 @@ object TalkyProtocol {
         }
     }
 
+    /**
+     * Un frame che comincia con "TALKY1|" e' un comando anche se il tipo non lo
+     * conosciamo: va ignorato, non suonato come voce.
+     */
+    fun isControlFrame(frame: ByteArray): Boolean =
+        frame.size >= CONTROL_PREFIX.size && CONTROL_PREFIX.indices.all { frame[it] == CONTROL_PREFIX[it] }
+
     fun decodeLine(rawLine: String): TalkyMessage? {
         val line = rawLine.trimEnd('\n', '\r')
         val parts = line.split("|")
@@ -157,6 +164,8 @@ object TalkyProtocol {
             byte in 'a'.code..'z'.code ||
             byte in '0'.code..'9'.code ||
             byte == '-'.code || byte == '.'.code || byte == '_'.code || byte == '~'.code
+
+    private val CONTROL_PREFIX = "$VERSION|".toByteArray()
 
     private const val HEX_DIGITS = "0123456789ABCDEF"
 }

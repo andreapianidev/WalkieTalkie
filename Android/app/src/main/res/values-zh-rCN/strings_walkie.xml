@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="walkie_invite_qr_android">让对方用相机扫描此二维码：会在 Google Play 打开 Talky。</string>
+    <string name="walkie_invite_qr_iphone">让对方用相机扫描此二维码：会在 App Store 打开 Talky。</string>
+    <string name="walkie_invite_same_wifi">Android 和 iPhone 必须连接同一个 Wi-Fi 网络，仅靠蓝牙不行。</string>
+    <string name="walkie_invite_then">安装后，在同一个 Wi-Fi 网络下，在两部手机上打开 Talky。</string>
+    <string name="walkie_invite_message">一起用 Talky 聊天吧，无需互联网的对讲机。Android: %1$s iPhone: %2$s</string>
+    <string name="walkie_pairing_ensure">请确认对方设备已打开 Talky 并连接同一个 Wi-Fi 网络。</string>
+    <string name="walkie_pairing_fail_body">Talky 找到了设备，但无法连接。请确认对方已打开 Talky 且双方在同一个 Wi-Fi 网络，然后重试。</string>
+    <string name="walkie_pairing_denied_body">“附近的设备”权限已关闭，因此无法找到任何设备。打开设置，点按“权限”并允许“附近的设备”。</string>
+    <string name="walkie_pairing_no_wifi_title">没有 Wi-Fi 网络</string>
+    <string name="walkie_pairing_no_wifi_body">Talky 通过局域网通话。请将两台设备连接到同一个 Wi-Fi，或其中一部手机的热点。</string>
+    <string name="walkie_pairing_step_wifi">两台设备连接同一个 Wi-Fi 网络。不需要蓝牙，仅靠蓝牙也不行。</string>
+    <string name="walkie_pairing_step_permission">Talky 已获得“附近的设备”权限：设置、应用、Talky、权限。</string>
+    <string name="walkie_pairing_step_guest">访客和公共 Wi-Fi 常常会阻止设备互相发现：请试试用一部手机开热点。</string>
+    <string name="walkie_pairing_step_version">双方都使用来自 Google Play 或 App Store 的最新版 Talky。</string>
+    <string name="walkie_pairing_range">没有互联网时，Talky 的范围就是你们的 Wi-Fi 网络范围。距离较远时，请使用互联网私人房间。</string>
+    <string name="walkie_recordings_paywall">解锁 Talky Pro，即可录下并回听你的发言。</string>
+    <string name="walkie_recordings_empty">你的发言会显示在这里。</string>
+    <string name="walkie_play">播放</string>
+    <string name="walkie_stop">停止</string>
+    <string name="walkie_share">分享</string>
+</resources>
