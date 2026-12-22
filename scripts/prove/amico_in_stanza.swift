@@ -52,6 +52,7 @@ struct Amico {
         dico(amico.dentro ? "dentro" : "NON dentro")
         try? await Task.sleep(for: .seconds(attesa))
         dico("parlo")
+        await amico.voce.keeperTalk()
         await amico.parla(secondi * 50)
         for _ in 0..<5 { try? await Task.sleep(for: .seconds(2)); dico("dopo") }
         await amico.voce.disconnect()

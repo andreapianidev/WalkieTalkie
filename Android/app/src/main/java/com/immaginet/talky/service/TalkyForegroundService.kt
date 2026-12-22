@@ -183,27 +183,27 @@ class TalkyForegroundService : Service() {
             .apply {
                 setReferenceCounted(false)
             }
+        // Prima si crea tutto, poi si ascolta: ogni osservatore chiama subito, dentro onCreate.
         walkieManager = CrossPlatformWalkieManager(applicationContext)
-        walkieManager.setTransmissionStateListener(::onTransmissionStateChanged)
-        radioManager = RadioManager(applicationContext).also { manager ->
-            manager.setStatusListener { status ->
-                runOnMainThread {
-                    if (resourcesClosed || isStopped) return@runOnMainThread
-                    radioStatus = status
-                    onRadioChanged()
-                }
-            }
-        }
-        Passes.load(this)
-        radioManager.passUntil = { Passes.stations.value[it] }
-        observeWalkie()
-        observePurchases()
-        observeShelf()
+        radioManager = RadioManager(applicationContext)
         rooms = Rooms(this, onReport = { server, reason ->
             FirebaseManager.trackEvent("mumble_report", mapOf("server" to server, "reason" to reason))
         })
-        observeRooms()
         live = LiveRadio.of(this)
+        Passes.load(this)
+        radioManager.passUntil = { Passes.stations.value[it] }
+        walkieManager.setTransmissionStateListener(::onTransmissionStateChanged)
+        radioManager.setStatusListener { status ->
+            runOnMainThread {
+                if (resourcesClosed || isStopped) return@runOnMainThread
+                radioStatus = status
+                onRadioChanged()
+            }
+        }
+        observeWalkie()
+        observePurchases()
+        observeShelf()
+        observeRooms()
         observeLive()
         AdManager.isListening = {
             works.isNotEmpty() || isTransmitting || walkieManager.remoteAudioActive
@@ -393,7 +393,7 @@ class TalkyForegroundService : Service() {
         RadioShelf.saveOnAir(applicationContext, radioManager.getCurrentStationId().takeIf { active })
         updateWakeLock()
         // Il primo stato arriva dentro onCreate, prima ancora di startForeground.
-        if (active && !audioWasActive && ::live.isInitialized) stopLive()
+        if (active && !audioWasActive) stopLive()
         if (active || audioWasActive) updateForegroundNotification()
         if (!active && audioWasActive) checkIdle()
         audioWasActive = active
