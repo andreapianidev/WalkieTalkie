@@ -143,7 +143,7 @@ struct TransmissionHistoryView: View {
                     Text(entry.peerName)
                         .font(.headline)
                         .foregroundColor(.primary)
-                    Text("\(entry.relativeTimeString) · \(entry.durationFormatted)")
+                    Text("\(entry.timestamp.ago) · \(entry.durationFormatted)")
                         .font(.subheadline)
                         .foregroundColor(.secondary)
                 }

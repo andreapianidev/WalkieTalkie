@@ -23,30 +23,22 @@ struct TransmissionEntry: Codable, Identifiable {
         self.estimatedDurationSeconds = estimatedDurationSeconds
     }
 
-    /// Stringa relativa in italiano: "ora", "5 min fa", "2 h fa", "3 g fa".
-    var relativeTimeString: String {
-        let interval = Date().timeIntervalSince(timestamp)
-        // Sotto il minuto consideriamo l'evento appena accaduto
-        if interval < 60 {
-            return "ora"
-        }
-        let minutes = Int(interval / 60)
-        if minutes < 60 {
-            return "\(minutes) min fa"
-        }
-        let hours = Int(interval / 3600)
-        if hours < 24 {
-            return "\(hours) h fa"
-        }
-        let days = Int(interval / 86400)
-        return "\(days) g fa"
-    }
-
     /// Durata formattata m:ss (es. "0:08", "1:23")
     var durationFormatted: String {
         let total = max(0, Int(estimatedDurationSeconds.rounded()))
         let minutes = total / 60
         let seconds = total % 60
         return String(format: "%d:%02d", minutes, seconds)
+    }
+}
+
+extension Date {
+    /// "adesso", "5 min fa", nella lingua dell'app.
+    var ago: String {
+        let formatter = RelativeDateTimeFormatter()
+        formatter.unitsStyle = .short
+        formatter.dateTimeStyle = .named
+        let now = Date()
+        return formatter.localizedString(for: now.timeIntervalSince(self) < 60 ? now : self, relativeTo: now)
     }
 }

@@ -303,10 +303,10 @@
 "recordings.delete_all_message" = "此操作無法復原。";
 "recordings.cancel" = "取消";
 "recordings.pro_feature" = "Pro 功能";
-"recordings.paywall_message" = "解鎖 Talky Pro 以錄製並重播您自己的及收到的傳輸內容。";
+"recordings.paywall_message" = "解鎖 Talky Pro 以錄製並重播您發出的傳輸內容。";
 "recordings.unlock_pro" = "解鎖 Pro";
 "recordings.empty_title" = "沒有錄音";
-"recordings.empty_message" = "您的傳輸與收到的傳輸將顯示於此。";
+"recordings.empty_message" = "您發出的傳輸將顯示於此。";
 "recordings.privacy_notice" = "錄音僅儲存於您的裝置上。您須自行負責依當地隱私法規使用。";
 "recordings.own_transmission" = "您的傳輸";
 

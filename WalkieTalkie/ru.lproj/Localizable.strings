@@ -321,10 +321,10 @@
 "recordings.delete_all_message" = "Это действие нельзя отменить.";
 "recordings.cancel" = "Отмена";
 "recordings.pro_feature" = "Функция Pro";
-"recordings.paywall_message" = "Откройте Talky Pro, чтобы записывать и переслушивать свои и полученные передачи.";
+"recordings.paywall_message" = "Откройте Talky Pro, чтобы записывать и переслушивать свои передачи.";
 "recordings.unlock_pro" = "Открыть Pro";
 "recordings.empty_title" = "Записей нет";
-"recordings.empty_message" = "Здесь появятся ваши и полученные передачи.";
+"recordings.empty_message" = "Здесь появятся ваши передачи.";
 "recordings.privacy_notice" = "Записи хранятся только на вашем устройстве. Вы отвечаете за их использование в соответствии с местными законами о конфиденциальности.";
 "recordings.own_transmission" = "Ваша передача";
 

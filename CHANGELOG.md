@@ -119,7 +119,7 @@ Analytics and Crashlytics. No Pro tier, no Live Activities, one base theme.
 
 ## macTalky (macOS)
 
-### [4.3.3] (180), with Talky iOS 4.3.3
+### [4.3.3] (181), with Talky iOS 4.3.3
 
 #### Changed
 - The first radio you hear is one from your country, no longer always the same
@@ -331,7 +331,7 @@ Sandboxed, no ads, no tracking.
 
 ## Talky iOS
 
-### [4.3.3] (180), with macTalky 4.3.3
+### [4.3.3] (181), with macTalky 4.3.3
 
 #### Changed
 - **"I'm on my own" now starts a radio from your country**, at the end of the
@@ -348,6 +348,11 @@ Sandboxed, no ads, no tracking.
   Festival, Lounge Radio Ibiza and 181.fm Super 70s.
 - Private rooms open only on Talky's own voice server, checked by its key: nobody
   can stand in between and take a room's invitation.
+- The history of what you received is still there after you restart Talky.
+- History and recordings show the real length, no longer about six times longer,
+  and "5 min ago" in the language of the app instead of always Italian.
+- The recordings page promises only what it does: it keeps your own
+  transmissions, never the voices of others.
 - "Near you" no longer shows Italian stations in countries Talky did not know,
   and now knows Taiwan, China, Hong Kong, Canada, Ireland and eleven more.
 - The Talky Pro page no longer comes back seconds after you close it. The page

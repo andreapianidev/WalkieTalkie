@@ -321,10 +321,10 @@
 "recordings.delete_all_message" = "لا يمكن التراجع عن هذا الإجراء.";
 "recordings.cancel" = "إلغاء";
 "recordings.pro_feature" = "ميزة Pro";
-"recordings.paywall_message" = "افتح Talky Pro لتسجيل رسائلك والرسائل الواردة وإعادة الاستماع إليها.";
+"recordings.paywall_message" = "افتح Talky Pro لتسجيل رسائلك وإعادة الاستماع إليها.";
 "recordings.unlock_pro" = "افتح Pro";
 "recordings.empty_title" = "لا توجد تسجيلات";
-"recordings.empty_message" = "ستظهر هنا رسائلك والرسائل التي تصلك.";
+"recordings.empty_message" = "ستظهر رسائلك هنا.";
 "recordings.privacy_notice" = "تُحفظ التسجيلات على جهازك فقط. أنت مسؤول عن استخدامها وفق قوانين الخصوصية المحلية.";
 "recordings.own_transmission" = "رسالتك";
 

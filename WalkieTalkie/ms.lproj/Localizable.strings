@@ -303,10 +303,10 @@
 "recordings.delete_all_message" = "Tindakan ini tidak boleh dibatalkan.";
 "recordings.cancel" = "Batal";
 "recordings.pro_feature" = "Ciri Pro";
-"recordings.paywall_message" = "Buka kunci Talky Pro untuk merakam dan memainkan semula penghantaran anda sendiri dan yang diterima.";
+"recordings.paywall_message" = "Buka kunci Talky Pro untuk merakam penghantaran anda dan memainkannya semula.";
 "recordings.unlock_pro" = "Buka Kunci Pro";
 "recordings.empty_title" = "Tiada rakaman";
-"recordings.empty_message" = "Penghantaran anda dan yang diterima akan muncul di sini.";
+"recordings.empty_message" = "Penghantaran anda akan muncul di sini.";
 "recordings.privacy_notice" = "Rakaman disimpan hanya pada peranti anda. Anda bertanggungjawab untuk penggunaan yang mematuhi undang-undang privasi tempatan.";
 "recordings.own_transmission" = "Penghantaran anda";
 

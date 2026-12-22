@@ -321,10 +321,10 @@
 "recordings.delete_all_message" = "Tej operacji nie można cofnąć.";
 "recordings.cancel" = "Anuluj";
 "recordings.pro_feature" = "Funkcja Pro";
-"recordings.paywall_message" = "Odblokuj Talky Pro, aby nagrywać i odtwarzać swoje i odebrane transmisje.";
+"recordings.paywall_message" = "Odblokuj Talky Pro, aby nagrywać swoje transmisje i odtwarzać je ponownie.";
 "recordings.unlock_pro" = "Odblokuj Pro";
 "recordings.empty_title" = "Brak nagrań";
-"recordings.empty_message" = "Tutaj pojawią się Twoje i odebrane transmisje.";
+"recordings.empty_message" = "Tutaj pojawią się Twoje transmisje.";
 "recordings.privacy_notice" = "Nagrania są przechowywane tylko na Twoim urządzeniu. Odpowiadasz za korzystanie z nich zgodnie z lokalnymi przepisami o prywatności.";
 "recordings.own_transmission" = "Twoja transmisja";
 

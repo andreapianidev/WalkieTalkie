@@ -321,10 +321,10 @@
 "recordings.delete_all_message" = "Không thể hoàn tác thao tác này.";
 "recordings.cancel" = "Huỷ";
 "recordings.pro_feature" = "Tính năng Pro";
-"recordings.paywall_message" = "Mở khoá Talky Pro để ghi và nghe lại cả tín hiệu bạn phát lẫn tín hiệu nhận được.";
+"recordings.paywall_message" = "Mở khoá Talky Pro để ghi và nghe lại tín hiệu bạn phát.";
 "recordings.unlock_pro" = "Mở khoá Pro";
 "recordings.empty_title" = "Chưa có bản ghi";
-"recordings.empty_message" = "Các tín hiệu bạn phát và nhận sẽ xuất hiện ở đây.";
+"recordings.empty_message" = "Các tín hiệu bạn phát sẽ xuất hiện ở đây.";
 "recordings.privacy_notice" = "Bản ghi chỉ được lưu trên thiết bị của bạn. Bạn tự chịu trách nhiệm sử dụng chúng theo luật về quyền riêng tư ở địa phương.";
 "recordings.own_transmission" = "Tín hiệu của bạn";
 
