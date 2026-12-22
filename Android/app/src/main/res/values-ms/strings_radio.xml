@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="radio_streaming_note">Stesen disiarkan melalui internet, bukan FM.</string>
+    <string name="radio_error_stream">Stesen ini tidak memberi respons sekarang.</string>
+    <string name="radio_error_offline">Tiada sambungan internet. Talky akan mencuba lagi sebaik sahaja ia kembali.</string>
+    <string name="radio_eq_unavailable">Telefon ini tidak menyediakan penyama.</string>
+    <string name="radio_play">Main</string>
+    <string name="radio_volume_down">Perlahankan bunyi</string>
+    <string name="radio_volume_up">Kuatkan bunyi</string>
+    <string name="radio_clear_search">Kosongkan carian</string>
+    <string name="radio_minutes">%1$d min</string>
+    <string name="radio_hours">%1$d j</string>
+    <string name="radio_previous_station">Stesen sebelumnya</string>
+    <string name="radio_next_station">Stesen seterusnya</string>
+    <string name="radio_stop_playing">Henti</string>
+</resources>

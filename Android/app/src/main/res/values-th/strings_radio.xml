@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="radio_streaming_note">สถานีส่งสัญญาณผ่านอินเทอร์เน็ต ไม่ใช่ FM</string>
+    <string name="radio_error_stream">ตอนนี้สถานีนี้ไม่ตอบสนอง</string>
+    <string name="radio_error_offline">ไม่มีการเชื่อมต่ออินเทอร์เน็ต Talky จะลองใหม่เมื่อเชื่อมต่อได้</string>
+    <string name="radio_eq_unavailable">โทรศัพท์เครื่องนี้ไม่มีอีควอไลเซอร์</string>
+    <string name="radio_play">เล่น</string>
+    <string name="radio_volume_down">ลดเสียง</string>
+    <string name="radio_volume_up">เพิ่มเสียง</string>
+    <string name="radio_clear_search">ล้างการค้นหา</string>
+    <string name="radio_minutes">%1$d นาที</string>
+    <string name="radio_hours">%1$d ชม.</string>
+    <string name="radio_previous_station">สถานีก่อนหน้า</string>
+    <string name="radio_next_station">สถานีถัดไป</string>
+    <string name="radio_stop_playing">หยุด</string>
+</resources>

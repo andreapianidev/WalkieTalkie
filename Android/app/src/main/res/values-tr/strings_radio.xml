@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="radio_streaming_note">İstasyonlar FM\'den değil, internetten yayın yapar.</string>
+    <string name="radio_error_stream">Bu istasyon şu anda yanıt vermiyor.</string>
+    <string name="radio_error_offline">İnternet bağlantısı yok. Bağlantı gelince Talky yeniden dener.</string>
+    <string name="radio_eq_unavailable">Bu telefonda ekolayzır yok.</string>
+    <string name="radio_play">Oynat</string>
+    <string name="radio_volume_down">Sesi kıs</string>
+    <string name="radio_volume_up">Sesi aç</string>
+    <string name="radio_clear_search">Aramayı temizle</string>
+    <string name="radio_minutes">%1$d dk</string>
+    <string name="radio_hours">%1$d sa</string>
+    <string name="radio_previous_station">Önceki istasyon</string>
+    <string name="radio_next_station">Sonraki istasyon</string>
+    <string name="radio_stop_playing">Durdur</string>
+</resources>

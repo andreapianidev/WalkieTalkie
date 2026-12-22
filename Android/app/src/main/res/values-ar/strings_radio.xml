@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="radio_streaming_note">تُبث المحطات عبر الإنترنت وليس عبر FM.</string>
+    <string name="radio_error_stream">هذه المحطة لا تستجيب الآن.</string>
+    <string name="radio_error_offline">لا يوجد اتصال بالإنترنت. سيعيد Talky المحاولة فور عودته.</string>
+    <string name="radio_eq_unavailable">هذا الهاتف لا يوفر معادل صوت.</string>
+    <string name="radio_play">تشغيل</string>
+    <string name="radio_volume_down">خفض الصوت</string>
+    <string name="radio_volume_up">رفع الصوت</string>
+    <string name="radio_clear_search">مسح البحث</string>
+    <string name="radio_minutes">%1$d د</string>
+    <string name="radio_hours">%1$d س</string>
+    <string name="radio_previous_station">المحطة السابقة</string>
+    <string name="radio_next_station">المحطة التالية</string>
+    <string name="radio_stop_playing">إيقاف</string>
+</resources>

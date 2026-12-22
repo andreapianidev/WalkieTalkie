@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="radio_streaming_note">Các đài phát qua internet, không qua FM.</string>
+    <string name="radio_error_stream">Đài này hiện không phản hồi.</string>
+    <string name="radio_error_offline">Không có kết nối internet. Talky sẽ thử lại khi có mạng.</string>
+    <string name="radio_eq_unavailable">Điện thoại này không có bộ chỉnh âm.</string>
+    <string name="radio_play">Phát</string>
+    <string name="radio_volume_down">Giảm âm lượng</string>
+    <string name="radio_volume_up">Tăng âm lượng</string>
+    <string name="radio_clear_search">Xóa tìm kiếm</string>
+    <string name="radio_minutes">%1$d phút</string>
+    <string name="radio_hours">%1$d giờ</string>
+    <string name="radio_previous_station">Đài trước</string>
+    <string name="radio_next_station">Đài tiếp theo</string>
+    <string name="radio_stop_playing">Dừng</string>
+</resources>
