@@ -5,8 +5,10 @@
 //  (indirizzi qualsiasi, che URLSession rifiuterebbe per ATS) e TLS verso
 //  i server Mumble. Portati da RadioKit di Etere.
 
+import CryptoKit
 import Foundation
 import Network
+import Security
 
 /// WebSocket su Network.framework, per i KiwiSDR pubblici.
 @available(iOS 16.0, macOS 13.0, *)
@@ -94,7 +96,9 @@ nonisolated final class WebSocketLink: @unchecked Sendable {
 
 /// Flusso TLS per il canale di controllo Mumble. I server pubblici hanno quasi
 /// tutti certificati autofirmati: si accettano come sono, la stessa scelta che
-/// il client ufficiale propone alla prima connessione.
+/// il client ufficiale propone alla prima connessione. Il server delle stanze
+/// deve invece avere una delle sue `keys`: il token di una stanza non va dato
+/// a chi si mette in mezzo.
 @available(iOS 16.0, macOS 13.0, *)
 nonisolated final class StreamLink: @unchecked Sendable {
     let bytes: AsyncThrowingStream<Data, Error>
@@ -102,17 +106,31 @@ nonisolated final class StreamLink: @unchecked Sendable {
     private let connection: NWConnection
     private let queue: DispatchQueue
 
-    init(host: String, port: UInt16) {
+    /// - Parameter keys: SHA-256 in base64 delle chiavi pubbliche ammesse; vuoto, si accetta tutto.
+    init(host: String, port: UInt16, keys: Set<String> = []) {
         let tls = NWProtocolTLS.Options()
         let sec = tls.securityProtocolOptions
         sec_protocol_options_set_min_tls_protocol_version(sec, .TLSv12)
-        sec_protocol_options_set_verify_block(sec, { _, _, done in done(true) }, .global())
+        sec_protocol_options_set_verify_block(sec, { _, trust, done in
+            done(keys.isEmpty || Self.keyPrint(sec_trust_copy_ref(trust).takeRetainedValue()).map(keys.contains) == true)
+        }, .global())
         let tcp = NWProtocolTCP.Options()
         tcp.noDelay = true
         connection = NWConnection(host: NWEndpoint.Host(host), port: NWEndpoint.Port(rawValue: port) ?? 64738,
                                   using: NWParameters(tls: tls, tcp: tcp))
         queue = DispatchQueue(label: "tls \(host)", qos: .userInitiated)
         (bytes, sink) = AsyncThrowingStream.makeStream(of: Data.self)
+    }
+
+    /// L'impronta della chiave RSA a 2048 bit del server, calcolata come fa
+    /// Android: Security da' la chiave nuda, l'intestazione ASN.1 si rimette.
+    private static func keyPrint(_ trust: SecTrust) -> String? {
+        guard let leaf = (SecTrustCopyCertificateChain(trust) as? [SecCertificate])?.first,
+              let key = SecCertificateCopyKey(leaf),
+              let raw = SecKeyCopyExternalRepresentation(key, nil) as Data? else { return nil }
+        let header: [UInt8] = [0x30, 0x82, 0x01, 0x22, 0x30, 0x0D, 0x06, 0x09, 0x2A, 0x86, 0x48, 0x86,
+                               0xF7, 0x0D, 0x01, 0x01, 0x01, 0x05, 0x00, 0x03, 0x82, 0x01, 0x0F, 0x00]
+        return Data(SHA256.hash(data: Data(header) + raw)).base64EncodedString()
     }
 
     func open(timeout: Duration = .seconds(10)) async throws {

@@ -195,7 +195,8 @@ actor MumbleListener {
     private func logon() async {
         eventSink.yield(.link(.connecting))
         eventSink.yield(.talker(nil))
-        let link = StreamLink(host: target.server.host, port: target.server.port)
+        let link = StreamLink(host: target.server.host, port: target.server.port,
+                              keys: target.server == TalkyRoom.server ? TalkyRoom.serverKeys : [])
         self.link = link
         framer = MumbleFramer()
         do { try await link.open() } catch {

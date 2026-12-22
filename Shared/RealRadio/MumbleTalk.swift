@@ -342,6 +342,12 @@ nonisolated struct TalkyRoom: Sendable, Hashable {
     /// Il server delle stanze. La 22 perche' e' l'unica porta che la rete
     /// Oracle lascia passare; sulla VM e' girata sulla 64738 di mumble-server.
     static let server = MumbleServer(name: "Talky", host: "92.5.15.244", port: 22, country: "", countryCode: "")
+    /// La chiave del server e quella di riserva, per cambiarla senza chiudere
+    /// fuori nessuno. Le stesse di Android (TalkyRoom.kt); i file sono nel vault.
+    static let serverKeys: Set<String> = [
+        "o1KaRlkR2sjJTd6pnU3omOhYJvvawTZF4gSH8SiaDgQ=",
+        "DeEwJz9TpxpG/oSo5I0/YMVutqgWQ9hufsgAgsHs+eY=",
+    ]
     /// Il nome che il custode da' ai canali delle stanze: "room-" e 16 esadecimali.
     static func isChannelName(_ s: String) -> Bool {
         s.hasPrefix("room-") && s.count == 21 && s.dropFirst(5).allSatisfy { "0123456789abcdef".contains($0) }

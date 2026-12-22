@@ -1,0 +1,66 @@
+//creato da Andrea Piani - 22/12/26 - https://www.andreapiani.com - voce_stanze.swift
+//  Due telefoni finti nella stessa stanza del server vero: uno parla e l'altro
+//  sente, poi al contrario. Si lancia con prova_voce_stanze.sh.
+
+import Foundation
+
+final class Telefono: @unchecked Sendable {
+    let voce: MumbleListener
+    var dentro = false, puoParlare = false, altri = 0, sentiti = 0
+
+    init(_ nome: String, _ stanza: TalkyRoom) {
+        voce = MumbleListener(target: stanza.target, username: "\(nome)-\(Int.random(in: 100...999))", room: stanza)
+        Task { for await _ in voce.audio { sentiti += 1 } }
+        Task {
+            for await evento in voce.events {
+                switch evento {
+                case .mayTalk(let si): puoParlare = si
+                case .inRoom(let si): dentro = si
+                case .audience(let n): altri = n
+                default: break
+                }
+            }
+        }
+    }
+
+    func parla(_ pacchetti: Int) async {
+        guard let opus = OpusEncoder(bitRate: await voce.voiceBitRate()), let turno = await voce.beginTalking() else { return }
+        for i in 0..<pacchetti {
+            let suono = (0..<960).map { 0.5 * sinf(2 * .pi * 440 * Float(i * 960 + $0) / 48000) }
+            if let p = opus.encode(suono) { await voce.send(p, over: turno) }
+            try? await Task.sleep(for: .milliseconds(20))
+        }
+        await voce.endTalking(over: turno)
+    }
+}
+
+@main
+struct Prova {
+    static func aspetta(_ secondi: Double, _ fatto: () -> Bool) async -> Bool {
+        let fine = Date().addingTimeInterval(secondi)
+        while !fatto() {
+            if Date() > fine { return false }
+            try? await Task.sleep(for: .milliseconds(100))
+        }
+        return true
+    }
+
+    static func main() async {
+        let stanza = TalkyRoom.make(), a = Telefono("ProvaA", stanza), b = Telefono("ProvaB", stanza)
+        await a.voce.connect()
+        let entrato = await aspetta(20) { a.dentro && a.puoParlare }
+        await b.voce.connect()
+        let insieme = await aspetta(20) { b.dentro && b.puoParlare && a.altri >= 1 && b.altri >= 1 }
+        try? await Task.sleep(for: .seconds(1))
+        await a.parla(100)
+        _ = await aspetta(5) { b.sentiti >= 100 }
+        await b.parla(100)
+        _ = await aspetta(5) { a.sentiti >= 100 }
+        await a.voce.disconnect()
+        await b.voce.disconnect()
+        print(entrato && insieme ? "OK  " : "NO  ", "tutti e due nella stanza")
+        print(b.sentiti == 100 ? "OK  " : "NO  ", "da A a B: \(b.sentiti) pacchetti su 100")
+        print(a.sentiti == 100 ? "OK  " : "NO  ", "da B a A: \(a.sentiti) pacchetti su 100")
+        exit(entrato && insieme && a.sentiti == 100 && b.sentiti == 100 ? 0 : 1)
+    }
+}

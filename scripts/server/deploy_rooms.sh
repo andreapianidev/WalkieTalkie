@@ -5,7 +5,11 @@
 # Talky e il loro custode. Si lancia dal Mac: legge le password dal vault e
 # non le scrive mai nel repo, che e' pubblico.
 #   scripts/server/deploy_rooms.sh [host]
+#   SOLO_CUSTODE=1 scripts/server/deploy_rooms.sh    aggiorna il custode senza riavviare
+#       mumble-server: chi e' in una stanza non se ne accorge. La configurazione di
+#       mumble-server si scrive lo stesso e vale dal riavvio successivo.
 set -euo pipefail
+SOLO_CUSTODE=${SOLO_CUSTODE:-}
 HOST=${1:-ubuntu@oracle-vm-2.tail28fc24.ts.net}
 set -a; source ~/.secrets/talky-mumble.env; set +a
 DIR=$(cd "$(dirname "$0")" && pwd)
@@ -13,13 +17,22 @@ DIR=$(cd "$(dirname "$0")" && pwd)
 scp -q "$DIR/talky_rooms.py" "$HOST:/tmp/talky_rooms.py"
 # Chiave APNs del team per le notifiche Push to Talk (vault: ~/.secrets/apns-AuthKey_RF29RR7SKM.p8).
 scp -q ~/.secrets/apns-AuthKey_RF29RR7SKM.p8 "$HOST:/tmp/talky-apns.p8"
+# Account di servizio che manda solo notifiche Firebase, per svegliare Talky su Android.
+scp -q ~/.secrets/talky-fcm-service-account.json "$HOST:/tmp/talky-fcm.json"
+# Certificato e chiave del server: le app accettano solo questa chiave o quella di
+# riserva (talky-mumble-server-spare.pem). Un server rifatto con un'altra le chiude fuori tutte.
+scp -q ~/.secrets/talky-mumble-server.pem "$HOST:/tmp/talky-server.pem"
 ssh "$HOST" "sudo bash -s" <<REMOTE
 set -e
-DEBIAN_FRONTEND=noninteractive apt-get install -y -q mumble-server python3-jwt python3-cryptography curl >/dev/null
+[ -n "$SOLO_CUSTODE" ] || DEBIAN_FRONTEND=noninteractive apt-get install -y -q mumble-server python3-jwt python3-cryptography curl >/dev/null
 ini=/etc/mumble/mumble-server.ini
 # Una chiave che manca va prima di [Ice]: in coda al file finirebbe nella
 # sezione di Ice e il server non la leggerebbe.
 setkv() { if grep -qE "^;?\\s*\$1=" \$ini; then sed -i -E "s|^;?\\s*\$1=.*|\$1=\$2|" \$ini; else sed -i "/^\\[Ice\\]/i \$1=\$2" \$ini; fi; }
+install -m 640 -g mumble-server /tmp/talky-server.pem /etc/mumble/talky-server.pem
+rm -f /tmp/talky-server.pem
+setkv sslCert /etc/mumble/talky-server.pem
+setkv sslKey /etc/mumble/talky-server.pem
 setkv port 64738
 setkv serverpassword ""
 setkv users 200
@@ -50,10 +63,12 @@ setkv username '[^ <>]+'
 mkdir -p /etc/systemd/system/mumble-server.service.d
 printf '[Service]\nMemoryMax=150M\nCPUQuota=50%%\n' > /etc/systemd/system/mumble-server.service.d/talky-limits.conf
 systemctl daemon-reload
-systemctl restart mumble-server
-sleep 2
-mumble-server -ini \$ini -supw "$TALKY_MUMBLE_SUPERUSER_PASSWORD" >/dev/null 2>&1 || true
-systemctl restart mumble-server
+if [ -z "$SOLO_CUSTODE" ]; then
+  systemctl restart mumble-server
+  sleep 2
+  mumble-server -ini \$ini -supw "$TALKY_MUMBLE_SUPERUSER_PASSWORD" >/dev/null 2>&1 || true
+  systemctl restart mumble-server
+fi
 
 # La lista di sicurezza Oracle lascia passare solo la 22, e l'SSH pubblico e'
 # spento (si entra da Tailscale): la 22 pubblica va al server Mumble.
@@ -67,7 +82,8 @@ install -d -m 755 /opt/talky-rooms
 install -m 644 /tmp/talky_rooms.py /opt/talky-rooms/talky_rooms.py
 install -d -m 700 /etc/talky-rooms
 install -m 600 /tmp/talky-apns.p8 /etc/talky-rooms/apns.p8
-rm -f /tmp/talky-apns.p8
+install -m 600 /tmp/talky-fcm.json /etc/talky-rooms/fcm.json
+rm -f /tmp/talky-apns.p8 /tmp/talky-fcm.json
 umask 077
 printf 'TALKY_MUMBLE_SUPERUSER_PASSWORD=%s\n' "$TALKY_MUMBLE_SUPERUSER_PASSWORD" > /etc/talky-rooms.env
 cat > /etc/systemd/system/talky-rooms.service <<UNIT
@@ -79,7 +95,9 @@ Requires=mumble-server.service
 [Service]
 EnvironmentFile=/etc/talky-rooms.env
 LoadCredential=apns.p8:/etc/talky-rooms/apns.p8
+LoadCredential=fcm.json:/etc/talky-rooms/fcm.json
 Environment=APNS_KEY_PATH=%d/apns.p8
+Environment=FCM_KEY_PATH=%d/fcm.json
 Environment=APNS_KEY_ID=RF29RR7SKM
 Environment=APNS_TEAM_ID=ERAK83QBBM
 ExecStart=/usr/bin/python3 /opt/talky-rooms/talky_rooms.py

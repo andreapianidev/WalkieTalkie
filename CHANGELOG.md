@@ -119,7 +119,7 @@ Analytics and Crashlytics. No Pro tier, no Live Activities, one base theme.
 
 ## macTalky (macOS)
 
-### [4.3.3] (179), with Talky iOS 4.3.3
+### [4.3.3] (180), with Talky iOS 4.3.3
 
 #### Changed
 - The first radio you hear is one from your country, no longer always the same
@@ -131,6 +131,8 @@ Analytics and Crashlytics. No Pro tier, no Live Activities, one base theme.
   address it was not allowed to open (1LIVE, Rock Antenne, the Swiss stations,
   RTL2, Fun Radio). Four that closed for good made room for Power Türk, Italia
   Festival, Lounge Radio Ibiza and 181.fm Super 70s.
+- Private rooms open only on Talky's own voice server, checked by its key: nobody
+  can stand in between and take a room's invitation.
 - "Near you" no longer shows Italian stations in countries Talky did not know,
   and now knows Taiwan, China, Hong Kong, Canada, Ireland and eleven more.
 
@@ -329,7 +331,7 @@ Sandboxed, no ads, no tracking.
 
 ## Talky iOS
 
-### [4.3.3] (179), with macTalky 4.3.3
+### [4.3.3] (180), with macTalky 4.3.3
 
 #### Changed
 - **"I'm on my own" now starts a radio from your country**, at the end of the
@@ -344,6 +346,8 @@ Sandboxed, no ads, no tracking.
   address it was not allowed to open (1LIVE, Rock Antenne, the Swiss stations,
   RTL2, Fun Radio). Four that closed for good made room for Power Türk, Italia
   Festival, Lounge Radio Ibiza and 181.fm Super 70s.
+- Private rooms open only on Talky's own voice server, checked by its key: nobody
+  can stand in between and take a room's invitation.
 - "Near you" no longer shows Italian stations in countries Talky did not know,
   and now knows Taiwan, China, Hong Kong, Canada, Ireland and eleven more.
 - The Talky Pro page no longer comes back seconds after you close it. The page
