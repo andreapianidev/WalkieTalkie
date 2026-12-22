@@ -135,8 +135,8 @@ fun WalkieScreen(
         },
         deck = { room ->
             if (local) {
-                // Sugli schermi minuscoli prima di tutto si vede il tasto per parlare.
-                if (!room.tiny) SpeakerDots(state, rows = if (room.compact || crowded) 3 else 11)
+                // Sugli schermi minuscoli, o col primo passo aperto, prima di tutto si vede il tasto per parlare.
+                if (!room.tiny && !crowded) SpeakerDots(state, rows = if (room.compact) 3 else 11)
                 PttArea(state, room, actions)
             } else {
                 Column(
