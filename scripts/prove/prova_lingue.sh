@@ -102,6 +102,11 @@ if [ "${1:-}" = "--senza-simulatore" ]; then
     exit $esito
 fi
 
+# Il simulatore non si accende sul Mac di Andrea: la terza parte va chiesta.
+if [ -z "${CON_SIMULATORE:-}" ]; then
+    echo "== 3. saltata: CON_SIMULATORE=1 per l'app vera, solo su Xcode Cloud o col permesso di Andrea"
+    exit ${esito:-0}
+fi
 echo "== 3. app vera nel simulatore, una lingua alla volta"
 DD=$(xcodebuild -project WalkieTalkie.xcodeproj -scheme WalkieTalkie -showBuildSettings -configuration Debug \
     -destination 'generic/platform=iOS Simulator' 2>/dev/null | awk '/ BUILD_DIR = /{print $3; exit}')
