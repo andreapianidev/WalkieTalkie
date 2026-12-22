@@ -9,7 +9,9 @@ data class MumbleServer(
     val host: String,
     val port: Int,
     val country: String = "",
-    val countryCode: String = ""
+    val countryCode: String = "",
+    /** SHA-256 in base64 delle chiavi ammesse; vuoto per i server pubblici, che si accettano come sono. */
+    val keys: Set<String> = emptySet()
 ) {
     val id: String get() = "$host:$port"
 }
@@ -29,6 +31,13 @@ class TalkyRoom private constructor(val code: String) {
             .joinToString("") { "%02x".format(it) }
             .take(32)
 
+    /** L'impronta con cui il custode chiama la stanza nelle notifiche: il token non passa da Google. */
+    val bellId: String
+        get() = MessageDigest.getInstance("SHA-256")
+            .digest(token.encodeToByteArray())
+            .joinToString("") { "%02x".format(it) }
+            .take(16)
+
     /** Lo stesso link di iPhone e Mac. */
     val link: String get() = "talky://room/$code"
 
@@ -40,7 +49,14 @@ class TalkyRoom private constructor(val code: String) {
         const val ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ"
 
         /** La 22 e' l'unica porta che la rete Oracle lascia passare; sulla VM va alla 64738. */
-        val SERVER = MumbleServer("Talky", "92.5.15.244", 22)
+        val SERVER = MumbleServer(
+            "Talky", "92.5.15.244", 22,
+            // La chiave del server e quella di riserva, le stesse di iPhone e Mac (TalkyRoom.serverKeys).
+            keys = setOf(
+                "o1KaRlkR2sjJTd6pnU3omOhYJvvawTZF4gSH8SiaDgQ=",
+                "DeEwJz9TpxpG/oSo5I0/YMVutqgWQ9hufsgAgsHs+eY="
+            )
+        )
 
         /** Il nome che il custode da' ai canali delle stanze. */
         fun isChannelName(s: String) =

@@ -30,6 +30,9 @@ import androidx.core.content.edit
 import androidx.core.net.toUri
 import com.immaginet.talky.MainActivity
 import com.immaginet.talky.R
+import com.immaginet.talky.firebase.FirebaseManager
+import com.immaginet.talky.live.rooms.LinkState
+import com.immaginet.talky.live.rooms.Rooms
 import com.immaginet.talky.net.CrossPlatformWalkieManager
 import com.immaginet.talky.net.TransmissionStartResult
 import com.immaginet.talky.permissions.WalkiePermissionPolicy
@@ -57,6 +60,8 @@ class TalkyForegroundService : Service() {
         private const val ACTION_STOP_PLAYBACK = "com.immaginet.talky.action.STOP_PLAYBACK"
         private const val ACTION_NEXT = "com.immaginet.talky.action.NEXT_STATION"
         private const val ACTION_MUTE = "com.immaginet.talky.action.TOGGLE_MUTE"
+        private const val ACTION_WAKE_ROOM = "com.immaginet.talky.action.WAKE_ROOM"
+        private const val ROOM_QUIET_MS = 5 * 60 * 1000L
         private const val EXTRA_STATION = "station_id"
         private const val PREFS = "talky_service"
         private const val CHANNEL = "walkie_channel"
@@ -71,6 +76,8 @@ class TalkyForegroundService : Service() {
             // Due PendingIntent con soli extra diversi sarebbero lo stesso.
             .setData("talky://radio/play/$stationId".toUri())
             .putExtra(EXTRA_STATION, stationId)
+
+        fun wakeRoomIntent(context: Context): Intent = intent(context).setAction(ACTION_WAKE_ROOM)
 
         fun stopRadioIntent(context: Context): Intent = intent(context).setAction(ACTION_STOP_RADIO)
     }
@@ -104,6 +111,17 @@ class TalkyForegroundService : Service() {
         }
     }
     private var resourcesClosed = false
+    private val roomWork = object : BackgroundWork {
+        override val title get() = rooms.state.value.run { room?.display ?: channelName.ifEmpty { "POC" } }
+        override val detail
+            get() = rooms.state.value.talker?.let { getString(R.string.ios_live_speaking, it) }.orEmpty()
+        override val usesMicrophone get() = rooms.state.value.talking
+        override fun stop() {
+            rooms.stop()
+            release(this)
+        }
+    }
+    private val dozeRoom = Runnable { if (!appVisible && rooms.bellHung) rooms.doze() }
     private lateinit var wakeLock: PowerManager.WakeLock
 
     var isStopped by mutableStateOf(false)
@@ -116,6 +134,9 @@ class TalkyForegroundService : Service() {
         private set
 
     lateinit var radioManager: RadioManager
+        private set
+
+    lateinit var rooms: Rooms
         private set
 
     var permissionPolicy by mutableStateOf(
@@ -150,6 +171,10 @@ class TalkyForegroundService : Service() {
         }
         observeWalkie()
         observePurchases()
+        rooms = Rooms(this, onReport = { server, reason ->
+            FirebaseManager.trackEvent("mumble_report", mapOf("server" to server, "reason" to reason))
+        })
+        observeRooms()
     }
 
     override fun onBind(intent: Intent?): IBinder {
@@ -161,6 +186,7 @@ class TalkyForegroundService : Service() {
 
     override fun onUnbind(intent: Intent?): Boolean {
         appVisible = false
+        restRoomLater()
         checkIdle()
         return true
     }
@@ -177,6 +203,14 @@ class TalkyForegroundService : Service() {
         }
         // Intent null: il sistema ha ucciso il processo e riavvia il servizio da solo.
         if (intent == null) resumeWalkie()
+        if (intent?.action == ACTION_WAKE_ROOM) {
+            // Prima della notifica: il tipo mediaPlayback vuole la stanza gia' agganciata.
+            rooms.wake()
+            if (rooms.state.value.active) hold(roomWork)
+            updateForegroundNotification()
+            checkIdle()
+            return START_NOT_STICKY
+        }
         updateForegroundNotification()
         when (intent?.action) {
             ACTION_PLAY -> playFromShortcut(intent.getIntExtra(EXTRA_STATION, -1))
@@ -278,8 +312,11 @@ class TalkyForegroundService : Service() {
         isTransmitting = false
         // Il muto e' del telefono intero: non si lascia dietro.
         if (mutedHere) toggleMute()
-        works.toList().forEach { it.stop() }
+        // Chiuso dal sistema, non da chi usa Talky: la stanza resta la sua e il custode puo' chiamare.
+        works.toList().filter { it !== roomWork || isStopped }.forEach { it.stop() }
         works.clear()
+        mainHandler.removeCallbacks(dozeRoom)
+        rooms.close()
         scope.cancel()
         snapshotWrites?.dispose()
         talkerAlerts.clear()
@@ -375,6 +412,26 @@ class TalkyForegroundService : Service() {
                 updateForegroundNotification()
             }
         }
+    }
+
+    private fun observeRooms() {
+        scope.launch {
+            rooms.state.map { state ->
+                val open = state.active && !state.suspended && state.link != LinkState.IDLE &&
+                    (state.room != null || state.chosen != null)
+                listOf(open, state.room, state.channelName, state.talker, state.talking)
+            }.distinctUntilChanged().drop(1).collect { (open) ->
+                if (open == true) hold(roomWork) else release(roomWork)
+                updateWakeLock()
+                restRoomLater()
+            }
+        }
+    }
+
+    /** Dopo un po' di silenzio, a schermo spento, la stanza si lascia: il custode richiama. */
+    private fun restRoomLater() {
+        mainHandler.removeCallbacks(dozeRoom)
+        if (roomWork in works && !appVisible) mainHandler.postDelayed(dozeRoom, ROOM_QUIET_MS)
     }
 
     private fun observePurchases() {
@@ -526,7 +583,7 @@ class TalkyForegroundService : Service() {
         mainHandler.removeCallbacks(wakeLockRefresh)
         val shouldHold = !resourcesClosed &&
             !isStopped &&
-            TalkyWakeLockPolicy.shouldHold(isTransmitting = isTransmitting)
+            TalkyWakeLockPolicy.shouldHold(isTransmitting, roomOpen = roomWork in works)
         if (shouldHold && !wakeLock.isHeld) {
             wakeLock.acquire(WAKE_LOCK_TIMEOUT_MS)
         } else if (!shouldHold && wakeLock.isHeld) {

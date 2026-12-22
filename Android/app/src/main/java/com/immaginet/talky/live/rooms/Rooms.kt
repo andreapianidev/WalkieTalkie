@@ -72,6 +72,10 @@ class Rooms(
     private val prefs = appContext.getSharedPreferences("talky_rooms", Context.MODE_PRIVATE)
     val manners = MumbleManners(prefs)
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    private val bell = RoomBell(appContext)
+    /** Il custode ha il gettone: si puo' lasciare la stanza in silenzio, sara' lui a chiamare. */
+    var bellHung = false
+        private set
     private val directoryCache = File(appContext.cacheDir, "mumble.xml")
 
     private val current = MutableStateFlow(RoomsState(lastRoom = manners.lastRoom))
@@ -118,6 +122,11 @@ class Rooms(
 
     /** Spegne la banda: si passa a un'altra banda o si scollega. */
     fun stop() {
+        forgetBell()
+        halt()
+    }
+
+    private fun halt() {
         scout?.cancel()
         disconnect()
         change { copy(active = false, room = null, suspended = false, scouting = false, link = LinkState.IDLE, problem = null) }
@@ -129,12 +138,40 @@ class Rooms(
         change { copy(chosen = null, link = LinkState.IDLE, problem = null) }
     }
 
+    /** Il servizio si chiude: la stanza resta quella, e il custode puo' ancora chiamare. */
     fun close() {
-        stop()
+        halt()
         scope.cancel()
     }
 
+    /** Stanza in silenzio con Talky chiusa: ci si scollega e si aspetta il custode. */
+    fun doze() {
+        if (!value.active || value.suspended || value.room == null || value.talking) return
+        disconnect()
+        change { copy(suspended = true, link = LinkState.IDLE) }
+    }
+
+    /** Il custode ha chiamato: di nuovo nella stanza, anche in un processo appena nato. */
+    fun wake() {
+        val room = value.room ?: manners.lastRoom ?: return
+        if (value.active && !value.suspended && value.room == room && value.link != LinkState.FAILED) return
+        joinRoom(room)
+    }
+
+    private fun forgetBell() {
+        bellHung = false
+        bell.forget()
+    }
+
+    private fun hangBell() {
+        val room = value.room ?: return
+        if (!value.inRoom || !isPro()) return
+        val gen = generation
+        bell.hang(room) { token -> if (gen == generation) bellHung = client?.keeperRing(token) == true }
+    }
+
     fun select(server: MumbleServer) {
+        forgetBell()
         change { copy(chosen = server, room = null) }
         refreshFreeTime()
         if (value.outOfFreeTime) {
@@ -148,6 +185,7 @@ class Rooms(
     }
 
     fun rescan() {
+        forgetBell()
         disconnect()
         badServers.clear()
         change { copy(active = true, room = null, chosen = null, servers = emptyList(), link = LinkState.IDLE, problem = null) }
@@ -165,6 +203,7 @@ class Rooms(
 
     fun joinRoom(room: TalkyRoom) {
         scout?.cancel()
+        if (manners.lastRoom != room) forgetBell()
         manners.lastRoom = room
         change { copy(active = true, room = room, lastRoom = room, suspended = false, scouting = false) }
         refreshFreeTime()
@@ -175,6 +214,7 @@ class Rooms(
     /** Fuori dalla stanza, di nuovo sui canali pubblici, dove i minuti si contano. */
     fun leaveRoom() {
         if (value.room == null) return
+        forgetBell()
         disconnect()
         change { copy(room = null, link = LinkState.IDLE, problem = null) }
         refreshFreeTime()
@@ -199,12 +239,13 @@ class Rooms(
         if (!value.suspended) return
         refreshFreeTime()
         if (value.outOfFreeTime && value.room == null) return
-        change { copy(suspended = false, proPrompt = "background") }
+        change { copy(suspended = false, proPrompt = if (isPro()) proPrompt else "background") }
         resume()
     }
 
     /** Pro comprato o scaduto, o giorno nuovo: se l'ascolto era fermo per i minuti, riparte. */
     fun entitlementsChanged() {
+        if (isPro()) hangBell() else if (ProStore.ownership.value.known) forgetBell()
         val wasOut = value.outOfFreeTime
         refreshFreeTime()
         if (wasOut && !value.outOfFreeTime && value.active) {
@@ -322,7 +363,10 @@ class Rooms(
                 change { copy(canTalk = event.allowed) }
                 if (!event.allowed) stopTalking()
             }
-            is MumbleEvent.InRoom -> change { copy(inRoom = event.inside) }
+            is MumbleEvent.InRoom -> {
+                change { copy(inRoom = event.inside) }
+                hangBell()
+            }
             is MumbleEvent.Voice -> Unit
         }
     }

@@ -20,7 +20,8 @@
 #   - Push to Talk: un iPhone Pro gli lascia il gettone APNs della stanza
 #     ("ptt ..."), e quando qualcuno comincia a parlare ("talk ...") manda
 #     la notifica pushtotalk a chi della stanza non e' collegato adesso,
-#     cosi' iOS sveglia Talky anche chiusa e mostra chi parla.
+#     cosi' iOS sveglia Talky anche chiusa e mostra chi parla. Un Android Pro
+#     lascia allo stesso modo il suo gettone Firebase ("ptt <token> <gettone> fcm <nome>").
 # Il token arriva solo a lui (messaggio a una sessione), mai in un canale, e
 # nello stato si salva solo la sua impronta.
 #
@@ -40,6 +41,9 @@ import subprocess
 import sys
 import threading
 import time
+import urllib.error
+import urllib.parse
+import urllib.request
 
 HOST = os.environ.get("TALKY_MUMBLE_LOCAL_HOST", "127.0.0.1")
 PORT = int(os.environ.get("TALKY_MUMBLE_INTERNAL_PORT", "64738"))
@@ -52,6 +56,7 @@ HOME = "Talky"
 ROOM_NAME = re.compile(r"^room-[0-9a-f]{16}$")
 TOKEN = re.compile(r"^[0-9a-f]{32}$")
 PUSH_TOKEN = re.compile(r"^[0-9a-f]{32,200}$")
+FCM_TOKEN = re.compile(r"^[A-Za-z0-9_:-]{100,400}$")
 # Nomi Unicode come li accetta il server (deploy_rooms.sh): niente spazi, niente < >.
 NICK = re.compile(r"^[^\s<>]{1,64}$")
 PTT_PER_ROOM = 30
@@ -79,6 +84,11 @@ APNS_TOPIC = "com.Andrea-Piani.WalkieTalkie.voip-ptt"
 # errore di configurazione (BadTopic, InvalidPushType) non cancella niente.
 APNS_DEAD = {"BadDeviceToken", "DeviceTokenNotForTopic", "Unregistered", "ExpiredToken"}
 
+# FCM per Android: account di servizio talky-rooms-push, che puo' solo mandare
+# notifiche. Senza file gli Android non si svegliano, il resto funziona.
+FCM_KEY = os.environ.get("FCM_KEY_PATH", "")
+FCM_DEAD = {"UNREGISTERED", "SENDER_ID_MISMATCH"}
+
 
 def log(*a):
     print(time.strftime("%Y-%m-%d %H:%M:%S"), *a, flush=True)
@@ -90,7 +100,10 @@ class Pusher:
     def __init__(self):
         self.jwt = None
         self.minted = 0
-        self.dead = collections.deque()   # gettoni che APNs dice non validi, li toglie il ciclo principale
+        self.dead = collections.deque()   # gettoni che APNs o FCM dicono non validi, li toglie il ciclo principale
+        self.fcm_bearer = None
+        self.fcm_until = 0
+        self.fcm_lock = threading.Lock()
         try:
             import jwt  # python3-jwt
             self.lib = jwt
@@ -98,6 +111,11 @@ class Pusher:
         except (ImportError, OSError):
             self.lib = None
             self.key = None
+        try:
+            with open(FCM_KEY) as fh:
+                self.fcm = json.load(fh) if self.lib else None
+        except (OSError, ValueError):
+            self.fcm = None
 
     @property
     def ready(self):
@@ -110,6 +128,49 @@ class Pusher:
             self.jwt = self.lib.encode({"iss": APNS_TEAM, "iat": self.minted}, self.key,
                                        algorithm="ES256", headers={"kid": APNS_KEY_ID})
         return self.jwt
+
+    def google(self):
+        with self.fcm_lock:
+            if not self.fcm_bearer or time.time() > self.fcm_until:
+                now = int(time.time())
+                claim = self.lib.encode({"iss": self.fcm["client_email"], "aud": self.fcm["token_uri"],
+                                         "scope": "https://www.googleapis.com/auth/firebase.messaging",
+                                         "iat": now, "exp": now + 3600}, self.fcm["private_key"], algorithm="RS256")
+                form = urllib.parse.urlencode({"grant_type": "urn:ietf:params:oauth:grant-type:jwt-bearer",
+                                               "assertion": claim}).encode()
+                with urllib.request.urlopen(self.fcm["token_uri"], form, timeout=10) as r:
+                    answer = json.load(r)
+                self.fcm_bearer = answer["access_token"]
+                self.fcm_until = now + answer["expires_in"] - 300
+            return self.fcm_bearer
+
+    def send_fcm(self, token, room, speaker):
+        if not self.fcm:
+            return
+        # Solo dati: e' Talky che decide se la stanza e' ancora la sua. Dopo dieci
+        # secondi chi parlava ha finito, la notifica non serve piu'.
+        body = json.dumps({"message": {"token": token, "data": {"room": room, "speaker": speaker},
+                                       "android": {"priority": "HIGH", "ttl": "10s"}}}).encode()
+
+        def run():
+            try:
+                req = urllib.request.Request(
+                    "https://fcm.googleapis.com/v1/projects/%s/messages:send" % self.fcm["project_id"], body,
+                    {"Authorization": "Bearer " + self.google(), "Content-Type": "application/json"})
+                urllib.request.urlopen(req, timeout=10).close()
+            except urllib.error.HTTPError as e:
+                try:
+                    error = json.loads(e.read()).get("error", {})
+                except ValueError:
+                    error = {}
+                reasons = {d.get("errorCode") for d in error.get("details", [])} - {None}
+                if reasons & FCM_DEAD:
+                    self.dead.append(token)
+                log("fcm", e.code, ",".join(sorted(reasons)) or error.get("status", ""), token[:8])
+            except (OSError, ValueError, KeyError) as e:
+                log("fcm non raggiunto:", type(e).__name__)
+
+        threading.Thread(target=run, daemon=True).start()
 
     def send(self, token, env, speaker):
         if not self.ready:
@@ -555,7 +616,9 @@ class Rooms:
         self.create(name)
 
     def on_ptt(self, token, push, env, nick):
-        if not (PUSH_TOKEN.match(push) and env in ("sandbox", "production") and NICK.match(nick)):
+        known = FCM_TOKEN.match(push) if env == "fcm" else \
+            PUSH_TOKEN.match(push) and env in ("sandbox", "production")
+        if not (known and NICK.match(nick)):
             return
         room = self.rooms.get(sha(token))
         if room is None:
@@ -569,7 +632,8 @@ class Rooms:
         self.save()
 
     def on_talk(self, token, nick):
-        room = self.rooms.get(sha(token))
+        fp = sha(token)
+        room = self.rooms.get(fp)
         if room is None or not NICK.match(nick):
             return
         cid = self.by_name(room["name"])
@@ -586,7 +650,10 @@ class Rooms:
             if now - self.pushed.get(push, 0) < PTT_GAP:
                 continue
             self.pushed[push] = now
-            self.pusher.send(push, info["env"], nick)
+            if info["env"] == "fcm":
+                self.pusher.send_fcm(push, fp[:16], nick)
+            else:
+                self.pusher.send(push, info["env"], nick)
 
     def expire_pending(self):
         now = time.time()

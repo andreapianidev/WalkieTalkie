@@ -3,8 +3,11 @@ package com.immaginet.talky.live.rooms
 import java.io.IOException
 import java.net.InetSocketAddress
 import java.net.Socket
+import java.security.MessageDigest
 import java.security.SecureRandom
+import java.security.cert.CertificateException
 import java.security.cert.X509Certificate
+import java.util.Base64
 import java.util.concurrent.LinkedBlockingQueue
 import javax.net.ssl.SSLContext
 import javax.net.ssl.SSLSocket
@@ -12,16 +15,23 @@ import javax.net.ssl.X509TrustManager
 import kotlin.concurrent.thread
 
 /**
- * La stessa politica di iOS (StreamLink in LiveLinks.swift): TLS 1.2 o piu', certificato del
- * server accettato com'e', senza controllo di nome ne' di impronta. I server pubblici hanno quasi
- * tutti certificati autofirmati, ed e' la scelta che il client Mumble propone alla prima
- * connessione; vale anche per il server delle stanze. Il collegamento e' cifrato ma non
- * autenticato. Questo TrustManager serve solo alle prese Mumble: mai per HTTPS.
+ * La stessa politica di iOS (StreamLink in LiveLinks.swift). I server pubblici hanno quasi tutti
+ * certificati autofirmati: si accettano come sono, la scelta che il client Mumble propone alla
+ * prima connessione. Il server delle stanze invece deve avere una delle sue [keys]: il token di
+ * una stanza non va dato a chi si mette in mezzo. Solo per le prese Mumble, mai per HTTPS.
  */
-@Suppress("CustomX509TrustManager", "TrustAllX509TrustManager")
-private object AcceptServerCertificate : X509TrustManager {
-    override fun checkClientTrusted(chain: Array<X509Certificate>, authType: String) = Unit
-    override fun checkServerTrusted(chain: Array<X509Certificate>, authType: String) = Unit
+@Suppress("CustomX509TrustManager")
+internal class ServerIdentity(private val keys: Set<String>) : X509TrustManager {
+    override fun checkClientTrusted(chain: Array<X509Certificate>, authType: String) =
+        throw CertificateException("solo client")
+
+    override fun checkServerTrusted(chain: Array<X509Certificate>, authType: String) {
+        if (keys.isEmpty()) return
+        val key = chain.firstOrNull()?.publicKey?.encoded ?: throw CertificateException("nessun certificato")
+        val print = Base64.getEncoder().encodeToString(MessageDigest.getInstance("SHA-256").digest(key))
+        if (print !in keys) throw CertificateException("chiave del server sconosciuta")
+    }
+
     override fun getAcceptedIssuers(): Array<X509Certificate> = emptyArray()
 }
 
@@ -43,7 +53,7 @@ private class MumbleLink(
                 tcp.tcpNoDelay = true
                 tcp.connect(InetSocketAddress(server.host, server.port), CONNECT_TIMEOUT)
                 val context = SSLContext.getInstance("TLS")
-                context.init(null, arrayOf(AcceptServerCertificate), SecureRandom())
+                context.init(null, arrayOf(ServerIdentity(server.keys)), SecureRandom())
                 val tls = context.socketFactory.createSocket(tcp, server.host, server.port, true) as SSLSocket
                 tls.enabledProtocols = tls.supportedProtocols.filter { it == "TLSv1.2" || it == "TLSv1.3" }.toTypedArray()
                 tls.soTimeout = CONNECT_TIMEOUT
@@ -153,6 +163,7 @@ class MumbleClient(
     fun endTalking(over: Int) = synchronized(lock) { session.endTalking(over) }
     fun voiceBitRate(): Int = synchronized(lock) { session.voiceBitRate() }
     fun keeperTalk() = synchronized(lock) { session.keeperTalk() }
+    fun keeperRing(pushToken: String): Boolean = synchronized(lock) { session.keeperRing(pushToken) }
     fun cutTalker(): String? = synchronized(lock) { session.cutTalker() }
 
     private fun drop() {

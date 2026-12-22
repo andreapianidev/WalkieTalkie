@@ -30,7 +30,7 @@ android {
         // comportamento moderno di rete e audio, senza rami di compatibilita'.
         minSdk = 33
         targetSdk = 36
-        versionCode = 14
+        versionCode = 15
         versionName = "1.4"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -85,6 +85,7 @@ dependencies {
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.analytics)
     implementation(libs.firebase.crashlytics)
+    implementation(libs.firebase.messaging)
     implementation(libs.play.services.ads)
     implementation(libs.user.messaging.platform)
     implementation(libs.play.review)

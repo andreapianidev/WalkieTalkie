@@ -1,5 +1,6 @@
 package com.immaginet.talky.service
 
 object TalkyWakeLockPolicy {
-    fun shouldHold(isTransmitting: Boolean): Boolean = isTransmitting
+    /** Nelle stanze la voce arriva dalla rete: a processore fermo il collegamento cade. */
+    fun shouldHold(isTransmitting: Boolean, roomOpen: Boolean = false): Boolean = isTransmitting || roomOpen
 }

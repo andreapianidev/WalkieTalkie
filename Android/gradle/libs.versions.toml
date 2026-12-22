@@ -34,6 +34,7 @@ kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-
 firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.ref = "firebaseBom" }
 firebase-analytics = { group = "com.google.firebase", name = "firebase-analytics" }
 firebase-crashlytics = { group = "com.google.firebase", name = "firebase-crashlytics" }
+firebase-messaging = { group = "com.google.firebase", name = "firebase-messaging" }
 play-services-ads = { group = "com.google.android.gms", name = "play-services-ads", version = "25.1.0" }
 user-messaging-platform = { group = "com.google.android.ump", name = "user-messaging-platform", version = "3.1.0" }
 play-review = { group = "com.google.android.play", name = "review", version = "2.0.2" }

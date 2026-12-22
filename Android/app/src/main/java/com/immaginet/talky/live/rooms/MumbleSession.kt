@@ -433,11 +433,19 @@ class MumbleSession(
     private fun tunnel(opus: ByteArray, last: Boolean) =
         send(MumbleFramer.frame(MumbleType.UDP_TUNNEL, VoicePacket.outgoing(opus, sequence, last, usesProtobuf)))
 
-    /** Al custode: comincia un passaggio, avvisa con Push to Talk gli iPhone della stanza non collegati. */
+    /** Al custode: comincia un passaggio, avvisa chi della stanza non e' collegato. */
     fun keeperTalk() {
         if (room == null || !synced || !linked) return
         val keeper = keeperSession() ?: return
         send(MumbleControl.text(keeper, "talk ${room.token} $username"))
+    }
+
+    /** Al custode: il gettone Firebase con cui svegliare Talky quando qui si parla. */
+    fun keeperRing(pushToken: String): Boolean {
+        if (room == null || !inRoom || !linked) return false
+        val keeper = keeperSession() ?: return false
+        send(MumbleControl.text(keeper, "ptt ${room.token} $pushToken fcm $username"))
+        return true
     }
 
     /** Il nome di chi parla adesso, chiudendo il suo passaggio; null se non parla nessuno. */

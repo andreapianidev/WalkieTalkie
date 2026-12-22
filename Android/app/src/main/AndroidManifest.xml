@@ -44,6 +44,18 @@
             android:exported="false"
             android:foregroundServiceType="connectedDevice|mediaPlayback|microphone" />
 
+        <service
+            android:name=".service.RoomPushService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+        <!-- Il gettone nasce solo entrando in una stanza con Pro (RoomBell). -->
+        <meta-data
+            android:name="firebase_messaging_auto_init_enabled"
+            android:value="false" />
+
         <receiver
             android:name=".widget.ChannelWidgetReceiver"
             android:exported="false"
