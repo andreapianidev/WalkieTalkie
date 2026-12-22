@@ -119,6 +119,23 @@ Analytics and Crashlytics. No Pro tier, no Live Activities, one base theme.
 
 ## macTalky (macOS)
 
+### [4.3.3] (180), with Talky iOS 4.3.3
+
+#### Changed
+- The first radio you hear is one from your country, no longer always the same
+  Italian station.
+
+#### Fixed
+- **Radio stations that stayed silent play again.** All 335 were played one by
+  one: 14 had a dead address, and more than 20 answered but sent Talky to an
+  address it was not allowed to open (1LIVE, Rock Antenne, the Swiss stations,
+  RTL2, Fun Radio). Four that closed for good made room for Power Türk, Italia
+  Festival, Lounge Radio Ibiza and 181.fm Super 70s.
+- Private rooms open only on Talky's own voice server, checked by its key: nobody
+  can stand in between and take a room's invitation.
+- "Near you" no longer shows Italian stations in countries Talky did not know,
+  and now knows Taiwan, China, Hong Kong, Canada, Ireland and eleven more.
+
 ### [4.3.2] (177), with Talky iOS 4.3.2
 
 Carries 4.3.1 too, which was prepared but never submitted for the Mac.
@@ -313,6 +330,29 @@ Sandboxed, no ads, no tracking.
 ---
 
 ## Talky iOS
+
+### [4.3.3] (180), with macTalky 4.3.3
+
+#### Changed
+- **"I'm on my own" now starts a radio from your country**, at the end of the
+  introduction. It used to open the CB, which is silent until somebody talks.
+  Where Talky has no free station of that country, it starts one in a close
+  language or music that works anywhere; if a station does not play within eight
+  seconds, the next one starts.
+
+#### Fixed
+- **Radio stations that stayed silent play again.** All 335 were played one by
+  one: 14 had a dead address, and more than 20 answered but sent Talky to an
+  address it was not allowed to open (1LIVE, Rock Antenne, the Swiss stations,
+  RTL2, Fun Radio). Four that closed for good made room for Power Türk, Italia
+  Festival, Lounge Radio Ibiza and 181.fm Super 70s.
+- Private rooms open only on Talky's own voice server, checked by its key: nobody
+  can stand in between and take a room's invitation.
+- "Near you" no longer shows Italian stations in countries Talky did not know,
+  and now knows Taiwan, China, Hong Kong, Canada, Ireland and eleven more.
+- The Talky Pro page no longer comes back seconds after you close it. The page
+  opened with the wrong origin, so Talky took it for a failed opening and tried
+  again.
 
 ### [4.3.2] (177), with macTalky 4.3.2
 

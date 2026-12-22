@@ -147,7 +147,7 @@ class RadioManager: NSObject, ObservableObject {
         RadioStation(id: 8, name: "Radio 105", country: "Italia", frequency: "105.0", streamURL: "http://icecast.unitedradio.it/Radio105.mp3", genre: "Pop"),
         RadioStation(id: 9, name: "Virgin Radio Italia", country: "Italia", frequency: "104.5", streamURL: "http://icecast.unitedradio.it/Virgin.mp3", genre: "Rock"),
         RadioStation(id: 10, name: "Radio Capital", country: "Italia", frequency: "103.0", streamURL: "https://4c4b867c89244861ac216426883d1ad0.msvdn.net/radiocapital/radiocapital/master_ma.m3u8", genre: "Rock"),
-        RadioStation(id: 11, name: "Radio Kiss Kiss", country: "Italia", frequency: "97.0", streamURL: "http://wma08.fluidstream.net:4610/", genre: "Pop"),
+        RadioStation(id: 11, name: "Radio Kiss Kiss", country: "Italia", frequency: "97.0", streamURL: "https://kk.fluidstream.eu/KissKiss1.mp3", genre: "Pop"),
         RadioStation(id: 12, name: "RMC Radio Monte Carlo", country: "Italia", frequency: "100.7", streamURL: "http://icecast.unitedradio.it/RMC.mp3", genre: "Easy"),
         RadioStation(id: 13, name: "RDS", country: "Italia", frequency: "100.3", streamURL: "https://stream.rds.radio/audio/rds.stream_aac64/chunklist.m3u8", genre: "Pop"),
         RadioStation(id: 14, name: "Radio M2O", country: "Italia", frequency: "92.8", streamURL: "https://4c4b867c89244861ac216426883d1ad0.msvdn.net/radiom2o/radiom2o/master_ma.m3u8", genre: "Dance"),
@@ -159,7 +159,7 @@ class RadioManager: NSObject, ObservableObject {
         RadioStation(id: 19, name: "FIP", country: "Francia", frequency: "105.1", streamURL: "http://icecast.radiofrance.fr/fip-hifi.aac", genre: "Eclectic"),
         // Germania
         RadioStation(id: 20, name: "Antenne Bayern", country: "Germania", frequency: "103.2", streamURL: "https://s1-webradio.antenne.de/antenne", genre: "Pop"),
-        RadioStation(id: 21, name: "1LIVE", country: "Germania", frequency: "106.7", streamURL: "http://wdr-1live-live.icecast.wdr.de/wdr/1live/live/mp3/128/stream.mp3", genre: "Pop"),
+        RadioStation(id: 21, name: "1LIVE", country: "Germania", frequency: "106.7", streamURL: "https://wdr-1live-live.icecastssl.wdr.de/wdr/1live/live/mp3/128/stream.mp3", genre: "Pop"),
         RadioStation(id: 22, name: "SWR3", country: "Germania", frequency: "99.9", streamURL: "https://liveradio.swr.de/sw282p3/swr3/play.mp3", genre: "Pop"),
         // UK
         RadioStation(id: 23, name: "BBC Radio 2", country: "UK", frequency: "88.0", streamURL: "http://as-hls-ww-live.akamaized.net/pool_74208725/live/ww/bbc_radio_two/bbc_radio_two.isml/bbc_radio_two-audio%3d128000.norewind.m3u8", genre: "Pop"),
@@ -188,19 +188,19 @@ class RadioManager: NSObject, ObservableObject {
         RadioStation(id: 38, name: "Classic Vinyl HD", country: "USA", frequency: "—", streamURL: "https://icecast.walmradio.com:8443/classic", genre: "Oldies"),
         RadioStation(id: 39, name: "Adroit Jazz Underground", country: "USA", frequency: "—", streamURL: "https://icecast.walmradio.com:8443/jazz", genre: "Jazz"),
         // Australia
-        RadioStation(id: 40, name: "Triple J", country: "Australia", frequency: "105.7", streamURL: "https://live-radio01.mediahubaustralia.com/2TJW/mp3/", genre: "Alternative"),
+        RadioStation(id: 40, name: "Triple J", country: "Australia", frequency: "105.7", streamURL: "https://streaming.abc-cdn.net.au/audio/hls/triplejnsw.m3u8?source=web", genre: "Alternative"),
         RadioStation(id: 41, name: "ABC News Radio", country: "Australia", frequency: "630", streamURL: "http://abc.streamguys1.com/live/newsradio/icecast.audio", genre: "News"),
-        RadioStation(id: 42, name: "2GB Sydney", country: "Australia", frequency: "873", streamURL: "http://playerservices.streamtheworld.com/api/livestream-redirect/2GB.mp3", genre: "Talk"),
+        RadioStation(id: 42, name: "2GB Sydney", country: "Australia", frequency: "873", streamURL: "https://playerservices.streamtheworld.com/api/livestream-redirect/2GB.mp3", genre: "Talk"),
         // Olanda
         RadioStation(id: 43, name: "NPO Radio 2", country: "Olanda", frequency: "92.6", streamURL: "http://icecast.omroep.nl/radio2-bb-mp3", genre: "Pop"),
         RadioStation(id: 44, name: "Qmusic", country: "Olanda", frequency: "100.7", streamURL: "https://icecast-qmusicnl-cdp.triple-it.nl/Qmusic_nl_live_96.mp3", genre: "Pop"),
         // Belgio
-        RadioStation(id: 45, name: "VRT Radio 1", country: "Belgio", frequency: "91.7", streamURL: "http://icecast.vrtcdn.be/radio1-high.mp3", genre: "Talk"),
+        RadioStation(id: 45, name: "VRT Radio 1", country: "Belgio", frequency: "91.7", streamURL: "https://quantumcast.vrtcdn.be/radio1/mp3-128", genre: "Talk"),
         RadioStation(id: 46, name: "Joe", country: "Belgio", frequency: "95.0", streamURL: "https://icecast-qmusicbe-cdp.triple-it.nl/joe.mp3", genre: "Oldies"),
         // Svizzera
         RadioStation(id: 47, name: "Energy Zurich", country: "Svizzera", frequency: "100.9", streamURL: "https://energyzuerich.ice.infomaniak.ch/energyzuerich-high.mp3", genre: "Dance"),
-        RadioStation(id: 48, name: "SRF 3", country: "Svizzera", frequency: "99.1", streamURL: "http://stream.srg-ssr.ch/m/drs3/mp3_128", genre: "Pop"),
-        RadioStation(id: 49, name: "Radio Swiss Jazz", country: "Svizzera", frequency: "—", streamURL: "http://stream.srg-ssr.ch/m/rsj/mp3_128", genre: "Jazz"),
+        RadioStation(id: 48, name: "SRF 3", country: "Svizzera", frequency: "99.1", streamURL: "https://stream.srg-ssr.ch/srgssr/srf3/mp3/128", genre: "Pop"),
+        RadioStation(id: 49, name: "Radio Swiss Jazz", country: "Svizzera", frequency: "—", streamURL: "https://stream.srg-ssr.ch/srgssr/rsj/mp3/128", genre: "Jazz"),
         // Austria
         RadioStation(id: 50, name: "Ö3 Hitradio", country: "Austria", frequency: "99.9", streamURL: "https://orf-live.ors-shoutcast.at/oe3-q2a", genre: "Pop"),
         RadioStation(id: 51, name: "FM4", country: "Austria", frequency: "103.8", streamURL: "https://orf-live.ors-shoutcast.at/fm4-q2a", genre: "Alternative"),
@@ -222,7 +222,7 @@ class RadioManager: NSObject, ObservableObject {
         RadioStation(id: 62, name: "Rás 2", country: "Islanda", frequency: "90.1", streamURL: "http://netradio.ruv.is/ras2.aac", genre: "Pop"),
         // Polonia
         RadioStation(id: 63, name: "RMF FM", country: "Polonia", frequency: "102.8", streamURL: "http://195.150.20.242:8000/rmf_fm", genre: "Pop"),
-        RadioStation(id: 64, name: "Radio Zet", country: "Polonia", frequency: "90.9", streamURL: "http://zet-net-01.cdn.eurozet.pl:8400/", genre: "Pop"),
+        RadioStation(id: 64, name: "Radio Zet", country: "Polonia", frequency: "90.9", streamURL: "https://zt.cdn.eurozet.pl/zet-old.mp3", genre: "Pop"),
         RadioStation(id: 65, name: "Radio 357", country: "Polonia", frequency: "—", streamURL: "https://n-11-21.dcs.redcdn.pl/sc/o2/radio357/live/radio357_pr.livx?preroll=0", genre: "Talk"),
         // Repubblica Ceca
         RadioStation(id: 66, name: "Evropa 2", country: "Rep. Ceca", frequency: "88.2", streamURL: "https://ice.actve.net/fm-evropa2-128", genre: "Pop"),
@@ -264,7 +264,7 @@ class RadioManager: NSObject, ObservableObject {
         RadioStation(id: 90, name: "Sfera", country: "Grecia", frequency: "102.2", streamURL: "http://sfera.live24.gr/sfera4132", genre: "Pop"),
         RadioStation(id: 91, name: "Sport FM", country: "Grecia", frequency: "94.6", streamURL: "http://netradio.live24.gr/sportfm7712", genre: "Sport"),
         // Turchia
-        RadioStation(id: 92, name: "Power FM", country: "Turchia", frequency: "103.2", streamURL: "https://listen.powerapp.com.tr/powerfm/mpeg/icecast.audio", genre: "Pop"),
+        RadioStation(id: 344, name: "Power Türk", country: "Turchia", frequency: "—", streamURL: "https://live.powerapp.com.tr/powerturk/abr/powerturk/128/playlist.m3u8", genre: "Pop", isPro: true),
         // Israele
         RadioStation(id: 93, name: "Galgalatz", country: "Israele", frequency: "91.8", streamURL: "https://glzicylv01.bynetcdn.com/glglz_mp3", genre: "Rock"),
         RadioStation(id: 94, name: "Kan Bet", country: "Israele", frequency: "95.5", streamURL: "https://25583.live.streamtheworld.com/KAN_BET.mp3", genre: "Talk"),
@@ -276,7 +276,7 @@ class RadioManager: NSObject, ObservableObject {
         RadioStation(id: 98, name: "Metro FM", country: "Sud Africa", frequency: "94.7", streamURL: "https://playerservices.streamtheworld.com/api/livestream-redirect/METRO_FM.mp3", genre: "Urban"),
         RadioStation(id: 99, name: "Jacaranda FM", country: "Sud Africa", frequency: "94.2", streamURL: "https://edge.iono.fm/xice/jacarandafm_live_medium.aac", genre: "Pop"),
         // Marocco
-        RadioStation(id: 100, name: "Radio Aswat", country: "Marocco", frequency: "97.9", streamURL: "http://broadcast.ice.infomaniak.ch/aswat-high.mp3", genre: "Pop"),
+        RadioStation(id: 100, name: "Radio Aswat", country: "Marocco", frequency: "97.9", streamURL: "https://aswat.ice.infomaniak.ch/aswat-high.mp3", genre: "Pop"),
         RadioStation(id: 101, name: "Radio Mars", country: "Marocco", frequency: "98.4", streamURL: "https://radiomars.ice.infomaniak.ch/radiomars-128.mp3", genre: "Sport"),
         // Egitto
         RadioStation(id: 102, name: "Nogoum FM", country: "Egitto", frequency: "100.6", streamURL: "https://9090streaming.mobtada.com/9090FMEGYPT", genre: "Pop"),
@@ -293,7 +293,7 @@ class RadioManager: NSObject, ObservableObject {
         RadioStation(id: 108, name: "Japan Hits", country: "Giappone", frequency: "—", streamURL: "http://quincy.torontocast.com:2020/stream.mp3", genre: "J-Pop"),
         RadioStation(id: 109, name: "Jazz Sakura", country: "Giappone", frequency: "—", streamURL: "http://kathy.torontocast.com:3330/stream/1/", genre: "Jazz"),
         // Thailandia
-        RadioStation(id: 110, name: "Cool Fahrenheit", country: "Thailandia", frequency: "93.0", streamURL: "https://coolism-web.cdn.byteark.com/live/playlist.m3u8", genre: "Pop"),
+        RadioStation(id: 110, name: "Cool Fahrenheit", country: "Thailandia", frequency: "93.0", streamURL: "https://coolism-web.cdn.byteark.com/stream/1/", genre: "Pop"),
         // Indonesia
         // Malesia
         RadioStation(id: 112, name: "988 FM", country: "Malesia", frequency: "98.8", streamURL: "https://28103.live.streamtheworld.com/988_FMAAC.aac", genre: "Pop"),
@@ -301,7 +301,7 @@ class RadioManager: NSObject, ObservableObject {
         RadioStation(id: 113, name: "Easy Rock Manila", country: "Filippine", frequency: "96.3", streamURL: "https://azura.easyrock.com.ph/listen/easy_rock_manila/radio.mp3", genre: "Rock"),
         // Singapore
         RadioStation(id: 114, name: "YES 933", country: "Singapore", frequency: "93.3", streamURL: "https://playerservices.streamtheworld.com/api/livestream-redirect/YES933_PREM.aac", genre: "Pop"),
-        RadioStation(id: 115, name: "Love 972", country: "Singapore", frequency: "97.2", streamURL: "http://playerservices.streamtheworld.com/api/livestream-redirect/LOVE972FMAAC.aac", genre: "Pop"),
+        RadioStation(id: 115, name: "Love 972", country: "Singapore", frequency: "97.2", streamURL: "https://playerservices.streamtheworld.com/api/livestream-redirect/LOVE972FMAAC.aac", genre: "Pop"),
         // Vietnam
         RadioStation(id: 116, name: "VOV1", country: "Vietnam", frequency: "100.0", streamURL: "https://str.vov.gov.vn/vovlive/vov1vov5Vietnamese.sdp_aac/playlist.m3u8", genre: "News"),
         // Nuova Zelanda
@@ -329,12 +329,12 @@ class RadioManager: NSObject, ObservableObject {
         // Cuba
         // Internet/Genre-based
         RadioStation(id: 132, name: "Frisky", country: "Internet", frequency: "—", streamURL: "http://stream2.friskyradio.com/frisky_mp3_hi", genre: "Electronic"),
-        RadioStation(id: 133, name: "Dance Wave!", country: "Internet", frequency: "—", streamURL: "https://dancewave.online/dance.mp3", genre: "Dance"),
-        RadioStation(id: 134, name: "Rock Antenne Heavy Metal", country: "Internet", frequency: "—", streamURL: "http://mp3channels.webradio.rockantenne.de/heavy-metal", genre: "Metal"),
+        RadioStation(id: 133, name: "Dance Wave!", country: "Internet", frequency: "—", streamURL: "http://stream1.dancewave.online:8080/dance.mp3", genre: "Dance"),
+        RadioStation(id: 134, name: "Rock Antenne Heavy Metal", country: "Internet", frequency: "—", streamURL: "https://stream.rockantenne.de/heavy-metal/stream/mp3", genre: "Metal"),
 
         // MARK: - Free aggiuntive (verificate maggio 2026) — isPro: false esplicito
         RadioStation(id: 137, name: "Skyrock", country: "Francia", frequency: "96.0", streamURL: "http://icecast.skyrock.net/s/natio_mp3_128k", genre: "Hip-Hop", isPro: false),
-        RadioStation(id: 138, name: "RFI Monde", country: "Francia", frequency: "89.0", streamURL: "http://live02.rfi.fr/rfimonde-64.mp3", genre: "News", isPro: false),
+        RadioStation(id: 138, name: "RFI Monde", country: "Francia", frequency: "89.0", streamURL: "https://rfimonde64k.ice.infomaniak.ch/rfimonde-64.mp3", genre: "News", isPro: false),
         RadioStation(id: 139, name: "NDR 2", country: "Germania", frequency: "87.6", streamURL: "https://icecast.ndr.de/ndr/ndr2/niedersachsen/mp3/128/stream.mp3", genre: "Pop", isPro: false),
         RadioStation(id: 140, name: "Heart London", country: "UK", frequency: "106.2", streamURL: "https://media-ssl.musicradio.com/HeartLondon", genre: "Pop", isPro: false),
         RadioStation(id: 141, name: "Smooth Radio", country: "UK", frequency: "100.0", streamURL: "https://media-ssl.musicradio.com/SmoothUK", genre: "Easy", isPro: false),
@@ -363,7 +363,7 @@ class RadioManager: NSObject, ObservableObject {
         // Messico
         RadioStation(id: 159, name: "W Radio", country: "Messico", frequency: "96.9", streamURL: "https://playerservices.streamtheworld.com/api/livestream-redirect/WRADIO_MEXICOAAC.aac", genre: "News"),
         // Australia extra
-        RadioStation(id: 160, name: "ABC Classic FM", country: "Australia", frequency: "92.9", streamURL: "https://live-radio01.mediahubaustralia.com/2FMW/mp3/", genre: "Classical"),
+        RadioStation(id: 160, name: "ABC Classic FM", country: "Australia", frequency: "92.9", streamURL: "https://streaming.abc-cdn.net.au/audio/hls/classicfmnsw.m3u8?source=web", genre: "Classical"),
         // Hong Kong
         RadioStation(id: 161, name: "RTHK Radio 1", country: "Hong Kong", frequency: "92.6", streamURL: "http://stm.rthk.hk/radio1", genre: "Talk"),
         RadioStation(id: 162, name: "RTHK Radio 2", country: "Hong Kong", frequency: "94.8", streamURL: "http://stm.rthk.hk/radio2", genre: "Pop"),
@@ -371,7 +371,7 @@ class RadioManager: NSObject, ObservableObject {
 
         // MARK: - Free aggiuntive (round 2, verificate maggio 2026 via radio-browser API)
         // Major broadcaster atlantici/europei occidentali estesi al Free tier.
-        RadioStation(id: 164, name: "RTÉ Radio 1", country: "Irlanda", frequency: "89.0", streamURL: "http://icecast.rte.ie/radio1", genre: "News", isPro: false),
+        RadioStation(id: 164, name: "RTÉ Radio 1", country: "Irlanda", frequency: "89.0", streamURL: "https://playerservices.streamtheworld.com/api/livestream-redirect/RTE_1_INT.mp3", genre: "News", isPro: false),
         RadioStation(id: 165, name: "Today FM", country: "Irlanda", frequency: "100.0", streamURL: "https://stream.audioxi.com/TD", genre: "Pop", isPro: false),
         RadioStation(id: 166, name: "Rádio Renascença", country: "Portogallo", frequency: "103.4", streamURL: "http://22653.live.streamtheworld.com/RADIO_RENASCENCA_SC", genre: "News", isPro: false),
 
@@ -423,7 +423,7 @@ class RadioManager: NSObject, ObservableObject {
         RadioStation(id: 202, name: "Rádio Saudade FM", country: "Brasile", frequency: "99.7", streamURL: "https://playerservices.streamtheworld.com/api/livestream-redirect/SAUDADE_FMAAC.aac", genre: "Oldies"),
         // Oceania
         RadioStation(id: 203, name: "ABC Radio National", country: "Australia", frequency: "—", streamURL: "http://abc.streamguys1.com/live/rnnsw/icecast.audio", genre: "News"),
-        RadioStation(id: 204, name: "ABC Country", country: "Australia", frequency: "—", streamURL: "http://live-radio01.mediahubaustralia.com/CTRW/mp3/", genre: "Country"),
+        RadioStation(id: 204, name: "ABC Country", country: "Australia", frequency: "—", streamURL: "https://streaming.abc-cdn.net.au/audio/hls/abccountry.m3u8?source=web", genre: "Country"),
         RadioStation(id: 205, name: "RNZ National", country: "Nuova Zelanda", frequency: "101.4", streamURL: "http://radionz-ice.streamguys.com/national.mp3", genre: "News"),
         // Europa centrale extra
         RadioStation(id: 206, name: "Rádió 1 Budapest", country: "Ungheria", frequency: "96.4", streamURL: "http://icast.connectmedia.hu/5201/live.mp3", genre: "Pop"),
@@ -435,7 +435,7 @@ class RadioManager: NSObject, ObservableObject {
         // MARK: - Free aggiuntive (round 3, maggio 2026) — copertura generi senza stazioni gratuite
         // Jazz
         RadioStation(id: 210, name: "FIP Jazz", country: "Francia", frequency: "—", streamURL: "https://icecast.radiofrance.fr/fipjazz-midfi.mp3", genre: "Jazz", isPro: false),
-        RadioStation(id: 211, name: "Smooth Jazz Florida", country: "USA", frequency: "—", streamURL: "https://ais-sa2.cdnstream1.com/2319_128.mp3", genre: "Jazz", isPro: false),
+        RadioStation(id: 211, name: "Smooth Jazz Florida", country: "USA", frequency: "—", streamURL: "https://streaming.live365.com/a57422", genre: "Jazz", isPro: false),
         // Oldies
         RadioStation(id: 212, name: "WDR 4", country: "Germania", frequency: "100.5", streamURL: "https://wdr-wdr4-live.icecastssl.wdr.de/wdr/wdr4/live/mp3/128/stream.mp3", genre: "Oldies", isPro: false),
         RadioStation(id: 213, name: "181.fm Oldies", country: "USA", frequency: "—", streamURL: "http://listen.181fm.com/181-greatoldies_128k.mp3", genre: "Oldies", isPro: false),
@@ -450,7 +450,7 @@ class RadioManager: NSObject, ObservableObject {
         // Urban
         RadioStation(id: 218, name: "Los 40 Urban", country: "Spagna", frequency: "—", streamURL: "https://playerservices.streamtheworld.com/api/livestream-redirect/LOS40_URBAN.mp3", genre: "Urban", isPro: false),
         // Metal
-        RadioStation(id: 219, name: "90s90s Heavy Metal", country: "Germania", frequency: "—", streamURL: "http://streams.90s90s.de/metal/mp3-192/streams.90s90s.de/", genre: "Metal", isPro: false),
+        RadioStation(id: 219, name: "90s90s Heavy Metal", country: "Germania", frequency: "—", streamURL: "https://streams.90s90s.de/metal/mp3-192/streams.90s90s.de/", genre: "Metal", isPro: false),
         // J-Pop
         RadioStation(id: 220, name: "J-Pop Sakura", country: "Giappone", frequency: "—", streamURL: "https://quincy.torontocast.com:2070/stream.mp3", genre: "J-Pop", isPro: false),
         // Country
@@ -458,7 +458,7 @@ class RadioManager: NSObject, ObservableObject {
         RadioStation(id: 222, name: "1.fm Country", country: "Internet", frequency: "—", streamURL: "https://strm112.1.fm/country_mobile_mp3", genre: "Country", isPro: false),
         // Bollywood
         RadioStation(id: 223, name: "Bollywood Radio", country: "India", frequency: "—", streamURL: "https://drive.uber.radio/uber/bollywoodnow/icecast.audio", genre: "Bollywood", isPro: false),
-        RadioStation(id: 224, name: "Hits Of Bollywood", country: "India", frequency: "—", streamURL: "http://stream.zeno.fm/8ty8szwpwfeuv", genre: "Bollywood", isPro: false),
+        RadioStation(id: 224, name: "Hits Of Bollywood", country: "India", frequency: "—", streamURL: "https://stream.zeno.fm/8ty8szwpwfeuv", genre: "Bollywood", isPro: false),
         // Latin
         RadioStation(id: 225, name: "1.fm Reggaeton", country: "Internet", frequency: "—", streamURL: "https://strm112.1.fm/reggaeton_mobile_mp3", genre: "Latin", isPro: false),
         RadioStation(id: 226, name: "1.fm Samba", country: "Internet", frequency: "—", streamURL: "https://strm112.1.fm/samba_mobile_mp3", genre: "Latin", isPro: false),
@@ -471,7 +471,7 @@ class RadioManager: NSObject, ObservableObject {
         // MARK: - Pro aggiuntive (round 3, maggio 2026) — espansione globale
         RadioStation(id: 231, name: "Oldie Antenne", country: "Germania", frequency: "—", streamURL: "https://s1-webradio.oldie-antenne.de/oldie-antenne", genre: "Oldies"),
         RadioStation(id: 232, name: "181.fm The Beat", country: "USA", frequency: "—", streamURL: "http://listen.181fm.com/181-beat_128k.mp3", genre: "Hip-Hop"),
-        RadioStation(id: 233, name: "90s90s HipHop", country: "Germania", frequency: "—", streamURL: "http://streams.90s90s.de/hiphop/mp3-192/streams.90s90s.de/", genre: "Hip-Hop"),
+        RadioStation(id: 233, name: "90s90s HipHop", country: "Germania", frequency: "—", streamURL: "https://streams.90s90s.de/hiphop/mp3-192/streams.90s90s.de/", genre: "Hip-Hop"),
         RadioStation(id: 234, name: "America's Country", country: "USA", frequency: "—", streamURL: "https://ais-sa2.cdnstream1.com/1976_128.mp3", genre: "Country"),
         RadioStation(id: 235, name: "181.fm Kickin' Country", country: "USA", frequency: "—", streamURL: "http://listen.181fm.com/181-kickincountry_128k.mp3", genre: "Country"),
         RadioStation(id: 236, name: "181.fm Rock 40", country: "USA", frequency: "—", streamURL: "http://listen.181fm.com/181-rock40_128k.mp3", genre: "Rock"),
@@ -483,7 +483,7 @@ class RadioManager: NSObject, ObservableObject {
 
         // MARK: - Free aggiuntive (maggio 2026) — riempimento generi sottorappresentati
         // Italian
-        RadioStation(id: 242, name: "ItaliaRadio MRG", country: "Italia", frequency: "—", streamURL: "http://listen.mrg.fm:8120/stream", genre: "Italian", isPro: false),
+        RadioStation(id: 345, name: "Italia Festival", country: "Italia", frequency: "—", streamURL: "https://icy.unitedradio.it/um073.mp3", genre: "Italian", isPro: false),
         // Metal
         RadioStation(id: 243, name: "Big R Radio 80s Metal", country: "USA", frequency: "—", streamURL: "http://bigrradio.cdnstream1.com/5186_128", genre: "Metal", isPro: false),
         // Classical
@@ -505,7 +505,7 @@ class RadioManager: NSObject, ObservableObject {
         // Classical extra
         RadioStation(id: 251, name: "Your Classical Relax", country: "USA", frequency: "—", streamURL: "http://relax.stream.publicradio.org/relax.mp3", genre: "Classical"),
         // Electronic extra
-        RadioStation(id: 252, name: "Radio Ibiza", country: "Italia", frequency: "—", streamURL: "http://wma08.fluidstream.net:5010/", genre: "Electronic"),
+        RadioStation(id: 346, name: "Lounge Radio Ibiza", country: "Spagna", frequency: "—", streamURL: "https://stream.laut.fm/lounge-radio-ibiza", genre: "Electronic", isPro: true),
         // J-Pop extra
         RadioStation(id: 253, name: "Anime Para Ti", country: "Giappone", frequency: "—", streamURL: "https://stream.zeno.fm/qpn8mkt8c4duv", genre: "J-Pop"),
         // Sport extra
@@ -520,7 +520,7 @@ class RadioManager: NSObject, ObservableObject {
         RadioStation(id: 263, name: "Radio Pakistan MW", country: "Pakistan", frequency: "1008", streamURL: "https://whmsonic.radio.gov.pk:8042/stream", genre: "World"),
         RadioStation(id: 264, name: "106 Family News", country: "Thailandia", frequency: "106.0", streamURL: "https://radio11.plathong.net/7138/;stream.mp3", genre: "News"),
         RadioStation(id: 265, name: "Bond 92.9 FM", country: "Nigeria", frequency: "92.9", streamURL: "https://go.webgateready.com/bondfm", genre: "World"),
-        RadioStation(id: 267, name: "CNR China News", country: "Cina", frequency: "—", streamURL: "https://lhttp.qtfm.cn/live/15318317/64k.mp3", genre: "News"),
+        RadioStation(id: 267, name: "CNR China News", country: "Cina", frequency: "—", streamURL: "https://ngcdn001.cnr.cn/live/zgzs/index.m3u8", genre: "News"),
 
         // MARK: - Free aggiuntive (maggio 2026) — grandi broadcaster pubblici europei
         RadioStation(id: 268, name: "France Culture", country: "Francia", frequency: "93.5", streamURL: "http://icecast.radiofrance.fr/franceculture-hifi.aac", genre: "Talk", isPro: false),
@@ -530,33 +530,33 @@ class RadioManager: NSObject, ObservableObject {
         RadioStation(id: 272, name: "DR P4 København", country: "Danimarca", frequency: "94.9", streamURL: "http://live-icy.gslb01.dr.dk/A/A08H.mp3", genre: "Pop", isPro: false),
         RadioStation(id: 273, name: "NRK P1", country: "Norvegia", frequency: "89.3", streamURL: "https://cdn0-47115-liveicecast0.dna.contentdelivery.net/p1_mp3_h", genre: "Pop", isPro: false),
         RadioStation(id: 274, name: "MNM", country: "Belgio", frequency: "101.4", streamURL: "https://quantumcast.vrtcdn.be/mnm/mp3-128/quantumcast.vrtcdn.be/", genre: "Pop", isPro: false),
-        RadioStation(id: 275, name: "Radio Swiss Classic", country: "Svizzera", frequency: "—", streamURL: "http://stream.srg-ssr.ch/m/rsc_fr/mp3_128", genre: "Classical", isPro: false),
-        RadioStation(id: 276, name: "RTL2 France", country: "Francia", frequency: "103.5", streamURL: "https://icecast.rtl2.fr/rtl2-1-44-128", genre: "Rock", isPro: false),
-        RadioStation(id: 277, name: "Rock Antenne", country: "Germania", frequency: "—", streamURL: "http://mp3channels.webradio.rockantenne.de/rockantenne", genre: "Rock", isPro: false),
+        RadioStation(id: 275, name: "Radio Swiss Classic", country: "Svizzera", frequency: "—", streamURL: "https://stream.srg-ssr.ch/srgssr/rsc_fr/mp3/128", genre: "Classical", isPro: false),
+        RadioStation(id: 276, name: "RTL2 France", country: "Francia", frequency: "103.5", streamURL: "https://live.m6radio.quortex.io/webpHJPXnXrN7B6J7Q8mcqmxP/grouprtl2/national/long/index.m3u8", genre: "Rock", isPro: false),
+        RadioStation(id: 277, name: "Rock Antenne", country: "Germania", frequency: "—", streamURL: "https://stream.rockantenne.de/rockantenne/stream/mp3", genre: "Rock", isPro: false),
 
         // MARK: - Pro aggiuntive (maggio 2026) — top radio-browser globali + nuovi paesi
         RadioStation(id: 278, name: "MANGORADIO", country: "Germania", frequency: "—", streamURL: "https://mangoradio.stream.laut.fm/mangoradio", genre: "Pop"),
         RadioStation(id: 279, name: "REYFM Original", country: "Germania", frequency: "—", streamURL: "https://listen.reyfm.de/original_192kbps.mp3", genre: "Pop"),
-        RadioStation(id: 280, name: "RFI Afrique", country: "Francia", frequency: "—", streamURL: "http://live02.rfi.fr/rfiafrique-64.mp3", genre: "World"),
+        RadioStation(id: 280, name: "RFI Afrique", country: "Francia", frequency: "—", streamURL: "https://rfiafrique64k.ice.infomaniak.ch/rfiafrique-64.mp3", genre: "World"),
         RadioStation(id: 281, name: "Mosaique FM", country: "Tunisia", frequency: "94.9", streamURL: "http://radio.mosaiquefm.net:8000/mosalive", genre: "World"),
         RadioStation(id: 282, name: "Antinea Radio", country: "Algeria", frequency: "—", streamURL: "https://listen.radioking.com/radio/6640/stream/347", genre: "World"),
         RadioStation(id: 283, name: "Deep House Radio", country: "USA", frequency: "—", streamURL: "https://deephouse-radio.com/api/stream/free", genre: "Electronic"),
         RadioStation(id: 284, name: "Bassdrive", country: "USA", frequency: "—", streamURL: "http://stream.bassdrive.uk:8200", genre: "Electronic"),
         RadioStation(id: 285, name: "Christmas Vinyl HD", country: "USA", frequency: "—", streamURL: "https://icecast.walmradio.com:8443/christmas", genre: "Easy"),
-        RadioStation(id: 286, name: "80s80s Radio", country: "Germania", frequency: "—", streamURL: "http://streams.80s80s.de/web/mp3-192/streams.80s80s.de/", genre: "Oldies"),
+        RadioStation(id: 286, name: "80s80s Radio", country: "Germania", frequency: "—", streamURL: "https://streams.80s80s.de/web/mp3-192/streams.80s80s.de/", genre: "Oldies"),
         RadioStation(id: 287, name: "977 80s", country: "USA", frequency: "—", streamURL: "https://playerservices.streamtheworld.com/api/livestream-redirect/977_80.mp3", genre: "Oldies"),
         RadioStation(id: 288, name: "977 The Mix", country: "USA", frequency: "—", streamURL: "https://playerservices.streamtheworld.com/api/livestream-redirect/977_MIX.mp3", genre: "Pop"),
-        RadioStation(id: 289, name: "Radio Kiss Kiss Napoli", country: "Italia", frequency: "—", streamURL: "http://wma08.fluidstream.net:3612/", genre: "Pop"),
-        RadioStation(id: 290, name: "RFE/RL Radio Farda", country: "Rep. Ceca", frequency: "—", streamURL: "http://rfe21.akacast.akamaistream.net/7/751/437779/v1/ibb.akacast.akamaistream.net/rfe/radiofarda", genre: "News"),
+        RadioStation(id: 289, name: "Radio Kiss Kiss Napoli", country: "Italia", frequency: "—", streamURL: "https://ice07.fluidstream.net/KKNapoli.mp3", genre: "Pop"),
+        RadioStation(id: 290, name: "RFE/RL Radio Farda", country: "Rep. Ceca", frequency: "—", streamURL: "https://stream.radiojar.com/cp13r2cpn3quv", genre: "News"),
 
         // MARK: - Free aggiuntive (maggio 2026) — round 4 globale
         RadioStation(id: 291, name: "NPO Radio 4", country: "Olanda", frequency: "94.3", streamURL: "https://icecast.omroep.nl/radio4-bb-mp3", genre: "Classical", isPro: false),
-        RadioStation(id: 292, name: "ABC Triple J Unearthed", country: "Australia", frequency: "—", streamURL: "https://live-radio01.mediahubaustralia.com/UNEW/mp3/", genre: "Alternative", isPro: false),
+        RadioStation(id: 292, name: "ABC Triple J Unearthed", country: "Australia", frequency: "—", streamURL: "https://streaming.abc-cdn.net.au/audio/hls/triplejunearthed.m3u8?source=web", genre: "Alternative", isPro: false),
         RadioStation(id: 293, name: "Radio Mitre", country: "Argentina", frequency: "790", streamURL: "https://playerservices.streamtheworld.com/api/livestream-redirect/AM790_56.mp3", genre: "News", isPro: false),
         RadioStation(id: 294, name: "METRO 95.1", country: "Argentina", frequency: "95.1", streamURL: "https://playerservices.streamtheworld.com/api/livestream-redirect/METRO.mp3", genre: "Pop", isPro: false),
         RadioStation(id: 295, name: "Kronehit", country: "Austria", frequency: "105.8", streamURL: "https://secureonair.krone.at/kronehit.mp3", genre: "Pop", isPro: false),
-        RadioStation(id: 296, name: "Fun Radio France", country: "Francia", frequency: "101.9", streamURL: "https://icecast.funradio.fr/fun-1-44-128", genre: "Pop", isPro: false),
-        RadioStation(id: 297, name: "CADENA 100", country: "Spagna", frequency: "100.0", streamURL: "https://cadena100-cope-rrcast.flumotion.com/cope/cadena100-low.mp3", genre: "Pop", isPro: false),
+        RadioStation(id: 296, name: "Fun Radio France", country: "Francia", frequency: "101.9", streamURL: "https://live.m6radio.quortex.io/webpHJPXnXrN7B6J7Q8mcqmxP/groupfun/national/long/index.m3u8", genre: "Pop", isPro: false),
+        RadioStation(id: 297, name: "CADENA 100", country: "Spagna", frequency: "100.0", streamURL: "http://cadena100-streamers-mp3-low.flumotion.com/cope/cadena100-low.mp3", genre: "Pop", isPro: false),
         RadioStation(id: 311, name: "CBS Music FM", country: "Corea del Sud", frequency: "—", streamURL: "https://m-aac.cbs.co.kr/mweb_cbs939/_definst_/cbs939.stream/playlist.m3u8", genre: "Classical", isPro: false),
         RadioStation(id: 312, name: "103 FM", country: "Costa Rica", frequency: "103.1", streamURL: "https://playerservices.streamtheworld.com/api/livestream-redirect/CRC_103_1AAC.aac", genre: "Pop", isPro: false),
         RadioStation(id: 313, name: "Radio La Otra", country: "Ecuador", frequency: "91.3", streamURL: "https://laotrafm.makrodigital.com/stream/laotrafmquito", genre: "Talk", isPro: false),
@@ -575,8 +575,8 @@ class RadioManager: NSObject, ObservableObject {
         RadioStation(id: 303, name: "WALM HD", country: "USA", frequency: "—", streamURL: "https://icecast.walmradio.com:8443/walm", genre: "Eclectic"),
         RadioStation(id: 304, name: "WALM Old Time Radio", country: "USA", frequency: "—", streamURL: "https://icecast.walmradio.com:8443/otr", genre: "Eclectic"),
         RadioStation(id: 305, name: "Ambient Sleeping Pill", country: "USA", frequency: "—", streamURL: "http://radio.stereoscenic.com/asp-h", genre: "Electronic"),
-        RadioStation(id: 306, name: "Classic Hits 70-80", country: "USA", frequency: "—", streamURL: "https://radiopanther.radiolebowski.com/play", genre: "Oldies"),
-        RadioStation(id: 307, name: "Dance Wave Retro!", country: "Ungheria", frequency: "—", streamURL: "https://retro.dancewave.online/retrodance.mp3", genre: "Dance"),
+        RadioStation(id: 347, name: "181.fm Super 70s", country: "USA", frequency: "—", streamURL: "http://listen.181fm.com/181-70s_128k.mp3", genre: "Oldies", isPro: true),
+        RadioStation(id: 307, name: "Dance Wave Retro!", country: "Ungheria", frequency: "—", streamURL: "http://stream1.dancewave.online:8080/retrodance.mp3", genre: "Dance"),
         RadioStation(id: 308, name: "Radio Disney Mexico", country: "Messico", frequency: "92.1", streamURL: "https://playerservices.streamtheworld.com/api/livestream-redirect/XHFOFMAAC.aac", genre: "Pop"),
         RadioStation(id: 309, name: "Radio FG", country: "Francia", frequency: "—", streamURL: "https://radiofg.impek.com/fg.mp3", genre: "Dance"),
         RadioStation(id: 310, name: "Antena 3 Portugal", country: "Portogallo", frequency: "100.3", streamURL: "http://streaming-live-app.rtp.pt/liveradio/antena380a/playlist.m3u8", genre: "Pop"),
@@ -857,22 +857,25 @@ class RadioManager: NSObject, ObservableObject {
         if let id = lastStationId, let s = pool.first(where: { $0.id == id }) {
             return s
         }
-        // Fallback sicuro: prima stazione disponibile, altrimenti prima free (RTL 102.5).
-        // freeStations è derivata da radioStations (let) che contiene sempre gli id 1...30,
-        // quindi `freeStations.first` non può essere nil. Se mai dovesse esserlo (catastrofe
-        // di build con array vuoto), restituiamo una stazione stub invece di crashare.
-        return pool.first
-            ?? freeStations.first
-            ?? RadioStation(id: 1, name: "RTL 102.5", country: "Italia", frequency: "102.5", streamURL: "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/audiostream/S97044836/tbbP8T1ZRPBL/playlist_audio.m3u8", genre: "Pop")
+        // Mai ascoltata una radio: si parte da casa sua. Il catalogo non e' mai
+        // vuoto, ma a riposo possono esserci anche tutte quelle di un Paese.
+        return firstStations.first ?? catalog[0]
+    }
+
+    /// Le radio da proporre a chi non ne ha ancora ascoltata una, in ordine.
+    var firstStations: [RadioStation] {
+        FirstStation.candidates(country: deviceCountry, free: freeStations.map { ($0.id, $0.country) })
+            .compactMap { id in freeStations.first { $0.id == id } }
     }
 
     // MARK: - Locale-based grouping
 
     /// Paese del dispositivo mappato in italiano (es. "IT" → "Italia").
+    /// Vuoto se il catalogo non ha radio di li': mai un altro Paese al suo posto.
     /// Usato per mostrare la sezione "Vicino a te" in cima al browser.
     var deviceCountry: String {
-        let code = Locale.current.region?.identifier ?? "IT"
-        return RadioManager.regionToCountry[code] ?? "Italia"
+        let code = Locale.current.region?.identifier ?? ""
+        return RadioManager.regionToCountry[code] ?? ""
     }
 
     /// Stazioni del paese dell'utente (sezione "Vicino a te").
@@ -930,6 +933,10 @@ class RadioManager: NSObject, ObservableObject {
 
     private static let regionToCountry: [String: String] = [
         "IT": "Italia", "FR": "Francia", "DE": "Germania", "GB": "UK", "UK": "UK",
+        "TW": "Taiwan", "CN": "Cina", "HK": "Hong Kong", "CA": "Canada", "IE": "Irlanda",
+        "VE": "Venezuela", "SA": "Arabia Saudita", "TN": "Tunisia", "DZ": "Algeria",
+        "SN": "Senegal", "CV": "Capo Verde", "JM": "Giamaica", "BS": "Bahamas",
+        "TT": "Trinidad", "BM": "Bermuda", "GL": "Groenlandia",
         "ES": "Spagna", "US": "USA", "NL": "Olanda", "BE": "Belgio",
         "CH": "Svizzera", "AT": "Austria", "NO": "Norvegia", "DK": "Danimarca",
         "SE": "Svezia", "FI": "Finlandia", "IS": "Islanda", "PL": "Polonia",
