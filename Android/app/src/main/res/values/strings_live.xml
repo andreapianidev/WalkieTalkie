@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sigle da apparato radio, uguali in tutte le lingue: le frasi stanno in strings_ios.xml. -->
+<resources>
+    <string name="live_hf" translatable="false">HF</string>
+    <string name="live_cb" translatable="false">CB</string>
+    <string name="live_dx" translatable="false">DX</string>
+    <string name="live_ch" translatable="false">CH %1$d</string>
+    <string name="live_ch_section" translatable="false">CH</string>
+    <string name="live_ch_down" translatable="false">CH -</string>
+    <string name="live_ch_up" translatable="false">CH +</string>
+    <string name="live_khz_down" translatable="false">-1 kHz</string>
+    <string name="live_khz_up" translatable="false">+1 kHz</string>
+    <string name="live_scan_key" translatable="false">SCAN</string>
+    <string name="live_sql" translatable="false">SQL</string>
+    <string name="live_pro_badge" translatable="false">PRO</string>
+    <string name="live_off" translatable="false">OFF</string>
+    <string name="live_rx" translatable="false">RX</string>
+    <string name="live_utc" translatable="false">UTC</string>
+    <string name="live_mhz" translatable="false">MHz</string>
+    <string name="live_km" translatable="false">%1$d km</string>
+    <string name="live_cb_typed_example" translatable="false">27.555</string>
+</resources>
