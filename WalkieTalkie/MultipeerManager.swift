@@ -134,7 +134,7 @@ class MultipeerManager: NSObject, ObservableObject {
     // Audio
     private var audioEngine: AVAudioEngine?
     private var inputNode: AVAudioInputNode?
-    private var audioFormat: AVAudioFormat?
+    private var resampler = VoiceResampler()
     private var recordedAudioData = Data()
     
     override init() {
@@ -669,25 +669,7 @@ class MultipeerManager: NSObject, ObservableObject {
                 return
             }
             
-            // Configura input node
-            let inputNode = audioEngine.inputNode
-            self.inputNode = inputNode
-            
-            // Usa il formato nativo dell'input node direttamente
-            let nativeFormat = inputNode.outputFormat(forBus: 0)
-            
-            // Usa il formato nativo per evitare problemi di conversione
-            audioFormat = nativeFormat
-            
-            guard audioFormat != nil else {
-                let error = WalkieTalkieError.invalidAudioFormat
-                logger.logAudioError(error, context: "Configurazione formato audio")
-                DispatchQueue.main.async {
-                    self.lastError = error
-                }
-                return
-            }
-            
+            inputNode = audioEngine.inputNode
             logger.logAudioInfo("Sistema audio inizializzato correttamente")
             
         } catch {
@@ -733,7 +715,7 @@ class MultipeerManager: NSObject, ObservableObject {
         
         setupAudio()
 
-        guard let audioEngine = audioEngine, let inputNode = inputNode, let audioFormat = audioFormat else {
+        guard let audioEngine = audioEngine, let inputNode = inputNode else {
             lastError = WalkieTalkieError.audioEngineNotAvailable
             return
         }
@@ -741,17 +723,17 @@ class MultipeerManager: NSObject, ObservableObject {
         do {
             recordedAudioData = Data()
 
-            // Validazione formato prima di installare tap
-            guard audioFormat.sampleRate > 0 && audioFormat.channelCount > 0 else {
+            guard let mic = inputNode.micFormat else {
                 let error = WalkieTalkieError.invalidAudioFormat
-                logger.logAudioError(error, context: "Formato audio non valido: SR=\(audioFormat.sampleRate), CH=\(audioFormat.channelCount)")
+                logger.logAudioError(error, context: "Il microfono non ha canali")
                 DispatchQueue.main.async {
                     self.lastError = error
                 }
                 return
             }
 
-            inputNode.installTap(onBus: 0, bufferSize: 1024, format: audioFormat) { [weak self] buffer, _ in
+            resampler = VoiceResampler()
+            try inputNode.tapMic(format: mic) { [weak self] buffer, _ in
                 self?.accumulateAudioData(buffer)
             }
             audioEngine.prepare()
@@ -802,23 +784,13 @@ class MultipeerManager: NSObject, ObservableObject {
 
 
     
-    private func bufferToData(_ buffer: AVAudioPCMBuffer) -> Data {
-        let audioBuffer = buffer.audioBufferList.pointee.mBuffers
-        guard let mData = audioBuffer.mData else {
-            logger.logAudioError(WalkieTalkieError.audioTransmissionFailed(underlying: NSError(domain: "AudioBuffer", code: -1, userInfo: [NSLocalizedDescriptionKey: "Audio buffer mData is nil"])), context: "Buffer audio vuoto")
-            return Data()
-        }
-        let data = Data(bytes: mData, count: Int(audioBuffer.mDataByteSize))
-        return data
-    }
-    
     private func accumulateAudioData(_ buffer: AVAudioPCMBuffer) {
         guard buffer.frameLength > 0 else {
             logger.logAudioDebug("Buffer audio vuoto, skip accumulo")
             return
         }
         
-        let audioData = bufferToData(buffer)
+        let audioData = resampler.pcm(from: buffer)
         recordedAudioData.append(audioData)
         logger.logAudioDebug("Audio accumulato: \(audioData.count) bytes, totale: \(recordedAudioData.count) bytes")
     }

@@ -79,10 +79,9 @@ class AudioManager: ObservableObject {
         hasAudioPermission = status == .granted
     }
     
-    /// Quanto dura un messaggio: Float32 mono alla frequenza della sessione, la stessa con cui si suona.
+    /// Quanto dura un messaggio: Float32 mono a 48 kHz, come viaggia fra i telefoni.
     static func seconds(ofPCM bytes: Int) -> TimeInterval {
-        let rate = AVAudioSession.sharedInstance().sampleRate
-        return Double(bytes) / (4 * (rate > 0 ? rate : 48_000))
+        Double(bytes) / (4 * VoiceResampler.rate)
     }
 
     func playReceivedAudio(_ data: Data) {
@@ -100,8 +99,9 @@ class AudioManager: ObservableObject {
     }
     
     private func playPCMAudio(_ data: Data) {
-        let sampleRate = AVAudioSession.sharedInstance().sampleRate
-        guard sampleRate > 0, let player = preparaRiproduzione(sampleRate: sampleRate),
+        // La frequenza del messaggio, non quella delle cuffie: a quella ci pensa il mixer.
+        let sampleRate = VoiceResampler.rate
+        guard let player = preparaRiproduzione(sampleRate: sampleRate),
               let format = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: sampleRate,
                                          channels: 1, interleaved: false) else {
             logger.logAudioError(NSError(domain: "AudioManager", code: -1, userInfo: [NSLocalizedDescriptionKey: "Riproduzione non disponibile"]), context: "Configurazione riproduzione")

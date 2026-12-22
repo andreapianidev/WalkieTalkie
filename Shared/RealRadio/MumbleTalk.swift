@@ -186,15 +186,13 @@ nonisolated final class MumbleMic: @unchecked Sendable {
             onPacket = packet
             pending = []
             let node = engine.inputNode
-            let format = node.outputFormat(forBus: 0)
-            guard format.sampleRate > 0, format.channelCount > 0 else { return false }
+            guard let format = node.micFormat else { return false }
             converter = AVAudioConverter(from: format, to: target)
-            node.removeTap(onBus: 0)
-            node.installTap(onBus: 0, bufferSize: 1024, format: format) { [weak self] buffer, _ in
-                self?.queue.async { self?.ingest(buffer) }
-            }
-            engine.prepare()
             do {
+                try node.tapMic(format: format) { [weak self] buffer, _ in
+                    self?.queue.async { self?.ingest(buffer) }
+                }
+                engine.prepare()
                 try engine.start()
                 return true
             } catch {

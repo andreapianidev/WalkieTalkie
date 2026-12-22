@@ -280,8 +280,7 @@ final class WalkieEngine: NSObject, ObservableObject {
 
         let engine = AVAudioEngine()
         let input = engine.inputNode
-        let nativeFormat = input.outputFormat(forBus: 0)
-        guard nativeFormat.sampleRate > 0, nativeFormat.channelCount > 0 else {
+        guard let nativeFormat = input.micFormat else {
             logger.logAudioError(WalkieTalkieError.invalidAudioFormat, context: "Formato input non valido")
             return
         }
@@ -301,7 +300,7 @@ final class WalkieEngine: NSObject, ObservableObject {
         let accumulator = captureAccumulator
         let ratio = Constant.sampleRate / nativeFormat.sampleRate
 
-        input.installTap(onBus: 0, bufferSize: 1024, format: nativeFormat) { [weak self] buffer, _ in
+        let capture: AVAudioNodeTapBlock = { [weak self] buffer, _ in
             // Thread audio realtime: converte a 48k mono e accumula (lock-protected).
             let outCapacity = AVAudioFrameCount(Double(buffer.frameLength) * ratio) + 64
             guard let outBuffer = AVAudioPCMBuffer(pcmFormat: wireFormat, frameCapacity: outCapacity) else { return }
@@ -334,6 +333,7 @@ final class WalkieEngine: NSObject, ObservableObject {
         }
 
         do {
+            try input.tapMic(format: nativeFormat, capture)
             engine.prepare()
             try engine.start()
         } catch {

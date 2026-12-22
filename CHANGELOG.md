@@ -146,6 +146,14 @@ Analytics and Crashlytics. No Pro tier, no Live Activities, one base theme.
 
 ## macTalky (macOS)
 
+### [4.3.4] (182) · unreleased
+
+- Pressing to talk no longer closes the app when the microphone runs at another
+  rate than 48 kHz, for example with Bluetooth headphones. Same for private
+  rooms and for the Mac.
+- The voice arrives at the right speed whatever headphones the two phones use,
+  Android included.
+
 ### [4.3.3] (181), with Talky iOS 4.3.3
 
 #### Changed
