@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="walkie_invite_qr_android">Fai inquadrare questo codice con la fotocamera: apre Talky su Google Play.</string>
+    <string name="walkie_invite_qr_iphone">Fai inquadrare questo codice con la fotocamera: apre Talky sull\'App Store.</string>
+    <string name="walkie_invite_same_wifi">Android e iPhone devono stare sulla stessa rete Wi-Fi. Il Bluetooth non basta.</string>
+    <string name="walkie_invite_then">Quando è installata, aprite Talky su tutti e due i telefoni, sulla stessa rete Wi-Fi.</string>
+    <string name="walkie_invite_message">Parliamo con Talky, il walkie talkie che funziona senza internet. Android: %1$s iPhone: %2$s</string>
+    <string name="walkie_pairing_ensure">Controlla che l\'altro dispositivo abbia Talky aperta e sia sulla stessa rete Wi-Fi.</string>
+    <string name="walkie_pairing_fail_body">Talky l\'ha trovato ma non è riuscita a collegarsi. Controlla che lì Talky sia aperta e che siate sulla stessa rete Wi-Fi, poi riprova.</string>
+    <string name="walkie_pairing_denied_body">Il permesso Dispositivi nelle vicinanze è spento, quindi non si può trovare nessuno. Apri Impostazioni, tocca Autorizzazioni e consenti Dispositivi nelle vicinanze.</string>
+    <string name="walkie_pairing_no_wifi_title">Nessuna rete Wi-Fi</string>
+    <string name="walkie_pairing_no_wifi_body">Talky parla sulla rete locale. Collegate tutti e due i dispositivi allo stesso Wi-Fi, o all\'hotspot di uno dei due telefoni.</string>
+    <string name="walkie_pairing_step_wifi">I due dispositivi sono sulla stessa rete Wi-Fi. Il Bluetooth non serve e non basta.</string>
+    <string name="walkie_pairing_step_permission">Talky ha il permesso Dispositivi nelle vicinanze: Impostazioni, App, Talky, Autorizzazioni.</string>
+    <string name="walkie_pairing_step_guest">Le reti Wi-Fi per ospiti e pubbliche spesso impediscono ai dispositivi di vedersi: provate l\'hotspot di un telefono.</string>
+    <string name="walkie_pairing_step_version">Tutti e due hanno l\'ultima versione di Talky, da Google Play o dall\'App Store.</string>
+    <string name="walkie_pairing_range">Senza internet Talky arriva dove arriva la vostra rete Wi-Fi. Se siete lontani, usate una stanza privata via internet.</string>
+    <string name="walkie_recordings_paywall">Sblocca Talky Pro per registrare e riascoltare le tue trasmissioni.</string>
+    <string name="walkie_recordings_empty">Le tue trasmissioni compariranno qui.</string>
+    <string name="walkie_play">Ascolta</string>
+    <string name="walkie_stop">Ferma</string>
+    <string name="walkie_share">Condividi</string>
+</resources>

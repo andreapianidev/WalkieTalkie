@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="walkie_invite_qr_android">Niech skieruje aparat na ten kod: otworzy Talky w Google Play.</string>
+    <string name="walkie_invite_qr_iphone">Niech skieruje aparat na ten kod: otworzy Talky w App Store.</string>
+    <string name="walkie_invite_same_wifi">Android i iPhone muszą być w tej samej sieci Wi-Fi. Bluetooth nie wystarczy.</string>
+    <string name="walkie_invite_then">Po instalacji otwórzcie Talky na obu telefonach, w tej samej sieci Wi-Fi.</string>
+    <string name="walkie_invite_message">Porozmawiajmy przez Talky, krótkofalówkę, która działa bez internetu. Android: %1$s iPhone: %2$s</string>
+    <string name="walkie_pairing_ensure">Sprawdź, czy drugie urządzenie ma otwarte Talky i jest w tej samej sieci Wi-Fi.</string>
+    <string name="walkie_pairing_fail_body">Talky znalazło urządzenie, ale nie udało się połączyć. Sprawdź, czy Talky jest tam otwarte i czy jesteście w tej samej sieci Wi-Fi, i spróbuj ponownie.</string>
+    <string name="walkie_pairing_denied_body">Uprawnienie Urządzenia w pobliżu jest wyłączone, więc nie można znaleźć żadnego urządzenia. Otwórz Ustawienia, wybierz Uprawnienia i zezwól na Urządzenia w pobliżu.</string>
+    <string name="walkie_pairing_no_wifi_title">Brak sieci Wi-Fi</string>
+    <string name="walkie_pairing_no_wifi_body">Talky działa w sieci lokalnej. Połączcie oba urządzenia z tym samym Wi-Fi albo z hotspotem jednego z telefonów.</string>
+    <string name="walkie_pairing_step_wifi">Oba urządzenia są w tej samej sieci Wi-Fi. Bluetooth nie jest potrzebny i nie wystarczy.</string>
+    <string name="walkie_pairing_step_permission">Talky ma uprawnienie Urządzenia w pobliżu: Ustawienia, Aplikacje, Talky, Uprawnienia.</string>
+    <string name="walkie_pairing_step_guest">Sieci Wi-Fi dla gości i publiczne często blokują widoczność urządzeń: spróbujcie hotspotu jednego telefonu.</string>
+    <string name="walkie_pairing_step_version">Oboje macie najnowszą wersję Talky z Google Play lub App Store.</string>
+    <string name="walkie_pairing_range">Bez internetu Talky sięga tak daleko jak wasza sieć Wi-Fi. Jeśli jesteście dalej, użyjcie prywatnego pokoju przez internet.</string>
+    <string name="walkie_recordings_paywall">Odblokuj Talky Pro, aby nagrywać i odsłuchiwać swoje nadawania.</string>
+    <string name="walkie_recordings_empty">Twoje nadawania pojawią się tutaj.</string>
+    <string name="walkie_play">Odtwórz</string>
+    <string name="walkie_stop">Zatrzymaj</string>
+    <string name="walkie_share">Udostępnij</string>
+</resources>

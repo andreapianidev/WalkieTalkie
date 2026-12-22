@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="walkie_invite_qr_android">Minta dia halakan kamera pada kod ini: Talky akan dibuka di Google Play.</string>
+    <string name="walkie_invite_qr_iphone">Minta dia halakan kamera pada kod ini: Talky akan dibuka di App Store.</string>
+    <string name="walkie_invite_same_wifi">Android dan iPhone mesti berada di rangkaian Wi-Fi yang sama. Bluetooth tidak mencukupi.</string>
+    <string name="walkie_invite_then">Selepas dipasang, buka Talky pada kedua-dua telefon, di rangkaian Wi-Fi yang sama.</string>
+    <string name="walkie_invite_message">Jom berbual dengan Talky, walkie-talkie yang berfungsi tanpa internet. Android: %1$s iPhone: %2$s</string>
+    <string name="walkie_pairing_ensure">Pastikan Talky dibuka pada peranti lain dan berada di rangkaian Wi-Fi yang sama.</string>
+    <string name="walkie_pairing_fail_body">Talky menemuinya tetapi tidak dapat menyambung. Pastikan Talky dibuka di sana dan kedua-duanya di rangkaian Wi-Fi yang sama, kemudian cuba lagi.</string>
+    <string name="walkie_pairing_denied_body">Kebenaran Peranti berdekatan dimatikan, jadi tiada peranti dapat ditemui. Buka Tetapan, ketik Kebenaran dan benarkan Peranti berdekatan.</string>
+    <string name="walkie_pairing_no_wifi_title">Tiada rangkaian Wi-Fi</string>
+    <string name="walkie_pairing_no_wifi_body">Talky berhubung melalui rangkaian setempat. Sambungkan kedua-dua peranti ke Wi-Fi yang sama, atau ke hotspot salah satu telefon.</string>
+    <string name="walkie_pairing_step_wifi">Kedua-dua peranti berada di rangkaian Wi-Fi yang sama. Bluetooth tidak diperlukan dan tidak mencukupi.</string>
+    <string name="walkie_pairing_step_permission">Talky mempunyai kebenaran Peranti berdekatan: Tetapan, Aplikasi, Talky, Kebenaran.</string>
+    <string name="walkie_pairing_step_guest">Wi-Fi tetamu dan awam sering menghalang peranti daripada melihat satu sama lain: cuba hotspot salah satu telefon.</string>
+    <string name="walkie_pairing_step_version">Kedua-duanya menggunakan versi terkini Talky, daripada Google Play atau App Store.</string>
+    <string name="walkie_pairing_range">Tanpa internet, Talky sampai sejauh rangkaian Wi-Fi anda. Jika berjauhan, gunakan bilik peribadi melalui internet.</string>
+    <string name="walkie_recordings_paywall">Buka Talky Pro untuk merakam dan memainkan semula transmisi anda.</string>
+    <string name="walkie_recordings_empty">Transmisi anda akan dipaparkan di sini.</string>
+    <string name="walkie_play">Main</string>
+    <string name="walkie_stop">Berhenti</string>
+    <string name="walkie_share">Kongsi</string>
+</resources>
