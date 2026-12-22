@@ -18,7 +18,14 @@ data class TalkyPalette(
     val gradientTop: Color? = null,
     val gradientBottom: Color? = null,
     val cardStyle: CardStyle = CardStyle.ELEVATED,
-    val glow: Color? = null
+    val glow: Color? = null,
+    // Display, barra in basso e tasti tondi restano neri con le cifre gialle in
+    // ogni tema, come i pezzi di un apparato vero.
+    val instrument: Color = Color.Black,
+    val onInstrument: Color = Color.White,
+    val lcd: Color = Color(1.0f, 0.8f, 0.0f),
+    val positive: Color = Color(0.20f, 0.78f, 0.35f),
+    val alert: Color = Color(0.91f, 0.26f, 0.21f)
 )
 
 val DefaultPalette = TalkyPalette(

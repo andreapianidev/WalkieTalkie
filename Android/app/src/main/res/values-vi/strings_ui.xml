@@ -1,0 +1,26 @@
+<resources>
+    <string name="ui_ptt_description">Nút nhấn để nói</string>
+    <string name="ui_ptt_start">Bắt đầu nói</string>
+    <string name="ui_ptt_stop">Ngừng nói</string>
+    <string name="ui_channel_public">Công khai</string>
+    <string name="ui_channel_numbered">Kênh %1$d</string>
+    <string name="ui_home">Về kênh công khai</string>
+    <string name="ui_previous">Trước</string>
+    <string name="ui_next">Tiếp</string>
+    <string name="ui_power">Nguồn</string>
+    <string name="ui_play">Phát</string>
+    <string name="ui_pause">Tạm dừng</string>
+    <string name="ui_volume_up">Tăng âm lượng</string>
+    <string name="ui_volume_down">Giảm âm lượng</string>
+    <string name="ui_manage_subscription_subtitle">Sửa hoặc hủy trên Google Play</string>
+    <string name="ui_instruction_connect">Các thiết bị cùng mạng Wi-Fi đang mở Talky sẽ tự tìm thấy nhau: không cần chấp nhận gì cả.</string>
+    <string name="ui_ob_p1_title">Bộ đàm và đài phát thanh thế giới trong điện thoại</string>
+    <string name="ui_ob_two_talky_wifi">Cả hai điện thoại cần có Talky và dùng chung mạng Wi-Fi.</string>
+    <string name="ui_ob_widgets_subtitle">Kênh, truyền sóng và mặt trời luôn trong tầm mắt</string>
+    <string name="ui_ob_channel_keys">Đổi kênh bằng các phím mũi tên dưới màn hình.</string>
+    <string name="ui_ob_step_wait">Đợi vài giây: hai thiết bị sẽ tự kết nối.</string>
+    <string name="ui_ob_permission_title">Micrô và thiết bị ở gần</string>
+    <string name="ui_ob_nearby">Thiết bị ở gần</string>
+    <string name="ui_ob_nearby_why">Cho phép Talky tìm các điện thoại khác trong mạng Wi-Fi của bạn.</string>
+    <string name="ui_explore_found">Thiết bị tìm thấy: %1$d</string>
+</resources>

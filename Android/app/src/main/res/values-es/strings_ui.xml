@@ -1,0 +1,26 @@
+<resources>
+    <string name="ui_ptt_description">Botón para hablar</string>
+    <string name="ui_ptt_start">Empezar a hablar</string>
+    <string name="ui_ptt_stop">Dejar de hablar</string>
+    <string name="ui_channel_public">Público</string>
+    <string name="ui_channel_numbered">Canal %1$d</string>
+    <string name="ui_home">Volver al canal público</string>
+    <string name="ui_previous">Anterior</string>
+    <string name="ui_next">Siguiente</string>
+    <string name="ui_power">Encendido</string>
+    <string name="ui_play">Reproducir</string>
+    <string name="ui_pause">Pausa</string>
+    <string name="ui_volume_up">Subir volumen</string>
+    <string name="ui_volume_down">Bajar volumen</string>
+    <string name="ui_manage_subscription_subtitle">Modifica o cancela en Google Play</string>
+    <string name="ui_instruction_connect">Los dispositivos en la misma red Wi-Fi con Talky abierto se encuentran solos: no hay nada que aceptar.</string>
+    <string name="ui_ob_p1_title">Un walkie-talkie y la radio del mundo en tu teléfono</string>
+    <string name="ui_ob_two_talky_wifi">Los dos teléfonos necesitan Talky y la misma red Wi-Fi.</string>
+    <string name="ui_ob_widgets_subtitle">Canal, propagación y sol siempre a la vista</string>
+    <string name="ui_ob_channel_keys">Cambia de canal con las flechas bajo la pantalla.</string>
+    <string name="ui_ob_step_wait">Espera unos segundos: los dos dispositivos se conectan solos.</string>
+    <string name="ui_ob_permission_title">Micrófono y dispositivos cercanos</string>
+    <string name="ui_ob_nearby">Dispositivos cercanos</string>
+    <string name="ui_ob_nearby_why">Permite que Talky encuentre los otros teléfonos en tu red Wi-Fi.</string>
+    <string name="ui_explore_found">Dispositivos encontrados: %1$d</string>
+</resources>

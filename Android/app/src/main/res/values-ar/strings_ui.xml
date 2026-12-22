@@ -1,0 +1,26 @@
+<resources>
+    <string name="ui_ptt_description">زر التحدث</string>
+    <string name="ui_ptt_start">ابدأ التحدث</string>
+    <string name="ui_ptt_stop">أوقف التحدث</string>
+    <string name="ui_channel_public">عامة</string>
+    <string name="ui_channel_numbered">القناة %1$d</string>
+    <string name="ui_home">العودة إلى القناة العامة</string>
+    <string name="ui_previous">السابق</string>
+    <string name="ui_next">التالي</string>
+    <string name="ui_power">التشغيل</string>
+    <string name="ui_play">تشغيل</string>
+    <string name="ui_pause">إيقاف مؤقت</string>
+    <string name="ui_volume_up">رفع الصوت</string>
+    <string name="ui_volume_down">خفض الصوت</string>
+    <string name="ui_manage_subscription_subtitle">عدّل أو ألغِ من Google Play</string>
+    <string name="ui_instruction_connect">الأجهزة على شبكة Wi-Fi نفسها مع فتح Talky تجد بعضها وحدها: لا يلزم قبول أي شيء.</string>
+    <string name="ui_ob_p1_title">جهاز لاسلكي وراديو العالم في هاتفك</string>
+    <string name="ui_ob_two_talky_wifi">يحتاج الهاتفان إلى Talky وإلى شبكة Wi-Fi نفسها.</string>
+    <string name="ui_ob_widgets_subtitle">القناة والانتشار والشمس أمام عينيك دائمًا</string>
+    <string name="ui_ob_channel_keys">غيّر القناة بأزرار الأسهم أسفل الشاشة.</string>
+    <string name="ui_ob_step_wait">انتظر بضع ثوانٍ: يقترن الجهازان وحدهما.</string>
+    <string name="ui_ob_permission_title">الميكروفون والأجهزة القريبة</string>
+    <string name="ui_ob_nearby">الأجهزة القريبة</string>
+    <string name="ui_ob_nearby_why">يتيح لتطبيق Talky العثور على الهواتف الأخرى على شبكة Wi-Fi.</string>
+    <string name="ui_explore_found">الأجهزة المكتشفة: %1$d</string>
+</resources>

@@ -1,0 +1,33 @@
+<resources>
+    <string name="notification_channel_name">Talky في الخلفية</string>
+    <string name="notification_channel_description">الراديو واللاسلكي يعملان في الخلفية</string>
+    <string name="notification_title">Talky قيد التشغيل</string>
+    <string name="notification_transmitting">جارٍ الإرسال عبر اللاسلكي</string>
+    <string name="notification_radio_playing">الراديو: %1$s</string>
+    <string name="notification_walkie_ready">اللاسلكي يستمع على القناة %1$s</string>
+    <string name="notification_radio_ready">الراديو جاهز</string>
+    <string name="notification_stop">إيقاف</string>
+    <string name="app_starting">جارٍ تشغيل Talky…</string>
+    <string name="mode_radio">راديو العالم</string>
+    <string name="channel_private">خاصة</string>
+    <string name="channel_private_caps">خاصة</string>
+    <string name="private_dialog_title">قناة بكلمة مرور</string>
+    <string name="private_dialog_body">استخدم كلمة المرور نفسها على iPhone وMac وAndroid للانضمام إلى القناة نفسها.</string>
+    <string name="private_dialog_password">كلمة المرور</string>
+    <string name="private_dialog_password_hint">%1$d أحرف على الأقل</string>
+    <string name="private_dialog_warning">تفصل القناة الأجهزة على الشبكة المحلية، لكن حركة TALKY1 غير مشفرة.</string>
+    <string name="private_dialog_join">انضمام</string>
+    <string name="private_dialog_cancel">إلغاء</string>
+    <string name="ptt_hint_ready">اضغط مطولاً للتحدث</string>
+    <string name="peers_empty">في انتظار iPhone أو Mac أو Android على شبكة Wi-Fi نفسها.</string>
+    <string name="log_title">السجل</string>
+    <string name="radio_select_station">اختر محطة</string>
+    <string name="radio_buffering">جارٍ التحميل…</string>
+    <string name="radio_prev">السابق</string>
+    <string name="radio_stop">إيقاف</string>
+    <string name="radio_next">التالي</string>
+    <string name="radio_stations_count">المحطات (%1$d)</string>
+    <string name="status_advertising">مرئي · جارٍ البحث</string>
+    <string name="status_stopped">متوقف</string>
+    <string name="contact_rate">قيّم Talky على Google Play</string>
+</resources>

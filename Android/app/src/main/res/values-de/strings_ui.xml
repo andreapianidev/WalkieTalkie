@@ -1,0 +1,26 @@
+<resources>
+    <string name="ui_ptt_description">Sprechtaste</string>
+    <string name="ui_ptt_start">Sprechen starten</string>
+    <string name="ui_ptt_stop">Sprechen beenden</string>
+    <string name="ui_channel_public">Öffentlich</string>
+    <string name="ui_channel_numbered">Kanal %1$d</string>
+    <string name="ui_home">Zurück zum öffentlichen Kanal</string>
+    <string name="ui_previous">Zurück</string>
+    <string name="ui_next">Weiter</string>
+    <string name="ui_power">Ein/Aus</string>
+    <string name="ui_play">Abspielen</string>
+    <string name="ui_pause">Pause</string>
+    <string name="ui_volume_up">Lauter</string>
+    <string name="ui_volume_down">Leiser</string>
+    <string name="ui_manage_subscription_subtitle">Auf Google Play ändern oder kündigen</string>
+    <string name="ui_instruction_connect">Geräte im selben WLAN mit geöffnetem Talky finden sich von selbst: Es gibt nichts zu bestätigen.</string>
+    <string name="ui_ob_p1_title">Walkie-Talkie und Weltradio in deinem Handy</string>
+    <string name="ui_ob_two_talky_wifi">Beide Handys brauchen Talky und dasselbe WLAN.</string>
+    <string name="ui_ob_widgets_subtitle">Kanal, Ausbreitung und Sonne immer im Blick</string>
+    <string name="ui_ob_channel_keys">Wechsle den Kanal mit den Pfeiltasten unter dem Display.</string>
+    <string name="ui_ob_step_wait">Warte ein paar Sekunden: Die beiden Geräte verbinden sich von selbst.</string>
+    <string name="ui_ob_permission_title">Mikrofon und Geräte in der Nähe</string>
+    <string name="ui_ob_nearby">Geräte in der Nähe</string>
+    <string name="ui_ob_nearby_why">Damit findet Talky die anderen Handys in deinem WLAN.</string>
+    <string name="ui_explore_found">Gefundene Geräte: %1$d</string>
+</resources>

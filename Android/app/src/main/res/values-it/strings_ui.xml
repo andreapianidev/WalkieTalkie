@@ -1,0 +1,26 @@
+<resources>
+    <string name="ui_ptt_description">Tasto per parlare</string>
+    <string name="ui_ptt_start">Inizia a parlare</string>
+    <string name="ui_ptt_stop">Smetti di parlare</string>
+    <string name="ui_channel_public">Pubblico</string>
+    <string name="ui_channel_numbered">Canale %1$d</string>
+    <string name="ui_home">Torna al canale pubblico</string>
+    <string name="ui_previous">Precedente</string>
+    <string name="ui_next">Successivo</string>
+    <string name="ui_power">Accensione</string>
+    <string name="ui_play">Riproduci</string>
+    <string name="ui_pause">Pausa</string>
+    <string name="ui_volume_up">Alza il volume</string>
+    <string name="ui_volume_down">Abbassa il volume</string>
+    <string name="ui_manage_subscription_subtitle">Modifica o annulla su Google Play</string>
+    <string name="ui_instruction_connect">I dispositivi sulla stessa rete Wi-Fi con Talky aperto si trovano da soli: non c\'è niente da accettare.</string>
+    <string name="ui_ob_p1_title">Un walkie-talkie e la radio del mondo nel telefono</string>
+    <string name="ui_ob_two_talky_wifi">Serve Talky su entrambi i telefoni, sulla stessa rete Wi-Fi.</string>
+    <string name="ui_ob_widgets_subtitle">Canale, propagazione e sole sempre sott\'occhio</string>
+    <string name="ui_ob_channel_keys">Cambia canale con le frecce sotto il display.</string>
+    <string name="ui_ob_step_wait">Aspetta qualche secondo: i due dispositivi si collegano da soli.</string>
+    <string name="ui_ob_permission_title">Microfono e dispositivi vicini</string>
+    <string name="ui_ob_nearby">Dispositivi vicini</string>
+    <string name="ui_ob_nearby_why">Permette a Talky di trovare gli altri telefoni sulla tua rete Wi-Fi.</string>
+    <string name="ui_explore_found">Dispositivi trovati: %1$d</string>
+</resources>

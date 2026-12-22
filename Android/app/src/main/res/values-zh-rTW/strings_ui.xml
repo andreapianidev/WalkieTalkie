@@ -1,0 +1,26 @@
+<resources>
+    <string name="ui_ptt_description">通話按鈕</string>
+    <string name="ui_ptt_start">開始說話</string>
+    <string name="ui_ptt_stop">停止說話</string>
+    <string name="ui_channel_public">公開</string>
+    <string name="ui_channel_numbered">頻道 %1$d</string>
+    <string name="ui_home">返回公開頻道</string>
+    <string name="ui_previous">上一個</string>
+    <string name="ui_next">下一個</string>
+    <string name="ui_power">電源</string>
+    <string name="ui_play">播放</string>
+    <string name="ui_pause">暫停</string>
+    <string name="ui_volume_up">調高音量</string>
+    <string name="ui_volume_down">調低音量</string>
+    <string name="ui_manage_subscription_subtitle">在 Google Play 上修改或取消</string>
+    <string name="ui_instruction_connect">在同一個 Wi-Fi 下開啟 Talky 的裝置會自動找到彼此，不需要確認。</string>
+    <string name="ui_ob_p1_title">手機裡的對講機和全球電台</string>
+    <string name="ui_ob_two_talky_wifi">兩支手機都需要安裝 Talky，並連上同一個 Wi-Fi。</string>
+    <string name="ui_ob_widgets_subtitle">頻道、電波傳播和太陽活動隨時可見</string>
+    <string name="ui_ob_channel_keys">用螢幕下方的方向鍵切換頻道。</string>
+    <string name="ui_ob_step_wait">等幾秒鐘，兩台裝置就會自動連線。</string>
+    <string name="ui_ob_permission_title">麥克風和鄰近裝置</string>
+    <string name="ui_ob_nearby">鄰近裝置</string>
+    <string name="ui_ob_nearby_why">讓 Talky 找到 Wi-Fi 網路上的其他手機。</string>
+    <string name="ui_explore_found">找到的裝置：%1$d</string>
+</resources>

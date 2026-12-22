@@ -1,0 +1,26 @@
+<resources>
+    <string name="ui_ptt_description">Konuşma düğmesi</string>
+    <string name="ui_ptt_start">Konuşmaya başla</string>
+    <string name="ui_ptt_stop">Konuşmayı bitir</string>
+    <string name="ui_channel_public">Herkese açık</string>
+    <string name="ui_channel_numbered">Kanal %1$d</string>
+    <string name="ui_home">Herkese açık kanala dön</string>
+    <string name="ui_previous">Önceki</string>
+    <string name="ui_next">Sonraki</string>
+    <string name="ui_power">Güç</string>
+    <string name="ui_play">Oynat</string>
+    <string name="ui_pause">Duraklat</string>
+    <string name="ui_volume_up">Sesi artır</string>
+    <string name="ui_volume_down">Sesi azalt</string>
+    <string name="ui_manage_subscription_subtitle">Google Play\'den değiştir veya iptal et</string>
+    <string name="ui_instruction_connect">Aynı Wi-Fi ağında Talky açık olan cihazlar birbirini kendiliğinden bulur: onaylanacak bir şey yok.</string>
+    <string name="ui_ob_p1_title">Telefonunda telsiz ve dünya radyosu</string>
+    <string name="ui_ob_two_talky_wifi">İki telefonda da Talky olmalı ve aynı Wi-Fi ağında olmalılar.</string>
+    <string name="ui_ob_widgets_subtitle">Kanal, yayılım ve güneş hep gözünün önünde</string>
+    <string name="ui_ob_channel_keys">Ekranın altındaki ok tuşlarıyla kanal değiştir.</string>
+    <string name="ui_ob_step_wait">Birkaç saniye bekle: iki cihaz kendiliğinden eşleşir.</string>
+    <string name="ui_ob_permission_title">Mikrofon ve yakındaki cihazlar</string>
+    <string name="ui_ob_nearby">Yakındaki cihazlar</string>
+    <string name="ui_ob_nearby_why">Talky\'nin Wi-Fi ağındaki diğer telefonları bulmasını sağlar.</string>
+    <string name="ui_explore_found">Bulunan cihaz: %1$d</string>
+</resources>

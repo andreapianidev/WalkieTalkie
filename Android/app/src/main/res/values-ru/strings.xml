@@ -1,0 +1,33 @@
+<resources>
+    <string name="notification_channel_name">Talky в фоне</string>
+    <string name="notification_channel_description">Радио и рация работают в фоне</string>
+    <string name="notification_title">Talky запущен</string>
+    <string name="notification_transmitting">Идёт передача по рации</string>
+    <string name="notification_radio_playing">Радио: %1$s</string>
+    <string name="notification_walkie_ready">Рация слушает канал %1$s</string>
+    <string name="notification_radio_ready">Радио готово</string>
+    <string name="notification_stop">Стоп</string>
+    <string name="app_starting">Запуск Talky…</string>
+    <string name="mode_radio">РАДИО МИРА</string>
+    <string name="channel_private">Закрытый</string>
+    <string name="channel_private_caps">ЗАКРЫТЫЙ</string>
+    <string name="private_dialog_title">Канал с паролем</string>
+    <string name="private_dialog_body">Введите один и тот же пароль на iPhone, Mac и Android, чтобы попасть в один канал.</string>
+    <string name="private_dialog_password">Пароль</string>
+    <string name="private_dialog_password_hint">Не менее %1$d символов</string>
+    <string name="private_dialog_warning">Канал разделяет устройства в локальной сети, но трафик TALKY1 не шифруется.</string>
+    <string name="private_dialog_join">Войти</string>
+    <string name="private_dialog_cancel">Отмена</string>
+    <string name="ptt_hint_ready">Удерживайте, чтобы говорить</string>
+    <string name="peers_empty">Ожидаем iPhone, Mac или Android в той же сети Wi-Fi.</string>
+    <string name="log_title">Журнал</string>
+    <string name="radio_select_station">Выберите станцию</string>
+    <string name="radio_buffering">Загрузка…</string>
+    <string name="radio_prev">Назад</string>
+    <string name="radio_stop">Стоп</string>
+    <string name="radio_next">Далее</string>
+    <string name="radio_stations_count">Станции (%1$d)</string>
+    <string name="status_advertising">Виден · поиск</string>
+    <string name="status_stopped">Остановлено</string>
+    <string name="contact_rate">Оцените Talky в Google Play</string>
+</resources>

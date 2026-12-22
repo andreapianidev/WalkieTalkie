@@ -1,56 +1,65 @@
 package com.immaginet.talky.ui
 
+import android.Manifest
 import android.content.Context
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.core.content.edit
 import com.immaginet.talky.R
+import com.immaginet.talky.firebase.FirebaseManager
+import com.immaginet.talky.settings.StartPath
+import com.immaginet.talky.settings.TalkySettings
+import com.immaginet.talky.settings.WhatsNew
+import com.immaginet.talky.ui.theme.LocalPalette
+import kotlin.math.abs
+import kotlin.math.max
+import kotlin.math.sin
 
-/**
- * Onboarding di primo avvio, allineato per contenuto a quello iOS e macOS.
- *
- * Due punti sono deliberati e non vanno annacquati riscrivendo i testi:
- * - la pagina 2 dice esplicitamente che serve la STESSA rete Wi-Fi, perche' su
- *   Android il trasporto e' solo TALKY1 su NSD/TCP e senza quello non si vede
- *   nessuno;
- * - la pagina 4 dice che l'abbinamento e' automatico e non c'e' niente da
- *   accettare, perche' su Android non esiste il flusso invito/accetta che c'e'
- *   fra dispositivi Apple.
- */
+// Le stesse preferenze di prima: chi aggiorna non deve rivedere l'onboarding.
 private const val PREFS_NAME = "talky_prefs"
 private const val KEY_SEEN_ONBOARDING = "has_seen_onboarding"
 
@@ -58,237 +67,300 @@ fun hasSeenOnboarding(context: Context): Boolean =
     context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         .getBoolean(KEY_SEEN_ONBOARDING, false)
 
-fun markOnboardingSeen(context: Context) {
-    context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-        .edit()
-        .putBoolean(KEY_SEEN_ONBOARDING, true)
-        .apply()
+private fun markOnboardingSeen(context: Context) {
+    context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).edit { putBoolean(KEY_SEEN_ONBOARDING, true) }
 }
 
-private const val PAGE_COUNT = 4
+private class Note(@param:StringRes val text: Int, val tag: String? = null)
+
+private class Page(
+    @param:DrawableRes val icon: Int,
+    @param:StringRes val title: Int,
+    @param:StringRes val body: Int? = null,
+    val notes: List<Note> = emptyList(),
+    val spectrum: Boolean = false
+)
+
+// Le otto pagine di iOS, nello stesso ordine: la radio dal vivo prima del walkie,
+// e subito la verita' sul walkie, che parla solo con chi ha Talky.
+private val pages = listOf(
+    Page(R.drawable.ic_ui_antenna, R.string.ui_ob_p1_title, R.string.ios_onboarding_p1_subtitle),
+    Page(
+        R.drawable.ic_ui_phone, R.string.ios_onboarding_two_talky_title, R.string.ios_onboarding_two_talky_body,
+        listOf(Note(R.string.ui_ob_two_talky_wifi), Note(R.string.ios_onboarding_p2_range_caveat))
+    ),
+    Page(
+        R.drawable.ic_ui_antenna, R.string.ios_onboarding_live_title, R.string.ios_onboarding_live_subtitle,
+        listOf(
+            Note(R.string.ios_onboarding_live_hf, "HF"),
+            Note(R.string.ios_onboarding_live_cb, "CB"),
+            Note(R.string.ios_onboarding_live_poc, "POC")
+        ),
+        spectrum = true
+    ),
+    Page(
+        R.drawable.ic_ui_play, R.string.ios_onboarding_radio_mode_title, R.string.ios_onboarding_radio_mode_body,
+        listOf(Note(R.string.ios_onboarding_radio_mode_streaming_note))
+    ),
+    Page(
+        R.drawable.ic_ui_talk, R.string.ios_onboarding_widgets_title, R.string.ui_ob_widgets_subtitle,
+        listOf(
+            Note(R.string.ios_onboarding_widgets_channel),
+            Note(R.string.ios_onboarding_widgets_propagation),
+            Note(R.string.ios_onboarding_widgets_sun)
+        )
+    ),
+    Page(
+        R.drawable.ic_ui_mic, R.string.ios_onboarding_p3_ptt_title, R.string.ios_onboarding_p3_ptt_body,
+        listOf(Note(R.string.ios_onboarding_p3_ptt_rule))
+    ),
+    Page(
+        R.drawable.ic_ui_home, R.string.ios_onboarding_p4_frequency_title, R.string.ios_onboarding_p4_frequency_analogy,
+        listOf(Note(R.string.ui_ob_channel_keys), Note(R.string.ios_onboarding_p4_private_channels_teaser))
+    ),
+    Page(
+        R.drawable.ic_ui_check, R.string.ios_onboarding_p5_steps_title,
+        notes = listOf(
+            Note(R.string.ios_onboarding_p5_step1, "1"),
+            Note(R.string.ui_ob_step_wait, "2"),
+            Note(R.string.ios_onboarding_p5_step3, "3")
+        )
+    )
+)
+
+/** Minuti al giorno di ascolto gratuito dal vivo, come FreeListening su iOS. */
+private const val FREE_LIVE_MINUTES = 5
+
+private enum class Step { PAGES, PERMISSION, START }
 
 @Composable
-fun OnboardingScreen(onFinish: () -> Unit) {
+fun OnboardingScreen(settings: TalkySettings, onFinish: () -> Unit) {
+    val context = LocalContext.current
+    var step by rememberSaveable { mutableStateOf(Step.PAGES) }
     var page by rememberSaveable { mutableIntStateOf(0) }
-    val scrollState = rememberScrollState()
+    var inviting by rememberSaveable { mutableStateOf(false) }
 
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(
-                Brush.verticalGradient(
-                    listOf(Color(0xFF0C1117), Color(0xFF070B0F))
-                )
+    if (inviting) {
+        BackHandler { inviting = false }
+        ScreenHost(Screen.Invite("onboarding"), settings, onClose = { inviting = false }, onOpen = {})
+        return
+    }
+
+    when (step) {
+        Step.PAGES -> {
+            BackHandler(enabled = page > 0) { page-- }
+            LaunchedEffect(page) { FirebaseManager.trackEvent("onboarding_page_view", mapOf("page_index" to page)) }
+            Pages(
+                page = page,
+                onBack = { page-- },
+                onSkip = {
+                    FirebaseManager.trackEvent("onboarding_skip", mapOf("page_index" to page))
+                    step = Step.PERMISSION
+                },
+                onNext = { if (page < pages.lastIndex) page++ else step = Step.PERMISSION },
+                onInvite = { inviting = true }
             )
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(horizontal = 24.dp, vertical = 20.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.End
-            ) {
-                if (page < PAGE_COUNT - 1) {
-                    TextButton(onClick = onFinish) {
-                        Text(
-                            text = stringResource(R.string.ob_skip),
-                            color = Color(0xFF6F8574)
-                        )
-                    }
-                }
-            }
-
-            Column(
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxWidth()
-                    .verticalScroll(scrollState),
-                verticalArrangement = Arrangement.Center,
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                when (page) {
-                    0 -> OnboardingPage(
-                        title = stringResource(R.string.ob_p1_title),
-                        body = stringResource(R.string.ob_p1_body)
-                    )
-
-                    1 -> OnboardingPage(
-                        title = stringResource(R.string.ob_p2_title),
-                        body = stringResource(R.string.ob_p2_body),
-                        highlight = stringResource(R.string.ob_p2_wifi)
-                    )
-
-                    2 -> OnboardingPage(
-                        title = stringResource(R.string.ob_p3_title),
-                        body = stringResource(R.string.ob_p3_body),
-                        footnote = stringResource(R.string.ob_p3_rule)
-                    )
-
-                    else -> StepsPage()
-                }
-            }
-
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.padding(vertical = 18.dp)
-            ) {
-                repeat(PAGE_COUNT) { index ->
-                    Box(
-                        modifier = Modifier
-                            .size(if (index == page) 9.dp else 7.dp)
-                            .clip(CircleShape)
-                            .background(
-                                if (index == page) Color(0xFF6CFF7A) else Color(0xFF2A3A2A)
-                            )
-                    )
-                }
-            }
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                if (page > 0) {
-                    Text(
-                        text = stringResource(R.string.ob_back),
-                        color = Color(0xFF6F8574),
-                        style = MaterialTheme.typography.labelLarge,
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(8.dp))
-                            .clickable { page -= 1 }
-                            .padding(horizontal = 12.dp, vertical = 10.dp)
-                    )
-                } else {
-                    Spacer(modifier = Modifier.width(1.dp))
-                }
-
-                Button(
-                    onClick = {
-                        if (page == PAGE_COUNT - 1) onFinish() else page += 1
-                    },
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = Color(0xFF1A2E1A),
-                        contentColor = Color(0xFF6CFF7A)
-                    ),
-                    shape = RoundedCornerShape(10.dp)
-                ) {
-                    Text(
-                        text = stringResource(
-                            if (page == PAGE_COUNT - 1) R.string.ob_start else R.string.ob_continue
-                        ),
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-            }
+        }
+        Step.PERMISSION -> PermissionStep(onDone = { step = Step.START })
+        Step.START -> StartStep { path ->
+            settings.startPath = path
+            // Chi installa adesso ha appena visto tutto: le novita' sono per chi aggiorna.
+            settings.seenNotesVersion = WhatsNew.NOTES_VERSION
+            markOnboardingSeen(context)
+            FirebaseManager.once(context, "first_onboarding_complete")
+            FirebaseManager.trackEvent("onboarding_path", mapOf("path" to path.id))
+            onFinish()
         }
     }
 }
 
 @Composable
-private fun OnboardingPage(
-    title: String,
-    body: String,
-    highlight: String? = null,
-    footnote: String? = null
-) {
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(14.dp)
-    ) {
-        Text(
-            text = title,
-            color = Color(0xFFEAF4D3),
-            fontSize = 26.sp,
-            fontWeight = FontWeight.Black,
-            textAlign = TextAlign.Center
-        )
-        Text(
-            text = body,
-            color = Color(0xFF9CB59A),
-            style = MaterialTheme.typography.bodyLarge,
-            textAlign = TextAlign.Center
-        )
-        if (highlight != null) {
-            Box(
-                modifier = Modifier
-                    .clip(RoundedCornerShape(10.dp))
-                    .background(Color(0xFF121A16))
-                    .padding(14.dp)
+private fun Pages(page: Int, onBack: () -> Unit, onSkip: () -> Unit, onNext: () -> Unit, onInvite: () -> Unit) {
+    val palette = LocalPalette.current
+    val current = pages[page]
+    Column(Modifier.fillMaxSize().padding(horizontal = 24.dp, vertical = 16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            pages.indices.forEach { index ->
+                Box(
+                    Modifier
+                        .height(8.dp)
+                        .width(if (index == page) 24.dp else 8.dp)
+                        .clip(RoundedCornerShape(50))
+                        .background(palette.text.copy(alpha = if (index <= page) 1f else 0.25f))
+                )
+            }
+        }
+        // Ogni pagina scorre: sugli schermi corti il testo tagliato e' gia' costato stelle.
+        key(page) {
+            Column(
+                Modifier.weight(1f).widthIn(max = 560.dp).fillMaxWidth().verticalScroll(rememberScrollState()).padding(vertical = 20.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(18.dp)
             ) {
+                Icon(painterResource(current.icon), null, tint = palette.text, modifier = Modifier.size(72.dp))
                 Text(
-                    text = highlight,
-                    color = Color(0xFFFFB347),
-                    style = MaterialTheme.typography.bodyMedium,
+                    stringResource(current.title),
+                    color = palette.text,
+                    style = MaterialTheme.typography.headlineMedium,
+                    fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center
                 )
+                current.body?.let {
+                    Text(stringResource(it), color = palette.text, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
+                }
+                if (current.spectrum) SpectrumSketch()
+                current.notes.forEach { NoteRow(it) }
+                if (current.spectrum) {
+                    Text(
+                        stringResource(R.string.ios_onboarding_live_note, FREE_LIVE_MINUTES),
+                        color = palette.textSecondary,
+                        style = MaterialTheme.typography.bodySmall,
+                        textAlign = TextAlign.Center
+                    )
+                }
+                if (current.title == R.string.ios_onboarding_two_talky_title) {
+                    OutlinedButton(onClick = onInvite) { Text(stringResource(R.string.ios_invite_button)) }
+                }
             }
         }
-        if (footnote != null) {
-            Text(
-                text = footnote,
-                color = Color(0xFF6F8574),
-                style = MaterialTheme.typography.bodySmall,
-                textAlign = TextAlign.Center
-            )
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+            TextButton(onClick = if (page > 0) onBack else onSkip) {
+                Text(stringResource(if (page > 0) R.string.ios_onboarding_back else R.string.ios_onboarding_skip))
+            }
+            Button(onClick = onNext) {
+                Text(
+                    stringResource(
+                        if (page < pages.lastIndex) R.string.ios_onboarding_continue else R.string.ios_onboarding_get_started
+                    ),
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
         }
     }
 }
 
 @Composable
-private fun StepsPage() {
-    val steps = remember {
-        listOf(R.string.ob_p4_step1, R.string.ob_p4_step2, R.string.ob_p4_step3)
+private fun NoteRow(note: Note) {
+    val palette = LocalPalette.current
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(
+            note.tag ?: "•",
+            modifier = Modifier
+                .width(44.dp)
+                .clip(RoundedCornerShape(7.dp))
+                .background(palette.instrument)
+                .padding(vertical = 2.dp),
+            color = palette.lcd,
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.Center
+        )
+        Text(stringResource(note.text), color = palette.text, modifier = Modifier.weight(1f))
     }
+}
 
+/** Un disegno di spettro e cascata, non un segnale vero: qui non ci si collega a niente. */
+@Composable
+private fun SpectrumSketch() {
+    val palette = LocalPalette.current
+    Canvas(Modifier.fillMaxWidth().height(80.dp).clip(RoundedCornerShape(12.dp)).background(palette.instrument)) {
+        val split = size.height * 0.38f
+        val rows = 14
+        val rowHeight = (size.height - split) / rows
+        fun level(x: Float, row: Int): Float {
+            val noise = (sin(x * 61 + row * 1.7f) + sin(x * 23 + row * 0.9f)) * 0.08f
+            val peaks = max(0f, 1 - abs(x - 0.32f) * 40) + max(0f, 1 - abs(x - 0.61f) * 40)
+            return (0.2f + noise + peaks * 0.7f).coerceIn(0f, 1f)
+        }
+        val step = 3.dp.toPx()
+        var x = 0f
+        while (x < size.width) {
+            val at = x / size.width
+            repeat(rows) { row ->
+                drawRect(palette.lcd, Offset(x, split + row * rowHeight), Size(step, rowHeight), alpha = level(at, row) * 0.9f)
+            }
+            drawLine(
+                palette.lcd,
+                Offset(x, split - 4 - level(at, 0) * (split - 8)),
+                Offset(x + step, split - 4 - level((x + step) / size.width, 0) * (split - 8)),
+                strokeWidth = 1.5.dp.toPx()
+            )
+            x += step
+        }
+    }
+}
+
+/**
+ * Il messaggio prima delle domande di sistema. Il bottone dice "Continua" e porta
+ * sempre alla richiesta, qualunque sia poi la risposta. Le notifiche si chiedono
+ * dopo il primo uso riuscito, quando si capisce a cosa servono.
+ */
+@Composable
+private fun PermissionStep(onDone: () -> Unit) {
+    val palette = LocalPalette.current
+    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { results ->
+        results[Manifest.permission.RECORD_AUDIO]?.let { granted ->
+            FirebaseManager.trackEvent(if (granted) "permission_mic_granted" else "permission_mic_denied")
+        }
+        onDone()
+    }
     Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(20.dp)
+    ) {
+        Icon(painterResource(R.drawable.ic_ui_mic), null, tint = palette.text, modifier = Modifier.size(72.dp))
+        Text(
+            stringResource(R.string.ui_ob_permission_title),
+            color = palette.text,
+            style = MaterialTheme.typography.headlineMedium,
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.Center
+        )
+        Text(stringResource(R.string.ios_onboarding_mic_description), color = palette.text, textAlign = TextAlign.Center)
+        TalkyCard {
+            SectionTitle(stringResource(R.string.ios_onboarding_microphone_permission))
+            Text(stringResource(R.string.ios_onboarding_permission_mic_why), color = palette.textSecondary)
+            SectionTitle(stringResource(R.string.ui_ob_nearby))
+            Text(stringResource(R.string.ui_ob_nearby_why), color = palette.textSecondary)
+        }
+        Button(
+            onClick = {
+                launcher.launch(arrayOf(Manifest.permission.RECORD_AUDIO, Manifest.permission.NEARBY_WIFI_DEVICES))
+            },
+            modifier = Modifier.fillMaxWidth()
+        ) { Text(stringResource(R.string.ios_onboarding_continue), fontWeight = FontWeight.SemiBold) }
+    }
+}
+
+/** Le due strade, dopo le domande di sistema: da dove si comincia. */
+@Composable
+private fun StartStep(onChoose: (StartPath) -> Unit) {
+    val palette = LocalPalette.current
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Text(
-            text = stringResource(R.string.ob_p4_title),
-            color = Color(0xFFEAF4D3),
-            fontSize = 26.sp,
-            fontWeight = FontWeight.Black,
+            stringResource(R.string.ios_onboarding_start_title),
+            color = palette.text,
+            style = MaterialTheme.typography.headlineMedium,
+            fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center
         )
-
-        steps.forEachIndexed { index, resource ->
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalAlignment = Alignment.Top
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(26.dp)
-                        .clip(CircleShape)
-                        .background(Color(0xFF1A2E1A)),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = "${index + 1}",
-                        color = Color(0xFF6CFF7A),
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-                Text(
-                    text = stringResource(resource),
-                    color = Color(0xFFCFE6CA),
-                    style = MaterialTheme.typography.bodyMedium
-                )
-            }
+        TalkyCard {
+            LinkRow(
+                stringResource(R.string.ios_onboarding_start_friend),
+                subtitle = stringResource(R.string.ios_onboarding_start_friend_detail),
+                onClick = { onChoose(StartPath.FRIEND) }
+            )
         }
-
-        Text(
-            text = stringResource(R.string.ob_p4_channel_note),
-            color = Color(0xFF6F8574),
-            style = MaterialTheme.typography.bodySmall,
-            textAlign = TextAlign.Center
-        )
+        TalkyCard {
+            LinkRow(
+                stringResource(R.string.ios_onboarding_start_solo),
+                subtitle = stringResource(R.string.ios_onboarding_start_solo_detail),
+                onClick = { onChoose(StartPath.SOLO) }
+            )
+        }
     }
 }
