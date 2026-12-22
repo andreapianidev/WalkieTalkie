@@ -1,0 +1,83 @@
+package com.immaginet.talky.ui
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+
+/** Quanto spazio c'e': schermi bassi e tablet cambiano le misure degli strumenti. */
+class Room(val compact: Boolean, val wide: Boolean) {
+    val scope get() = scopeHeight(compact, wide)
+}
+
+/**
+ * L'impaginazione di walkie, bande dal vivo e radio: testata, riquadro e bande, poi display, tasti e
+ * strumento. Sopra gli 840 dp lo strumento sta di fianco. Con [locked] la pagina non scorre: si sta parlando.
+ */
+@Composable
+fun TalkPage(
+    locked: Boolean = false,
+    top: @Composable () -> Unit,
+    controls: @Composable (Room) -> Unit,
+    deck: @Composable (Room) -> Unit,
+    footer: @Composable () -> Unit
+) {
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val room = Room(compact = maxHeight < 640.dp, wide = maxWidth >= 840.dp)
+        val viewport = maxHeight
+        val gap = if (room.compact) 8.dp else 12.dp
+        val head: @Composable () -> Unit = {
+            // Lo schermo dello strumento e' un po' piu' largo di display e riquadri, come su iPhone.
+            Column(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalArrangement = Arrangement.spacedBy(gap)) {
+                top()
+                // Display e tasti restano da sinistra a destra anche in arabo, come sulle radio vere.
+                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) { controls(room) }
+            }
+        }
+        val instrument: @Composable () -> Unit = {
+            Column(
+                Modifier.fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(gap)
+            ) {
+                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) { deck(room) }
+                footer()
+            }
+        }
+        if (room.wide) {
+            Row(
+                Modifier.fillMaxSize().padding(horizontal = 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(32.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(Modifier.weight(1f).verticalScroll(rememberScrollState(), !locked)) { head() }
+                Column(Modifier.weight(1f).verticalScroll(rememberScrollState(), !locked)) { instrument() }
+            }
+        } else {
+            Column(
+                Modifier
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState(), !locked)
+                    .heightIn(min = viewport)
+                    .padding(horizontal = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(if (room.compact) 8.dp else 16.dp, Alignment.Top)
+            ) {
+                head()
+                instrument()
+            }
+        }
+    }
+}

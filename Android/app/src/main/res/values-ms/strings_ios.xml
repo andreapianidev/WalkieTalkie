@@ -14,6 +14,7 @@
     <string name="ios_by_country">Mengikut Negara</string>
     <string name="ios_by_genre">Mengikut Genre</string>
     <string name="ios_cancel">Batal</string>
+    <string name="ios_channel_1">Saluran 1</string>
     <string name="ios_close">Tutup</string>
     <string name="ios_coach_dismiss">Faham</string>
     <string name="ios_coach_no_peers_body">Buka Talky pada peranti lain berdekatan pada Wi-Fi yang sama, kemudian ketik \"Teroka\" di bawah.</string>
@@ -38,11 +39,13 @@
     <string name="ios_contact_subject_idea">idea</string>
     <string name="ios_contact_subtitle">Saya Andrea, pembuat Talky. Saya membaca setiap mesej dan membalas sendiri.</string>
     <string name="ios_contact_title">Tulis kepada saya</string>
+    <string name="ios_country">Negara</string>
     <string name="ios_dark_mode">Mod Gelap</string>
     <string name="ios_dark_mode_description">Gunakan tema gelap untuk antara muka aplikasi</string>
     <string name="ios_detected_devices">Peranti Dikesan</string>
     <string name="ios_developed_by">Dibangunkan oleh</string>
     <string name="ios_device">Peranti</string>
+    <string name="ios_devices_connected">peranti disambung</string>
     <string name="ios_disconnect">Putuskan</string>
     <string name="ios_en">MS</string>
     <string name="ios_enable_notifications">Dayakan Pemberitahuan</string>
@@ -57,6 +60,7 @@
     <string name="ios_explore_search_stopped">Carian dihentikan. Ketik anak panah di atas untuk mencari semula.</string>
     <string name="ios_explore_searching">Mencari peranti berdekatan yang membuka Talky. Ia muncul di bawah sebaik sahaja berada dalam jangkauan.</string>
     <string name="ios_favorites">Kegemaran</string>
+    <string name="ios_genre">Genre</string>
     <string name="ios_got_it">Faham</string>
     <string name="ios_haptic_feedback">Maklum Balas Haptik</string>
     <string name="ios_history_cancel">Batal</string>
@@ -108,14 +112,17 @@
     <string name="ios_live_hf_kind_citizens">Jalur warga CB, aktiviti berubah-ubah</string>
     <string name="ios_live_hf_kind_digital">Isyarat digital FT8, paling aktif pada siang hari</string>
     <string name="ios_live_hf_kind_time">Isyarat masa, 24 jam</string>
+    <string name="ios_live_info_channel">Saluran</string>
     <string name="ios_live_info_closed">TUTUP</string>
     <string name="ios_live_info_distance">Jarak</string>
     <string name="ios_live_info_free">Percuma hari ini</string>
+    <string name="ios_live_info_listeners">Pendengar</string>
     <string name="ios_live_info_listening">Dengar</string>
     <string name="ios_live_info_mode">Mod</string>
     <string name="ios_live_info_open">BUKA</string>
     <string name="ios_live_info_signal">Isyarat</string>
     <string name="ios_live_info_squelch">Squelch</string>
+    <string name="ios_live_info_talker">Bercakap</string>
     <string name="ios_live_listeners">%1$d orang dalam saluran</string>
     <string name="ios_live_online">Mendengar secara langsung</string>
     <string name="ios_live_pan_missing">Penerima ini tidak menghantar spektrum: audio sahaja</string>
@@ -145,6 +152,8 @@
     <string name="ios_live_scan_holding">Imbasan berhenti, ada orang bercakap</string>
     <string name="ios_live_scan_searching">Mengimbas</string>
     <string name="ios_live_scouting">Mencari saluran yang ada orang…</string>
+    <string name="ios_live_server">Pelayan</string>
+    <string name="ios_live_silence">Tiada sesiapa bercakap sekarang</string>
     <string name="ios_live_speaking">Bercakap: %1$s</string>
     <string name="ios_live_tune_down">Tala turun 1 kHz</string>
     <string name="ios_live_tune_up">Tala naik 1 kHz</string>
@@ -179,6 +188,7 @@
     <string name="ios_no_recents">Tiada stesen yang didengar baru-baru ini.</string>
     <string name="ios_no_search_results">Tiada stesen dijumpai.</string>
     <string name="ios_no_station">Tiada stesen</string>
+    <string name="ios_no_transmission">tiada penghantaran</string>
     <string name="ios_notification_description">Terima pemberitahuan apabila peranti baru dikesan atau semasa penghantaran</string>
     <string name="ios_notifications">Pemberitahuan</string>
     <string name="ios_now_playing_short">KINI</string>
@@ -286,6 +296,7 @@
     <string name="ios_private_channels_public_state_title">Anda dalam mod awam</string>
     <string name="ios_private_channels_title">Saluran peribadi</string>
     <string name="ios_pro_badge">PRO</string>
+    <string name="ios_radio_fm">Radio Dunia</string>
     <string name="ios_radio_info_bitrate">Kadar bit</string>
     <string name="ios_radio_info_country">Negara</string>
     <string name="ios_radio_info_genre">Genre</string>
@@ -324,6 +335,7 @@
     <string name="ios_room_leave">Keluar dari bilik</string>
     <string name="ios_room_rejoin">Kembali ke %1$s</string>
     <string name="ios_scan_nearby_devices">Imbas peranti berdekatan</string>
+    <string name="ios_scanning">Mengimbas...</string>
     <string name="ios_search_stations">Cari stesen…</string>
     <string name="ios_settings">Tetapan</string>
     <string name="ios_settings_personalization_equalizer_subtitle">Pratetap audio premium</string>
@@ -352,6 +364,7 @@
     <string name="ios_sleep_timer_picker_prompt">Berapa lama anda mahu mendengar?</string>
     <string name="ios_sleep_timer_title">Pemasa tidur radio</string>
     <string name="ios_sleep_timer_unlock_pro">Buka Kunci Pro</string>
+    <string name="ios_station">Stesen</string>
     <string name="ios_station_locked_go_pro">Buka semua dengan Pro</string>
     <string name="ios_station_locked_message">Stesen ini termasuk dalam Talky Pro. Anda juga boleh mendengarnya selama 3 jam dengan menonton video pendek.</string>
     <string name="ios_station_locked_watch_video">Dengar 3 jam, tonton video</string>

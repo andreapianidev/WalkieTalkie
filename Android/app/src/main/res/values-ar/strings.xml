@@ -5,7 +5,6 @@
     <string name="notification_radio_ready">الراديو جاهز</string>
     <string name="notification_stop">إيقاف</string>
     <string name="app_starting">جارٍ تشغيل Talky…</string>
-    <string name="mode_radio">راديو العالم</string>
     <string name="channel_private">خاصة</string>
     <string name="channel_private_caps">خاصة</string>
     <string name="private_dialog_title">قناة بكلمة مرور</string>

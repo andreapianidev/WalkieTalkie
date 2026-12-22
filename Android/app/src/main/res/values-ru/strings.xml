@@ -5,7 +5,6 @@
     <string name="notification_radio_ready">Радио готово</string>
     <string name="notification_stop">Стоп</string>
     <string name="app_starting">Запуск Talky…</string>
-    <string name="mode_radio">РАДИО МИРА</string>
     <string name="channel_private">Закрытый</string>
     <string name="channel_private_caps">ЗАКРЫТЫЙ</string>
     <string name="private_dialog_title">Канал с паролем</string>

@@ -6,7 +6,6 @@
     <string name="notification_radio_ready">电台已就绪</string>
     <string name="notification_stop">停止</string>
     <string name="app_starting">正在启动 Talky…</string>
-    <string name="mode_radio">世界电台</string>
     <string name="channel_private">私人</string>
     <string name="channel_private_caps">私人</string>
     <string name="private_dialog_title">带密码的频道</string>

@@ -473,7 +473,7 @@
 "live_scan" = "Scansione automatica";
 "live_refresh" = "Aggiorna";
 "live_speaking" = "Parla: %@";
-"live_listeners" = "%d persone nel canale";
+"live_listeners" = "Persone nel canale: %d";
 "live_people_online" = "%d persone collegate";
 "live_poc_pick" = "Scegli un server dalla lista per collegarti.";
 "live_scan_holding" = "Scansione ferma, qualcuno parla";

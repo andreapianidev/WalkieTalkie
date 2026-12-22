@@ -14,6 +14,7 @@
     <string name="ios_by_country">ตามประเทศ</string>
     <string name="ios_by_genre">ตามแนวเพลง</string>
     <string name="ios_cancel">ยกเลิก</string>
+    <string name="ios_channel_1">ช่อง 1</string>
     <string name="ios_close">ปิด</string>
     <string name="ios_coach_dismiss">เข้าใจแล้ว</string>
     <string name="ios_coach_no_peers_body">เปิด Talky บนอุปกรณ์อีกเครื่องที่อยู่ใกล้ ๆ บน Wi-Fi เดียวกัน แล้วแตะ \"สำรวจ\" ด้านล่าง</string>
@@ -38,11 +39,13 @@
     <string name="ios_contact_subject_idea">ไอเดีย</string>
     <string name="ios_contact_subtitle">ผม Andrea ผู้สร้าง Talky ผมอ่านทุกข้อความและตอบเอง</string>
     <string name="ios_contact_title">เขียนถึงฉัน</string>
+    <string name="ios_country">ประเทศ</string>
     <string name="ios_dark_mode">โหมดมืด</string>
     <string name="ios_dark_mode_description">ใช้ธีมมืดกับหน้าตาแอป</string>
     <string name="ios_detected_devices">อุปกรณ์ที่พบ</string>
     <string name="ios_developed_by">พัฒนาโดย</string>
     <string name="ios_device">อุปกรณ์</string>
+    <string name="ios_devices_connected">อุปกรณ์ที่เชื่อมต่อ</string>
     <string name="ios_disconnect">ตัดการเชื่อมต่อ</string>
     <string name="ios_en">TH</string>
     <string name="ios_enable_notifications">เปิดการแจ้งเตือน</string>
@@ -57,6 +60,7 @@
     <string name="ios_explore_search_stopped">หยุดค้นหาแล้ว แตะลูกศรด้านบนเพื่อค้นหาอีกครั้ง</string>
     <string name="ios_explore_searching">กำลังค้นหาอุปกรณ์ใกล้เคียงที่เปิด Talky อยู่ อุปกรณ์จะปรากฏด้านล่างเมื่ออยู่ในระยะ</string>
     <string name="ios_favorites">รายการโปรด</string>
+    <string name="ios_genre">แนวเพลง</string>
     <string name="ios_got_it">เข้าใจแล้ว</string>
     <string name="ios_haptic_feedback">การตอบสนองแบบสัมผัส</string>
     <string name="ios_history_cancel">ยกเลิก</string>
@@ -108,14 +112,17 @@
     <string name="ios_live_hf_kind_citizens">วิทยุ CB กิจกรรมไม่แน่นอน</string>
     <string name="ios_live_hf_kind_digital">สัญญาณดิจิทัล FT8 คึกคักที่สุดตอนกลางวัน</string>
     <string name="ios_live_hf_kind_time">สัญญาณเวลา ตลอด 24 ชั่วโมง</string>
+    <string name="ios_live_info_channel">ช่อง</string>
     <string name="ios_live_info_closed">ปิด</string>
     <string name="ios_live_info_distance">ระยะทาง</string>
     <string name="ios_live_info_free">ฟรีวันนี้</string>
+    <string name="ios_live_info_listeners">ผู้ฟัง</string>
     <string name="ios_live_info_listening">การฟัง</string>
     <string name="ios_live_info_mode">โหมด</string>
     <string name="ios_live_info_open">เปิด</string>
     <string name="ios_live_info_signal">สัญญาณ</string>
     <string name="ios_live_info_squelch">สเควลช์</string>
+    <string name="ios_live_info_talker">กำลังพูด</string>
     <string name="ios_live_listeners">มี %1$d คนในช่อง</string>
     <string name="ios_live_online">กำลังฟังสด</string>
     <string name="ios_live_pan_missing">เครื่องรับเหล่านี้ไม่ส่งสเปกตรัม: มีแต่เสียง</string>
@@ -145,6 +152,8 @@
     <string name="ios_live_scan_holding">หยุดสแกน มีคนกำลังพูด</string>
     <string name="ios_live_scan_searching">กำลังสแกน</string>
     <string name="ios_live_scouting">กำลังหาช่องที่มีคนอยู่…</string>
+    <string name="ios_live_server">เซิร์ฟเวอร์</string>
+    <string name="ios_live_silence">ตอนนี้ไม่มีใครพูด</string>
     <string name="ios_live_speaking">กำลังพูด: %1$s</string>
     <string name="ios_live_tune_down">ลดคลื่น 1 kHz</string>
     <string name="ios_live_tune_up">เพิ่มคลื่น 1 kHz</string>
@@ -179,6 +188,7 @@
     <string name="ios_no_recents">ยังไม่มีสถานีที่ฟังล่าสุด</string>
     <string name="ios_no_search_results">ไม่พบสถานี</string>
     <string name="ios_no_station">ไม่มีสถานี</string>
+    <string name="ios_no_transmission">ไม่มีการส่งสัญญาณ</string>
     <string name="ios_notification_description">รับการแจ้งเตือนเมื่อพบอุปกรณ์ใหม่หรือระหว่างการส่งสัญญาณ</string>
     <string name="ios_notifications">การแจ้งเตือน</string>
     <string name="ios_now_playing_short">ตอนนี้</string>
@@ -286,6 +296,7 @@
     <string name="ios_private_channels_public_state_title">คุณอยู่ในโหมดสาธารณะ</string>
     <string name="ios_private_channels_title">ช่องส่วนตัว</string>
     <string name="ios_pro_badge">PRO</string>
+    <string name="ios_radio_fm">วิทยุโลก</string>
     <string name="ios_radio_info_bitrate">บิตเรต</string>
     <string name="ios_radio_info_country">ประเทศ</string>
     <string name="ios_radio_info_genre">แนวเพลง</string>
@@ -324,6 +335,7 @@
     <string name="ios_room_leave">ออกจากห้อง</string>
     <string name="ios_room_rejoin">กลับไปที่ %1$s</string>
     <string name="ios_scan_nearby_devices">ค้นหาอุปกรณ์ใกล้เคียง</string>
+    <string name="ios_scanning">กำลังค้นหา…</string>
     <string name="ios_search_stations">ค้นหาสถานี…</string>
     <string name="ios_settings">การตั้งค่า</string>
     <string name="ios_settings_personalization_equalizer_subtitle">ค่าเสียงระดับพรีเมียม</string>
@@ -352,6 +364,7 @@
     <string name="ios_sleep_timer_picker_prompt">คุณอยากฟังนานแค่ไหน</string>
     <string name="ios_sleep_timer_title">ตัวตั้งเวลาปิดวิทยุ</string>
     <string name="ios_sleep_timer_unlock_pro">ปลดล็อก Pro</string>
+    <string name="ios_station">สถานี</string>
     <string name="ios_station_locked_go_pro">ปลดล็อกทั้งหมดด้วย Pro</string>
     <string name="ios_station_locked_message">สถานีนี้อยู่ใน Talky Pro คุณยังฟังได้ 3 ชั่วโมงโดยดูวิดีโอสั้น</string>
     <string name="ios_station_locked_watch_video">ฟัง 3 ชั่วโมง ดูวิดีโอ</string>

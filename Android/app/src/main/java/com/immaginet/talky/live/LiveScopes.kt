@@ -4,23 +4,17 @@ import android.graphics.Paint
 import android.graphics.Typeface
 import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.unit.IntOffset
@@ -35,33 +29,36 @@ import kotlin.math.roundToInt
 internal val ScopeGlass = Color.Black
 private val ScopeInk = Color.White
 
-/** 0...255 nei colori della cascata: nero, l'accento del tema, bianco sui segnali forti. */
-private fun waterfallColors(accent: Color): IntArray {
+/** 0...255 nei colori della cascata, gli stessi di Panorama.swift: nero, ambra, bianco sui segnali forti. */
+private val waterfallColors: IntArray = run {
     val stops = listOf(
-        0f to ScopeGlass,
-        0.18f to lerp(ScopeGlass, accent, 0.16f),
-        0.45f to lerp(ScopeGlass, accent, 0.62f),
-        0.70f to accent,
-        0.88f to lerp(accent, ScopeInk, 0.3f),
-        1f to ScopeInk
+        0f to Color.Black,
+        0.18f to Color(0.16f, 0.07f, 0f),
+        0.45f to Color(0.62f, 0.30f, 0f),
+        0.70f to Color(1f, 0.72f, 0f),
+        0.88f to Color(1f, 0.90f, 0.25f),
+        1f to Color.White
     )
-    return IntArray(256) { n ->
+    IntArray(256) { n ->
         val t = n / 255f
         val upper = stops.indexOfFirst { it.first >= t }.coerceAtLeast(1)
         val (a, from) = stops[upper - 1]
         val (b, to) = stops[upper]
-        lerp(from, to, ((t - a) / (b - a)).coerceIn(0f, 1f)).toArgb()
+        val f = ((t - a) / (b - a)).coerceIn(0f, 1f)
+        fun mix(x: Float, y: Float) = x + (y - x) * f
+        Color(mix(from.red, to.red), mix(from.green, to.green), mix(from.blue, to.blue)).toArgb()
     }
 }
 
+private val Needle = Color(1f, 0.35f, 0.2f, 0.85f)
+
 /** Spettro in alto, scala con i canali CB o i MHz, cascata sotto. Al centro la sintonia. */
 @Composable
-internal fun PanoramaScope(panorama: Panorama, tuning: Tuning, accent: Color, dial: Color, modifier: Modifier) {
+internal fun PanoramaScope(panorama: Panorama, tuning: Tuning, accent: Color, modifier: Modifier) {
     val bitmap = remember { createBitmap(Panorama.COLUMNS, Panorama.DEPTH) }
     val image = remember(bitmap) { bitmap.asImageBitmap() }
     val pixels = remember { IntArray(Panorama.COLUMNS * Panorama.DEPTH) }
-    val colors = remember(accent) { waterfallColors(accent) }
-    val painted = remember(accent) { intArrayOf(-1) }
+    val painted = remember { intArrayOf(-1) }
     val trace = remember { Path() }
     val area = remember { Path() }
     val labels = remember { Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.CENTER } }
@@ -69,7 +66,7 @@ internal fun PanoramaScope(panorama: Panorama, tuning: Tuning, accent: Color, di
     Canvas(modifier) {
         if (painted[0] != panorama.frame) {
             painted[0] = panorama.frame
-            for (i in pixels.indices) pixels[i] = colors[panorama.waterfall[i].toInt() and 0xFF]
+            for (i in pixels.indices) pixels[i] = waterfallColors[panorama.waterfall[i].toInt() and 0xFF]
             bitmap.setPixels(pixels, 0, Panorama.COLUMNS, 0, 0, Panorama.COLUMNS, Panorama.DEPTH)
         }
         val scaleHeight = 14.sp.toPx()
@@ -104,7 +101,10 @@ internal fun PanoramaScope(panorama: Panorama, tuning: Tuning, accent: Color, di
             }
             area.lineTo(size.width, traceHeight)
             area.close()
-            drawPath(area, accent.copy(alpha = 0.22f))
+            drawPath(
+                area,
+                Brush.verticalGradient(listOf(accent.copy(alpha = 0.45f), accent.copy(alpha = 0.05f)), 0f, traceHeight)
+            )
             drawPath(trace, accent, style = Stroke(1.2f * density))
         }
 
@@ -112,7 +112,7 @@ internal fun PanoramaScope(panorama: Panorama, tuning: Tuning, accent: Color, di
         if (span > 0) drawScale(labels, panorama, tuning, accent, traceHeight + scaleHeight * 0.75f, ::x)
 
         val needle = x(tuning.hz.toDouble())
-        drawLine(dial, Offset(needle, 0f), Offset(needle, size.height), 1f * density)
+        drawLine(Needle, Offset(needle, 0f), Offset(needle, size.height), 1f * density)
     }
 }
 
@@ -149,35 +149,3 @@ private fun DrawScope.drawScale(
 }
 
 private val MonoBold: Typeface = Typeface.create(Typeface.MONOSPACE, Typeface.BOLD)
-
-/** Il display a barre dell'audio che arriva: 24 colonne a LED, l'ultimo quinto nel colore dell'allarme. */
-@Composable
-internal fun SoundScope(bands: SoundBands, running: Boolean, accent: Color, hot: Color, modifier: Modifier) {
-    var tick by remember { mutableLongStateOf(0L) }
-    val heights = remember { FloatArray(SoundBands.COUNT) }
-    LaunchedEffect(running) {
-        while (running) withFrameNanos { tick = it }
-    }
-    Canvas(modifier) {
-        tick // il disegno si rifa' a ogni fotogramma
-        bands.display(heights)
-        drawRect(ScopeGlass)
-        val gap = 3 * density
-        val width = (size.width - gap * (SoundBands.COUNT + 1)) / SoundBands.COUNT
-        val step = 6 * density
-        val segments = maxOf(4, ((size.height - 34 * density) / step).toInt())
-        val corner = CornerRadius(density, density)
-        for (i in 0 until SoundBands.COUNT) {
-            val x = gap + i * (width + gap)
-            val lit = (heights[i] * segments).roundToInt()
-            for (s in 0 until segments) {
-                val y = size.height - 6 * density - (s + 1) * step
-                val color = if (s >= segments * 4 / 5) hot else accent
-                drawRoundRect(
-                    color.copy(alpha = if (s < lit) 1f else 0.09f),
-                    Offset(x, y), Size(width, step - 2 * density), corner
-                )
-            }
-        }
-    }
-}

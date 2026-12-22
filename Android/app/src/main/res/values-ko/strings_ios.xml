@@ -14,6 +14,7 @@
     <string name="ios_by_country">국가별</string>
     <string name="ios_by_genre">장르별</string>
     <string name="ios_cancel">취소</string>
+    <string name="ios_channel_1">채널 1</string>
     <string name="ios_close">닫기</string>
     <string name="ios_coach_dismiss">알겠어요</string>
     <string name="ios_coach_no_peers_body">같은 Wi-Fi에 있는 근처의 다른 기기에서 Talky를 열고, 아래의 \"탐색\"을 누르세요.</string>
@@ -38,11 +39,13 @@
     <string name="ios_contact_subject_idea">아이디어</string>
     <string name="ios_contact_subtitle">Talky를 만드는 Andrea입니다. 모든 메시지를 읽고 직접 답장합니다.</string>
     <string name="ios_contact_title">저에게 연락하기</string>
+    <string name="ios_country">국가</string>
     <string name="ios_dark_mode">다크 모드</string>
     <string name="ios_dark_mode_description">앱 화면에 어두운 테마 사용</string>
     <string name="ios_detected_devices">발견된 기기</string>
     <string name="ios_developed_by">개발</string>
     <string name="ios_device">기기</string>
+    <string name="ios_devices_connected">대 연결됨</string>
     <string name="ios_disconnect">연결 해제</string>
     <string name="ios_en">KO</string>
     <string name="ios_enable_notifications">알림 켜기</string>
@@ -57,6 +60,7 @@
     <string name="ios_explore_search_stopped">검색이 멈췄습니다. 위쪽 화살표를 탭하면 다시 검색합니다.</string>
     <string name="ios_explore_searching">Talky를 연 근처 기기를 찾고 있습니다. 범위 안에 들어오면 아래에 표시됩니다.</string>
     <string name="ios_favorites">즐겨찾기</string>
+    <string name="ios_genre">장르</string>
     <string name="ios_got_it">알겠어요</string>
     <string name="ios_haptic_feedback">햅틱 피드백</string>
     <string name="ios_history_cancel">취소</string>
@@ -108,14 +112,17 @@
     <string name="ios_live_hf_kind_citizens">CB 생활무선, 활동은 때에 따라 다름</string>
     <string name="ios_live_hf_kind_digital">FT8 디지털 신호, 낮에 가장 활발</string>
     <string name="ios_live_hf_kind_time">시보, 24시간</string>
+    <string name="ios_live_info_channel">채널</string>
     <string name="ios_live_info_closed">닫힘</string>
     <string name="ios_live_info_distance">거리</string>
     <string name="ios_live_info_free">오늘 무료</string>
+    <string name="ios_live_info_listeners">청취자</string>
     <string name="ios_live_info_listening">청취</string>
     <string name="ios_live_info_mode">모드</string>
     <string name="ios_live_info_open">열림</string>
     <string name="ios_live_info_signal">신호</string>
     <string name="ios_live_info_squelch">스퀠치</string>
+    <string name="ios_live_info_talker">말하는 중</string>
     <string name="ios_live_listeners">채널에 %1$d명</string>
     <string name="ios_live_online">실시간 수신 중</string>
     <string name="ios_live_pan_missing">이 수신기들은 스펙트럼을 보내지 않습니다: 오디오만</string>
@@ -145,6 +152,8 @@
     <string name="ios_live_scan_holding">누군가 말하고 있어 스캔 멈춤</string>
     <string name="ios_live_scan_searching">스캔 중</string>
     <string name="ios_live_scouting">사람이 있는 채널을 찾는 중…</string>
+    <string name="ios_live_server">서버</string>
+    <string name="ios_live_silence">지금은 아무도 말하지 않습니다</string>
     <string name="ios_live_speaking">말하는 중: %1$s</string>
     <string name="ios_live_tune_down">1 kHz 내리기</string>
     <string name="ios_live_tune_up">1 kHz 올리기</string>
@@ -179,6 +188,7 @@
     <string name="ios_no_recents">최근 들은 방송국이 없습니다.</string>
     <string name="ios_no_search_results">방송국을 찾지 못했습니다.</string>
     <string name="ios_no_station">방송국 없음</string>
+    <string name="ios_no_transmission">송신 없음</string>
     <string name="ios_notification_description">새 기기를 찾았을 때나 송수신 중에 알림을 받습니다</string>
     <string name="ios_notifications">알림</string>
     <string name="ios_now_playing_short">재생 중</string>
@@ -286,6 +296,7 @@
     <string name="ios_private_channels_public_state_title">지금은 공개 모드입니다</string>
     <string name="ios_private_channels_title">비공개 채널</string>
     <string name="ios_pro_badge">PRO</string>
+    <string name="ios_radio_fm">월드 라디오</string>
     <string name="ios_radio_info_bitrate">비트레이트</string>
     <string name="ios_radio_info_country">국가</string>
     <string name="ios_radio_info_genre">장르</string>
@@ -324,6 +335,7 @@
     <string name="ios_room_leave">방 나가기</string>
     <string name="ios_room_rejoin">%1$s(으)로 돌아가기</string>
     <string name="ios_scan_nearby_devices">근처 기기 검색</string>
+    <string name="ios_scanning">검색 중…</string>
     <string name="ios_search_stations">방송국 검색…</string>
     <string name="ios_settings">설정</string>
     <string name="ios_settings_personalization_equalizer_subtitle">프리미엄 음향 프리셋</string>
@@ -352,6 +364,7 @@
     <string name="ios_sleep_timer_picker_prompt">얼마나 들으시겠어요?</string>
     <string name="ios_sleep_timer_title">라디오 취침 타이머</string>
     <string name="ios_sleep_timer_unlock_pro">Pro 잠금 해제</string>
+    <string name="ios_station">방송국</string>
     <string name="ios_station_locked_go_pro">Pro로 모두 잠금 해제</string>
     <string name="ios_station_locked_message">이 방송국은 Talky Pro에 포함됩니다. 짧은 동영상을 보면 3시간 동안 들을 수도 있습니다.</string>
     <string name="ios_station_locked_watch_video">동영상 보고 3시간 듣기</string>

@@ -4,7 +4,12 @@ import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
+import androidx.core.content.edit
 import com.immaginet.talky.pro.ProStore
+import com.immaginet.talky.radio.SoundBands
+import java.io.File
+import java.time.LocalDate
+import java.util.Locale
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -21,10 +26,6 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runInterruptible
 import kotlinx.coroutines.withContext
-import java.io.File
-import java.time.LocalDate
-import java.util.Locale
-import androidx.core.content.edit
 
 enum class LinkState { IDLE, CONNECTING, ONLINE, FAILED }
 
@@ -104,6 +105,8 @@ class Rooms(
     private fun change(edit: RoomsState.() -> RoomsState) = current.update { it.edit() }
 
     /** Si entra nella schermata POC: si torna sul server scelto, o si legge la lista senza entrare. */
+    val soundBands = SoundBands()
+
     fun openPoc() {
         if (value.active) {
             // Puo' essere cominciato un giorno nuovo con i minuti di ieri finiti.
@@ -183,6 +186,15 @@ class Rooms(
         change { copy(active = true, suspended = false) }
         retried = false
         connect()
+    }
+
+    /** Il server pubblico accanto nell'elenco. */
+    fun step(delta: Int) {
+        val servers = value.servers
+        if (servers.isEmpty()) return
+        val at = servers.indexOfFirst { it.server == value.chosen }
+        val from = if (at >= 0) at else if (delta > 0) -1 else 0
+        select(servers[(from + delta).mod(servers.size)].server)
     }
 
     fun rescan() {
@@ -334,7 +346,7 @@ class Rooms(
         change {
             copy(link = LinkState.CONNECTING, problem = null, audience = null, channelName = room?.display.orEmpty())
         }
-        val voice = VoicePlayer { level -> current.update { it.copy(level = level) } }.also { player = it }
+        val voice = VoicePlayer(soundBands) { level -> current.update { it.copy(level = level) } }.also { player = it }
         client = MumbleClient(
             server, "", manners.nickname, room, Build.VERSION.RELEASE,
             isBlocked = { manners.isBlocked(it, server.id) },

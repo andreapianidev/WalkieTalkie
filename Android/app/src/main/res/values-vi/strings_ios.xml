@@ -14,6 +14,7 @@
     <string name="ios_by_country">Theo quốc gia</string>
     <string name="ios_by_genre">Theo thể loại</string>
     <string name="ios_cancel">Huỷ</string>
+    <string name="ios_channel_1">Kênh 1</string>
     <string name="ios_close">Đóng</string>
     <string name="ios_coach_dismiss">Đã hiểu</string>
     <string name="ios_coach_no_peers_body">Mở Talky trên một thiết bị khác ở gần trong cùng mạng Wi-Fi, rồi chạm \"Khám phá\" bên dưới.</string>
@@ -38,11 +39,13 @@
     <string name="ios_contact_subject_idea">ý tưởng</string>
     <string name="ios_contact_subtitle">Tôi là Andrea, người làm Talky. Tôi đọc mọi tin nhắn và tự trả lời.</string>
     <string name="ios_contact_title">Viết cho tôi</string>
+    <string name="ios_country">Quốc gia</string>
     <string name="ios_dark_mode">Chế độ tối</string>
     <string name="ios_dark_mode_description">Dùng giao diện tối cho ứng dụng</string>
     <string name="ios_detected_devices">Thiết bị đã tìm thấy</string>
     <string name="ios_developed_by">Phát triển bởi</string>
     <string name="ios_device">Thiết bị</string>
+    <string name="ios_devices_connected">thiết bị đã kết nối</string>
     <string name="ios_disconnect">Ngắt kết nối</string>
     <string name="ios_en">VI</string>
     <string name="ios_enable_notifications">Bật thông báo</string>
@@ -57,6 +60,7 @@
     <string name="ios_explore_search_stopped">Đã dừng tìm kiếm. Chạm vào mũi tên ở trên để tìm lại.</string>
     <string name="ios_explore_searching">Đang tìm các thiết bị gần đây đang mở Talky. Thiết bị sẽ hiện bên dưới ngay khi ở trong tầm.</string>
     <string name="ios_favorites">Yêu thích</string>
+    <string name="ios_genre">Thể loại</string>
     <string name="ios_got_it">Đã hiểu</string>
     <string name="ios_haptic_feedback">Phản hồi rung</string>
     <string name="ios_history_cancel">Huỷ</string>
@@ -108,14 +112,17 @@
     <string name="ios_live_hf_kind_citizens">Băng tần dân dụng CB, hoạt động thay đổi</string>
     <string name="ios_live_hf_kind_digital">Tín hiệu số FT8, sôi động nhất ban ngày</string>
     <string name="ios_live_hf_kind_time">Tín hiệu giờ, 24 giờ</string>
+    <string name="ios_live_info_channel">Kênh</string>
     <string name="ios_live_info_closed">ĐÓNG</string>
     <string name="ios_live_info_distance">Khoảng cách</string>
     <string name="ios_live_info_free">Miễn phí hôm nay</string>
+    <string name="ios_live_info_listeners">Người nghe</string>
     <string name="ios_live_info_listening">Nghe</string>
     <string name="ios_live_info_mode">Chế độ</string>
     <string name="ios_live_info_open">MỞ</string>
     <string name="ios_live_info_signal">Tín hiệu</string>
     <string name="ios_live_info_squelch">Squelch</string>
+    <string name="ios_live_info_talker">Đang nói</string>
     <string name="ios_live_listeners">%1$d người trong kênh</string>
     <string name="ios_live_online">Đang nghe trực tiếp</string>
     <string name="ios_live_pan_missing">Các máy thu này không gửi phổ tần: chỉ có âm thanh</string>
@@ -145,6 +152,8 @@
     <string name="ios_live_scan_holding">Đã dừng quét, có người đang nói</string>
     <string name="ios_live_scan_searching">Đang quét</string>
     <string name="ios_live_scouting">Đang tìm kênh có người…</string>
+    <string name="ios_live_server">Máy chủ</string>
+    <string name="ios_live_silence">Hiện không ai nói</string>
     <string name="ios_live_speaking">Đang nói: %1$s</string>
     <string name="ios_live_tune_down">Giảm 1 kHz</string>
     <string name="ios_live_tune_up">Tăng 1 kHz</string>
@@ -179,6 +188,7 @@
     <string name="ios_no_recents">Chưa có đài nào nghe gần đây.</string>
     <string name="ios_no_search_results">Không tìm thấy đài nào.</string>
     <string name="ios_no_station">Không có đài</string>
+    <string name="ios_no_transmission">không có tín hiệu</string>
     <string name="ios_notification_description">Nhận thông báo khi phát hiện thiết bị mới hoặc trong lúc truyền tín hiệu</string>
     <string name="ios_notifications">Thông báo</string>
     <string name="ios_now_playing_short">ĐANG PHÁT</string>
@@ -286,6 +296,7 @@
     <string name="ios_private_channels_public_state_title">Bạn đang ở chế độ công khai</string>
     <string name="ios_private_channels_title">Kênh riêng</string>
     <string name="ios_pro_badge">PRO</string>
+    <string name="ios_radio_fm">Radio thế giới</string>
     <string name="ios_radio_info_bitrate">Bitrate</string>
     <string name="ios_radio_info_country">Quốc gia</string>
     <string name="ios_radio_info_genre">Thể loại</string>
@@ -324,6 +335,7 @@
     <string name="ios_room_leave">Rời phòng</string>
     <string name="ios_room_rejoin">Quay lại %1$s</string>
     <string name="ios_scan_nearby_devices">Tìm thiết bị ở gần</string>
+    <string name="ios_scanning">Đang tìm…</string>
     <string name="ios_search_stations">Tìm đài…</string>
     <string name="ios_settings">Cài đặt</string>
     <string name="ios_settings_personalization_equalizer_subtitle">Thiết lập âm thanh cao cấp</string>
@@ -352,6 +364,7 @@
     <string name="ios_sleep_timer_picker_prompt">Bạn muốn nghe trong bao lâu?</string>
     <string name="ios_sleep_timer_title">Hẹn giờ tắt radio</string>
     <string name="ios_sleep_timer_unlock_pro">Mở khoá Pro</string>
+    <string name="ios_station">Đài</string>
     <string name="ios_station_locked_go_pro">Mở khoá tất cả với Pro</string>
     <string name="ios_station_locked_message">Đài này thuộc Talky Pro. Bạn cũng có thể nghe trong 3 giờ bằng cách xem một video ngắn.</string>
     <string name="ios_station_locked_watch_video">Nghe 3 giờ, xem video</string>

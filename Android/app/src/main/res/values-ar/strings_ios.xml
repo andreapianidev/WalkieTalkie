@@ -14,6 +14,7 @@
     <string name="ios_by_country">حسب البلد</string>
     <string name="ios_by_genre">حسب النوع</string>
     <string name="ios_cancel">إلغاء</string>
+    <string name="ios_channel_1">القناة 1</string>
     <string name="ios_close">إغلاق</string>
     <string name="ios_coach_dismiss">فهمت</string>
     <string name="ios_coach_no_peers_body">افتح Talky على جهاز آخر قريب على شبكة Wi-Fi نفسها، ثم اضغط «استكشاف» في الأسفل.</string>
@@ -38,11 +39,13 @@
     <string name="ios_contact_subject_idea">فكرة</string>
     <string name="ios_contact_subtitle">أنا أندريا وأنا من يصنع Talky. أقرأ كل رسالة وأرد بنفسي.</string>
     <string name="ios_contact_title">راسلني</string>
+    <string name="ios_country">البلد</string>
     <string name="ios_dark_mode">الوضع الداكن</string>
     <string name="ios_dark_mode_description">استخدام السمة الداكنة لواجهة التطبيق</string>
     <string name="ios_detected_devices">الأجهزة التي تم العثور عليها</string>
     <string name="ios_developed_by">تطوير</string>
     <string name="ios_device">الجهاز</string>
+    <string name="ios_devices_connected">أجهزة متصلة</string>
     <string name="ios_disconnect">قطع الاتصال</string>
     <string name="ios_en">AR</string>
     <string name="ios_enable_notifications">تفعيل الإشعارات</string>
@@ -57,6 +60,7 @@
     <string name="ios_explore_search_stopped">توقف البحث. اضغط على السهم في الأعلى للبحث مجددًا.</string>
     <string name="ios_explore_searching">جارٍ البحث عن الأجهزة القريبة التي فُتح عليها Talky. ستظهر أدناه بمجرد أن تصبح في النطاق.</string>
     <string name="ios_favorites">المفضلة</string>
+    <string name="ios_genre">النوع</string>
     <string name="ios_got_it">فهمت</string>
     <string name="ios_haptic_feedback">الاستجابة اللمسية</string>
     <string name="ios_history_cancel">إلغاء</string>
@@ -108,14 +112,17 @@
     <string name="ios_live_hf_kind_citizens">نطاق المواطنين CB، النشاط متغير</string>
     <string name="ios_live_hf_kind_digital">إشارات FT8 الرقمية، أكثر نشاطًا نهارًا</string>
     <string name="ios_live_hf_kind_time">إشارة الوقت على مدار الساعة</string>
+    <string name="ios_live_info_channel">القناة</string>
     <string name="ios_live_info_closed">مغلق</string>
     <string name="ios_live_info_distance">المسافة</string>
     <string name="ios_live_info_free">المجاني اليوم</string>
+    <string name="ios_live_info_listeners">المستمعون</string>
     <string name="ios_live_info_listening">الاستماع</string>
     <string name="ios_live_info_mode">الوضع</string>
     <string name="ios_live_info_open">مفتوح</string>
     <string name="ios_live_info_signal">الإشارة</string>
     <string name="ios_live_info_squelch">كاتم الضوضاء</string>
+    <string name="ios_live_info_talker">يتحدث</string>
     <string name="ios_live_listeners">عدد الأشخاص في القناة: %1$d</string>
     <string name="ios_live_online">استماع مباشر</string>
     <string name="ios_live_pan_missing">هذه الأجهزة لا ترسل الطيف: الصوت فقط</string>
@@ -145,6 +152,8 @@
     <string name="ios_live_scan_holding">توقف المسح، شخص ما يتحدث</string>
     <string name="ios_live_scan_searching">جارٍ المسح</string>
     <string name="ios_live_scouting">جارٍ البحث عن قنوات فيها أشخاص…</string>
+    <string name="ios_live_server">الخادم</string>
+    <string name="ios_live_silence">لا أحد يتحدث الآن</string>
     <string name="ios_live_speaking">يتحدث: %1$s</string>
     <string name="ios_live_tune_down">خفض 1 كيلوهرتز</string>
     <string name="ios_live_tune_up">رفع 1 كيلوهرتز</string>
@@ -179,6 +188,7 @@
     <string name="ios_no_recents">لا توجد محطات مسموعة مؤخرًا.</string>
     <string name="ios_no_search_results">لم يتم العثور على محطات.</string>
     <string name="ios_no_station">لا توجد محطة</string>
+    <string name="ios_no_transmission">لا يوجد إرسال</string>
     <string name="ios_notification_description">تلقَّ إشعارات عند العثور على أجهزة جديدة أو أثناء الإرسال</string>
     <string name="ios_notifications">الإشعارات</string>
     <string name="ios_now_playing_short">الآن</string>
@@ -286,6 +296,7 @@
     <string name="ios_private_channels_public_state_title">أنت في الوضع العام</string>
     <string name="ios_private_channels_title">القنوات الخاصة</string>
     <string name="ios_pro_badge">PRO</string>
+    <string name="ios_radio_fm">راديو العالم</string>
     <string name="ios_radio_info_bitrate">معدل البت</string>
     <string name="ios_radio_info_country">البلد</string>
     <string name="ios_radio_info_genre">النوع</string>
@@ -324,6 +335,7 @@
     <string name="ios_room_leave">مغادرة الغرفة</string>
     <string name="ios_room_rejoin">العودة إلى %1$s</string>
     <string name="ios_scan_nearby_devices">ابحث عن الأجهزة القريبة</string>
+    <string name="ios_scanning">جارٍ البحث...</string>
     <string name="ios_search_stations">ابحث عن محطة…</string>
     <string name="ios_settings">الإعدادات</string>
     <string name="ios_settings_personalization_equalizer_subtitle">إعدادات صوت مميزة</string>
@@ -352,6 +364,7 @@
     <string name="ios_sleep_timer_picker_prompt">كم تريد أن تستمع؟</string>
     <string name="ios_sleep_timer_title">مؤقت إيقاف الراديو</string>
     <string name="ios_sleep_timer_unlock_pro">افتح Pro</string>
+    <string name="ios_station">المحطة</string>
     <string name="ios_station_locked_go_pro">افتح كل شيء مع Pro</string>
     <string name="ios_station_locked_message">هذه المحطة جزء من Talky Pro. يمكنك أيضًا الاستماع إليها 3 ساعات بمشاهدة فيديو قصير.</string>
     <string name="ios_station_locked_watch_video">استمع 3 ساعات مقابل فيديو</string>

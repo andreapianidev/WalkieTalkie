@@ -6,7 +6,6 @@
     <string name="notification_radio_ready">Radio đã sẵn sàng</string>
     <string name="notification_stop">Dừng</string>
     <string name="app_starting">Đang khởi động Talky…</string>
-    <string name="mode_radio">RADIO THẾ GIỚI</string>
     <string name="channel_private">Riêng</string>
     <string name="channel_private_caps">RIÊNG</string>
     <string name="private_dialog_title">Kênh có mật khẩu</string>

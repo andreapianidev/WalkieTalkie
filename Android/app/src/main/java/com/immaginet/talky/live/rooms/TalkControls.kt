@@ -6,21 +6,18 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
-import androidx.core.net.toUri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -29,7 +26,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
@@ -45,22 +42,25 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.net.toUri
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import com.immaginet.talky.R
+import com.immaginet.talky.ui.Lamp
+import com.immaginet.talky.ui.holdToTalk
 import com.immaginet.talky.ui.theme.LocalPalette
 
 /** Passa alla paywall la richiesta di Pro e la consuma. */
@@ -75,15 +75,6 @@ internal fun ProPromptEffect(rooms: Rooms, prompt: String?, onNeedPro: (String) 
 }
 
 @Composable
-internal fun RoomsCard(content: @Composable () -> Unit) {
-    val palette = LocalPalette.current
-    Column(
-        Modifier.fillMaxWidth().background(palette.surface, RoundedCornerShape(16.dp)).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
-    ) { content() }
-}
-
-@Composable
 internal fun AccentButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
     val palette = LocalPalette.current
     Button(
@@ -93,7 +84,7 @@ internal fun AccentButton(text: String, onClick: () -> Unit, modifier: Modifier 
 }
 
 @Composable
-private fun statusText(state: RoomsState): String = when {
+internal fun statusText(state: RoomsState): String = when {
     state.outOfFreeTime && state.room == null -> stringResource(R.string.ios_live_free_time_up)
     state.scouting && state.room == null && state.servers.isEmpty() -> stringResource(R.string.ios_live_scouting)
     state.room == null && state.chosen == null && state.servers.isNotEmpty() -> stringResource(R.string.ios_live_poc_pick)
@@ -112,9 +103,9 @@ private fun statusText(state: RoomsState): String = when {
     else -> stringResource(R.string.ios_live_connecting)
 }
 
-/** Stato, tasto da tenere premuto e sicurezza del canale o della stanza collegata. */
+/** Tasto da tenere premuto, invito e sicurezza del canale o della stanza collegata. */
 @Composable
-internal fun TalkPanel(rooms: Rooms, state: RoomsState) {
+internal fun TalkControls(rooms: Rooms, state: RoomsState, compact: Boolean) {
     val palette = LocalPalette.current
     val context = LocalContext.current
     var showRules by rememberSaveable { mutableStateOf(false) }
@@ -126,36 +117,29 @@ internal fun TalkPanel(rooms: Rooms, state: RoomsState) {
     // Con l'app non piu' davanti il dito non c'e': il microfono non resta acceso.
     LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { rooms.stopTalking() }
 
-    RoomsCard {
-        val name = if (state.room != null) state.room.display
-        else listOf(state.chosen?.name.orEmpty(), state.channelName).filter { it.isNotEmpty() }.joinToString(" · ")
-        if (name.isNotEmpty()) Text(name, color = palette.text, fontWeight = FontWeight.Bold)
-        Text(statusText(state), color = if (state.problem != null) palette.accent else palette.textSecondary)
-        val left = state.freeSecondsLeft
-        if (left != null && !state.outOfFreeTime) {
-            val clock = "%d:%02d".format(left / 60, left % 60)
-            Text(stringResource(R.string.ios_live_free_left, clock), color = palette.textSecondary, fontSize = 12.sp)
-        }
-        if (state.link == LinkState.ONLINE) {
-            LinearProgressIndicator(
-                progress = { state.level }, modifier = Modifier.fillMaxWidth(),
-                color = palette.accent, trackColor = palette.background
-            )
-            Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                if (state.canTalk) {
-                    TalkButton(state.talking, onRelease = rooms::stopTalking) {
-                        when {
-                            !rooms.manners.rulesAccepted -> showRules = true
-                            !rooms.hasMicPermission() -> askMic.launch(Manifest.permission.RECORD_AUDIO)
-                            else -> rooms.startTalking()
-                        }
+    if (state.link == LinkState.ONLINE) {
+        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+            if (state.canTalk) {
+                TalkButton(state.talking, compact, onRelease = rooms::stopTalking) {
+                    when {
+                        !rooms.manners.rulesAccepted -> showRules = true
+                        !rooms.hasMicPermission() -> askMic.launch(Manifest.permission.RECORD_AUDIO)
+                        else -> rooms.startTalking()
                     }
-                } else {
-                    Text(stringResource(R.string.ios_mumble_listen_only), color = palette.textSecondary)
                 }
-                if (state.micDenied) {
-                    TextButton({ openAppSettings(context) }) {
-                        Text(stringResource(R.string.ios_mumble_mic_denied), color = palette.accent)
+            } else {
+                Text(stringResource(R.string.ios_mumble_listen_only), color = palette.textSecondary, fontSize = 12.sp)
+            }
+            if (state.micDenied) {
+                TextButton({ openAppSettings(context) }) {
+                    Text(stringResource(R.string.ios_mumble_mic_denied), color = Lamp.orange, fontSize = 12.sp)
+                }
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                state.room?.let { room ->
+                    Text(room.display, color = palette.textSecondary, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
+                    TextButton({ invite(context, room) }) {
+                        Text(stringResource(R.string.ios_room_invite), color = palette.text, fontSize = 12.sp)
                     }
                 }
                 SafetyMenu(
@@ -167,10 +151,10 @@ internal fun TalkPanel(rooms: Rooms, state: RoomsState) {
                     },
                     onRules = { showRules = true }
                 )
+                if (state.room == null) {
+                    TextButton(rooms::leaveServer) { Text(stringResource(R.string.ios_disconnect), color = palette.textSecondary, fontSize = 12.sp) }
+                }
             }
-        }
-        if (state.room == null && state.chosen != null) {
-            TextButton(rooms::leaveServer) { Text(stringResource(R.string.ios_disconnect), color = palette.accent) }
         }
     }
 
@@ -193,38 +177,38 @@ internal fun TalkPanel(rooms: Rooms, state: RoomsState) {
     }
 }
 
+/** Il tasto da tenere premuto, nero col centro bianco e il microfono; rosso mentre si parla. */
 @Composable
-private fun TalkButton(talking: Boolean, onRelease: () -> Unit, onPress: () -> Unit) {
+private fun TalkButton(talking: Boolean, compact: Boolean, onRelease: () -> Unit, onPress: () -> Unit) {
     val palette = LocalPalette.current
     val press by rememberUpdatedState(onPress)
     val release by rememberUpdatedState(onRelease)
     val label = stringResource(R.string.ios_mumble_hold_to_talk)
+    val size = if (compact) 64.dp else 84.dp
     DisposableEffect(Unit) { onDispose { release() } }
-    Box(
-        Modifier
-            .size(112.dp)
-            .background(if (talking) Color.Red else palette.accent, CircleShape)
-            .border(6.dp, palette.text, CircleShape)
-            .semantics {
-                contentDescription = label
-                role = Role.Button
-            }
-            .pointerInput(Unit) {
-                detectTapGestures(onPress = {
-                    press()
-                    try {
-                        tryAwaitRelease()
-                    } finally {
-                        release()
-                    }
-                })
-            },
-        contentAlignment = Alignment.Center
-    ) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Box(
+            Modifier
+                .size(size)
+                .background(if (talking) Lamp.red else palette.instrument, CircleShape)
+                .holdToTalk({ press() }, { release() })
+                .semantics {
+                    contentDescription = label
+                    role = Role.Button
+                }
+                .padding(6.dp)
+                .background(palette.onInstrument, CircleShape),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                painterResource(R.drawable.ic_ui_mic), null, Modifier.size(if (compact) 26.dp else 34.dp),
+                if (talking) Lamp.red else palette.instrument
+            )
+        }
         Text(
             stringResource(if (talking) R.string.ios_mumble_talking else R.string.ios_mumble_hold_to_talk),
-            modifier = Modifier.padding(10.dp), textAlign = TextAlign.Center, fontSize = 13.sp,
-            color = if (talking) Color.White else palette.background, fontWeight = FontWeight.Bold
+            color = if (talking) Lamp.red else palette.textSecondary, fontSize = 11.sp, lineHeight = 14.sp,
+            fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center
         )
     }
 }
@@ -238,7 +222,7 @@ private fun SafetyMenu(state: RoomsState, onMute: () -> Unit, onReport: (String)
     val palette = LocalPalette.current
     var open by remember { mutableStateOf(false) }
     Box {
-        TextButton({ open = true }) { Text(stringResource(R.string.ios_mumble_safety), color = palette.textSecondary) }
+        TextButton({ open = true }) { Text(stringResource(R.string.ios_mumble_safety), color = palette.textSecondary, fontSize = 12.sp) }
         DropdownMenu(open, onDismissRequest = { open = false }) {
             state.talker?.let { talker ->
                 DropdownMenuItem(

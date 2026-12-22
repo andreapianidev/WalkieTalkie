@@ -40,7 +40,7 @@ fun WhatsNewScreen(onTry: () -> Unit, onClose: () -> Unit) {
     val rows = listOf(
         R.drawable.ic_ui_antenna to R.string.ios_whats_new_poc,
         R.drawable.ic_ui_mic to R.string.ios_whats_new_rooms,
-        R.drawable.ic_ui_talk to R.string.ios_whats_new_widgets,
+        R.drawable.ic_ui_widgets to R.string.ios_whats_new_widgets,
         R.drawable.ic_ui_search to R.string.ios_whats_new_pairing
     )
     Column(Modifier.fillMaxSize().padding(24.dp)) {

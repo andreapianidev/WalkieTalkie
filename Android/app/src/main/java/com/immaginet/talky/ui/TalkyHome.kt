@@ -12,6 +12,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -28,6 +29,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -43,6 +45,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
@@ -51,7 +55,9 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.core.app.ActivityCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
@@ -65,12 +71,18 @@ import com.immaginet.talky.ads.RewardPill
 import com.immaginet.talky.firebase.FirebaseManager
 import com.immaginet.talky.initialAppMode
 import com.immaginet.talky.live.LiveBand
+import com.immaginet.talky.live.LiveBandDeck
+import com.immaginet.talky.live.LiveBandHead
+import com.immaginet.talky.live.LiveBandStatus
+import com.immaginet.talky.live.rooms.PocDeck
+import com.immaginet.talky.live.rooms.PocHead
+import com.immaginet.talky.live.rooms.PocStatus
 import com.immaginet.talky.live.rooms.TalkyRoom
 import com.immaginet.talky.net.TransmissionStartResult
 import com.immaginet.talky.pro.LeavingProPrompt
 import com.immaginet.talky.pro.PaywallGate
 import com.immaginet.talky.pro.ProStore
-import com.immaginet.talky.radio.RadioManager
+import com.immaginet.talky.radio.RadioDial
 import com.immaginet.talky.radio.RadioStation
 import com.immaginet.talky.review.ReviewPrompt
 import com.immaginet.talky.service.TalkyForegroundService
@@ -82,11 +94,14 @@ import com.immaginet.talky.ui.theme.LocalPalette
 import com.immaginet.talky.ui.theme.ThemeSound
 import com.immaginet.talky.ui.theme.ThemeSounds
 import com.immaginet.talky.widget.TalkyLink
-import kotlinx.coroutines.delay
 import java.util.concurrent.CancellationException
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.map
 
 private enum class Tab(@param:StringRes val title: Int, @param:DrawableRes val icon: Int) {
-    TALK(R.string.ios_talk, R.drawable.ic_ui_talk),
+    TALK(R.string.ios_talk, R.drawable.ic_ui_grid),
     EXPLORE(R.string.ios_explore, R.drawable.ic_ui_search),
     CONNECTIONS(R.string.ios_connections, R.drawable.ic_ui_antenna),
     SETTINGS(R.string.ios_settings_tab, R.drawable.ic_ui_settings)
@@ -127,13 +142,15 @@ fun TalkyHome(
         open = ArrayList(open.dropLast(1))
     }
     var band by rememberSaveable {
-        mutableStateOf(WalkieBand.LOCAL)
+        mutableStateOf(if (service.rooms.state.value.active) WalkieBand.POC else WalkieBand.LOCAL)
     }
     var mode by rememberSaveable {
         mutableStateOf(
-            initialAppMode(settings.radioMode?.let { if (it) AppMode.RADIO else AppMode.WALKIE }, radio.isPlaying)
+            if (service.rooms.state.value.active) AppMode.WALKIE
+            else initialAppMode(settings.radioMode?.let { if (it) AppMode.RADIO else AppMode.WALKIE }, radio.isPlaying)
         )
     }
+    var pocListOpen by rememberSaveable { mutableStateOf(false) }
     var micBlocked by rememberSaveable { mutableStateOf(false) }
 
     val permissions = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { results ->
@@ -215,12 +232,16 @@ fun TalkyHome(
                 context, "first_channel_change",
                 mapOf("direction" to if (delta > 0) "next" else "prev", "band" to band.id)
             )
-            service.setChannel(neighbourChannel(walkie.currentChannel, delta))
+            when (band) {
+                WalkieBand.LOCAL -> service.setChannel(neighbourChannel(walkie.currentChannel, delta))
+                WalkieBand.POC -> service.rooms.step(delta)
+                else -> service.live.step(delta)
+            }
             activity?.let(AdManager::onChannelChange)
         },
         home = {
             view.haptic(settings.haptics)
-            service.setChannel(WalkieChannels.first())
+            if (band == WalkieBand.LOCAL) service.setChannel(WalkieChannels.first()) else selectBand(WalkieBand.LOCAL)
         },
         power = {
             view.haptic(settings.haptics)
@@ -270,6 +291,11 @@ fun TalkyHome(
         settings.startPath = null
         if (WhatsNew.isPending(BuildConfig.VERSION_NAME, settings.seenNotesVersion)) show(Screen.WhatsNew)
         PaywallGate.requests.collect { show(Screen.Paywall(it)) }
+    }
+    // La stanza ripartita da sola, perche' qualcuno parlava, si deve vedere riaprendo l'app.
+    LaunchedEffect(service) {
+        service.rooms.state.map { it.active && it.room != null }.distinctUntilChanged().drop(1)
+            .collect { if (it) goTo(WalkieBand.POC) }
     }
     LaunchedEffect(transmitting, receiving) { PaywallGate.talking = transmitting || receiving }
     LaunchedEffect(link) {
@@ -326,7 +352,10 @@ fun TalkyHome(
     val footer: @Composable () -> Unit = { AdBanner() }
 
     val home = HomeActions(
-        openRooms = { show(Screen.Rooms) },
+        openRooms = {
+            goTo(WalkieBand.POC)
+            pocListOpen = true
+        },
         listenCB = { goTo(WalkieBand.CB) },
         tryPoc = {
             settings.seenNotesVersion = WhatsNew.NOTES_VERSION
@@ -351,7 +380,23 @@ fun TalkyHome(
         }
     }
 
-    val header: @Composable () -> Unit = { ModeHeader(mode, ::switchMode) }
+    val coach = mode == AppMode.WALKIE && band == WalkieBand.LOCAL && poweredOn &&
+        settings.seenModeHint && !settings.seenCoach
+    val header: @Composable () -> Unit = {
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            ModeHeader(mode, radio.station?.name, ::switchMode)
+            if (coach) {
+                FirstRunCoach(
+                    connected = peers.isNotEmpty(),
+                    onExplore = { tab = Tab.EXPLORE },
+                    onDismiss = {
+                        settings.dismissCoach()
+                        FirebaseManager.trackEvent("first_run_coach_dismissed")
+                    }
+                )
+            }
+        }
+    }
 
     Box(Modifier.fillMaxSize().safeDrawingPadding()) {
         // Con una schermata aperta sopra, TalkBack non deve leggere quello che sta sotto.
@@ -368,22 +413,31 @@ fun TalkyHome(
                                 transmitting = transmitting,
                                 receiving = receiving,
                                 poweredOn = poweredOn,
+                                searching = poweredOn && service.permissionPolicy.canReceive,
                                 status = walkie.status,
                                 error = if (walkie.onLocalNetwork) null else stringResource(R.string.walkie_pairing_no_wifi_title),
                                 peers = peers,
                                 talker = walkie.talker
                             ),
                             actions = actions,
-                            liveBand = {
-                                host(if (band == WalkieBand.POC) Screen.Poc else Screen.LiveBand(band.id))
-                            },
+                            crowded = coach,
+                            live = liveSlots(
+                                band, service, poweredOn, pocListOpen,
+                                onPocList = { pocListOpen = it },
+                                onNeedPro = { show(Screen.Paywall(it)) }
+                            ),
                             footer = footer
                         )
                     } else {
-                        RadioScreen(
+                        RadioDial(
+                            service.radioManager,
+                            peers = peers.size,
                             header = header,
-                            dial = { host(Screen.RadioDial) },
-                            footer = footer
+                            footer = footer,
+                            onBrowse = { show(Screen.StationBrowser) },
+                            onSleepTimer = { show(Screen.SleepTimer) },
+                            onNeedPro = { show(Screen.Paywall(it)) },
+                            onPlay = ::play
                         )
                     }
                     Tab.EXPLORE -> ExploreScreen(
@@ -400,18 +454,6 @@ fun TalkyHome(
                     )
                     Tab.SETTINGS -> SettingsScreen(settings, ownership, onOpen = ::show)
                 }
-                val coach = tab == Tab.TALK && mode == AppMode.WALKIE && band == WalkieBand.LOCAL && !settings.seenCoach
-                if (coach && poweredOn) {
-                    FirstRunCoach(
-                        connected = peers.isNotEmpty(),
-                        onExplore = { tab = Tab.EXPLORE },
-                        onDismiss = {
-                            settings.dismissCoach()
-                            FirebaseManager.trackEvent("first_run_coach_dismissed")
-                        },
-                        modifier = Modifier.align(Alignment.TopCenter)
-                    )
-                }
             }
             TabBar(tab) {
                 view.haptic(settings.haptics)
@@ -420,7 +462,7 @@ fun TalkyHome(
         }
 
         if (!settings.seenModeHint && !cameAlone && open.isEmpty() &&
-            tab == Tab.TALK && mode == AppMode.WALKIE
+            tab == Tab.TALK && mode == AppMode.WALKIE && band == WalkieBand.LOCAL
         ) {
             ModeSwitchHint(
                 onTryRadio = if (peers.isEmpty()) {
@@ -478,9 +520,33 @@ fun TalkyHome(
 private fun android.content.Context.isGranted(permission: String): Boolean =
     ContextCompat.checkSelfPermission(this, permission) == PackageManager.PERMISSION_GRANTED
 
-/** Walkie o radio del mondo, e la campanella delle notifiche. */
+/** Che cosa mostrano HF, CB e POC nella schermata del walkie. */
+private fun liveSlots(
+    band: WalkieBand,
+    service: TalkyForegroundService,
+    poweredOn: Boolean,
+    pocListOpen: Boolean,
+    onPocList: (Boolean) -> Unit,
+    onNeedPro: (String) -> Unit
+): LiveSlots {
+    if (band == WalkieBand.POC) {
+        return LiveSlots(
+            status = { PocStatus(service.rooms, onNeedPro) },
+            head = { PocHead(service.rooms, it.compact, poweredOn, pocListOpen, onPocList, onNeedPro) },
+            deck = { PocDeck(service.rooms, it.scope, it.compact) }
+        )
+    }
+    val receiver = if (band == WalkieBand.CB) LiveBand.CB else LiveBand.HF
+    return LiveSlots(
+        status = { LiveBandStatus(receiver) },
+        head = { LiveBandHead(receiver, it.compact, poweredOn, onNeedPro) },
+        deck = { LiveBandDeck(receiver, it.scope) }
+    )
+}
+
+/** Walkie o radio del mondo, la stazione che suona e la campanella delle notifiche. */
 @Composable
-private fun ModeHeader(mode: AppMode, onSelect: (AppMode) -> Unit) {
+private fun ModeHeader(mode: AppMode, station: String?, onSelect: (AppMode) -> Unit) {
     val palette = LocalPalette.current
     val context = LocalContext.current
     var notificationsOn by remember { mutableStateOf(true) }
@@ -489,67 +555,75 @@ private fun ModeHeader(mode: AppMode, onSelect: (AppMode) -> Unit) {
         onPauseOrDispose { }
     }
     Row(
-        Modifier.fillMaxWidth().padding(top = 8.dp),
+        Modifier.fillMaxWidth().padding(top = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        Row(Modifier.weight(1f).clip(RoundedCornerShape(50)).background(palette.instrument).padding(4.dp)) {
+        val frame = RoundedCornerShape(10.dp)
+        Row(
+            Modifier.background(Color.Black.copy(alpha = 0.08f), frame).border(0.5.dp, Color.Black.copy(alpha = 0.12f), frame)
+        ) {
             AppMode.entries.forEach { entry ->
                 val on = entry == mode
-                val content = if (on) palette.instrument else palette.onInstrument
+                // Sul segmento chiaro il testo e' scuro anche nei temi scuri.
+                val ink = if (on) Color.Black else palette.text.copy(alpha = 0.55f)
+                val pill = RoundedCornerShape(8.dp)
                 Row(
                     modifier = Modifier
-                        .weight(1f)
-                        .heightIn(min = 40.dp)
-                        .clip(RoundedCornerShape(50))
-                        .background(if (on) palette.lcd else palette.instrument)
+                        .then(if (on) Modifier.shadow(2.dp, pill).background(Color.White.copy(alpha = 0.85f), pill) else Modifier)
+                        .clip(pill)
                         .selectable(selected = on, role = Role.Tab) { onSelect(entry) }
-                        .padding(horizontal = 8.dp),
+                        .heightIn(min = 36.dp)
+                        .padding(horizontal = 10.dp, vertical = 7.dp),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.Center
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    val icon = if (entry == AppMode.WALKIE) R.drawable.ic_ui_antenna else R.drawable.ic_ui_play
-                    Icon(painterResource(icon), null, tint = content, modifier = Modifier.size(18.dp))
-                    FitText(
-                        stringResource(if (entry == AppMode.WALKIE) R.string.ios_walkie_talkie else R.string.mode_radio),
-                        content,
-                        modifier = Modifier.padding(start = 6.dp)
+                    val icon = if (entry == AppMode.WALKIE) R.drawable.ic_ui_antenna else R.drawable.ic_ui_radio
+                    Icon(painterResource(icon), null, tint = ink, modifier = Modifier.size(15.dp))
+                    Text(
+                        stringResource(if (entry == AppMode.WALKIE) R.string.ios_walkie_talkie else R.string.ios_radio_fm),
+                        color = ink, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 1
                     )
                 }
             }
         }
-        RoundKey(
-            if (notificationsOn) R.drawable.ic_ui_bell else R.drawable.ic_ui_bell_off,
-            stringResource(R.string.ios_notifications),
-            { context.openNotificationSettings() },
-            size = 44.dp
-        )
+        Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+            if (mode == AppMode.RADIO && station != null) FitText(station, palette.text, maxSize = 17, weight = FontWeight.Bold)
+        }
+        IconButton(onClick = { context.openNotificationSettings() }) {
+            Icon(
+                painterResource(if (notificationsOn) R.drawable.ic_ui_bell else R.drawable.ic_ui_bell_off),
+                stringResource(R.string.ios_notifications),
+                Modifier.size(24.dp), if (notificationsOn) Lamp.blue else Color.Gray
+            )
+        }
     }
 }
 
 @Composable
 private fun TabBar(selected: Tab, onSelect: (Tab) -> Unit) {
     val palette = LocalPalette.current
-    Box(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp), contentAlignment = Alignment.Center) {
+    Box(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp), contentAlignment = Alignment.Center) {
         Row(
             Modifier
                 .widthIn(max = 640.dp)
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(25.dp))
                 .background(palette.instrument)
-                .padding(vertical = 4.dp)
+                .padding(horizontal = 12.dp, vertical = 7.dp)
         ) {
             Tab.entries.forEach { tab ->
-                val color = if (tab == selected) palette.lcd else palette.onInstrument.copy(alpha = 0.7f)
+                val color = if (tab == selected) palette.lcd else palette.onInstrument
                 Column(
                     modifier = Modifier
                         .weight(1f)
                         .selectable(selected = tab == selected, role = Role.Tab) { onSelect(tab) }
                         .padding(vertical = 8.dp, horizontal = 2.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    Icon(painterResource(tab.icon), null, tint = color, modifier = Modifier.size(22.dp))
-                    FitText(stringResource(tab.title), color, maxSize = 12)
+                    Icon(painterResource(tab.icon), null, tint = color, modifier = Modifier.size(24.dp))
+                    FitText(stringResource(tab.title), color, maxSize = 12, weight = FontWeight.Normal)
                 }
             }
         }

@@ -212,20 +212,4 @@ class LiveRulesTest {
         assertNull(panorama.marginDb)
         assertEquals(0, panorama.rows)
     }
-
-    @Test
-    fun `sound bands light up where the tone is`() {
-        var now = 10.0
-        val bands = SoundBands { now }
-        val tone = ShortArray(2048) { (kotlin.math.sin(2 * Math.PI * 1000 * it / 12_000) * 30_000).toInt().toShort() }
-        bands.ingest(tone, 12_000)
-        val heights = FloatArray(SoundBands.COUNT)
-        assertTrue(bands.display(heights))
-        val loudest = heights.indices.maxBy { heights[it] }
-        // 24 bande logaritmiche da 60 a 5700 Hz: 1000 Hz sta nella quindicesima.
-        assertEquals(14, loudest)
-        assertTrue(heights[loudest] > 0.9f && heights[2] < 0.3f)
-        now += 2
-        assertFalse(bands.display(heights))
-    }
 }

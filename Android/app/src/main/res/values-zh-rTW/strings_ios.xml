@@ -14,6 +14,7 @@
     <string name="ios_by_country">依國家</string>
     <string name="ios_by_genre">依類型</string>
     <string name="ios_cancel">取消</string>
+    <string name="ios_channel_1">頻道 1</string>
     <string name="ios_close">關閉</string>
     <string name="ios_coach_dismiss">我知道了</string>
     <string name="ios_coach_no_peers_body">在同一個 Wi-Fi 下的另一台鄰近裝置上開啟 Talky，然後點下方的「探索」。</string>
@@ -38,11 +39,13 @@
     <string name="ios_contact_subject_idea">建議</string>
     <string name="ios_contact_subtitle">我是 Andrea，Talky 是我做的。每則訊息我都會看，並親自回覆。</string>
     <string name="ios_contact_title">寫信給我</string>
+    <string name="ios_country">國家</string>
     <string name="ios_dark_mode">深色模式</string>
     <string name="ios_dark_mode_description">為應用程式介面使用深色主題</string>
     <string name="ios_detected_devices">偵測到的裝置</string>
     <string name="ios_developed_by">開發者</string>
     <string name="ios_device">裝置</string>
+    <string name="ios_devices_connected">裝置已連接</string>
     <string name="ios_disconnect">斷開連接</string>
     <string name="ios_en">中文</string>
     <string name="ios_enable_notifications">啟用通知</string>
@@ -57,6 +60,7 @@
     <string name="ios_explore_search_stopped">已停止搜尋。點一下上方的箭頭即可重新搜尋。</string>
     <string name="ios_explore_searching">正在尋找附近開啟了 Talky 的裝置。進入範圍後會顯示在下方。</string>
     <string name="ios_favorites">我的最愛</string>
+    <string name="ios_genre">類型</string>
     <string name="ios_got_it">明白</string>
     <string name="ios_haptic_feedback">觸覺回饋</string>
     <string name="ios_history_cancel">取消</string>
@@ -108,14 +112,17 @@
     <string name="ios_live_hf_kind_citizens">CB民用頻段，活躍程度不定</string>
     <string name="ios_live_hf_kind_digital">FT8數位訊號，白天最活躍</string>
     <string name="ios_live_hf_kind_time">報時訊號，全天24小時</string>
+    <string name="ios_live_info_channel">頻道</string>
     <string name="ios_live_info_closed">關</string>
     <string name="ios_live_info_distance">距離</string>
     <string name="ios_live_info_free">今日免費</string>
+    <string name="ios_live_info_listeners">聽眾</string>
     <string name="ios_live_info_listening">收聽</string>
     <string name="ios_live_info_mode">模式</string>
     <string name="ios_live_info_open">開</string>
     <string name="ios_live_info_signal">信號</string>
     <string name="ios_live_info_squelch">靜噪</string>
+    <string name="ios_live_info_talker">正在講話</string>
     <string name="ios_live_listeners">頻道內%1$d人</string>
     <string name="ios_live_online">正在即時收聽</string>
     <string name="ios_live_pan_missing">這些接收機不傳送頻譜：僅有音訊</string>
@@ -145,6 +152,8 @@
     <string name="ios_live_scan_holding">有人在說話，掃描已暫停</string>
     <string name="ios_live_scan_searching">正在掃描</string>
     <string name="ios_live_scouting">正在尋找有人的頻道…</string>
+    <string name="ios_live_server">伺服器</string>
+    <string name="ios_live_silence">現在沒有人說話</string>
     <string name="ios_live_speaking">正在說話：%1$s</string>
     <string name="ios_live_tune_down">調低1 kHz</string>
     <string name="ios_live_tune_up">調高1 kHz</string>
@@ -179,6 +188,7 @@
     <string name="ios_no_recents">尚無最近播放的電台。</string>
     <string name="ios_no_search_results">找不到電台。</string>
     <string name="ios_no_station">無電台</string>
+    <string name="ios_no_transmission">無傳輸</string>
     <string name="ios_notification_description">當偵測到新裝置或傳輸時接收通知</string>
     <string name="ios_notifications">通知</string>
     <string name="ios_now_playing_short">播放</string>
@@ -286,6 +296,7 @@
     <string name="ios_private_channels_public_state_title">您處於公開模式</string>
     <string name="ios_private_channels_title">私人頻道</string>
     <string name="ios_pro_badge">PRO</string>
+    <string name="ios_radio_fm">世界電台</string>
     <string name="ios_radio_info_bitrate">位元率</string>
     <string name="ios_radio_info_country">國家</string>
     <string name="ios_radio_info_genre">類型</string>
@@ -324,6 +335,7 @@
     <string name="ios_room_leave">離開房間</string>
     <string name="ios_room_rejoin">回到 %1$s</string>
     <string name="ios_scan_nearby_devices">掃描附近裝置</string>
+    <string name="ios_scanning">掃描中…</string>
     <string name="ios_search_stations">搜尋電台…</string>
     <string name="ios_settings">設定</string>
     <string name="ios_settings_personalization_equalizer_subtitle">進階音訊預設</string>
@@ -352,6 +364,7 @@
     <string name="ios_sleep_timer_picker_prompt">您想聆聽多久？</string>
     <string name="ios_sleep_timer_title">廣播睡眠定時器</string>
     <string name="ios_sleep_timer_unlock_pro">解鎖 Pro</string>
+    <string name="ios_station">電台</string>
     <string name="ios_station_locked_go_pro">用 Pro 解鎖全部</string>
     <string name="ios_station_locked_message">此電台屬於 Talky Pro。觀看一段短影片也可收聽 3 小時。</string>
     <string name="ios_station_locked_watch_video">看影片，收聽 3 小時</string>

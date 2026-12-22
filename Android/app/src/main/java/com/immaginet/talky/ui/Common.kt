@@ -3,7 +3,6 @@ package com.immaginet.talky.ui
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import androidx.core.net.toUri
 import android.provider.Settings
 import android.view.HapticFeedbackConstants
 import android.view.View
@@ -44,9 +43,11 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.net.toUri
 import com.immaginet.talky.R
 import com.immaginet.talky.ui.theme.CardStyle
 import com.immaginet.talky.ui.theme.LocalPalette
@@ -193,13 +194,15 @@ fun FitText(
     modifier: Modifier = Modifier,
     maxSize: Int = 14,
     weight: FontWeight = FontWeight.SemiBold,
-    style: TextStyle = MaterialTheme.typography.labelLarge
+    style: TextStyle = MaterialTheme.typography.labelLarge,
+    align: TextAlign = TextAlign.Center
 ) {
     BasicText(
         text = text,
         modifier = modifier,
-        style = style.copy(color = color, fontWeight = weight, textAlign = TextAlign.Center),
+        style = style.copy(color = color, fontWeight = weight, textAlign = align),
         maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
         autoSize = TextAutoSize.StepBased(minFontSize = 8.sp, maxFontSize = maxSize.sp, stepSize = 0.5.sp)
     )
 }

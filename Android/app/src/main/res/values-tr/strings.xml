@@ -6,7 +6,6 @@
     <string name="notification_radio_ready">Radyo hazır</string>
     <string name="notification_stop">Durdur</string>
     <string name="app_starting">Talky başlatılıyor…</string>
-    <string name="mode_radio">DÜNYA RADYOSU</string>
     <string name="channel_private">Özel</string>
     <string name="channel_private_caps">ÖZEL</string>
     <string name="private_dialog_title">Parolalı kanal</string>

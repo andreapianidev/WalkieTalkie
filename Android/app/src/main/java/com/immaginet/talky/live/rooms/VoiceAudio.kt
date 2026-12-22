@@ -11,6 +11,7 @@ import android.media.MediaRecorder
 import android.os.Process
 import android.util.Log
 import com.immaginet.talky.audio.Silence
+import com.immaginet.talky.radio.SoundBands
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.util.concurrent.LinkedBlockingQueue
@@ -27,7 +28,7 @@ private const val TAG = "TalkyVoice"
  * La voce degli altri: Opus decodificato da MediaCodec e suonato. Un decoder solo per tutte le
  * durate di pacchetto (da 10 a 60 ms), che Opus legge da se'. [onLevel] va da 0 a 1.
  */
-class VoicePlayer(private val onLevel: (Float) -> Unit) {
+class VoicePlayer(private val bands: SoundBands, private val onLevel: (Float) -> Unit) {
     private val inbox = LinkedBlockingQueue<ByteArray>(QUEUE)
     @Volatile private var running = true
     @Volatile var muted = false
@@ -126,8 +127,11 @@ class VoicePlayer(private val onLevel: (Float) -> Unit) {
                     val pcm = ByteArray(info.size)
                     codec.getOutputBuffer(out)!!.apply { position(info.offset) }.get(pcm)
                     codec.releaseOutputBuffer(out, false)
-                    if (!muted && pcm.isNotEmpty()) {
-                        onLevel(level(pcm))
+                    if (!muted && pcm.size > 1) {
+                        val samples = ShortArray(pcm.size / 2)
+                        ByteBuffer.wrap(pcm).order(ByteOrder.nativeOrder()).asShortBuffer().get(samples)
+                        bands.ingest(samples, RATE)
+                        onLevel(samples.maxOf { abs(it.toInt()) } / 32768f)
                         loud = true
                         track.setVolume(Silence.gain())
                         track.write(pcm, 0, pcm.size)
@@ -140,13 +144,6 @@ class VoicePlayer(private val onLevel: (Float) -> Unit) {
                 onLevel(0f)
             }
         }
-    }
-
-    private fun level(pcm: ByteArray): Float {
-        val samples = ByteBuffer.wrap(pcm).order(ByteOrder.nativeOrder()).asShortBuffer()
-        var peak = 0
-        while (samples.hasRemaining()) peak = maxOf(peak, abs(samples.get().toInt()))
-        return peak / 32768f
     }
 
     private companion object {

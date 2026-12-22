@@ -11,17 +11,17 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Binder
-import android.os.IBinder
 import android.os.Handler
+import android.os.IBinder
 import android.os.Looper
 import android.os.PowerManager
 import android.util.Log
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.snapshots.ObserverHandle
 import androidx.compose.runtime.snapshots.Snapshot
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
@@ -120,7 +120,10 @@ class TalkyForegroundService : Service() {
     private val roomWork = object : BackgroundWork {
         override val title get() = rooms.state.value.run { room?.display ?: channelName.ifEmpty { "POC" } }
         override val detail
-            get() = rooms.state.value.talker?.let { getString(R.string.ios_live_speaking, it) }.orEmpty()
+            get() = rooms.state.value.run {
+                talker?.let { getString(R.string.ios_live_speaking, it) }
+                    ?: audience?.let { getString(R.string.ios_live_listeners, it) }.orEmpty()
+            }
         override val usesMicrophone get() = rooms.state.value.talking
         override fun stop() {
             rooms.stop()
@@ -447,7 +450,7 @@ class TalkyForegroundService : Service() {
             rooms.state.map { state ->
                 val open = state.active && !state.suspended && state.link != LinkState.IDLE &&
                     (state.room != null || state.chosen != null)
-                listOf(open, state.room, state.channelName, state.talker, state.talking)
+                listOf(open, state.room, state.channelName, state.talker, state.talking, state.audience)
             }.distinctUntilChanged().drop(1).collect { (open) ->
                 if (open == true) hold(roomWork) else release(roomWork)
                 updateWakeLock()

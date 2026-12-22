@@ -51,6 +51,9 @@ class SoundBands(private val clock: () -> Long = System::nanoTime) {
         lastIngest = null
     }
 
+    /** Campioni mono a 16 bit, come escono dai ricevitori e dalla voce delle stanze. */
+    fun ingest(samples: ShortArray, rate: Int) = ingest(FloatArray(samples.size) { samples[it] / 32768f }, rate)
+
     /** Campioni mono fra -1 e 1, nell'ordine in cui arrivano. */
     @Synchronized
     fun ingest(samples: FloatArray, rate: Int) {

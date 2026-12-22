@@ -473,7 +473,7 @@
 "live_scan" = "Automatischer Suchlauf";
 "live_refresh" = "Aktualisieren";
 "live_speaking" = "Spricht: %@";
-"live_listeners" = "%d Personen im Kanal";
+"live_listeners" = "Personen im Kanal: %d";
 "live_people_online" = "%d Personen online";
 "live_poc_pick" = "Wähle einen Server aus der Liste, um dich zu verbinden.";
 "live_scan_holding" = "Suchlauf angehalten, jemand spricht";

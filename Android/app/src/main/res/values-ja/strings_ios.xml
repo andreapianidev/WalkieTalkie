@@ -14,6 +14,7 @@
     <string name="ios_by_country">国別</string>
     <string name="ios_by_genre">ジャンル別</string>
     <string name="ios_cancel">キャンセル</string>
+    <string name="ios_channel_1">チャンネル1</string>
     <string name="ios_close">閉じる</string>
     <string name="ios_coach_dismiss">わかりました</string>
     <string name="ios_coach_no_peers_body">同じWi-Fiにある近くの別の端末でTalkyを開き、下の\"さがす\"をタップしてください。</string>
@@ -38,11 +39,13 @@
     <string name="ios_contact_subject_idea">アイデア</string>
     <string name="ios_contact_subtitle">Talkyを作っているAndreaです。すべてのメッセージを読み、自分で返信しています。</string>
     <string name="ios_contact_title">メッセージを送る</string>
+    <string name="ios_country">国</string>
     <string name="ios_dark_mode">ダークモード</string>
     <string name="ios_dark_mode_description">アプリの画面にダークテーマを使う</string>
     <string name="ios_detected_devices">検出したデバイス</string>
     <string name="ios_developed_by">開発者</string>
     <string name="ios_device">デバイス</string>
+    <string name="ios_devices_connected">台接続中</string>
     <string name="ios_disconnect">切断</string>
     <string name="ios_en">JA</string>
     <string name="ios_enable_notifications">通知をオンにする</string>
@@ -57,6 +60,7 @@
     <string name="ios_explore_search_stopped">検索を停止しました。上の矢印をタップすると再検索します。</string>
     <string name="ios_explore_searching">Talkyを開いている近くのデバイスを探しています。通信範囲に入ると下に表示されます。</string>
     <string name="ios_favorites">お気に入り</string>
+    <string name="ios_genre">ジャンル</string>
     <string name="ios_got_it">わかりました</string>
     <string name="ios_haptic_feedback">触覚フィードバック</string>
     <string name="ios_history_cancel">キャンセル</string>
@@ -108,14 +112,17 @@
     <string name="ios_live_hf_kind_citizens">CB無線、活動は時間帯による</string>
     <string name="ios_live_hf_kind_digital">FT8デジタル信号、日中に多い</string>
     <string name="ios_live_hf_kind_time">時報、24時間</string>
+    <string name="ios_live_info_channel">チャンネル</string>
     <string name="ios_live_info_closed">閉</string>
     <string name="ios_live_info_distance">距離</string>
     <string name="ios_live_info_free">今日の無料</string>
+    <string name="ios_live_info_listeners">聴取者</string>
     <string name="ios_live_info_listening">受信</string>
     <string name="ios_live_info_mode">モード</string>
     <string name="ios_live_info_open">開</string>
     <string name="ios_live_info_signal">信号</string>
     <string name="ios_live_info_squelch">スケルチ</string>
+    <string name="ios_live_info_talker">発言中</string>
     <string name="ios_live_listeners">チャンネルに%1$d人</string>
     <string name="ios_live_online">ライブで受信中</string>
     <string name="ios_live_pan_missing">これらの受信機はスペクトラムを送りません：音声のみ</string>
@@ -145,6 +152,8 @@
     <string name="ios_live_scan_holding">誰かが話しているのでスキャン停止中</string>
     <string name="ios_live_scan_searching">スキャン中</string>
     <string name="ios_live_scouting">人がいるチャンネルを探しています…</string>
+    <string name="ios_live_server">サーバー</string>
+    <string name="ios_live_silence">今は誰も話していません</string>
     <string name="ios_live_speaking">発言中: %1$s</string>
     <string name="ios_live_tune_down">1 kHz下げる</string>
     <string name="ios_live_tune_up">1 kHz上げる</string>
@@ -179,6 +188,7 @@
     <string name="ios_no_recents">最近聴いた局はありません。</string>
     <string name="ios_no_search_results">局が見つかりません。</string>
     <string name="ios_no_station">局なし</string>
+    <string name="ios_no_transmission">送信なし</string>
     <string name="ios_notification_description">新しいデバイスを検出したときや送受信中に通知を受け取ります</string>
     <string name="ios_notifications">通知</string>
     <string name="ios_now_playing_short">再生中</string>
@@ -286,6 +296,7 @@
     <string name="ios_private_channels_public_state_title">現在は公開モードです</string>
     <string name="ios_private_channels_title">プライベートチャンネル</string>
     <string name="ios_pro_badge">PRO</string>
+    <string name="ios_radio_fm">ワールドラジオ</string>
     <string name="ios_radio_info_bitrate">ビットレート</string>
     <string name="ios_radio_info_country">国</string>
     <string name="ios_radio_info_genre">ジャンル</string>
@@ -324,6 +335,7 @@
     <string name="ios_room_leave">ルームを出る</string>
     <string name="ios_room_rejoin">%1$s に戻る</string>
     <string name="ios_scan_nearby_devices">近くのデバイスを検索</string>
+    <string name="ios_scanning">検索中…</string>
     <string name="ios_search_stations">局を検索…</string>
     <string name="ios_settings">設定</string>
     <string name="ios_settings_personalization_equalizer_subtitle">プレミアム音響プリセット</string>
@@ -352,6 +364,7 @@
     <string name="ios_sleep_timer_picker_prompt">どのくらい聴きますか？</string>
     <string name="ios_sleep_timer_title">ラジオのスリープタイマー</string>
     <string name="ios_sleep_timer_unlock_pro">Proを解放</string>
+    <string name="ios_station">局</string>
     <string name="ios_station_locked_go_pro">Proですべて解除</string>
     <string name="ios_station_locked_message">この放送局はTalky Proに含まれます。短い動画を見ると3時間聴くこともできます。</string>
     <string name="ios_station_locked_watch_video">動画を見て3時間聴く</string>

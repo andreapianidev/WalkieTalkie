@@ -13,7 +13,6 @@
 
     <!-- Main interface -->
     <string name="app_starting">Starting Talky…</string>
-    <string name="mode_radio">WORLD RADIO</string>
     <string name="channel_private">Private</string>
     <string name="channel_private_caps">PRIVATE</string>
 

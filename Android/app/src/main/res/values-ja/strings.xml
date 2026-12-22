@@ -6,7 +6,6 @@
     <string name="notification_radio_ready">ラジオ準備完了</string>
     <string name="notification_stop">停止</string>
     <string name="app_starting">Talkyを起動中…</string>
-    <string name="mode_radio">ワールドラジオ</string>
     <string name="channel_private">プライベート</string>
     <string name="channel_private_caps">プライベート</string>
     <string name="private_dialog_title">パスワード付きチャンネル</string>

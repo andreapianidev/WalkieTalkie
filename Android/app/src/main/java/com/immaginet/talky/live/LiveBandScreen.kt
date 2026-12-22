@@ -8,7 +8,6 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -20,12 +19,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
@@ -47,9 +44,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -62,6 +57,18 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.immaginet.talky.R
 import com.immaginet.talky.pro.ProStore
+import com.immaginet.talky.ui.DialReading
+import com.immaginet.talky.ui.DialReadings
+import com.immaginet.talky.ui.Display
+import com.immaginet.talky.ui.DisplayName
+import com.immaginet.talky.ui.KeyRow
+import com.immaginet.talky.ui.Lamp
+import com.immaginet.talky.ui.MeterLamps
+import com.immaginet.talky.ui.PillKey
+import com.immaginet.talky.ui.RoundKey
+import com.immaginet.talky.ui.SoundScope
+import com.immaginet.talky.ui.StatusLine
+import com.immaginet.talky.ui.StatusPanel
 import com.immaginet.talky.ui.theme.LocalPalette
 import java.time.ZoneOffset
 import java.time.ZonedDateTime
@@ -69,50 +76,78 @@ import java.time.format.DateTimeFormatter
 import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
 
-/** Colori di stato, come su iOS: il tema non li cambia. */
-private val Online = Color(0xFF34C759)
-private val Waiting = Color(0xFFFF9500)
-private val Lost = Color(0xFFFF3B30)
-
 private tailrec fun Context.activity(): Activity? = when (this) {
     is Activity -> this
     is ContextWrapper -> baseContext.activity()
     else -> null
 }
 
+@Composable
+private fun liveRadio(): LiveRadio {
+    val context = LocalContext.current
+    return remember { LiveRadio.of(context.activity() ?: context) }
+}
+
+/** Da dove si ascolta e in che stato e' il collegamento. */
+@Composable
+fun LiveBandStatus(band: LiveBand) {
+    val radio = liveRadio()
+    val state by radio.state.collectAsState()
+    val kind = stringResource(
+        if (band == LiveBand.CB) R.string.ios_live_hf_kind_citizens else when (state.hfChannel.kind) {
+            HFChannel.Kind.AVIATION -> R.string.ios_live_hf_kind_aviation
+            HFChannel.Kind.TIME -> R.string.ios_live_hf_kind_time
+            HFChannel.Kind.AMATEUR -> R.string.ios_live_hf_kind_amateur
+            HFChannel.Kind.DIGITAL -> R.string.ios_live_hf_kind_digital
+        }
+    )
+    val left = state.freeSecondsLeft
+    StatusPanel(
+        title = "${stringResource(R.string.ios_live_receiver)}: ${state.receiver?.shortName ?: "--"}",
+        status = statusText(state),
+        statusColor = statusColor(state),
+        detail = if (left == null || state.outOfFreeTime) kind
+        else stringResource(R.string.ios_live_free_left, "%d:%02d".format(left / 60, left % 60)) + " · " + kind,
+        lamp = statusColor(state),
+        busy = "".takeIf { state.link == LinkState.Connecting },
+        onClick = when {
+            state.outOfFreeTime -> radio::showFreeTimePrompt
+            state.link is LinkState.Failed -> radio::retry
+            else -> null
+        }
+    )
+}
+
 /**
- * La banda HF o CB sotto il selettore del walkie. Ha gia' il suo scorrimento: non va messa dentro un
- * altro contenitore che scorre. Lasciare lo schermo non ferma l'ascolto: lo ferma `LiveRadio.stop()`.
+ * Display e tasti della banda HF o CB. Lasciare lo schermo non ferma l'ascolto: lo ferma `LiveRadio.stop()`.
  */
 @Composable
-fun LiveBandScreen(band: LiveBand, onNeedPro: (String) -> Unit) {
-    val context = LocalContext.current
-    val radio = remember { LiveRadio.of(context.activity() ?: context) }
+fun LiveBandHead(band: LiveBand, compact: Boolean, poweredOn: Boolean, onNeedPro: (String) -> Unit) {
+    val radio = liveRadio()
     val state by radio.state.collectAsState()
     val ownership by ProStore.ownership.collectAsState()
     var channelsOpen by rememberSaveable { mutableStateOf(false) }
-    var receiversOpen by rememberSaveable { mutableStateOf(false) }
 
-    LaunchedEffect(band) { radio.start(band) }
+    LaunchedEffect(band, poweredOn) { if (poweredOn) radio.start(band) }
 
-    BoxWithConstraints(Modifier.fillMaxWidth()) {
-        val scopeHeight = if (maxWidth >= 600.dp) 340.dp else 200.dp
-        Column(
-            Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            Dial(state, band)
-            Scope(radio, state, scopeHeight)
-            Readings(state, band, onReceiver = { receiversOpen = true })
-            StatusLine(radio, state, band)
-            if (band == LiveBand.CB) CbKeys(radio, state)
-            MainKeys(radio, state, band, ownership.isPro, onChannels = { channelsOpen = true })
-        }
-    }
+    Dial(state, band, compact)
+    if (band == LiveBand.CB) CbKeys(radio, state)
+    MainKeys(radio, state, band, ownership.isPro, onChannels = { channelsOpen = true })
 
     if (channelsOpen) Channels(radio, state, band) { channelsOpen = false }
-    if (receiversOpen) Receivers(radio, state) { receiversOpen = false }
     state.prompt?.let { ProDialog(radio, it, onNeedPro) }
+}
+
+/** Al posto del tasto per parlare: spettro e cascata del ricevitore, le letture e lo stato. */
+@Composable
+fun LiveBandDeck(band: LiveBand, scopeHeight: Dp) {
+    val radio = liveRadio()
+    val state by radio.state.collectAsState()
+    var receiversOpen by rememberSaveable { mutableStateOf(false) }
+    Scope(radio, state, scopeHeight)
+    Readings(state, band, onReceiver = { receiversOpen = true })
+    Listening(state)
+    if (receiversOpen) Receivers(radio, state) { receiversOpen = false }
 }
 
 @Composable
@@ -134,10 +169,10 @@ private fun statusText(state: LiveState): String = when {
 }
 
 private fun statusColor(state: LiveState): Color = when {
-    state.outOfFreeTime -> Waiting
-    state.link == LinkState.Online -> Online
-    state.link is LinkState.Failed -> Lost
-    else -> Waiting
+    state.outOfFreeTime -> Lamp.orange
+    state.link == LinkState.Online -> Lamp.green
+    state.link is LinkState.Failed -> Lamp.red
+    else -> Lamp.orange
 }
 
 /** I nomi scritti dai proprietari sono lunghi: per un KiwiSDR si mostra il luogo. */
@@ -159,11 +194,11 @@ private fun Label(
     maxLines = lines, overflow = TextOverflow.Ellipsis
 )
 
-/** Il quadrante: stazione o canale, frequenza, S-meter. */
+/** Il display: stazione o canale, frequenza, S-meter. */
 @Composable
-private fun Dial(state: LiveState, band: LiveBand) {
-    val accent = LocalPalette.current.accent
-    val channel = state.cbChannel
+private fun Dial(state: LiveState, band: LiveBand, compact: Boolean) {
+    val palette = LocalPalette.current
+    val channel = state.cbChannel.takeIf { band == LiveBand.CB }
     val headline = if (band == LiveBand.HF) {
         "${stringResource(R.string.live_hf)} · ${state.hfChannel.name}"
     } else {
@@ -175,37 +210,33 @@ private fun Dial(state: LiveState, band: LiveBand) {
         "${stringResource(R.string.live_cb)} · $where" +
             if (state.squelchOn) " · ${stringResource(R.string.live_sql)}" else ""
     }
-    val mhz = stringResource(R.string.live_mhz)
-    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(15.dp)).background(ScopeGlass).padding(horizontal = 15.dp, vertical = 10.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Label(headline, Color.White, 12.sp, Modifier.weight(1f))
-            Box(Modifier.size(7.dp).background(statusColor(state), CircleShape))
-            Spacer(Modifier.width(4.dp))
-            Label(stringResource(R.string.live_rx), Color.White, 12.sp, mono = true)
-        }
-        Row(verticalAlignment = Alignment.Bottom) {
-            val big = if (band == LiveBand.CB && channel != null) stringResource(R.string.live_ch, channel)
-            else state.tuning.megahertzText
-            Label(big, accent, 38.sp, Modifier.alignByBaseline(), bold = true, mono = true)
-            Spacer(Modifier.width(8.dp))
-            val small = if (band == LiveBand.CB && channel != null) {
-                "${state.tuning.megahertzText} $mhz ${state.tuning.emission.name}"
-            } else {
-                "$mhz ${state.tuning.emission.name}"
+    val mode = state.tuning.emission.name
+    Display(Modifier.height(if (compact) 80.dp else 100.dp)) {
+        Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.SpaceBetween) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                DisplayName(headline, Modifier.weight(1f))
+                Box(Modifier.size(7.dp).background(statusColor(state), CircleShape))
+                Label(stringResource(R.string.live_rx), palette.onInstrument, 12.sp, mono = true)
             }
-            Label(small, accent.copy(alpha = 0.8f), 12.sp, Modifier.alignByBaseline(), mono = true)
-        }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            val signal = state.signalDbm?.let { SignalScale.label(it) }
-            Label(
-                listOfNotNull(signal, state.receiver?.shortName).joinToString(" · "),
-                Color.White.copy(alpha = 0.85f), 11.sp, Modifier.weight(1f)
-            )
-            val lit = state.signalDbm?.let { (SignalScale.fraction(it) * 5).roundToInt() } ?: 0
-            repeat(5) { i ->
-                val color = if (i >= 4) Lost else if (i >= 3) Waiting else Online
-                Spacer(Modifier.width(6.dp))
-                Box(Modifier.size(8.dp).background(if (i < lit) color else Color.Gray.copy(alpha = 0.5f), CircleShape))
+            Row(Modifier.align(Alignment.CenterHorizontally)) {
+                val size = if (compact) 30.sp else 36.sp
+                val big = if (channel != null) stringResource(R.string.live_ch, channel) else state.tuning.megahertzText
+                val small = if (channel != null) "${state.tuning.megahertzText} $mode" else "${stringResource(R.string.live_mhz)} $mode"
+                Text(
+                    big, Modifier.alignByBaseline(), palette.lcd, fontSize = size, lineHeight = size,
+                    fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace, maxLines = 1
+                )
+                Spacer(Modifier.width(8.dp))
+                Label(small, palette.lcd.copy(alpha = 0.8f), 12.sp, Modifier.alignByBaseline(), mono = true)
+            }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                val place = state.receiver?.shortName
+                val foot = when {
+                    state.scanning -> stringResource(if (state.scanHolding) R.string.ios_live_scan_holding else R.string.ios_live_scan_searching)
+                    else -> listOfNotNull(state.signalDbm?.let { SignalScale.label(it) }, place).joinToString(" · ")
+                }
+                Label(foot, palette.onInstrument.copy(alpha = 0.85f), 11.sp, Modifier.weight(1f))
+                MeterLamps(state.signalDbm?.let { (SignalScale.fraction(it) * 5).roundToInt() } ?: 0)
             }
         }
     }
@@ -214,81 +245,85 @@ private fun Dial(state: LiveState, band: LiveBand) {
 /** Spettro e cascata del ricevitore; se non li manda, le barre dell'audio che arriva. */
 @Composable
 private fun Scope(radio: LiveRadio, state: LiveState, height: Dp) {
-    val accent = LocalPalette.current.accent
+    val amber = LocalPalette.current.lcd
     val online = state.link == LinkState.Online
     val panorama = state.hasWaterfall || state.outOfFreeTime || !online
-    Column {
+    if (!panorama) {
+        SoundScope(
+            radio.soundBands, online, Modifier.height(height),
+            tag = stringResource(if (state.spectrumSearching) R.string.ios_live_pan_searching else R.string.ios_live_audio_spectrum)
+        )
+        return
+    }
+    Column(Modifier.height(height), verticalArrangement = Arrangement.spacedBy(5.dp)) {
         Box(
-            Modifier.fillMaxWidth().height(height).clip(RoundedCornerShape(10.dp))
+            Modifier.fillMaxWidth().weight(1f).clip(RoundedCornerShape(10.dp))
                 .border(1.dp, Color.White.copy(alpha = 0.12f), RoundedCornerShape(10.dp))
                 .clickable(enabled = state.outOfFreeTime) { radio.showFreeTimePrompt() }
         ) {
-            if (panorama) {
-                PanoramaScope(radio.panorama, state.tuning, accent, Lost, Modifier.fillMaxSize())
-                if (!online || radio.panorama.rows == 0) {
-                    val waiting = stringResource(
-                        when {
-                            state.outOfFreeTime -> R.string.ios_live_free_time_up
-                            state.spectrumSearching -> R.string.ios_live_pan_searching
-                            state.spectrumMissing -> R.string.ios_live_pan_missing
-                            else -> R.string.ios_live_pan_waiting
-                        }
-                    )
-                    Text(
-                        waiting, Modifier.align(Alignment.Center).padding(16.dp), accent.copy(alpha = 0.7f),
-                        fontSize = 11.sp, fontFamily = FontFamily.Monospace, textAlign = TextAlign.Center
-                    )
-                }
-            } else {
-                SoundScope(radio.soundBands, online, accent, Lost, Modifier.fillMaxSize())
-                Label(
-                    stringResource(
-                        if (state.spectrumSearching) R.string.ios_live_pan_searching else R.string.ios_live_audio_spectrum
-                    ).uppercase(),
-                    Color.White.copy(alpha = 0.8f), 9.sp, Modifier.padding(8.dp), bold = true, mono = true
+            PanoramaScope(radio.panorama, state.tuning, amber, Modifier.fillMaxSize())
+            if (!online || radio.panorama.rows == 0) {
+                val waiting = stringResource(
+                    when {
+                        state.outOfFreeTime -> R.string.ios_live_free_time_up
+                        state.spectrumSearching -> R.string.ios_live_pan_searching
+                        state.spectrumMissing -> R.string.ios_live_pan_missing
+                        else -> R.string.ios_live_pan_waiting
+                    }
+                )
+                Text(
+                    waiting, Modifier.align(Alignment.Center).padding(16.dp), amber.copy(alpha = 0.7f),
+                    fontSize = 11.sp, fontFamily = FontFamily.Monospace, textAlign = TextAlign.Center
                 )
             }
         }
-        if (panorama) Margin(radio, state)
+        Margin(radio, state)
     }
 }
 
-/** La riga sotto lo spettro: quanto il segnale in banda sta sopra il rumore. */
+/** La riga sotto lo spettro: S-meter e quanto il segnale sta sopra il rumore. */
 @Composable
 private fun Margin(radio: LiveRadio, state: LiveState) {
     // Il margine cambia con le righe: si legge il contatore per rifare il testo.
     radio.panorama.frame
-    val margin = radio.panorama.marginDb ?: return
-    val words = if (margin >= 6) stringResource(R.string.ios_live_pan_over_noise, margin.roundToInt())
-    else stringResource(R.string.ios_live_pan_noise_only)
-    Label(words, LocalPalette.current.textSecondary, 11.sp, Modifier.padding(horizontal = 6.dp, vertical = 3.dp), mono = true)
+    val palette = LocalPalette.current
+    val margin = radio.panorama.marginDb
+    val words = when {
+        margin == null -> ""
+        margin >= 6 -> stringResource(R.string.ios_live_pan_over_noise, margin.roundToInt())
+        else -> stringResource(R.string.ios_live_pan_noise_only)
+    }
+    Row(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp)).background(palette.instrument).padding(horizontal = 6.dp, vertical = 1.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+        state.signalDbm?.let { Label(SignalScale.label(it), palette.lcd, 11.sp, bold = true, mono = true) }
+        Label(words, palette.onInstrument.copy(alpha = 0.85f), 11.sp, mono = true)
+    }
 }
-
-private class Reading(val label: String, val value: String, val lit: Boolean = false, val onClick: (() -> Unit)? = null)
 
 /** Le letture di una radio vera: da dove si ascolta, quanto arriva forte, come si demodula. */
 @Composable
 private fun Readings(state: LiveState, band: LiveBand, onReceiver: () -> Unit) {
-    val palette = LocalPalette.current
     val none = "--"
     val pass = KiwiFrame.passband(state.tuning)
     val cells = buildList {
         add(
-            Reading(
+            DialReading(
                 stringResource(R.string.ios_live_receiver), state.receiver?.shortName ?: none,
                 onClick = onReceiver.takeIf { state.candidates.isNotEmpty() }
             )
         )
-        add(Reading(stringResource(R.string.ios_live_info_distance), state.distanceKm?.let { stringResource(R.string.live_km, it) } ?: none))
+        add(DialReading(stringResource(R.string.ios_live_info_distance), state.distanceKm?.let { stringResource(R.string.live_km, it) } ?: none))
         add(
-            Reading(
+            DialReading(
                 stringResource(R.string.ios_live_info_signal),
                 state.signalDbm?.let { "${SignalScale.label(it)} ${it.roundToInt()} dBm" } ?: none,
                 lit = state.squelchOpen
             )
         )
         add(
-            Reading(
+            DialReading(
                 stringResource(R.string.ios_live_info_mode),
                 "${state.tuning.emission.name} %.1f kHz".format((pass.last - pass.first) / 1000.0)
             )
@@ -299,40 +334,23 @@ private fun Readings(state: LiveState, band: LiveBand, onReceiver: () -> Unit) {
                 state.squelchOpen -> stringResource(R.string.ios_live_info_open)
                 else -> stringResource(R.string.ios_live_info_closed)
             }
-            add(Reading(stringResource(R.string.ios_live_info_squelch), squelch, lit = state.squelchOpen))
+            add(DialReading(stringResource(R.string.ios_live_info_squelch), squelch, lit = state.squelchOpen))
         } else {
-            add(Reading(stringResource(R.string.live_utc), utcNow()))
+            add(DialReading(stringResource(R.string.live_utc), utcNow()))
         }
-        val left = state.freeSecondsLeft
-        if (left == null) {
-            add(Reading(stringResource(R.string.ios_live_info_listening), stringResource(R.string.live_pro_badge), lit = true))
-        } else {
-            add(Reading(stringResource(R.string.ios_live_info_free), "%d:%02d".format(left / 60, left % 60), lit = left < 60))
-        }
+        add(freeTimeReading(state.freeSecondsLeft))
     }
-    Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(palette.surface).padding(10.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        cells.chunked(3).forEach { row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                row.forEach { cell ->
-                    val tap = cell.onClick
-                    Column(
-                        Modifier.weight(1f).semantics(mergeDescendants = true) {}
-                            .then(if (tap != null) Modifier.clickable(onClick = tap) else Modifier)
-                    ) {
-                        Label(cell.label, palette.textSecondary, 10.sp, mono = true)
-                        Label(cell.value, if (cell.lit) palette.accent else palette.text, 13.sp, bold = true, mono = true)
-                    }
-                }
-            }
-        }
-    }
+    DialReadings(cells)
 }
 
+/** I minuti gratis che restano oggi, o PRO. */
 @Composable
-private fun utcNow(): String {
+internal fun freeTimeReading(left: Int?): DialReading =
+    if (left == null) DialReading(stringResource(R.string.ios_live_info_listening), stringResource(R.string.live_pro_badge), lit = true)
+    else DialReading(stringResource(R.string.ios_live_info_free), "%d:%02d".format(left / 60, left % 60), lit = left < 60)
+
+@Composable
+internal fun utcNow(): String {
     val time by produceState("") {
         val format = DateTimeFormatter.ofPattern("HH:mm")
         while (true) {
@@ -343,65 +361,18 @@ private fun utcNow(): String {
     return time
 }
 
-/** Stato del collegamento e che cosa si sta ascoltando. */
+/** Che cosa si sta ricevendo, o lo stato del collegamento. */
 @Composable
-private fun StatusLine(radio: LiveRadio, state: LiveState, band: LiveBand) {
+private fun Listening(state: LiveState) {
     val online = state.link == LinkState.Online && !state.outOfFreeTime
     val text = when {
-        state.band == null -> stringResource(R.string.ios_live_problem_closed)
         !online -> statusText(state)
         state.scanning && state.scanHolding -> stringResource(R.string.ios_live_scan_holding)
         state.scanning -> stringResource(R.string.ios_live_scan_searching)
         state.band == LiveBand.CB && state.squelchOn && !state.squelchOpen -> stringResource(R.string.ios_live_cb_quiet)
         else -> stringResource(R.string.ios_reception_in_progress)
     }
-    val kind = if (state.band == LiveBand.CB) R.string.ios_live_hf_kind_citizens else when (state.hfChannel.kind) {
-        HFChannel.Kind.AVIATION -> R.string.ios_live_hf_kind_aviation
-        HFChannel.Kind.TIME -> R.string.ios_live_hf_kind_time
-        HFChannel.Kind.AMATEUR -> R.string.ios_live_hf_kind_amateur
-        HFChannel.Kind.DIGITAL -> R.string.ios_live_hf_kind_digital
-    }
-    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        Label(text, statusColor(state), 12.sp, bold = true, lines = 2)
-        Label(stringResource(kind), LocalPalette.current.textSecondary, 11.sp)
-        if (state.link is LinkState.Failed || state.band == null) {
-            TextButton(onClick = { if (state.band == null) radio.start(band) else radio.retry() }) { Text(stringResource(R.string.ios_live_refresh), color = LocalPalette.current.accent) }
-        }
-    }
-}
-
-@Composable
-private fun Key(
-    text: String,
-    label: String,
-    modifier: Modifier = Modifier,
-    lit: Boolean = false,
-    badge: String? = null,
-    onClick: () -> Unit
-) {
-    val palette = LocalPalette.current
-    val ink = if (lit) palette.background else palette.text
-    Row(
-        modifier.height(48.dp).clip(RoundedCornerShape(24.dp))
-            .background(if (lit) palette.accent else palette.surface)
-            .clickable(onClick = onClick)
-            .semantics {
-                contentDescription = label
-                selected = lit
-            }
-            .padding(horizontal = 8.dp),
-        horizontalArrangement = Arrangement.Center,
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Label(text, ink, 13.sp, bold = true, mono = true)
-        if (badge != null) {
-            Spacer(Modifier.width(4.dp))
-            Label(
-                badge, palette.background, 8.sp,
-                Modifier.background(palette.accent, CircleShape).padding(horizontal = 4.dp, vertical = 1.dp), bold = true
-            )
-        }
-    }
+    StatusLine(text, statusColor(state), R.drawable.ic_ui_volume_up.takeIf { online })
 }
 
 /** CB: parte (canali o DX), modo, squelch e sintonia fine. */
@@ -409,41 +380,38 @@ private fun Key(
 private fun CbKeys(radio: LiveRadio, state: LiveState) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         val section = if (CitizensBand.isDx(state.tuning.hz)) R.string.live_ch_section else R.string.live_dx
-        Key(stringResource(section), stringResource(R.string.ios_live_cb_section), Modifier.weight(1f), onClick = radio::toggleCBSection)
-        Key(state.tuning.emission.name, stringResource(R.string.ios_live_cb_mode), Modifier.weight(1f), onClick = radio::cycleCBMode)
-        Key(
-            stringResource(R.string.live_sql), stringResource(R.string.ios_live_cb_squelch), Modifier.weight(1f),
+        val key = Modifier.weight(1f)
+        PillKey(stringResource(section), stringResource(R.string.ios_live_cb_section), key, 40.dp, onClick = radio::toggleCBSection)
+        PillKey(state.tuning.emission.name, stringResource(R.string.ios_live_cb_mode), key, 40.dp, onClick = radio::cycleCBMode)
+        PillKey(
+            stringResource(R.string.live_sql), stringResource(R.string.ios_live_cb_squelch), key, 40.dp,
             lit = state.squelchOn, onClick = radio::toggleSquelch
         )
-        Key(stringResource(R.string.live_khz_down), stringResource(R.string.ios_live_tune_down), Modifier.weight(1.3f)) { radio.nudge(-1) }
-        Key(stringResource(R.string.live_khz_up), stringResource(R.string.ios_live_tune_up), Modifier.weight(1.3f)) { radio.nudge(1) }
+        PillKey(stringResource(R.string.live_k_down), stringResource(R.string.ios_live_tune_down), key, 40.dp) { radio.nudge(-1) }
+        PillKey(stringResource(R.string.live_k_up), stringResource(R.string.ios_live_tune_up), key, 40.dp) { radio.nudge(1) }
     }
 }
 
 @Composable
-private fun MainKeys(radio: LiveRadio, state: LiveState, band: LiveBand, isPro: Boolean, onChannels: () -> Unit) {
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        val channels = stringResource(R.string.ios_live_channels)
-        if (band == LiveBand.HF) {
-            Key(stringResource(R.string.live_khz_down), stringResource(R.string.ios_live_tune_down), Modifier.weight(1f)) { radio.nudge(-1) }
-            Key(channels, channels, Modifier.weight(1.4f), onClick = onChannels)
-            Key(stringResource(R.string.live_khz_up), stringResource(R.string.ios_live_tune_up), Modifier.weight(1f)) { radio.nudge(1) }
-        } else {
-            Key(stringResource(R.string.live_ch_down), stringResource(R.string.ios_live_cb_prev), Modifier.weight(1f)) { radio.step(-1) }
-            Key(channels, channels, Modifier.weight(1.3f), onClick = onChannels)
-            Key(
-                stringResource(R.string.live_scan_key), stringResource(R.string.ios_live_scan), Modifier.weight(1.3f),
-                lit = state.scanning,
-                badge = stringResource(R.string.live_pro_badge).takeIf { !isPro && !LiveRadio.hasLivePass() },
-                onClick = radio::toggleScan
-            )
-            Key(stringResource(R.string.live_ch_up), stringResource(R.string.ios_live_cb_next), Modifier.weight(1f)) { radio.step(1) }
-        }
+private fun MainKeys(radio: LiveRadio, state: LiveState, band: LiveBand, isPro: Boolean, onChannels: () -> Unit) = KeyRow {
+    RoundKey(R.drawable.ic_ui_list, stringResource(R.string.ios_live_channels), onChannels, size = 44.dp)
+    if (band == LiveBand.HF) {
+        PillKey(stringResource(R.string.live_khz_down), stringResource(R.string.ios_live_tune_down), Modifier.width(80.dp)) { radio.nudge(-1) }
+        PillKey(stringResource(R.string.live_khz_up), stringResource(R.string.ios_live_tune_up), Modifier.width(80.dp)) { radio.nudge(1) }
+    } else {
+        PillKey(stringResource(R.string.live_ch_down), stringResource(R.string.ios_live_cb_prev), Modifier.width(60.dp)) { radio.step(-1) }
+        PillKey(
+            stringResource(R.string.live_scan_key), stringResource(R.string.ios_live_scan), Modifier.width(88.dp),
+            lit = state.scanning,
+            badge = stringResource(R.string.live_pro_badge).takeIf { !isPro && !LiveRadio.hasLivePass() },
+            onClick = radio::toggleScan
+        )
+        PillKey(stringResource(R.string.live_ch_up), stringResource(R.string.ios_live_cb_next), Modifier.width(60.dp)) { radio.step(1) }
     }
 }
 
 @Composable
-private fun ChannelRow(title: String, subtitle: String, selected: Boolean, onClick: () -> Unit) {
+internal fun ChannelRow(title: String, subtitle: String, selected: Boolean, onClick: () -> Unit) {
     val palette = LocalPalette.current
     Column(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 20.dp, vertical = 10.dp)) {
         Label(title, if (selected) palette.accent else palette.text, 16.sp, bold = true)
@@ -543,7 +511,7 @@ private fun TypedFrequency(radio: LiveRadio, onTuned: () -> Unit) {
                 Text(stringResource(R.string.ios_live_cb_tune), color = palette.accent)
             }
         }
-        if (wrong) Label(stringResource(R.string.ios_live_cb_out_of_band), Lost, 12.sp, lines = 3)
+        if (wrong) Label(stringResource(R.string.ios_live_cb_out_of_band), Lamp.red, 12.sp, lines = 3)
     }
 }
 

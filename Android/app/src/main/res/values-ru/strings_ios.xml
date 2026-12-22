@@ -14,6 +14,7 @@
     <string name="ios_by_country">По странам</string>
     <string name="ios_by_genre">По жанрам</string>
     <string name="ios_cancel">Отмена</string>
+    <string name="ios_channel_1">Канал 1</string>
     <string name="ios_close">Закрыть</string>
     <string name="ios_coach_dismiss">Понятно</string>
     <string name="ios_coach_no_peers_body">Откройте Talky на другом устройстве рядом в той же сети Wi-Fi, затем нажмите «Поиск» внизу.</string>
@@ -38,11 +39,13 @@
     <string name="ios_contact_subject_idea">идея</string>
     <string name="ios_contact_subtitle">Я Андреа, я делаю Talky. Читаю каждое сообщение и отвечаю сам.</string>
     <string name="ios_contact_title">Напишите мне</string>
+    <string name="ios_country">Страна</string>
     <string name="ios_dark_mode">Тёмный режим</string>
     <string name="ios_dark_mode_description">Тёмная тема интерфейса</string>
     <string name="ios_detected_devices">Найденные устройства</string>
     <string name="ios_developed_by">Разработчик</string>
     <string name="ios_device">Устройство</string>
+    <string name="ios_devices_connected">устройств подключено</string>
     <string name="ios_disconnect">Отключить</string>
     <string name="ios_en">RU</string>
     <string name="ios_enable_notifications">Включить уведомления</string>
@@ -57,6 +60,7 @@
     <string name="ios_explore_search_stopped">Поиск остановлен. Нажмите стрелку вверху, чтобы искать снова.</string>
     <string name="ios_explore_searching">Ищем устройства рядом с открытым Talky. Они появятся ниже, как только окажутся в зоне действия.</string>
     <string name="ios_favorites">Избранное</string>
+    <string name="ios_genre">Жанр</string>
     <string name="ios_got_it">Понятно</string>
     <string name="ios_haptic_feedback">Тактильный отклик</string>
     <string name="ios_history_cancel">Отмена</string>
@@ -108,14 +112,17 @@
     <string name="ios_live_hf_kind_citizens">Гражданский диапазон CB, активность меняется</string>
     <string name="ios_live_hf_kind_digital">Цифровые сигналы FT8, больше всего днём</string>
     <string name="ios_live_hf_kind_time">Сигналы точного времени, круглосуточно</string>
+    <string name="ios_live_info_channel">Канал</string>
     <string name="ios_live_info_closed">ЗАКРЫТ</string>
     <string name="ios_live_info_distance">Расстояние</string>
     <string name="ios_live_info_free">Бесплатно сегодня</string>
+    <string name="ios_live_info_listeners">Слушатели</string>
     <string name="ios_live_info_listening">Приём</string>
     <string name="ios_live_info_mode">Режим</string>
     <string name="ios_live_info_open">ОТКРЫТ</string>
     <string name="ios_live_info_signal">Сигнал</string>
     <string name="ios_live_info_squelch">Шумоподавитель</string>
+    <string name="ios_live_info_talker">Говорит</string>
     <string name="ios_live_listeners">Людей в канале: %1$d</string>
     <string name="ios_live_online">Прямой эфир</string>
     <string name="ios_live_pan_missing">Эти приёмники не передают спектр: только звук</string>
@@ -145,6 +152,8 @@
     <string name="ios_live_scan_holding">Сканирование остановлено, кто-то говорит</string>
     <string name="ios_live_scan_searching">Сканирование</string>
     <string name="ios_live_scouting">Ищем каналы, где есть люди…</string>
+    <string name="ios_live_server">Сервер</string>
+    <string name="ios_live_silence">Сейчас никто не говорит</string>
     <string name="ios_live_speaking">Говорит: %1$s</string>
     <string name="ios_live_tune_down">Ниже на 1 кГц</string>
     <string name="ios_live_tune_up">Выше на 1 кГц</string>
@@ -179,6 +188,7 @@
     <string name="ios_no_recents">Недавно прослушанных станций нет.</string>
     <string name="ios_no_search_results">Станции не найдены.</string>
     <string name="ios_no_station">Нет станции</string>
+    <string name="ios_no_transmission">нет передачи</string>
     <string name="ios_notification_description">Получайте уведомления, когда рядом находится новое устройство или идёт передача</string>
     <string name="ios_notifications">Уведомления</string>
     <string name="ios_now_playing_short">СЕЙЧАС</string>
@@ -286,6 +296,7 @@
     <string name="ios_private_channels_public_state_title">Вы в общем режиме</string>
     <string name="ios_private_channels_title">Приватные каналы</string>
     <string name="ios_pro_badge">PRO</string>
+    <string name="ios_radio_fm">Мировое радио</string>
     <string name="ios_radio_info_bitrate">Битрейт</string>
     <string name="ios_radio_info_country">Страна</string>
     <string name="ios_radio_info_genre">Жанр</string>
@@ -324,6 +335,7 @@
     <string name="ios_room_leave">Выйти из комнаты</string>
     <string name="ios_room_rejoin">Вернуться в %1$s</string>
     <string name="ios_scan_nearby_devices">Искать устройства рядом</string>
+    <string name="ios_scanning">Поиск...</string>
     <string name="ios_search_stations">Поиск станций…</string>
     <string name="ios_settings">Настройки</string>
     <string name="ios_settings_personalization_equalizer_subtitle">Премиальные звуковые пресеты</string>
@@ -352,6 +364,7 @@
     <string name="ios_sleep_timer_picker_prompt">Сколько вы хотите слушать?</string>
     <string name="ios_sleep_timer_title">Таймер сна радио</string>
     <string name="ios_sleep_timer_unlock_pro">Открыть Pro</string>
+    <string name="ios_station">Станция</string>
     <string name="ios_station_locked_go_pro">Открыть всё с Pro</string>
     <string name="ios_station_locked_message">Эта станция входит в Talky Pro. Её можно слушать 3 часа, посмотрев короткое видео.</string>
     <string name="ios_station_locked_watch_video">Слушать 3 часа за видео</string>

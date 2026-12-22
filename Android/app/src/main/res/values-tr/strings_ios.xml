@@ -14,6 +14,7 @@
     <string name="ios_by_country">Ülkeye göre</string>
     <string name="ios_by_genre">Türe göre</string>
     <string name="ios_cancel">İptal</string>
+    <string name="ios_channel_1">Kanal 1</string>
     <string name="ios_close">Kapat</string>
     <string name="ios_coach_dismiss">Anladım</string>
     <string name="ios_coach_no_peers_body">Aynı Wi-Fi\'deki yakındaki başka bir cihazda Talky\'yi aç, sonra aşağıdaki \"Keşfet\"e dokun.</string>
@@ -38,11 +39,13 @@
     <string name="ios_contact_subject_idea">fikir</string>
     <string name="ios_contact_subtitle">Ben Andrea, Talky\'yi ben yapıyorum. Her mesajı okur ve kendim yanıtlarım.</string>
     <string name="ios_contact_title">Bana yaz</string>
+    <string name="ios_country">Ülke</string>
     <string name="ios_dark_mode">Koyu mod</string>
     <string name="ios_dark_mode_description">Uygulama arayüzünde koyu temayı kullan</string>
     <string name="ios_detected_devices">Bulunan cihazlar</string>
     <string name="ios_developed_by">Geliştiren</string>
     <string name="ios_device">Cihaz</string>
+    <string name="ios_devices_connected">cihaz bağlı</string>
     <string name="ios_disconnect">Bağlantıyı kes</string>
     <string name="ios_en">TR</string>
     <string name="ios_enable_notifications">Bildirimleri aç</string>
@@ -57,6 +60,7 @@
     <string name="ios_explore_search_stopped">Arama durdu. Yeniden aramak için üstteki oka dokun.</string>
     <string name="ios_explore_searching">Talky\'si açık olan yakındaki cihazlar aranıyor. Menzile girdikleri anda aşağıda görünürler.</string>
     <string name="ios_favorites">Favoriler</string>
+    <string name="ios_genre">Tür</string>
     <string name="ios_got_it">Anladım</string>
     <string name="ios_haptic_feedback">Dokunsal geri bildirim</string>
     <string name="ios_history_cancel">İptal</string>
@@ -108,14 +112,17 @@
     <string name="ios_live_hf_kind_citizens">CB telsiz bandı, hareketlilik değişken</string>
     <string name="ios_live_hf_kind_digital">FT8 dijital sinyalleri, en çok gündüz</string>
     <string name="ios_live_hf_kind_time">Saat sinyali, 24 saat</string>
+    <string name="ios_live_info_channel">Kanal</string>
     <string name="ios_live_info_closed">KAPALI</string>
     <string name="ios_live_info_distance">Mesafe</string>
     <string name="ios_live_info_free">Bugün ücretsiz</string>
+    <string name="ios_live_info_listeners">Dinleyici</string>
     <string name="ios_live_info_listening">Dinleme</string>
     <string name="ios_live_info_mode">Mod</string>
     <string name="ios_live_info_open">AÇIK</string>
     <string name="ios_live_info_signal">Sinyal</string>
     <string name="ios_live_info_squelch">Squelch</string>
+    <string name="ios_live_info_talker">Konuşuyor</string>
     <string name="ios_live_listeners">Kanalda %1$d kişi</string>
     <string name="ios_live_online">Canlı dinleniyor</string>
     <string name="ios_live_pan_missing">Bu alıcılar spektrum göndermiyor: yalnızca ses</string>
@@ -145,6 +152,8 @@
     <string name="ios_live_scan_holding">Tarama durdu, biri konuşuyor</string>
     <string name="ios_live_scan_searching">Taranıyor</string>
     <string name="ios_live_scouting">İçinde insan olan kanallar aranıyor…</string>
+    <string name="ios_live_server">Sunucu</string>
+    <string name="ios_live_silence">Şu an kimse konuşmuyor</string>
     <string name="ios_live_speaking">Konuşan: %1$s</string>
     <string name="ios_live_tune_down">1 kHz aşağı</string>
     <string name="ios_live_tune_up">1 kHz yukarı</string>
@@ -179,6 +188,7 @@
     <string name="ios_no_recents">Son dinlenen istasyon yok.</string>
     <string name="ios_no_search_results">İstasyon bulunamadı.</string>
     <string name="ios_no_station">İstasyon yok</string>
+    <string name="ios_no_transmission">yayın yok</string>
     <string name="ios_notification_description">Yeni cihaz bulunduğunda veya yayın sırasında bildirim al</string>
     <string name="ios_notifications">Bildirimler</string>
     <string name="ios_now_playing_short">ŞİMDİ</string>
@@ -286,6 +296,7 @@
     <string name="ios_private_channels_public_state_title">Ortak moddasın</string>
     <string name="ios_private_channels_title">Özel kanallar</string>
     <string name="ios_pro_badge">PRO</string>
+    <string name="ios_radio_fm">Dünya Radyosu</string>
     <string name="ios_radio_info_bitrate">Bit hızı</string>
     <string name="ios_radio_info_country">Ülke</string>
     <string name="ios_radio_info_genre">Tür</string>
@@ -324,6 +335,7 @@
     <string name="ios_room_leave">Odadan çık</string>
     <string name="ios_room_rejoin">%1$s odasına dön</string>
     <string name="ios_scan_nearby_devices">Yakındaki cihazları ara</string>
+    <string name="ios_scanning">Aranıyor…</string>
     <string name="ios_search_stations">İstasyon ara…</string>
     <string name="ios_settings">Ayarlar</string>
     <string name="ios_settings_personalization_equalizer_subtitle">Premium ses ön ayarları</string>
@@ -352,6 +364,7 @@
     <string name="ios_sleep_timer_picker_prompt">Ne kadar süre dinlemek istersin?</string>
     <string name="ios_sleep_timer_title">Radyo uyku zamanlayıcısı</string>
     <string name="ios_sleep_timer_unlock_pro">Pro\'nun kilidini aç</string>
+    <string name="ios_station">İstasyon</string>
     <string name="ios_station_locked_go_pro">Pro ile hepsini aç</string>
     <string name="ios_station_locked_message">Bu istasyon Talky Pro\'ya dahildir. Kısa bir video izleyerek 3 saat boyunca da dinleyebilirsin.</string>
     <string name="ios_station_locked_watch_video">3 saat dinle, video izle</string>

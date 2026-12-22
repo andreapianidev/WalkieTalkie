@@ -1,7 +1,6 @@
 package com.immaginet.talky.ui
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -41,6 +40,7 @@ fun PttButton(
     size: Dp,
     transmitting: Boolean,
     ready: Boolean,
+    poweredOn: Boolean,
     onPress: () -> Unit,
     onRelease: () -> Unit,
     modifier: Modifier = Modifier
@@ -62,25 +62,10 @@ fun PttButton(
     Box(
         modifier = modifier
             .size(size)
-            .alpha(if (ready || transmitting) 1f else 0.6f)
+            .alpha(if (poweredOn) 1f else 0.3f)
             .clip(CircleShape)
-            .background(if (transmitting) palette.alert else palette.instrument)
-            .border(1.dp, palette.onInstrument.copy(alpha = 0.3f), CircleShape)
-            .pointerInput(Unit) {
-                awaitEachGesture {
-                    awaitFirstDown().consume()
-                    press()
-                    try {
-                        // Si aspetta che il dito si alzi, dovunque sia finito intanto.
-                        do {
-                            val event = awaitPointerEvent()
-                            event.changes.forEach { it.consume() }
-                        } while (event.changes.any { it.pressed })
-                    } finally {
-                        release()
-                    }
-                }
-            }
+            .background(if (transmitting) Lamp.red else palette.instrument)
+            .holdToTalk({ press() }, { release() })
             .focusable()
             .clearAndSetSemantics {
                 contentDescription = description
@@ -101,17 +86,33 @@ fun PttButton(
                 .background(palette.onInstrument)
                 .padding(horizontal = size * 0.08f),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
+            verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically)
         ) {
             FitText(
                 stringResource(if (transmitting) R.string.ios_release else R.string.ios_hold),
-                palette.instrument, maxSize = 22, weight = FontWeight.Black
+                palette.instrument, maxSize = 16, weight = FontWeight.Bold
             )
             FitText(
                 stringResource(if (transmitting) R.string.ios_to_send else R.string.ios_pressed),
-                palette.instrument, maxSize = 14
+                palette.instrument, maxSize = 12, weight = FontWeight.Medium
             )
-            if (!transmitting) FitText(stringResource(R.string.ios_to_talk), palette.instrument, maxSize = 14)
+            if (!transmitting) FitText(stringResource(R.string.ios_to_talk), palette.instrument, maxSize = 12, weight = FontWeight.Medium)
+        }
+    }
+}
+
+/** Il dito tenuto giu': si parla finche' non si alza, dovunque sia finito intanto. */
+fun Modifier.holdToTalk(onPress: () -> Unit, onRelease: () -> Unit): Modifier = pointerInput(Unit) {
+    awaitEachGesture {
+        awaitFirstDown().consume()
+        onPress()
+        try {
+            do {
+                val event = awaitPointerEvent()
+                event.changes.forEach { it.consume() }
+            } while (event.changes.any { it.pressed })
+        } finally {
+            onRelease()
         }
     }
 }

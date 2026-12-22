@@ -104,7 +104,7 @@ private val pages = listOf(
         listOf(Note(R.string.ios_onboarding_radio_mode_streaming_note))
     ),
     Page(
-        R.drawable.ic_ui_talk, R.string.ios_onboarding_widgets_title, R.string.ui_ob_widgets_subtitle,
+        R.drawable.ic_ui_widgets, R.string.ios_onboarding_widgets_title, R.string.ui_ob_widgets_subtitle,
         listOf(
             Note(R.string.ios_onboarding_widgets_channel),
             Note(R.string.ios_onboarding_widgets_propagation),
@@ -116,7 +116,7 @@ private val pages = listOf(
         listOf(Note(R.string.ios_onboarding_p3_ptt_rule))
     ),
     Page(
-        R.drawable.ic_ui_home, R.string.ios_onboarding_p4_frequency_title, R.string.ios_onboarding_p4_frequency_analogy,
+        R.drawable.ic_ui_talk, R.string.ios_onboarding_p4_frequency_title, R.string.ios_onboarding_p4_frequency_analogy,
         listOf(Note(R.string.ui_ob_channel_keys), Note(R.string.ios_onboarding_p4_private_channels_teaser))
     ),
     Page(
@@ -244,17 +244,21 @@ private fun Pages(page: Int, onBack: () -> Unit, onSkip: () -> Unit, onNext: () 
 private fun NoteRow(note: Note) {
     val palette = LocalPalette.current
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(
-            note.tag ?: "•",
-            modifier = Modifier
-                .width(44.dp)
-                .clip(RoundedCornerShape(7.dp))
-                .background(palette.instrument)
-                .padding(vertical = 2.dp),
-            color = palette.lcd,
-            fontWeight = FontWeight.Bold,
-            textAlign = TextAlign.Center
-        )
+        if (note.tag == null) {
+            Box(Modifier.padding(top = 8.dp).size(8.dp).clip(RoundedCornerShape(50)).background(palette.text))
+        } else {
+            Text(
+                note.tag,
+                modifier = Modifier
+                    .width(44.dp)
+                    .clip(RoundedCornerShape(7.dp))
+                    .background(palette.instrument)
+                    .padding(vertical = 2.dp),
+                color = palette.lcd,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center
+            )
+        }
         Text(stringResource(note.text), color = palette.text, modifier = Modifier.weight(1f))
     }
 }

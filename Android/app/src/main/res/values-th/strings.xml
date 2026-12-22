@@ -6,7 +6,6 @@
     <string name="notification_radio_ready">วิทยุพร้อมแล้ว</string>
     <string name="notification_stop">หยุด</string>
     <string name="app_starting">กำลังเริ่ม Talky…</string>
-    <string name="mode_radio">วิทยุโลก</string>
     <string name="channel_private">ส่วนตัว</string>
     <string name="channel_private_caps">ส่วนตัว</string>
     <string name="private_dialog_title">ช่องที่มีรหัสผ่าน</string>

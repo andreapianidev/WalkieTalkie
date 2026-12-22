@@ -6,7 +6,6 @@
     <string name="notification_radio_ready">라디오 준비됨</string>
     <string name="notification_stop">중지</string>
     <string name="app_starting">Talky 시작 중…</string>
-    <string name="mode_radio">월드 라디오</string>
     <string name="channel_private">비공개</string>
     <string name="channel_private_caps">비공개</string>
     <string name="private_dialog_title">비밀번호 채널</string>

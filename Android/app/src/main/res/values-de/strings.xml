@@ -6,7 +6,6 @@
     <string name="notification_radio_ready">Radio bereit</string>
     <string name="notification_stop">Stoppen</string>
     <string name="app_starting">Talky wird gestartet…</string>
-    <string name="mode_radio">WELTRADIO</string>
     <string name="channel_private">Privat</string>
     <string name="channel_private_caps">PRIVAT</string>
     <string name="private_dialog_title">Kanal mit Passwort</string>

@@ -8,6 +8,8 @@
     <string name="live_ch_section" translatable="false">CH</string>
     <string name="live_ch_down" translatable="false">CH -</string>
     <string name="live_ch_up" translatable="false">CH +</string>
+    <string name="live_k_down" translatable="false">-1k</string>
+    <string name="live_k_up" translatable="false">+1k</string>
     <string name="live_khz_down" translatable="false">-1 kHz</string>
     <string name="live_khz_up" translatable="false">+1 kHz</string>
     <string name="live_scan_key" translatable="false">SCAN</string>

@@ -14,6 +14,7 @@
     <string name="ios_by_country">Por país</string>
     <string name="ios_by_genre">Por gênero</string>
     <string name="ios_cancel">Cancelar</string>
+    <string name="ios_channel_1">Canal 1</string>
     <string name="ios_close">Fechar</string>
     <string name="ios_coach_dismiss">Entendi</string>
     <string name="ios_coach_no_peers_body">Abra o Talky em outro aparelho por perto na mesma Wi-Fi e toque em \"Explorar\" abaixo.</string>
@@ -38,11 +39,13 @@
     <string name="ios_contact_subject_idea">ideia</string>
     <string name="ios_contact_subtitle">Sou o Andrea e faço o Talky. Leio cada mensagem e respondo pessoalmente.</string>
     <string name="ios_contact_title">Fale comigo</string>
+    <string name="ios_country">País</string>
     <string name="ios_dark_mode">Modo escuro</string>
     <string name="ios_dark_mode_description">Usar tema escuro na interface do app</string>
     <string name="ios_detected_devices">Dispositivos detectados</string>
     <string name="ios_developed_by">Desenvolvido por</string>
     <string name="ios_device">Dispositivo</string>
+    <string name="ios_devices_connected">dispositivos conectados</string>
     <string name="ios_disconnect">Desconectar</string>
     <string name="ios_en">PT</string>
     <string name="ios_enable_notifications">Ativar notificações</string>
@@ -57,6 +60,7 @@
     <string name="ios_explore_search_stopped">Busca parada. Toque na seta no alto para procurar de novo.</string>
     <string name="ios_explore_searching">Procurando aparelhos próximos com o Talky aberto. Eles aparecem abaixo assim que estiverem ao alcance.</string>
     <string name="ios_favorites">Favoritas</string>
+    <string name="ios_genre">Gênero</string>
     <string name="ios_got_it">Entendi</string>
     <string name="ios_haptic_feedback">Retorno tátil</string>
     <string name="ios_history_cancel">Cancelar</string>
@@ -108,15 +112,18 @@
     <string name="ios_live_hf_kind_citizens">Faixa do cidadão PX, atividade variável</string>
     <string name="ios_live_hf_kind_digital">Sinais digitais FT8, mais ativos de dia</string>
     <string name="ios_live_hf_kind_time">Sinal horário, 24 horas</string>
+    <string name="ios_live_info_channel">Canal</string>
     <string name="ios_live_info_closed">FECHADO</string>
     <string name="ios_live_info_distance">Distância</string>
     <string name="ios_live_info_free">Grátis hoje</string>
+    <string name="ios_live_info_listeners">Ouvintes</string>
     <string name="ios_live_info_listening">Escuta</string>
     <string name="ios_live_info_mode">Modo</string>
     <string name="ios_live_info_open">ABERTO</string>
     <string name="ios_live_info_signal">Sinal</string>
     <string name="ios_live_info_squelch">Squelch</string>
-    <string name="ios_live_listeners">%1$d pessoas no canal</string>
+    <string name="ios_live_info_talker">Falando</string>
+    <string name="ios_live_listeners">Pessoas no canal: %1$d</string>
     <string name="ios_live_online">Ouvindo ao vivo</string>
     <string name="ios_live_pan_missing">Estes receptores não enviam o espectro: só áudio</string>
     <string name="ios_live_pan_noise_only">Só ruído</string>
@@ -145,6 +152,8 @@
     <string name="ios_live_scan_holding">Varredura parada, alguém está falando</string>
     <string name="ios_live_scan_searching">Varrendo</string>
     <string name="ios_live_scouting">Procurando canais com pessoas…</string>
+    <string name="ios_live_server">Servidor</string>
+    <string name="ios_live_silence">Ninguém está falando agora</string>
     <string name="ios_live_speaking">Falando: %1$s</string>
     <string name="ios_live_tune_down">Sintonia menos 1 kHz</string>
     <string name="ios_live_tune_up">Sintonia mais 1 kHz</string>
@@ -179,6 +188,7 @@
     <string name="ios_no_recents">Nenhuma estação tocada recentemente.</string>
     <string name="ios_no_search_results">Nenhuma estação encontrada.</string>
     <string name="ios_no_station">Nenhuma estação</string>
+    <string name="ios_no_transmission">sem transmissão</string>
     <string name="ios_notification_description">Receba notificações quando novos dispositivos forem detectados ou durante transmissões</string>
     <string name="ios_notifications">Notificações</string>
     <string name="ios_now_playing_short">AGORA</string>
@@ -286,6 +296,7 @@
     <string name="ios_private_channels_public_state_title">Você está no modo público</string>
     <string name="ios_private_channels_title">Canais privados</string>
     <string name="ios_pro_badge">PRO</string>
+    <string name="ios_radio_fm">Rádio Mundial</string>
     <string name="ios_radio_info_bitrate">Bitrate</string>
     <string name="ios_radio_info_country">País</string>
     <string name="ios_radio_info_genre">Gênero</string>
@@ -324,6 +335,7 @@
     <string name="ios_room_leave">Sair da sala</string>
     <string name="ios_room_rejoin">Voltar para %1$s</string>
     <string name="ios_scan_nearby_devices">Procurar dispositivos por perto</string>
+    <string name="ios_scanning">Procurando…</string>
     <string name="ios_search_stations">Buscar estações…</string>
     <string name="ios_settings">Ajustes</string>
     <string name="ios_settings_personalization_equalizer_subtitle">Predefinições de áudio premium</string>
@@ -352,6 +364,7 @@
     <string name="ios_sleep_timer_picker_prompt">Por quanto tempo você quer ouvir?</string>
     <string name="ios_sleep_timer_title">Timer de desligamento do rádio</string>
     <string name="ios_sleep_timer_unlock_pro">Desbloquear o Pro</string>
+    <string name="ios_station">Estação</string>
     <string name="ios_station_locked_go_pro">Desbloquear tudo com o Pro</string>
     <string name="ios_station_locked_message">Esta estação faz parte do Talky Pro. Você também pode ouvi-la por 3 horas assistindo a um vídeo curto.</string>
     <string name="ios_station_locked_watch_video">Ouvir 3 horas, ver um vídeo</string>

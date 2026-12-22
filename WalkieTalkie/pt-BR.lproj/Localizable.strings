@@ -473,7 +473,7 @@
 "live_scan" = "Varredura automática";
 "live_refresh" = "Atualizar";
 "live_speaking" = "Falando: %@";
-"live_listeners" = "%d pessoas no canal";
+"live_listeners" = "Pessoas no canal: %d";
 "live_people_online" = "%d pessoas conectadas";
 "live_poc_pick" = "Escolha um servidor da lista para conectar.";
 "live_scan_holding" = "Varredura parada, alguém está falando";

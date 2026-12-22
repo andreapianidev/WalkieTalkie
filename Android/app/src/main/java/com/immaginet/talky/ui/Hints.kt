@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -22,7 +23,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -34,14 +34,12 @@ import com.immaginet.talky.ui.theme.LocalPalette
 
 /** La guida al primo collegamento: sta sopra la schermata, non la sposta. */
 @Composable
-fun FirstRunCoach(connected: Boolean, onExplore: () -> Unit, onDismiss: () -> Unit, modifier: Modifier = Modifier) {
+fun FirstRunCoach(connected: Boolean, onExplore: () -> Unit, onDismiss: () -> Unit) {
     val palette = LocalPalette.current
     Column(
-        modifier
-            .padding(12.dp)
-            .widthIn(max = 480.dp)
-            .shadow(8.dp)
-            .background(palette.instrument)
+        Modifier
+            .fillMaxWidth()
+            .background(palette.instrument, RoundedCornerShape(16.dp))
             .padding(14.dp)
     ) {
         Row(verticalAlignment = Alignment.Top) {
