@@ -87,7 +87,7 @@ internal fun AccentButton(text: String, onClick: () -> Unit, modifier: Modifier 
 internal fun statusText(state: RoomsState): String = when {
     state.outOfFreeTime && state.room == null -> stringResource(R.string.ios_live_free_time_up)
     state.scouting && state.room == null && state.servers.isEmpty() -> stringResource(R.string.ios_live_scouting)
-    state.room == null && state.chosen == null && state.servers.isNotEmpty() -> stringResource(R.string.ios_live_poc_pick)
+    state.room == null && state.chosen == null && state.problem == null && state.servers.isNotEmpty() -> stringResource(R.string.ios_live_poc_pick)
     state.talker != null -> stringResource(R.string.ios_live_speaking, state.talker)
     state.link == LinkState.ONLINE -> state.audience?.let { stringResource(R.string.ios_live_listeners, it) }
         ?: stringResource(R.string.ios_live_online)

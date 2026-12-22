@@ -132,10 +132,18 @@ fun PocDeck(rooms: Rooms, scopeHeight: Dp, compact: Boolean) {
     val state by rooms.state.collectAsState()
     val none = "--"
     SoundScope(
-        rooms.soundBands, state.link == LinkState.ONLINE, Modifier.height(scopeHeight),
+        rooms.soundBands, state.link == LinkState.ONLINE, Modifier.height(if (state.canTalk) minOf(scopeHeight, 132.dp) else scopeHeight),
         tag = state.talker ?: state.room?.display ?: state.channelName,
         lamp = if (state.talker != null) Lamp.red else Lamp.off
     )
+    val talker = state.talker
+    when {
+        talker != null -> StatusLine(stringResource(R.string.ios_live_speaking, talker), Lamp.blue, R.drawable.ic_ui_volume_up, bold = true)
+        state.link == LinkState.ONLINE -> StatusLine(stringResource(R.string.ios_live_silence), Lamp.green, R.drawable.ic_ui_volume_up)
+        else -> StatusLine(statusText(state), state.lamp)
+    }
+    // Prima delle letture: collegati, il tasto deve stare sullo schermo senza scorrere.
+    TalkControls(rooms, state, compact)
     DialReadings(
         listOf(
             DialReading(stringResource(R.string.ios_live_server), state.place.ifEmpty { none }),
@@ -146,13 +154,6 @@ fun PocDeck(rooms: Rooms, scopeHeight: Dp, compact: Boolean) {
             freeTimeReading(state.freeSecondsLeft)
         )
     )
-    val talker = state.talker
-    when {
-        talker != null -> StatusLine(stringResource(R.string.ios_live_speaking, talker), Lamp.blue, R.drawable.ic_ui_volume_up, bold = true)
-        state.link == LinkState.ONLINE -> StatusLine(stringResource(R.string.ios_live_silence), Lamp.green, R.drawable.ic_ui_volume_up)
-        else -> StatusLine(statusText(state), state.lamp)
-    }
-    TalkControls(rooms, state, compact)
 }
 
 /** Le stanze private e i canali pubblici con qualcuno dentro. */
