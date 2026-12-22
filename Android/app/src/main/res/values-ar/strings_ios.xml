@@ -404,6 +404,9 @@
     <string name="ios_to_send">للإرسال</string>
     <string name="ios_to_talk">للتحدث</string>
     <string name="ios_transmission_in_progress">جارٍ الإرسال</string>
+    <string name="ios_upsell_dismiss">تجاهل</string>
+    <string name="ios_upsell_subtitle">بلا إعلانات · ادعم مطوّرًا مستقلًا</string>
+    <string name="ios_upsell_title">افتح Talky Pro</string>
     <string name="ios_version">الإصدار</string>
     <string name="ios_vibration_on_buttons">اهتزاز عند الضغط على الأزرار</string>
     <string name="ios_view_on_github">عرض على GitHub</string>

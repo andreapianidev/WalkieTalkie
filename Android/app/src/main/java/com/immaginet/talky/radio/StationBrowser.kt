@@ -45,6 +45,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.immaginet.talky.R
+import com.immaginet.talky.pro.ProBanner
 import com.immaginet.talky.pro.ProStore
 import com.immaginet.talky.ui.theme.LocalPalette
 import java.util.Locale
@@ -132,6 +133,7 @@ fun StationBrowser(
             style = MaterialTheme.typography.bodySmall,
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)
         )
+        ProBanner("station_browser", Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) { onNeedPro("station_browser") }
         SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(horizontal = 12.dp)) {
             BrowserTab.entries.forEach { entry ->
                 SegmentedButton(

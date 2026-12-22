@@ -404,6 +404,9 @@
     <string name="ios_to_send">ДЛЯ ОТПРАВКИ</string>
     <string name="ios_to_talk">И ГОВОРИ</string>
     <string name="ios_transmission_in_progress">ИДЁТ ПЕРЕДАЧА</string>
+    <string name="ios_upsell_dismiss">Закрыть</string>
+    <string name="ios_upsell_subtitle">Без рекламы · поддержка независимого разработчика</string>
+    <string name="ios_upsell_title">Откройте Talky Pro</string>
     <string name="ios_version">Версия</string>
     <string name="ios_vibration_on_buttons">Вибрация при нажатии кнопок</string>
     <string name="ios_view_on_github">Открыть на GitHub</string>

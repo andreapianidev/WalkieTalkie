@@ -9,7 +9,6 @@ import android.app.PendingIntent
 import android.app.Service
 import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.os.Binder
 import android.os.Handler
 import android.os.IBinder
@@ -35,10 +34,12 @@ import com.immaginet.talky.ads.AdManager
 import com.immaginet.talky.ads.Passes
 import com.immaginet.talky.audio.Silence
 import com.immaginet.talky.firebase.FirebaseManager
+import com.immaginet.talky.holds
 import com.immaginet.talky.live.LiveBand
 import com.immaginet.talky.live.LiveRadio
 import com.immaginet.talky.live.rooms.LinkState
 import com.immaginet.talky.live.rooms.Rooms
+import com.immaginet.talky.mayFindNearby
 import com.immaginet.talky.net.CrossPlatformWalkieManager
 import com.immaginet.talky.net.TransmissionStartResult
 import com.immaginet.talky.permissions.WalkiePermissionPolicy
@@ -379,8 +380,8 @@ class TalkyForegroundService : Service() {
 
     private fun resumeWalkie() {
         configurePermissions(
-            microphoneGranted = hasPermission(Manifest.permission.RECORD_AUDIO),
-            networkGranted = hasNearbyPermission()
+            microphoneGranted = holds(Manifest.permission.RECORD_AUDIO),
+            networkGranted = mayFindNearby()
         )
         getSharedPreferences(PREFS, MODE_PRIVATE).getString(CHANNEL, null)?.let(::setChannel)
     }
@@ -439,7 +440,7 @@ class TalkyForegroundService : Service() {
             }
         }
         scope.launch {
-            snapshotFlow { walkieManager.discoveredPeers.size }.drop(1).collect {
+            snapshotFlow { walkieManager.connectedPeers.size }.drop(1).collect {
                 updateForegroundNotification()
             }
         }
@@ -531,7 +532,7 @@ class TalkyForegroundService : Service() {
             receiving = listening && walkieManager.remoteAudioActive,
             talker = walkieManager.talker,
             channel = if (!listening) null else channelLabel(walkieManager.currentChannel),
-            peers = walkieManager.discoveredPeers.size,
+            peers = walkieManager.connectedPeers.size,
             station = station,
             dial = station?.let { RadioShelf.station(radioManager.getCurrentStationId())?.displayLabel }.orEmpty(),
             buffering = radioStatus.isBuffering,
@@ -553,7 +554,7 @@ class TalkyForegroundService : Service() {
         val state = if (resourcesClosed) ServiceState() else state()
         val recording = TalkyForegroundTypePolicy.mayRecord(
             wanted = state.transmitting || works.any { it.usesMicrophone },
-            granted = hasPermission(Manifest.permission.RECORD_AUDIO),
+            granted = holds(Manifest.permission.RECORD_AUDIO),
             appVisible = appVisible || isAppOnScreen(),
             alreadyRecording = recordingDeclared
         )
@@ -646,11 +647,6 @@ class TalkyForegroundService : Service() {
         // Il canale unico fino alla 1.4.
         manager.deleteNotificationChannel("talky_background")
     }
-
-    private fun hasPermission(permission: String): Boolean =
-        ContextCompat.checkSelfPermission(this, permission) == PackageManager.PERMISSION_GRANTED
-
-    private fun hasNearbyPermission(): Boolean = hasPermission(Manifest.permission.NEARBY_WIFI_DEVICES)
 
     private fun onTransmissionStateChanged(active: Boolean) {
         runOnMainThread {

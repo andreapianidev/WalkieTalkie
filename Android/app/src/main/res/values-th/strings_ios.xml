@@ -404,6 +404,9 @@
     <string name="ios_to_send">เพื่อส่ง</string>
     <string name="ios_to_talk">เพื่อพูด</string>
     <string name="ios_transmission_in_progress">กำลังส่งสัญญาณ</string>
+    <string name="ios_upsell_dismiss">ปิดไว้</string>
+    <string name="ios_upsell_subtitle">ไม่มีโฆษณา · สนับสนุนนักพัฒนาอิสระ</string>
+    <string name="ios_upsell_title">ปลดล็อก Talky Pro</string>
     <string name="ios_version">เวอร์ชัน</string>
     <string name="ios_vibration_on_buttons">สั่นเมื่อกดปุ่ม</string>
     <string name="ios_view_on_github">ดูบน GitHub</string>

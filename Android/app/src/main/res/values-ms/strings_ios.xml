@@ -404,6 +404,9 @@
     <string name="ios_to_send">UNTUK HANTAR</string>
     <string name="ios_to_talk">UNTUK BERCAKAP</string>
     <string name="ios_transmission_in_progress">PENGHANTARAN SEDANG BERLANGSUNG</string>
+    <string name="ios_upsell_dismiss">Tutup</string>
+    <string name="ios_upsell_subtitle">Tanpa iklan · sokong pembangun indie</string>
+    <string name="ios_upsell_title">Buka kunci Talky Pro</string>
     <string name="ios_version">Versi</string>
     <string name="ios_vibration_on_buttons">Getaran apabila menekan butang</string>
     <string name="ios_view_on_github">Lihat di GitHub</string>

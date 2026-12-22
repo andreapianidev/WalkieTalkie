@@ -1,7 +1,6 @@
 package com.immaginet.talky.ui
 
 import android.Manifest
-import android.content.pm.PackageManager
 import android.os.SystemClock
 import android.view.HapticFeedbackConstants
 import androidx.activity.compose.BackHandler
@@ -60,7 +59,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.app.ActivityCompat
 import androidx.core.app.NotificationManagerCompat
-import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.immaginet.talky.AppMode
 import com.immaginet.talky.BuildConfig
@@ -69,6 +67,7 @@ import com.immaginet.talky.ads.AdBanner
 import com.immaginet.talky.ads.AdManager
 import com.immaginet.talky.ads.RewardPill
 import com.immaginet.talky.firebase.FirebaseManager
+import com.immaginet.talky.holds
 import com.immaginet.talky.initialAppMode
 import com.immaginet.talky.live.LiveBand
 import com.immaginet.talky.live.LiveBandDeck
@@ -78,6 +77,8 @@ import com.immaginet.talky.live.rooms.PocDeck
 import com.immaginet.talky.live.rooms.PocHead
 import com.immaginet.talky.live.rooms.PocStatus
 import com.immaginet.talky.live.rooms.TalkyRoom
+import com.immaginet.talky.mayFindNearby
+import com.immaginet.talky.mayNotify
 import com.immaginet.talky.net.TransmissionStartResult
 import com.immaginet.talky.pro.LeavingProPrompt
 import com.immaginet.talky.pro.PaywallGate
@@ -93,6 +94,7 @@ import com.immaginet.talky.settings.WhatsNew
 import com.immaginet.talky.ui.theme.LocalPalette
 import com.immaginet.talky.ui.theme.ThemeSound
 import com.immaginet.talky.ui.theme.ThemeSounds
+import com.immaginet.talky.walkiePermissions
 import com.immaginet.talky.widget.TalkyLink
 import java.util.concurrent.CancellationException
 import kotlinx.coroutines.delay
@@ -127,7 +129,7 @@ fun TalkyHome(
     val radio = service.radioStatus
     val transmitting = service.isTransmitting
     val receiving = walkie.remoteAudioActive
-    val peers = walkie.discoveredPeers
+    val peers = walkie.connectedPeers
     val poweredOn = !walkieSwitchedOff
 
     val cameAlone = rememberSaveable { settings.startPath == StartPath.SOLO }
@@ -155,8 +157,8 @@ fun TalkyHome(
 
     val permissions = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { results ->
         val microphone = results[Manifest.permission.RECORD_AUDIO]
-            ?: context.isGranted(Manifest.permission.RECORD_AUDIO)
-        service.configurePermissions(microphone, context.isGranted(Manifest.permission.NEARBY_WIFI_DEVICES))
+            ?: context.holds(Manifest.permission.RECORD_AUDIO)
+        service.configurePermissions(microphone, context.mayFindNearby())
         // Dopo due rifiuti Android non chiede piu' niente: resta solo la strada delle Impostazioni.
         micBlocked = !microphone && activity != null &&
             !ActivityCompat.shouldShowRequestPermissionRationale(activity, Manifest.permission.RECORD_AUDIO)
@@ -165,7 +167,7 @@ fun TalkyHome(
 
     // Le notifiche si chiedono dopo il primo uso riuscito, quando si capisce a cosa servono.
     fun askNotificationsOnce() {
-        if (settings.notificationsAsked || context.isGranted(Manifest.permission.POST_NOTIFICATIONS)) return
+        if (settings.notificationsAsked || context.mayNotify()) return
         settings.notificationsAsked = true
         notifications.launch(Manifest.permission.POST_NOTIFICATIONS)
     }
@@ -257,9 +259,7 @@ fun TalkyHome(
                     settings.dismissCoach()
                     FirebaseManager.once(context, "first_ptt_press")
                 }
-                TransmissionStartResult.PermissionDenied -> permissions.launch(
-                    arrayOf(Manifest.permission.RECORD_AUDIO, Manifest.permission.NEARBY_WIFI_DEVICES)
-                )
+                TransmissionStartResult.PermissionDenied -> permissions.launch(walkiePermissions)
                 else -> view.haptic(settings.haptics, HapticFeedbackConstants.REJECT)
             }
         },
@@ -441,10 +441,11 @@ fun TalkyHome(
                         )
                     }
                     Tab.EXPLORE -> ExploreScreen(
-                        peers = peers,
+                        peers = walkie.discoveredPeers,
                         searching = poweredOn && service.permissionPolicy.canReceive,
                         onSearchAgain = { setPower(true) },
                         onInvite = { show(Screen.Invite("explore")) },
+                        onNeedPro = { show(Screen.Paywall(it)) },
                         pairingHelp = { host(Screen.PairingHelp) }
                     )
                     Tab.CONNECTIONS -> ConnectionsScreen(
@@ -489,13 +490,17 @@ fun TalkyHome(
                 .background(LocalPalette.current.background)
                 // Ferma i tocchi: sotto c'e' il tasto per parlare.
                 .pointerInput(Unit) { detectTapGestures { } }
-                .safeDrawingPadding()
-        ) { host(full) }
+                // La paywall ha uno sfondo suo, che arriva fino ai bordi dello schermo.
+                .then(if (full is Screen.Paywall) Modifier else Modifier.safeDrawingPadding()),
+            contentAlignment = Alignment.TopCenter
+        ) {
+            if (full is Screen.Paywall) host(full) else Box(Modifier.widthIn(max = PAGE_WIDTH).fillMaxSize()) { host(full) }
+        }
     }
     open.lastOrNull()?.takeIf { it.isSheet }?.let { host(it) }
 
     Box(Modifier.fillMaxSize().safeDrawingPadding().padding(bottom = 88.dp), contentAlignment = Alignment.BottomCenter) {
-        if (open.isEmpty()) RewardPill()
+        if (open.isEmpty()) RewardPill(Modifier.widthIn(max = PAGE_WIDTH))
     }
     LeavingProPrompt()
 
@@ -516,9 +521,6 @@ fun TalkyHome(
         )
     }
 }
-
-private fun android.content.Context.isGranted(permission: String): Boolean =
-    ContextCompat.checkSelfPermission(this, permission) == PackageManager.PERMISSION_GRANTED
 
 /** Che cosa mostrano HF, CB e POC nella schermata del walkie. */
 private fun liveSlots(

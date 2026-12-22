@@ -6,15 +6,16 @@ import android.media.AudioAttributes
 import android.media.AudioDeviceInfo
 import android.media.AudioFocusRequest
 import android.media.AudioFormat
+import android.media.AudioManager as SystemAudio
 import android.media.AudioRecord
 import android.media.AudioTrack
 import android.media.MediaRecorder
+import android.os.Build
 import android.os.Process
 import java.io.Closeable
 import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
-import android.media.AudioManager as SystemAudio
 
 /**
  * Microfono e altoparlante del walkie, PCM16 mono 48 kHz.
@@ -79,8 +80,7 @@ class AudioManager(
         } finally {
             record?.release()
             if (headset) {
-                system.clearCommunicationDevice()
-                system.mode = SystemAudio.MODE_NORMAL
+                releaseBluetoothMicrophone()
             }
             system.abandonAudioFocusRequest(focus)
         }
@@ -93,6 +93,7 @@ class AudioManager(
 
     /** Con un auricolare Bluetooth si parla nel suo microfono; altrimenti quello del telefono. */
     private fun useBluetoothMicrophone(): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return useScoMicrophone()
         val headset = system.availableCommunicationDevices.firstOrNull {
             it.type == AudioDeviceInfo.TYPE_BLUETOOTH_SCO || it.type == AudioDeviceInfo.TYPE_BLE_HEADSET
         } ?: return false
@@ -100,6 +101,29 @@ class AudioManager(
         if (system.setCommunicationDevice(headset)) return true
         system.mode = SystemAudio.MODE_NORMAL
         return false
+    }
+
+    /** Prima di Android 12 il microfono dell'auricolare passa solo dal canale delle telefonate. */
+    @Suppress("DEPRECATION")
+    private fun useScoMicrophone(): Boolean {
+        val worn = system.getDevices(SystemAudio.GET_DEVICES_INPUTS).any { it.type == AudioDeviceInfo.TYPE_BLUETOOTH_SCO }
+        if (!worn || !system.isBluetoothScoAvailableOffCall) return false
+        system.mode = SystemAudio.MODE_IN_COMMUNICATION
+        system.startBluetoothSco()
+        system.isBluetoothScoOn = true
+        return true
+    }
+
+    private fun releaseBluetoothMicrophone() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            system.clearCommunicationDevice()
+        } else {
+            @Suppress("DEPRECATION")
+            system.isBluetoothScoOn = false
+            @Suppress("DEPRECATION")
+            system.stopBluetoothSco()
+        }
+        system.mode = SystemAudio.MODE_NORMAL
     }
 
     private fun focus(gain: Int): AudioFocusRequest =
@@ -154,13 +178,16 @@ class AudioManager(
                     .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
                     .build()
             )
-            .setBufferSizeInBytes(maxOf(minimum, CHUNK_BYTES * 2))
+            .setBufferSizeInBytes(
+                // Senza soglia di partenza (prima di Android 12) il buffer resta il piu' corto possibile.
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) maxOf(minimum, CHUNK_BYTES * 2) else minimum
+            )
             .setTransferMode(AudioTrack.MODE_STREAM)
             .setPerformanceMode(AudioTrack.PERFORMANCE_MODE_LOW_LATENCY)
             .build()
             .apply {
                 // Di suo parte a buffer pieno: un messaggio cortissimo resterebbe muto.
-                setStartThresholdInFrames(1)
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) setStartThresholdInFrames(1)
                 play()
             }
     }

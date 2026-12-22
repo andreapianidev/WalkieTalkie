@@ -404,6 +404,9 @@
     <string name="ios_to_send">ĐỂ GỬI</string>
     <string name="ios_to_talk">ĐỂ NÓI</string>
     <string name="ios_transmission_in_progress">ĐANG TRUYỀN</string>
+    <string name="ios_upsell_dismiss">Bỏ qua</string>
+    <string name="ios_upsell_subtitle">Không quảng cáo · ủng hộ một nhà phát triển độc lập</string>
+    <string name="ios_upsell_title">Mở khoá Talky Pro</string>
     <string name="ios_version">Phiên bản</string>
     <string name="ios_vibration_on_buttons">Rung khi nhấn nút</string>
     <string name="ios_view_on_github">Xem trên GitHub</string>

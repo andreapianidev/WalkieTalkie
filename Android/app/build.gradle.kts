@@ -24,13 +24,12 @@ android {
 
     defaultConfig {
         applicationId = "com.immaginet.talky.android"
-        // Android 13. Due versioni sopra il vecchio minSdk 30 (Android 11): niente
-        // sistemi decrepiti da tenere vivi, e in cambio si danno per scontati i
-        // permessi a runtime per le notifiche (POST_NOTIFICATIONS, API 33) e il
-        // comportamento moderno di rete e audio, senza rami di compatibilita'.
-        minSdk = 33
+        // Android 10: il codificatore Opus delle stanze (MediaCodec) c'e' da li'. Quello che arriva
+        // dopo (permessi di Android 13, microfono Bluetooth di Android 12) sta in Permissions.kt e
+        // AudioManager.kt.
+        minSdk = 29
         targetSdk = 36
-        versionCode = 21
+        versionCode = 22
         versionName = "1.5"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

@@ -404,6 +404,9 @@
     <string name="ios_to_send">TO SEND</string>
     <string name="ios_to_talk">TO TALK</string>
     <string name="ios_transmission_in_progress">TRANSMISSION IN PROGRESS</string>
+    <string name="ios_upsell_dismiss">Dismiss</string>
+    <string name="ios_upsell_subtitle">No ads · support one indie dev</string>
+    <string name="ios_upsell_title">Unlock Talky Pro</string>
     <string name="ios_version">Version</string>
     <string name="ios_vibration_on_buttons">Vibration when pressing buttons</string>
     <string name="ios_view_on_github">View on GitHub</string>

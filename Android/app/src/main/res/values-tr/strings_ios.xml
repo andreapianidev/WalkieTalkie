@@ -404,6 +404,9 @@
     <string name="ios_to_send">GÖNDERMEK İÇİN</string>
     <string name="ios_to_talk">KONUŞMAK İÇİN</string>
     <string name="ios_transmission_in_progress">YAYIN SÜRÜYOR</string>
+    <string name="ios_upsell_dismiss">Kapat</string>
+    <string name="ios_upsell_subtitle">Reklamsız · bağımsız bir geliştiriciyi destekle</string>
+    <string name="ios_upsell_title">Talky Pro\'nun kilidini aç</string>
     <string name="ios_version">Sürüm</string>
     <string name="ios_vibration_on_buttons">Düğmelere basınca titreşim</string>
     <string name="ios_view_on_github">GitHub\'da görüntüle</string>

@@ -6,6 +6,7 @@ import android.media.AudioFocusRequest
 import android.media.AudioFormat
 import android.media.AudioManager
 import android.media.AudioTrack
+import android.os.Build
 import com.immaginet.talky.audio.Silence
 import kotlin.concurrent.thread
 
@@ -115,7 +116,9 @@ class LivePlayer(context: Context, private val onFocusLost: () -> Unit) {
             .setBufferSizeInBytes(maxOf(minimum, rate / 5 * 2))
             .build()
         // Di serie parte a buffer pieno: la coda di un passaggio corto resterebbe li'.
-        track.startThresholdInFrames = minOf(track.bufferSizeInFrames, rate / 8)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            track.startThresholdInFrames = minOf(track.bufferSizeInFrames, rate / 8)
+        }
         track.play()
         return track
     }

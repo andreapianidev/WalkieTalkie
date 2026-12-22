@@ -404,6 +404,9 @@
     <string name="ios_to_send">發送</string>
     <string name="ios_to_talk">說話</string>
     <string name="ios_transmission_in_progress">傳輸進行中</string>
+    <string name="ios_upsell_dismiss">關閉</string>
+    <string name="ios_upsell_subtitle">無廣告 · 支持一位獨立開發者</string>
+    <string name="ios_upsell_title">解鎖 Talky Pro</string>
     <string name="ios_version">版本</string>
     <string name="ios_vibration_on_buttons">按下按鈕時震動</string>
     <string name="ios_view_on_github">在 GitHub 上檢視</string>

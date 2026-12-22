@@ -135,8 +135,9 @@ fun WalkieScreen(
         },
         deck = { room ->
             if (local) {
-                SpeakerDots(state, rows = if (room.compact || crowded) 3 else 11)
-                PttArea(state, room.compact, actions)
+                // Sugli schermi minuscoli prima di tutto si vede il tasto per parlare.
+                if (!room.tiny) SpeakerDots(state, rows = if (room.compact || crowded) 3 else 11)
+                PttArea(state, room, actions)
             } else {
                 Column(
                     Modifier.alpha(if (state.poweredOn) 1f else 0.4f),
@@ -304,10 +305,10 @@ private fun SpeakerDots(state: WalkieState, rows: Int) {
 }
 
 @Composable
-private fun PttArea(state: WalkieState, compact: Boolean, actions: WalkieActions) {
+private fun PttArea(state: WalkieState, room: Room, actions: WalkieActions) {
     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
         PttButton(
-            size = if (compact) 106.dp else 140.dp,
+            size = if (room.compact) 106.dp else if (room.wide) 200.dp else 140.dp,
             transmitting = state.transmitting,
             ready = state.connected && !state.receiving,
             poweredOn = state.poweredOn,

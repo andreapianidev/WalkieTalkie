@@ -23,7 +23,6 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -158,20 +157,17 @@ class MainActivity : ComponentActivity() {
         }
 
         val permissions = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
-            service?.configurePermissions(granted(Manifest.permission.RECORD_AUDIO), granted(Manifest.permission.NEARBY_WIFI_DEVICES))
+            service?.configurePermissions(granted(Manifest.permission.RECORD_AUDIO), mayFindNearby())
         }
         var asked by rememberSaveable { mutableStateOf(false) }
-        val needed = remember {
-            arrayOf(Manifest.permission.RECORD_AUDIO, Manifest.permission.NEARBY_WIFI_DEVICES)
-        }
         LaunchedEffect(Unit) {
-            if (!asked && needed.any { !granted(it) }) {
+            if (!asked && walkiePermissions.any { !granted(it) }) {
                 asked = true
-                permissions.launch(needed)
+                permissions.launch(walkiePermissions)
             }
         }
         LaunchedEffect(service) {
-            service?.configurePermissions(granted(Manifest.permission.RECORD_AUDIO), granted(Manifest.permission.NEARBY_WIFI_DEVICES))
+            service?.configurePermissions(granted(Manifest.permission.RECORD_AUDIO), mayFindNearby())
         }
         LaunchedEffect(service?.isStopped) {
             if (service?.isStopped == true) finish()

@@ -24,7 +24,6 @@ import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.RejectedExecutionException
 import java.util.concurrent.ScheduledExecutorService
 import java.util.concurrent.TimeUnit
-import java.util.concurrent.atomic.AtomicBoolean
 
 data class CrossPlatformPeer(
     val uid: String,
@@ -32,7 +31,9 @@ data class CrossPlatformPeer(
     val host: String,
     val port: Int,
     val channel: String,
-    val serviceName: String? = null
+    val serviceName: String? = null,
+    /** Falso finche' e' solo visto in rete: a lui la voce non arriva. */
+    val linked: Boolean = false
 )
 
 /**
@@ -442,7 +443,7 @@ class Talky1Link(
 
     private fun publish() {
         val connected = links.values.map { alive ->
-            alive.last().peer.let { it.copy(serviceName = it.serviceName ?: discovered[it.uid]?.serviceName) }
+            alive.last().peer.let { it.copy(serviceName = it.serviceName ?: discovered[it.uid]?.serviceName, linked = true) }
         }
         listener.peersChanged(connected + discovered.values.filter { it.uid !in links }, links.size)
     }

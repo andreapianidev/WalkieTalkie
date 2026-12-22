@@ -35,8 +35,14 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.immaginet.talky.R
+import com.immaginet.talky.ads.AdBanner
+import com.immaginet.talky.ads.RewardAdCard
 import com.immaginet.talky.net.CrossPlatformPeer
+import com.immaginet.talky.pro.ProBanner
 import com.immaginet.talky.ui.theme.LocalPalette
+
+/** Quanto si allarga una pagina: su tablet resta una colonna al centro. */
+val PAGE_WIDTH = 720.dp
 
 /** La colonna delle sezioni: su tablet resta stretta e centrata. */
 @Composable
@@ -46,7 +52,7 @@ fun SectionColumn(content: @Composable () -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Column(
-            Modifier.widthIn(max = 720.dp).fillMaxWidth().padding(16.dp),
+            Modifier.widthIn(max = PAGE_WIDTH).fillMaxWidth().padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) { content() }
     }
@@ -72,9 +78,9 @@ fun PeerRow(peer: CrossPlatformPeer) {
         Icon(painterResource(R.drawable.ic_ui_phone), null, tint = palette.text)
         Column(Modifier.weight(1f)) {
             Text(peer.name, color = palette.text, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(stringResource(R.string.ios_connected), color = palette.textSecondary, style = MaterialTheme.typography.bodySmall)
+            Text(stringResource(if (peer.linked) R.string.ios_connected else R.string.ios_live_connecting), color = palette.textSecondary, style = MaterialTheme.typography.bodySmall)
         }
-        Box(Modifier.size(10.dp).clip(CircleShape).background(palette.positive))
+        Box(Modifier.size(10.dp).clip(CircleShape).background(if (peer.linked) palette.positive else palette.textSecondary))
     }
 }
 
@@ -84,6 +90,7 @@ fun ExploreScreen(
     searching: Boolean,
     onSearchAgain: () -> Unit,
     onInvite: () -> Unit,
+    onNeedPro: (String) -> Unit,
     pairingHelp: @Composable () -> Unit
 ) {
     val palette = LocalPalette.current
@@ -91,6 +98,9 @@ fun ExploreScreen(
         SectionHeader(R.drawable.ic_ui_search, stringResource(R.string.ios_explore), stringResource(R.string.ios_scan_nearby_devices)) {
             RoundKey(R.drawable.ic_ui_refresh, stringResource(R.string.ios_restart_discovery), onSearchAgain, size = 44.dp)
         }
+        ProBanner("explore") { onNeedPro("explore_banner") }
+        RewardAdCard("explore_banner")
+        AdBanner()
         TalkyCard {
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 SearchRadar(searching && peers.isEmpty())

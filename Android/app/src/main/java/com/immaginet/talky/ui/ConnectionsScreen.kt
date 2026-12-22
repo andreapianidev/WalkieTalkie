@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -21,6 +20,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.immaginet.talky.R
+import com.immaginet.talky.ads.AdBanner
 import com.immaginet.talky.net.CrossPlatformPeer
 import com.immaginet.talky.ui.theme.LocalPalette
 
@@ -35,6 +35,7 @@ fun ConnectionsScreen(
     val palette = LocalPalette.current
     SectionColumn {
         SectionHeader(R.drawable.ic_ui_antenna, stringResource(R.string.ios_connections), stringResource(R.string.ios_manage_connections))
+        AdBanner()
         TalkyCard {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {

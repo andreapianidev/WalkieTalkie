@@ -404,6 +404,9 @@
     <string name="ios_to_send">보내려면</string>
     <string name="ios_to_talk">말하려면</string>
     <string name="ios_transmission_in_progress">송신 중</string>
+    <string name="ios_upsell_dismiss">닫기</string>
+    <string name="ios_upsell_subtitle">광고 없이 · 1인 개발자를 응원</string>
+    <string name="ios_upsell_title">Talky Pro 잠금 해제</string>
     <string name="ios_version">버전</string>
     <string name="ios_vibration_on_buttons">버튼을 누를 때 진동</string>
     <string name="ios_view_on_github">GitHub에서 보기</string>

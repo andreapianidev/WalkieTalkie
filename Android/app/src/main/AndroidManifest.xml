@@ -20,6 +20,12 @@
         android:usesPermissionFlags="neverForLocation"
         tools:targetApi="tiramisu" />
 
+    <!-- I permessi qui sopra farebbero sparire Talky dal Play Store su tablet e Chromebook senza
+         microfono o Wi-Fi: radio e bande dal vivo li' funzionano lo stesso. -->
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+    <uses-feature android:name="android.hardware.wifi" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+
     <!-- AdMob: forego location for ads -->
     <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
 

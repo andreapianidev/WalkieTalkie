@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -56,6 +57,7 @@ import com.immaginet.talky.settings.StartPath
 import com.immaginet.talky.settings.TalkySettings
 import com.immaginet.talky.settings.WhatsNew
 import com.immaginet.talky.ui.theme.LocalPalette
+import com.immaginet.talky.walkiePermissions
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.sin
@@ -309,7 +311,7 @@ private fun PermissionStep(onDone: () -> Unit) {
         onDone()
     }
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).wrapContentWidth().widthIn(max = 560.dp).padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(20.dp)
     ) {
@@ -325,12 +327,14 @@ private fun PermissionStep(onDone: () -> Unit) {
         TalkyCard {
             SectionTitle(stringResource(R.string.ios_onboarding_microphone_permission))
             Text(stringResource(R.string.ios_onboarding_permission_mic_why), color = palette.textSecondary)
-            SectionTitle(stringResource(R.string.ui_ob_nearby))
-            Text(stringResource(R.string.ui_ob_nearby_why), color = palette.textSecondary)
+            if (walkiePermissions.size > 1) {
+                SectionTitle(stringResource(R.string.ui_ob_nearby))
+                Text(stringResource(R.string.ui_ob_nearby_why), color = palette.textSecondary)
+            }
         }
         Button(
             onClick = {
-                launcher.launch(arrayOf(Manifest.permission.RECORD_AUDIO, Manifest.permission.NEARBY_WIFI_DEVICES))
+                launcher.launch(walkiePermissions)
             },
             modifier = Modifier.fillMaxWidth()
         ) { Text(stringResource(R.string.ios_onboarding_continue), fontWeight = FontWeight.SemiBold) }
@@ -342,7 +346,7 @@ private fun PermissionStep(onDone: () -> Unit) {
 private fun StartStep(onChoose: (StartPath) -> Unit) {
     val palette = LocalPalette.current
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).wrapContentWidth().widthIn(max = 560.dp).padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {

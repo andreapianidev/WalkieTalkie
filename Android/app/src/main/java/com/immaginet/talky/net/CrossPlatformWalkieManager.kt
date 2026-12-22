@@ -15,6 +15,7 @@ import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
 import androidx.annotation.RequiresApi
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
@@ -95,6 +96,7 @@ class CrossPlatformWalkieManager(
         private set
 
     val discoveredPeers = mutableStateListOf<CrossPlatformPeer>()
+    val connectedPeers by derivedStateOf { discoveredPeers.filter { it.linked } }
     val events = mutableStateListOf<String>()
 
     /** Chi si sta sentendo, null quando nessuno parla. */

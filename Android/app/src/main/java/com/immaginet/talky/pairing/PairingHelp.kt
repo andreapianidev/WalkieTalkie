@@ -1,9 +1,7 @@
 package com.immaginet.talky.pairing
 
-import android.Manifest
 import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.SystemClock
 import android.provider.Settings
@@ -30,8 +28,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import androidx.core.content.ContextCompat
 import com.immaginet.talky.R
+import com.immaginet.talky.mayFindNearby
 import com.immaginet.talky.net.CrossPlatformWalkieManager
 import com.immaginet.talky.net.Motivo
 import com.immaginet.talky.ui.theme.LocalPalette
@@ -57,7 +55,7 @@ fun PairingHelp(
     val advice by produceState(PairingAdvice.SEARCHING, walkie.searchStartedAt, walkie.onLocalNetwork) {
         while (true) {
             value = PairingAdvice.of(
-                permitted = hasNearbyPermission(context),
+                permitted = context.mayFindNearby(),
                 onLocalNetwork = walkie.onLocalNetwork,
                 searchingMillis = SystemClock.elapsedRealtime() - walkie.searchStartedAt
             )
@@ -185,10 +183,6 @@ private fun Checklist(onRooms: (() -> Unit)?) {
         }
     }
 }
-
-private fun hasNearbyPermission(context: Context): Boolean =
-    ContextCompat.checkSelfPermission(context, Manifest.permission.NEARBY_WIFI_DEVICES) ==
-        PackageManager.PERMISSION_GRANTED
 
 private fun openAppSettings(context: Context) {
     context.startActivity(

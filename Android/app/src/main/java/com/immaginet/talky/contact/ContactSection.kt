@@ -6,12 +6,11 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import androidx.core.net.toUri
 import android.os.Build
 import android.widget.Toast
 import androidx.annotation.StringRes
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.AlertDialog
@@ -27,6 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import com.immaginet.talky.BuildConfig
 import com.immaginet.talky.R
 import com.immaginet.talky.ui.LinkRow
@@ -76,8 +76,14 @@ private fun writeMail(context: Context, topic: Topic, note: String, isPro: Boole
 // Fuori da Google Play la scheda non esiste e la voce porterebbe a una pagina
 // "elemento non trovato": la si mostra solo a chi ha installato dallo Store.
 private fun cameFromPlay(context: Context): Boolean =
-    runCatching { context.packageManager.getInstallSourceInfo(context.packageName).installingPackageName }
-        .getOrNull() == "com.android.vending"
+    runCatching {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            context.packageManager.getInstallSourceInfo(context.packageName).installingPackageName
+        } else {
+            @Suppress("DEPRECATION")
+            context.packageManager.getInstallerPackageName(context.packageName)
+        }
+    }.getOrNull() == "com.android.vending"
 
 /**
  * "Scrivimi", come su iPhone: problema, idea o due righe verso la mail di

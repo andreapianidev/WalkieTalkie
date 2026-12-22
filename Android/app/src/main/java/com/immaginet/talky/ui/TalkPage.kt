@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
@@ -19,8 +21,8 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 
 /** Quanto spazio c'e': schermi bassi e tablet cambiano le misure degli strumenti. */
-class Room(val compact: Boolean, val wide: Boolean) {
-    val scope get() = scopeHeight(compact, wide)
+class Room(val compact: Boolean, val wide: Boolean, private val tall: Boolean, val tiny: Boolean) {
+    val scope get() = scopeHeight(compact, wide || tall)
 }
 
 /**
@@ -36,7 +38,14 @@ fun TalkPage(
     footer: @Composable () -> Unit
 ) {
     BoxWithConstraints(Modifier.fillMaxSize()) {
-        val room = Room(compact = maxHeight < 640.dp, wide = maxWidth >= 840.dp)
+        val wide = maxWidth >= 840.dp
+        val room = Room(
+            // Su due colonne in altezza ci sta la meta' delle cose.
+            compact = maxHeight < if (wide) 480.dp else 640.dp,
+            wide = wide,
+            tall = maxWidth >= 600.dp && maxHeight >= 860.dp,
+            tiny = !wide && maxHeight < 500.dp
+        )
         val viewport = maxHeight
         val gap = if (room.compact) 8.dp else 12.dp
         val head: @Composable () -> Unit = {
@@ -72,8 +81,10 @@ fun TalkPage(
                     .fillMaxSize()
                     .verticalScroll(rememberScrollState(), !locked)
                     .heightIn(min = viewport)
+                    .wrapContentWidth()
+                    .widthIn(max = PAGE_WIDTH)
                     .padding(horizontal = 12.dp),
-                verticalArrangement = Arrangement.spacedBy(if (room.compact) 8.dp else 16.dp, Alignment.Top)
+                verticalArrangement = Arrangement.spacedBy(if (room.compact) 8.dp else 16.dp, if (maxWidth >= 600.dp) Alignment.CenterVertically else Alignment.Top)
             ) {
                 head()
                 instrument()

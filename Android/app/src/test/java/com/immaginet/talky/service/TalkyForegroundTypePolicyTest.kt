@@ -13,22 +13,23 @@ class TalkyForegroundTypePolicyTest {
 
     @Test
     fun `listening walkie is a connected device and nothing else`() {
-        assertEquals(device, TalkyForegroundTypePolicy.types(true, playingAudio = false, recording = false))
+        assertEquals(device, TalkyForegroundTypePolicy.types(true, playingAudio = false, recording = false, knowsMicrophone = true))
     }
 
     @Test
     fun `radio alone does not claim a connected device`() {
-        assertEquals(media, TalkyForegroundTypePolicy.types(false, playingAudio = true, recording = false))
+        assertEquals(media, TalkyForegroundTypePolicy.types(false, playingAudio = true, recording = false, knowsMicrophone = true))
     }
 
     @Test
     fun `talking over the walkie adds the microphone`() {
-        assertEquals(device or mic, TalkyForegroundTypePolicy.types(true, playingAudio = false, recording = true))
+        assertEquals(device or mic, TalkyForegroundTypePolicy.types(true, playingAudio = false, recording = true, knowsMicrophone = true))
+        assertEquals(device, TalkyForegroundTypePolicy.types(true, playingAudio = false, recording = true, knowsMicrophone = false))
     }
 
     @Test
     fun `with nothing running a valid type is still declared`() {
-        assertEquals(device, TalkyForegroundTypePolicy.types(false, playingAudio = false, recording = false))
+        assertEquals(device, TalkyForegroundTypePolicy.types(false, playingAudio = false, recording = false, knowsMicrophone = true))
     }
 
     @Test

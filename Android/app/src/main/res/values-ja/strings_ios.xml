@@ -404,6 +404,9 @@
     <string name="ios_to_send">と送信</string>
     <string name="ios_to_talk">して話す</string>
     <string name="ios_transmission_in_progress">送信中</string>
+    <string name="ios_upsell_dismiss">閉じる</string>
+    <string name="ios_upsell_subtitle">広告なし · 個人開発者を応援</string>
+    <string name="ios_upsell_title">Talky Proを解放</string>
     <string name="ios_version">バージョン</string>
     <string name="ios_vibration_on_buttons">ボタンを押したときに振動</string>
     <string name="ios_view_on_github">GitHubで見る</string>
