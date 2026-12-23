@@ -370,7 +370,7 @@ Sandboxed, no ads, no tracking.
 
 ## Talky iOS
 
-### [4.3.4] (184), with macTalky 4.3.4 · unreleased
+### [4.3.4] (184, App Store build 293) · sent for review on 2026-12-23
 
 - Pressing to talk no longer closes the app when the microphone runs at another
   rate than 48 kHz, for example with Bluetooth headphones. Same for private
