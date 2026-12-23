@@ -1,0 +1,47 @@
+import XCTest
+
+/// Tiene premuto il tasto Parla vero di Talky sull'iPhone, come farebbe un dito.
+/// Riapre l'app con `-screenshotMode`: senza, la build Debug si ferma sulla scelta
+/// Free o Pro, sul consenso o su una pubblicita', e il dito preme quelle.
+/// TASTI: la prima riga del pulsante nelle lingue dell'app, separate da "|".
+final class VoceUITests: XCTestCase {
+    private let app = XCUIApplication(bundleIdentifier: "com.Andrea-Piani.WalkieTalkie")
+
+    override func setUp() { continueAfterFailure = false }
+
+    func testParla() {
+        // GIA_APERTA: l'ha aperta devicectl con --console, che ne stampa il registro.
+        if ProcessInfo.processInfo.environment["GIA_APERTA"] == nil {
+            app.launchArguments = ["-screenshotMode", "YES", "-talky_is_radio_mode", "NO"]
+            app.launch()
+        } else {
+            app.activate()
+        }
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10))
+        let tasti = (ProcessInfo.processInfo.environment["TASTI"] ?? "HOLD").split(separator: "|").map(String.init)
+        let tasto = app.staticTexts.matching(NSPredicate(format: "label IN %@", tasti)).firstMatch
+        guard tasto.waitForExistence(timeout: 8) else {
+            scrivi("manca")
+            return XCTFail("il tasto Parla non e' sullo schermo")
+        }
+        // Il ponte ci mette qualche secondo a farsi trovare; poi parla prima l'Android.
+        sleep(UInt32(ProcessInfo.processInfo.environment["ATTESA"] ?? "") ?? 12)
+        scrivi("collegato")
+        XCTAssertFalse(app.alerts.firstMatch.exists, "una finestra copre il tasto")
+        for giro in 1...2 {
+            print("PREMO \(giro)")
+            tasto.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).press(forDuration: 5)
+            print("LASCIO \(giro)")
+            sleep(2)
+        }
+        scrivi("dopo")
+    }
+
+    private func scrivi(_ nome: String) {
+        let foto = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        foto.name = nome
+        foto.lifetime = .keepAlways
+        add(foto)
+        print("SCHERMO \(nome): " + app.staticTexts.allElementsBoundByIndex.prefix(40).map(\.label).joined(separator: " | "))
+    }
+}

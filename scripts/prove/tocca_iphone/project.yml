@@ -1,0 +1,19 @@
+# Prova che comanda la Talky gia' installata sull'iPhone, senza ricompilarla.
+# Il progetto Xcode si rigenera con xcodegen (lo fa ../voce_da_iphone.sh) e non sta nel repository.
+name: ToccaIPhone
+options: { deploymentTarget: { iOS: "17.0" } }
+targets:
+  ToccaIPhone:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [VoceUITests.swift]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.Andrea-Piani.ToccaIPhone
+      DEVELOPMENT_TEAM: ERAK83QBBM
+      CODE_SIGN_STYLE: Automatic
+      GENERATE_INFOPLIST_FILE: YES
+      SWIFT_VERSION: "5.0"
+schemes:
+  ToccaIPhone:
+    build: { targets: { ToccaIPhone: [test] } }
+    test: { targets: [ToccaIPhone] }

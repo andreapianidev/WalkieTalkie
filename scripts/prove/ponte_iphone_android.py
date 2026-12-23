@@ -10,6 +10,7 @@ uid e il suo nome, e gira i byte cosi' come sono fra l'iPhone e la porta dell'ap
 Esce con 1 se manca l'HELLO di una delle due parti o se la connessione cade.
 """
 import argparse
+import array
 import collections
 import pathlib
 import select
@@ -25,6 +26,7 @@ from talky1_prova import TIPO, decodifica, manda, ricevi, riga, risolvi, sfoglia
 
 visti = collections.defaultdict(collections.Counter)
 audio = collections.Counter()
+picco = collections.Counter()
 hello = {}
 cadute = []
 
@@ -51,6 +53,8 @@ def gira(da, a, verso, fine):
                 msg = decodifica(corpo)
                 if msg is None:
                     audio[verso] += len(corpo)
+                    # Il volume dice se passa una voce o silenzio: PCM16, quindi fino a 32767.
+                    picco[verso] = max(picco[verso], max(map(abs, array.array("h", corpo[:len(corpo) & ~1])), default=0))
                     continue
                 visti[verso][msg[0]] += 1
                 if msg[0] == "HELLO" and verso not in hello:
@@ -102,7 +106,7 @@ def main():
         annuncio.terminate()
 
     for verso in ("iPhone -> Android", "Android -> iPhone"):
-        print(f"{verso}: {dict(visti[verso])}, audio {audio[verso] / 96000:.1f} s")
+        print(f"{verso}: {dict(visti[verso])}, audio {audio[verso] / 96000:.1f} s, volume massimo {picco[verso]}")
     for c in cadute:
         print("CADUTA", c)
     sys.exit(1 if cadute or len(hello) < 2 else 0)

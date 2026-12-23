@@ -151,7 +151,7 @@ Analytics and Crashlytics. No Pro tier, no Live Activities, one base theme.
 
 ## macTalky (macOS)
 
-### [4.3.4] (182), with Talky iOS 4.3.4 · unreleased
+### [4.3.4] (184), with Talky iOS 4.3.4 · unreleased
 
 - Pressing to talk no longer closes the app when the microphone changes rate at
   that moment, for example connecting Bluetooth headphones.
@@ -370,7 +370,7 @@ Sandboxed, no ads, no tracking.
 
 ## Talky iOS
 
-### [4.3.4] (182), with macTalky 4.3.4 · unreleased
+### [4.3.4] (184), with macTalky 4.3.4 · unreleased
 
 - Pressing to talk no longer closes the app when the microphone runs at another
   rate than 48 kHz, for example with Bluetooth headphones. Same for private
@@ -379,6 +379,9 @@ Sandboxed, no ads, no tracking.
   Android included.
 - Pro and the themes unlock at once after paying, even when the App Store takes a
   few seconds to list the purchase.
+- When someone talks from Android or a Mac, the iPhone shows who it is, keeps the
+  message in the history and sends the notification, as it already did between
+  iPhones.
 
 ### [4.3.3] (181), with macTalky 4.3.3
 

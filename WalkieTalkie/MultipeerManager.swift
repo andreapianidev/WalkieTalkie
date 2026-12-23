@@ -46,6 +46,8 @@ class MultipeerManager: NSObject, ObservableObject {
     @Published var isAdvertising = false
     @Published var isBrowsing = false
     @Published var isReceiving = false
+    /// Lo spegnimento in attesa: se intanto qualcuno riprende a parlare si annulla.
+    private var spegniIndicatore: DispatchWorkItem?
     /// Nome (peer displayName) di chi sta trasmettendo in questo momento.
     /// `nil` quando nessuno parla. Mostrato nella Live Activity walkie.
     @Published var currentTalkerName: String?
@@ -179,6 +181,8 @@ class MultipeerManager: NSObject, ObservableObject {
         TalkyCrossPlatformManager.shared.daInoltrare = { [weak self] trasmissione, audio, da in
             self?.inoltra(trasmissione.perIlPonte(arrivataDa: da), audio: audio, tranneUID: da)
         }
+        TalkyCrossPlatformManager.shared.comincia = { [weak self] in self?.mostraRicezione(da: $0) }
+        TalkyCrossPlatformManager.shared.finisce = { [weak self] in self?.ricezioneFinita(da: $0, byte: $1) }
         TalkyCrossPlatformManager.shared.start()
     }
     
@@ -873,25 +877,36 @@ class MultipeerManager: NSObject, ObservableObject {
 
     /// Suona un messaggio ricevuto e aggiorna indicatori e cronologia. Sul main.
     private func riproduci(_ audio: Data, talker: String) {
+        mostraRicezione(da: talker)
+        audioManager.playReceivedAudio(audio)
+        ricezioneFinita(da: talker, byte: audio.count)
+    }
+
+    /// Chi sta parlando, che arrivi da un iPhone, da un Mac o da un Android. Sul main.
+    private func mostraRicezione(da talker: String) {
+        spegniIndicatore?.cancel()
         isReceiving = true
         currentTalkerName = talker
         syncWalkieLiveActivity()
         FirstTimeEventTracker.shared.fireOnce(FirstTimeEventTracker.Events.reception)
-        TransmissionHistoryManager.shared.recordReception(peerName: talker, dataSize: audio.count)
+        notificationManager.sendIncomingTransmissionNotification()
+    }
+
+    /// Mette il messaggio in cronologia e spegne l'indicatore poco dopo. Sul main.
+    private func ricezioneFinita(da talker: String, byte: Int) {
         // Privacy: NON salviamo l'audio ricevuto da altri peer (GDPR + App Store review).
         // Solo metadata (peer, timestamp, durata stimata) finiscono nella cronologia.
-        notificationManager.sendIncomingTransmissionNotification()
-
-        DispatchQueue.global(qos: .userInitiated).async {
-            self.audioManager.playReceivedAudio(audio)
-
-            // Reset stato ricezione dopo un delay per mostrare l'indicatore
-            DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
-                self.isReceiving = false
-                self.currentTalkerName = nil
-                self.syncWalkieLiveActivity()
-            }
+        if byte > 0 {
+            TransmissionHistoryManager.shared.recordReception(peerName: talker, dataSize: byte)
         }
+        spegniIndicatore?.cancel()
+        let spegni = DispatchWorkItem { [weak self] in
+            self?.isReceiving = false
+            self?.currentTalkerName = nil
+            self?.syncWalkieLiveActivity()
+        }
+        spegniIndicatore = spegni
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2, execute: spegni)
     }
 }
 
