@@ -77,10 +77,13 @@ def decodifica(payload):
     return parti[1], campi
 
 
+MUTO = False
+
+
 def audio_prova():
-    # 100 ms di un La a 440 Hz, PCM16LE mono 48 kHz, come lo manda l'app.
+    # 100 ms di un La a 440 Hz, PCM16LE mono 48 kHz, come lo manda l'app. Con --muto e' silenzio: di notte.
     import math
-    campioni = [int(8000 * math.sin(2 * math.pi * 440 * i / 48000)) for i in range(4800)]
+    campioni = [int((0 if MUTO else 8000) * math.sin(2 * math.pi * 440 * i / 48000)) for i in range(4800)]
     return struct.pack("<%dh" % len(campioni), *campioni)
 
 
@@ -150,7 +153,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--attesa", type=int, default=25, help="secondi per farsi chiamare dall'app")
     ap.add_argument("--canale", default="public")
+    ap.add_argument("--muto", action="store_true", help="manda silenzio invece del La")
     a = ap.parse_args()
+    global MUTO
+    MUTO = a.muto
 
     print("1) chi si annuncia su", TIPO)
     nomi = sfoglia(6)
