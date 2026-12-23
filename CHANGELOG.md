@@ -24,6 +24,11 @@ releases and from the git history, so they are less detailed than what follows.
 
 ## Talky Android
 
+### [1.5] (28) · not published yet
+
+- With another phone or Mac connected, the walkie says "Connected (1)" instead of
+  "Visible · searching".
+
 ### [1.5] (27) · sent to Google Play review on 2026-12-23, replaces build 26
 
 - Pausing the radio from the notification shade, headphones or the car no longer
@@ -150,6 +155,8 @@ Analytics and Crashlytics. No Pro tier, no Live Activities, one base theme.
 
 - Pressing to talk no longer closes the app when the microphone changes rate at
   that moment, for example connecting Bluetooth headphones.
+- Pro and the themes unlock at once after paying, even when the App Store takes a
+  few seconds to list the purchase.
 
 ### [4.3.3] (181), with Talky iOS 4.3.3
 
@@ -370,6 +377,8 @@ Sandboxed, no ads, no tracking.
   rooms.
 - The voice arrives at the right speed whatever headphones the two phones use,
   Android included.
+- Pro and the themes unlock at once after paying, even when the App Store takes a
+  few seconds to list the purchase.
 
 ### [4.3.3] (181), with macTalky 4.3.3
 

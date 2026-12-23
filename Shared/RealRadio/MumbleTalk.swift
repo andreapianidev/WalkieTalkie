@@ -7,7 +7,7 @@
 //  l'UDP non passa. Niente UDP vuol dire niente crittografia OCB2 da fare a
 //  mano, e la voce attraversa anche le reti che lasciano passare solo TCP.
 
-import AVFoundation
+@preconcurrency import AVFoundation
 import CryptoKit
 import Foundation
 

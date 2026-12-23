@@ -418,7 +418,11 @@ fun TalkyHome(
                                 receiving = receiving,
                                 poweredOn = poweredOn,
                                 searching = poweredOn && service.permissionPolicy.canReceive,
-                                status = stringResource(walkie.status),
+                                status = if (walkie.connectedCount > 0) {
+                                    stringResource(R.string.ios_status_connected_count, walkie.connectedCount)
+                                } else {
+                                    stringResource(walkie.status)
+                                },
                                 error = if (walkie.onLocalNetwork) null else stringResource(R.string.walkie_pairing_no_wifi_title),
                                 peers = peers,
                                 talker = walkie.talker

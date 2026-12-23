@@ -167,6 +167,7 @@ final class IAPManager: ObservableObject {
             case .success(let verification):
                 switch verification {
                 case .verified(let transaction):
+                    justBought[transaction.productID] = transaction
                     await transaction.finish()
                     await updateEntitlements()
 
@@ -243,6 +244,7 @@ final class IAPManager: ObservableObject {
             case .success(let verification):
                 switch verification {
                 case .verified(let transaction):
+                    justBought[transaction.productID] = transaction
                     await transaction.finish()
                     self.hasThemesPack = true
                     UserDefaults.standard.set(true, forKey: Self.fastBootThemesPackKey)
@@ -310,6 +312,10 @@ final class IAPManager: ObservableObject {
 
     // MARK: - Entitlements
 
+    /// Comprati adesso e non ancora nell'elenco di Apple, che dopo un acquisto puo' restare vuoto
+    /// qualche secondo: senza, chi ha appena pagato si ritrova la versione gratuita.
+    private var justBought: [String: Transaction] = [:]
+
     /// Itera le entitlement correnti, salta le non verificate, e aggiorna
     /// sia lo stato subscription sia il flag `hasThemesPack`. Persiste i bridge.
     func updateEntitlements() async {
@@ -318,9 +324,14 @@ final class IAPManager: ObservableObject {
         var packOwned = false
         var lifetimeOwned = false
 
+        var transactions: [Transaction] = []
         for await result in Transaction.currentEntitlements {
             guard case .verified(let transaction) = result else { continue }
+            transactions.append(transaction)
+            justBought[transaction.productID] = nil
+        }
 
+        for transaction in transactions + justBought.values {
             // Caso A: subscription auto-rinnovabile (Talky Pro)
             if ProductID.subscriptionIDs.contains(transaction.productID) {
                 if transaction.revocationDate == nil {
@@ -411,6 +422,7 @@ final class IAPManager: ObservableObject {
         for await result in Transaction.updates {
             guard case .verified(let transaction) = result else { continue }
 
+            justBought[transaction.productID] = transaction
             await transaction.finish()
             await updateEntitlements()
 
