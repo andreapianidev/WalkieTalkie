@@ -80,7 +80,7 @@ struct PairingHelpCard: View {
             } label: {
                 Label("invite_button".localized, systemImage: "qrcode")
                     .font(.body.weight(.semibold))
-                    .foregroundColor(.white)
+                    .foregroundColor(Color("BackgroundColor"))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 12)
                     .background(RoundedRectangle(cornerRadius: 12).fill(Color("PrimaryTextColor")))
@@ -164,7 +164,7 @@ struct PairingChecklist: View {
                 HStack(alignment: .top, spacing: 10) {
                     Text("\(index + 1)")
                         .font(.caption.bold())
-                        .foregroundColor(.white)
+                        .foregroundColor(Color("BackgroundColor"))
                         .frame(width: 22, height: 22)
                         .background(Circle().fill(Color("PrimaryTextColor")))
                     Text(key.localized)

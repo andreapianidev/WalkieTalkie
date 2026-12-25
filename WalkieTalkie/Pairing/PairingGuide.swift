@@ -242,12 +242,15 @@ struct PairingGuide: View {
     private var searchStep: some View {
         Group {
             if multipeer.discoveredPeers.isEmpty {
-                ZStack {
-                    BroadcastRings(color: Color("PrimaryTextColor"))
-                    Image(systemName: "iphone.radiowaves.left.and.right")
-                        .font(.system(size: 54, weight: .medium))
+                // Con un problema da risolvere la soluzione sale in cima.
+                if obstacle == nil {
+                    ZStack {
+                        BroadcastRings(color: Color("PrimaryTextColor"))
+                        Image(systemName: "iphone.radiowaves.left.and.right")
+                            .font(.system(size: 54, weight: .medium))
+                    }
+                    .frame(width: 220, height: 200)
                 }
-                .frame(width: 220, height: 200)
                 heading(Tour.text("guide_search_title"), Tour.text("guide_search_body"))
                 if let obstacle { obstacleCard(obstacle) }
                 readyRows
@@ -255,7 +258,7 @@ struct PairingGuide: View {
                     quietButton("pairing_open_rooms".localized, icon: "globe", action: onRooms)
                 }
             } else {
-                heading(Tour.text("guide_found_title"), Tour.text("guide_found_body"))
+                if failed == nil { heading(Tour.text("guide_found_title"), Tour.text("guide_found_body")) }
                 if let failed {
                     PairingTroubleCard(peerName: failed.peer.displayName, motivo: failed.reason,
                                        onRetry: { multipeer.riprova(failed.peer) }, onRooms: onRooms)
@@ -304,10 +307,13 @@ struct PairingGuide: View {
 
     @ViewBuilder
     private func obstacleText(_ title: String, _ detail: String?, _ tint: Color) -> some View {
-        Label(title, systemImage: "exclamationmark.triangle.fill")
-            .font(.headline)
-            .foregroundColor(tint)
-            .fixedSize(horizontal: false, vertical: true)
+        Label {
+            Text(title)
+        } icon: {
+            Image(systemName: "exclamationmark.triangle.fill").foregroundColor(tint)
+        }
+        .font(.headline)
+        .fixedSize(horizontal: false, vertical: true)
         if let detail {
             Text(detail)
                 .font(.subheadline)
@@ -334,7 +340,7 @@ struct PairingGuide: View {
         Label {
             Text(text).font(.subheadline)
         } icon: {
-            Image(systemName: "checkmark.circle.fill").foregroundColor(.green)
+            Image(systemName: "checkmark.circle.fill")
         }
     }
 
@@ -458,7 +464,7 @@ struct PairingGuide: View {
                 .fixedSize(horizontal: false, vertical: true)
         } icon: {
             Image(systemName: passed ? "checkmark.circle.fill" : "circle")
-                .foregroundColor(passed ? .green : Color("PrimaryTextColor").opacity(0.4))
+                .foregroundColor(Color("PrimaryTextColor").opacity(passed ? 1 : 0.4))
         }
     }
 }

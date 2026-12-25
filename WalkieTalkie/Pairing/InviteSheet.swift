@@ -54,7 +54,7 @@ struct InviteSheet: View {
                 } label: {
                     Label("invite_share".localized, systemImage: "square.and.arrow.up")
                         .font(.body.weight(.semibold))
-                        .foregroundColor(.white)
+                        .foregroundColor(Color("BackgroundColor"))
                         .frame(maxWidth: .infinity)
                         .padding()
                         .background(RoundedRectangle(cornerRadius: 14).fill(Color("PrimaryTextColor")))

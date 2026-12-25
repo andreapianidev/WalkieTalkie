@@ -50,13 +50,13 @@ enum PaywallFocus: String, CaseIterable, Identifiable {
 
     private var wanted: [ProPerk] {
         switch self {
-        case .onboarding: [.stations, .live, .noAds, .everyDevice]
+        case .onboarding: [.live, .stations, .noAds, .everyDevice]
         case .stations: [.stations, .noAds, .sleepTimer, .live, .everyDevice]
         case .live, .scan, .background, .room: [.live, .noAds, .widgets, .everyDevice]
         case .privateChannel: [.privateChannels, .recordings, .noAds, .live, .everyDevice]
-        case .recording: [.recordings, .history, .noAds]
-        case .sleep: [.sleepTimer, .stations, .noAds]
-        case .equalizer: [.equalizer, .stations, .noAds]
+        case .recording: [.recordings, .history, .noAds, .live, .stations, .everyDevice]
+        case .sleep: [.sleepTimer, .stations, .noAds, .live, .everyDevice]
+        case .equalizer: [.equalizer, .stations, .noAds, .live, .everyDevice]
         case .everything: [.live, .stations, .noAds, .everyDevice]
         }
     }

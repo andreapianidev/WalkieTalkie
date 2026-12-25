@@ -152,8 +152,6 @@ final class LiveRadio: ObservableObject {
         case nothing
     }
     @Published private(set) var hunt: Hunt?
-    /// La frequenza che si sta provando adesso, per farla vedere correre.
-    @Published private(set) var huntHz: Int?
     private var huntTask: Task<Void, Never>?
     /// Le voci gia' sentite: "Un'altra voce" non riporta sulla stessa.
     private var heardVoices: [Int] = []
@@ -578,6 +576,9 @@ final class LiveRadio: ObservableObject {
             return
         }
         hunt = .searching
+        // Da subito la banda dove si cerca, non la stazione ascoltata prima.
+        let here = ApproximatePlace.current
+        if let band = PhoneBand.toTry(latitude: here.latitude, longitude: here.longitude).first { tuning = band.middle }
         state = .connecting
         sourceName = ""
         sourcePlace = ""
@@ -627,7 +628,6 @@ final class LiveRadio: ObservableObject {
         if sourceName.isEmpty { show(receiver) }
         guard sourceName == receiver.name else { return }
         hasWaterfall = true
-        huntHz = tuning.hz
         self.tuning = tuning
         panorama.add(sweep, dialHz: tuning.hz, passband: KiwiFrame.passband(tuning))
     }
@@ -644,7 +644,6 @@ final class LiveRadio: ObservableObject {
         kiwi = line.listener
         show(line.listener.receiver)
         tuning = found.tuning
-        huntHz = nil
         panorama.clear()
         player.start()
         attach(audio: line.audio, events: line.events)
@@ -667,7 +666,6 @@ final class LiveRadio: ObservableObject {
         let here = ApproximatePlace.current
         let id = here.longitude < -40 && here.longitude > -170 ? "newyork-volmet" : "shannon-volmet"
         hfIndex = HFChannel.all.firstIndex { $0.id == id } ?? 0
-        huntHz = nil
         player.start()
         connectHF(fresh: true)
         hunt = .weather
@@ -1258,7 +1256,6 @@ final class LiveRadio: ObservableObject {
         if isTalking { stopTalking() }
         huntTask?.cancel()
         huntTask = nil
-        huntHz = nil
         canTalk = false
         inRoom = false
         listenTask?.cancel()

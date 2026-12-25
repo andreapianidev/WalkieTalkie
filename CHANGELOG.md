@@ -151,16 +151,18 @@ Analytics and Crashlytics. No Pro tier, no Live Activities, one base theme.
 
 ## macTalky (macOS)
 
-### [4.4] (187), with Talky iOS 4.4 · unreleased
+### [4.4] (190), with Talky iOS 4.4 · unreleased
 
 #### Added
-- The first page plays a real station from your country with one click, with the
-  dial and the level bars that follow the music.
+- "Listen now", on the first page and in HF: Talky looks near you for someone who
+  is really talking on the amateur radio bands and tunes in. When they stop it
+  finds someone else.
+- An animated page shows how a Talky in the middle works as a bridge.
 - Every day you can try the Talky Pro stations for 10 minutes.
 - The Talky Pro page talks about what you were trying to use: SCAN, stations,
   private channels, rooms.
-- With nobody nearby the walkie-talkie offers to invite someone or to listen to
-  the radio meanwhile.
+- With nobody nearby the walkie-talkie offers to invite someone or to hear who is
+  talking on the radio right now.
 
 #### Changed
 - Live CB, shortwave and POC are free for 10 minutes a day instead of 5, and SCAN
@@ -391,12 +393,16 @@ Sandboxed, no ads, no tracking.
 
 ## Talky iOS
 
-### [4.4] (187) · unreleased
+### [4.4] (190) · unreleased
 
 #### Added
-- The first page plays a real station from your country with one tap, no sign-up
-  and no permissions, with level bars that follow the music. "Another station"
-  goes to the next one, and the radio keeps playing while you go on.
+- "Listen now", on the first page and in HF: Talky looks near you for someone who
+  is really talking on the amateur radio bands and tunes in. No sign-up and no
+  permissions. When they stop it finds someone else.
+- A guide to the first connection: it puts Talky on the other phone, looks for
+  it, checks Local Network, Wi-Fi, Bluetooth and volume by itself, says what is
+  wrong and how to fix it, and ends with a voice test in both directions.
+- An animated page shows how a Talky in the middle works as a bridge.
 - Every day you can try the Talky Pro stations for 10 minutes. After that a free
   station takes over, unless you go Pro.
 - The Talky Pro page talks about what you were trying to use: SCAN, stations,
@@ -404,14 +410,18 @@ Sandboxed, no ads, no tracking.
 
 #### Changed
 - The introduction is four short animated pages instead of eight.
-- "I'm on my own" keeps the radio playing and asks for no permission: microphone
+- "I'm on my own" keeps the live voice playing and asks for no permission: microphone
   and Local Network are requested when you open the walkie-talkie.
 - The consent form for ads comes after the introduction, not on top of it.
 - Live CB, shortwave and POC are free for 10 minutes a day instead of 5, and SCAN
   is included in those minutes.
 - With nobody nearby the walkie-talkie no longer shows red warnings: it offers to
-  invite the other phone or to listen to the radio meanwhile.
+  connect another phone or to hear who is talking right now.
 - "Forever" is the first plan on the Talky Pro page.
+
+#### Fixed
+- In dark mode "Try again", "Send the link" and other main buttons were white text
+  on white.
 
 ### [4.3.4] (185) · unreleased
 

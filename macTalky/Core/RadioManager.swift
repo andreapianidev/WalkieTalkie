@@ -109,8 +109,6 @@ class RadioManager: NSObject, ObservableObject {
     private var radioPlayer: AVPlayer?
     private let logger = Logger.shared
     private var listenCheck: DispatchWorkItem?
-    /// Le radio da provare se quella scelta non parte.
-    private var waitingStations: [RadioStation] = []
     /// Le stazioni Pro si provano qualche minuto al giorno, come le bande dal vivo.
     private let proTaste = DailyAllowance(dayKey: "pro_station_day", usedKey: "pro_station_used")
     private var tasteClock: Timer?
@@ -715,25 +713,6 @@ class RadioManager: NSObject, ObservableObject {
         logger.logAudioInfo("Avviata riproduzione: \(station.name) - \(station.country)")
     }
 
-    /// La prima radio di chi non ne ha mai ascoltata una: se in otto secondi
-    /// non suona si passa alla successiva.
-    func playFirstStation() {
-        waitingStations = firstStations
-        playNextWaiting()
-    }
-
-    private func playNextWaiting() {
-        guard let station = waitingStations.first else { return }
-        let rest = Array(waitingStations.dropFirst())
-        playStation(station)
-        waitingStations = rest
-        DispatchQueue.main.asyncAfter(deadline: .now() + 8) { [weak self] in
-            guard let self, self.isPlaying, self.currentStation?.id == station.id,
-                  self.radioPlayer?.timeControlStatus != .playing else { return }
-            self.playNextWaiting()
-        }
-    }
-
     // MARK: - Prova delle stazioni Pro
 
     func needsPro(_ station: RadioStation) -> Bool {
@@ -800,7 +779,6 @@ class RadioManager: NSObject, ObservableObject {
     }
 
     func stopRadio(resyncWalkieAfter: Bool = true) {
-        waitingStations = []
         stopTasteClock()
         teardownPlayer()
         RadioScope.shared.detach()
@@ -1164,7 +1142,6 @@ class RadioManager: NSObject, ObservableObject {
                 guard let self = self, player === self.radioPlayer else { return }
                 switch player.timeControlStatus {
                 case .playing:
-                    self.waitingStations = []
                     self.isBuffering = false
                     self.isPlaying = true
                     self.startTasteClock()
@@ -1193,11 +1170,7 @@ class RadioManager: NSObject, ObservableObject {
                 guard let self = self, item === self.radioPlayer?.currentItem else { return }
                 if item.status == .failed {
                     if let id = self.currentStation?.id { StationHealth.shared.failed(id) }
-                    if self.waitingStations.isEmpty {
-                        self.handlePlaybackError(item.error)
-                    } else {
-                        self.playNextWaiting()
-                    }
+                    self.handlePlaybackError(item.error)
                 }
             }
         }

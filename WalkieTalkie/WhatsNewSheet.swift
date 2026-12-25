@@ -73,7 +73,7 @@ struct WhatsNewSheet: View {
                     } label: {
                         Text("whats_new_try".localized)
                             .font(.body.weight(.semibold))
-                            .foregroundColor(.white)
+                            .foregroundColor(Color("BackgroundColor"))
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 15)
                             .background(Capsule().fill(Color("PrimaryTextColor")))

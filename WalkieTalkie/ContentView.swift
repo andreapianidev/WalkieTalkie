@@ -1241,7 +1241,11 @@ struct ContentView: View {
         .onChange(of: walkieBand) { band in
             if band == .local, !walkieCanWait { openWalkie() }
         }
-        .fullScreenCover(item: $pairingGuide, onDismiss: { openWalkie() }) { opening in
+        .fullScreenCover(item: $pairingGuide, onDismiss: {
+            if !walkieCanWait { openWalkie() }
+            // Una richiesta arrivata mentre la guida si chiudeva aspetta ancora risposta.
+            showingConnectionAlert = multipeerManager.receivedInvitation != nil
+        }) { opening in
             PairingGuide(multipeer: multipeerManager, audio: audioManager, source: opening.source,
                          startTalking: startTransmitting, stopTalking: stopTransmitting,
                          onSearch: openWalkie,

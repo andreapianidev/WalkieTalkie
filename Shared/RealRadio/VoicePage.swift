@@ -13,6 +13,7 @@ struct VoicePage: View {
     let words: PanoramaWords
     let titleFont: Font
     let bodyFont: Font
+    var scopeHeight: CGFloat = 170
     /// Il primo tocco, e i secondi passati prima di sentire qualcuno.
     var onTap: () -> Void = {}
     var onHeard: (_ seconds: Int, _ kind: String) -> Void = { _, _ in }
@@ -116,7 +117,7 @@ struct VoicePage: View {
                     .foregroundColor(.white.opacity(0.7))
                     .lineLimit(1)
                 PanoramaView(panorama: live.panorama, tuning: live.tuning, signalDBm: live.signalDBm, words: words)
-                    .frame(height: 170)
+                    .frame(height: scopeHeight)
             }
             .padding(16)
             .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(Color.black))

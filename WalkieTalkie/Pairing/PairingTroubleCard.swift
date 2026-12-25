@@ -39,10 +39,13 @@ struct PairingTroubleCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Label(title, systemImage: "exclamationmark.triangle.fill")
-                .font(.headline)
-                .foregroundColor(.orange)
-                .fixedSize(horizontal: false, vertical: true)
+            Label {
+                Text(title).foregroundColor(Color("PrimaryTextColor"))
+            } icon: {
+                Image(systemName: "exclamationmark.triangle.fill").foregroundColor(.orange)
+            }
+            .font(.headline)
+            .fixedSize(horizontal: false, vertical: true)
             Text(bodyText)
                 .font(.subheadline)
                 .foregroundColor(Color("PrimaryTextColor"))
@@ -61,6 +64,8 @@ struct PairingTroubleCard: View {
                 } label: {
                     Label("invite_button_short".localized, systemImage: "qrcode")
                         .font(.subheadline.weight(.semibold))
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.7)
                         .foregroundColor(Color("PrimaryTextColor"))
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 11)
@@ -79,8 +84,8 @@ struct PairingTroubleCard: View {
             .tint(Color("PrimaryTextColor"))
         }
         .padding(14)
-        .background(RoundedRectangle(cornerRadius: 12).fill(Color.orange.opacity(0.1)))
-        .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.orange.opacity(0.35), lineWidth: 1))
+        .background(RoundedRectangle(cornerRadius: 12).fill(Color("SurfaceColor")))
+        .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.orange, lineWidth: 1.5))
         .onAppear {
             Funnel.log(Funnel.pairingHelpShown, ["state": "failed_\(motivo.rawValue)"])
         }
@@ -91,7 +96,9 @@ struct PairingTroubleCard: View {
         Button(action: action) {
             Label(title, systemImage: icon)
                 .font(.subheadline.weight(.semibold))
-                .foregroundColor(.white)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+                .foregroundColor(Color("BackgroundColor"))
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 11)
                 .background(RoundedRectangle(cornerRadius: 10).fill(Color("PrimaryTextColor")))

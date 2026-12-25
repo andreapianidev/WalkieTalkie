@@ -329,7 +329,7 @@ struct OnboardingView: View {
                     case 0: VoicePage(ink: Talky.amber, paper: Talky.coal,
                                       words: PanoramaWords(overNoise: MacString.overNoise.text, noiseOnly: MacString.noiseOnly.text,
                                                            waiting: Tour.text("voice_waiting")),
-                                      titleFont: .talkyTitle(21), bodyFont: .system(size: 13, design: .rounded))
+                                      titleFont: .talkyTitle(21), bodyFont: .system(size: 13, design: .rounded), scopeHeight: 110)
                     case 1: bridgePage
                     case 2: walkiePage
                     case micPage: networkPage

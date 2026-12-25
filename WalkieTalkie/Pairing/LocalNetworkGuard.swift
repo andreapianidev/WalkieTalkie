@@ -93,6 +93,8 @@ final class LocalNetworkGuard: ObservableObject {
 
     static func openAppSettings() {
         guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
+        // Chi torna dopo aver acceso il permesso ritrova il collegamento, non un annuncio.
+        AdManager.shared.appOpen.suppressNextResume = true
         UIApplication.shared.open(url)
     }
 }
