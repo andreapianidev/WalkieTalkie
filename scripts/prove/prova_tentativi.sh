@@ -36,3 +36,23 @@ mkdir "$uscita/mc"
 xcrun swiftc -suppress-warnings -o "$uscita/mc/riavvio" scripts/prove/mc_riavvio.swift
 "$uscita/mc/riavvio" riavvii
 "$uscita/mc/riavvio" invito
+"$uscita/mc/riavvio" smontato
+# Il difetto vecchio deve ancora chiudersi: se no la prova non prova niente.
+if "$uscita/mc/riavvio" smontatoVecchio >/dev/null 2>&1; then
+  echo "ERRORE: smontatoVecchio non si e' chiuso, la prova non riproduce il crash"; exit 1
+fi
+# Ricerche fermate con avvisi Bonjour in coda: 40 s, le due insieme.
+"$uscita/mc/riavvio" rilasciato >/dev/null 2>&1 & vecchio=$!
+"$uscita/mc/riavvio" trattenuto
+if wait $vecchio; then
+  echo "ERRORE: rilasciato non si e' chiuso, la prova non riproduce il crash"; exit 1
+fi
+# E il deinit vero non deve tornare a passare da chi rifa' il browser.
+if sed -n '/^    deinit {/,/^    }/p' WalkieTalkie/MultipeerManager.swift | grep -vE '^ *//' \
+  | grep -E 'stopBrowsing\(\)|stopAdvertising\(\)|fermaBrowser|= self'; then
+  echo "ERRORE: MultipeerManager.deinit registra di nuovo self"; exit 1
+fi
+if grep -n 'stopBrowsingForPeers' WalkieTalkie/*.swift | grep -vc '^$' | grep -qv '^1$'; then
+  echo "ERRORE: i browser si fermano solo in MultipeerManager.congeda"; exit 1
+fi
+echo "ok: finestra smontata senza chiusure"

@@ -370,6 +370,13 @@ Sandboxed, no ads, no tracking.
 
 ## Talky iOS
 
+### [4.3.4] (185) · unreleased
+
+- Talky no longer crashes a couple of seconds after opening, or when it comes
+  back to the foreground, while phones nearby appear and disappear.
+- Closing Talky from the app switcher no longer counts as a crash.
+- Nearby phones are searched for as soon as the app opens, not 3 seconds later.
+
 ### [4.3.4] (184, App Store build 293) · sent for review on 2026-12-23
 
 - Pressing to talk no longer closes the app when the microphone runs at another

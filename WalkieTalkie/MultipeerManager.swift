@@ -189,28 +189,18 @@ class MultipeerManager: NSObject, ObservableObject {
     deinit {
         if let attivaObserver { NotificationCenter.default.removeObserver(attivaObserver) }
         orologio?.invalidate()
-        stopHeartbeat()
+        heartbeatTimer?.invalidate()
+        session.delegate = nil
         session.disconnect()
-        stopAdvertising()
-        stopBrowsing()
+        // Non stopAdvertising/stopBrowsing: rifanno il browser con `delegate = self`,
+        // e un riferimento debole a un oggetto in distruzione fa chiudere l'app
+        // (objc_storeWeak, dalla 4.3 alla 4.3.4 a ogni finestra smontata da iOS).
+        advertiser.stopAdvertisingPeer()
+        advertiser.delegate = nil
+        Self.congeda(browser)
     }
     
     // MARK: - Public Methods
-    
-    func requestLocalNetworkPermission() {
-        // Forza la richiesta del permesso di rete locale
-        // Avvia brevemente advertising e browsing per triggerare il prompt
-        let tempAdvertiser = MCNearbyServiceAdvertiser(peer: myPeerID, discoveryInfo: ["temp": "permission"], serviceType: serviceType)
-        let tempBrowser = MCNearbyServiceBrowser(peer: myPeerID, serviceType: serviceType)
-        
-        tempAdvertiser.startAdvertisingPeer()
-        tempBrowser.startBrowsingForPeers()
-        
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
-            tempAdvertiser.stopAdvertisingPeer()
-            tempBrowser.stopBrowsingForPeers()
-        }
-    }
     
     func startAdvertising() {
         guard !isAdvertising else {
@@ -1078,10 +1068,19 @@ extension MultipeerManager {
     /// scripts/prove/mc_riavvio.swift. Quindi si ferma e se ne fa uno nuovo.
     /// L'annuncio (MCNearbyServiceAdvertiser) si riaccende senza problemi.
     private func fermaBrowser() {
-        browser.stopBrowsingForPeers()
-        browser.delegate = nil
+        Self.congeda(browser)
         browser = MCNearbyServiceBrowser(peer: myPeerID, serviceType: serviceType)
         browser.delegate = self
+    }
+
+    /// Ferma un browser e lo tiene in vita ancora un po'. Rilasciato subito,
+    /// gli avvisi Bonjour gia' in coda sul main run loop trovano la memoria
+    /// liberata e l'app si chiude (_MonitorCancel -> objc_loadWeak; si riproduce
+    /// con `mc_riavvio rilasciato`).
+    private static func congeda(_ browser: MCNearbyServiceBrowser) {
+        browser.stopBrowsingForPeers()
+        browser.delegate = nil
+        DispatchQueue.main.asyncAfter(deadline: .now() + 5) { withExtendedLifetime(browser) {} }
     }
 
     /// Ferma e riavvia annuncio e ricerca Multipeer e TALKY1, senza toccare

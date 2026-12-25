@@ -1613,13 +1613,11 @@ struct ContentView: View {
             audioManager.requestAudioPermission()
         }
         
-        // Richiedi permesso di rete locale prima di iniziare
-        multipeerManager.requestLocalNetworkPermission()
-        
-        // Avvia advertising e browsing dopo un breve delay per permettere ai permessi di essere processati
+        // La domanda sulla Rete locale la fa iOS alla prima ricerca vera; chiusa
+        // quella, `riprendiDopoPrimoPiano` fa ripartire la ricerca da capo.
+        multipeerManager.startAdvertising()
+        multipeerManager.startBrowsing()
         DispatchQueue.main.asyncAfter(deadline: .now() + 3.0) {
-            multipeerManager.startAdvertising()
-            multipeerManager.startBrowsing()
             // Da qui e non solo da Esplora: il permesso Rete locale (concesso o
             // negato) entra nel percorso anche di chi Esplora non la apre mai.
             LocalNetworkGuard.shared.check()
