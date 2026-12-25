@@ -61,6 +61,23 @@ for (trigger, feature, atteso) in [
 }
 verifica(PaywallFocus.allCases.allSatisfy { Set($0.perks).count == 3 }, "tre vantaggi diversi sopra i prezzi")
 
+// Chi possiede cosa.
+typealias Acquisto = OwnedPurchases.Purchase
+let oggi = Date(timeIntervalSince1970: 1_798_200_000), ieri = oggi.addingTimeInterval(-86_400), domani = oggi.addingTimeInterval(86_400)
+func possiede(_ listed: [Acquisto], _ others: [Acquisto] = []) -> OwnedPurchases { OwnedPurchases(listed: listed, others: others, now: oggi) }
+let annualeID = ProductID.yearly.rawValue
+verifica(possiede([Acquisto(productID: annualeID, expires: ieri)]).pro, "periodo di tolleranza: nell'elenco di Apple con la scadenza passata resta Pro")
+verifica(possiede([Acquisto(productID: annualeID, expires: domani)]).subscriptionID == annualeID, "abbonato in regola: Pro, con il suo piano")
+verifica(!possiede([Acquisto(productID: annualeID, isRevoked: true, expires: domani)]).pro, "rimborsato: niente Pro")
+verifica(possiede([], [Acquisto(productID: annualeID, expires: domani)]).pro, "appena comprato e non ancora in elenco: Pro subito")
+verifica(!possiede([], [Acquisto(productID: annualeID, expires: ieri)]).pro, "scaduto e fuori dall'elenco: niente Pro")
+let perSempre = possiede([], [Acquisto(productID: ProductID.lifetimeID)])
+verifica(perSempre.pro && perSempre.themes && perSempre.lifetime, "a vita con elenco vuoto: Pro e temi restano")
+let soloTemi = possiede([Acquisto(productID: ProductID.themesPackID)])
+verifica(soloTemi.themes && !soloTemi.pro, "pacchetto temi: temi, non Pro")
+verifica(possiede([]).lost(pro: true, themes: false, lifetime: false), "elenco vuoto a chi era Pro: si ricontrolla")
+verifica(!possiede([]).lost(pro: false, themes: false, lifetime: false), "chi non ha mai comprato non si ricontrolla")
+
 // La prova di dieci minuti, con un orologio finto.
 let cassetto = UserDefaults(suiteName: "talky.prova.minuti")!
 cassetto.removePersistentDomain(forName: "talky.prova.minuti")

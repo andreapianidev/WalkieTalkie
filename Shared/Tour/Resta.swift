@@ -146,8 +146,7 @@ final class RestaOfferta: ObservableObject {
         do {
             switch try await annuale.purchase(options: opzioni) {
             case .success(.verified(let transazione)):
-                await transazione.finish()
-                await IAPManager.shared.updateEntitlements()
+                await IAPManager.shared.record(transazione)
                 Self.registra("retention_offer_purchased", ["kind": proposta.tipo])
                 self.proposta = nil
             case .success(.unverified):

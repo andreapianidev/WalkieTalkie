@@ -151,7 +151,7 @@ Analytics and Crashlytics. No Pro tier, no Live Activities, one base theme.
 
 ## macTalky (macOS)
 
-### [4.4] (190), with Talky iOS 4.4 · unreleased
+### [4.4] (191), with Talky iOS 4.4 · unreleased
 
 #### Added
 - "Listen now", on the first page and in HF: Talky looks near you for someone who
@@ -173,6 +173,9 @@ Analytics and Crashlytics. No Pro tier, no Live Activities, one base theme.
 
 #### Fixed
 - The subscription renewal note on the Talky Pro page was cut off.
+- Talky Pro stays on while Apple retries a failed renewal payment, on a new device
+  with a slow connection, and right after buying the half-price offer.
+- Talky Pro is checked again every time Talky comes back to the front.
 
 ### [4.3.4] (184), with Talky iOS 4.3.4 · unreleased
 
@@ -393,7 +396,7 @@ Sandboxed, no ads, no tracking.
 
 ## Talky iOS
 
-### [4.4] (190) · unreleased
+### [4.4] (191) · unreleased
 
 #### Added
 - "Listen now", on the first page and in HF: Talky looks near you for someone who
@@ -420,6 +423,8 @@ Sandboxed, no ads, no tracking.
 - "Forever" is the first plan on the Talky Pro page.
 
 #### Fixed
+- Talky Pro stays on while Apple retries a failed renewal payment, on a new device
+  with a slow connection, and right after buying the half-price offer.
 - In dark mode "Try again", "Send the link" and other main buttons were white text
   on white.
 

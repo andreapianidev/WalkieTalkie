@@ -88,12 +88,16 @@ final class IAPManager: ObservableObject {
         self.isProUser = UserDefaults.standard.bool(forKey: Self.fastBootKey)
         self.hasThemesPack = UserDefaults.standard.bool(forKey: Self.fastBootThemesPackKey)
 
+        // Prima gli acquisti, che stanno anche sul telefono: con la rete lenta i
+        // prezzi possono metterci molto e chi ha pagato resterebbe senza Pro.
+        await updateEntitlements()
         do {
             try await loadProducts()
         } catch {
             logger.logError(error, context: "IAPManager.bootstrap loadProducts")
         }
-        await updateEntitlements()
+        // Il piano attivo si legge dal catalogo, che adesso c'e'.
+        if isProUser { await updateEntitlements() }
     }
 
     // MARK: - Products
@@ -167,9 +171,7 @@ final class IAPManager: ObservableObject {
             case .success(let verification):
                 switch verification {
                 case .verified(let transaction):
-                    justBought[transaction.productID] = transaction
-                    await transaction.finish()
-                    await updateEntitlements()
+                    await record(transaction)
 
                     Analytics.logEvent("purchase_completed", parameters: [
                         "product_id": product.id,
@@ -246,11 +248,7 @@ final class IAPManager: ObservableObject {
             case .success(let verification):
                 switch verification {
                 case .verified(let transaction):
-                    justBought[transaction.productID] = transaction
-                    await transaction.finish()
-                    self.hasThemesPack = true
-                    UserDefaults.standard.set(true, forKey: Self.fastBootThemesPackKey)
-                    await updateEntitlements()
+                    await record(transaction)
 
                     Analytics.logEvent("themes_pack_purchase_completed", parameters: [
                         "product_id": product.id,
@@ -318,58 +316,38 @@ final class IAPManager: ObservableObject {
     /// qualche secondo: senza, chi ha appena pagato si ritrova la versione gratuita.
     private var justBought: [String: Transaction] = [:]
 
+    /// Un acquisto verificato, da qualunque scheda arrivi: vale da subito.
+    func record(_ transaction: Transaction) async {
+        justBought[transaction.productID] = transaction
+        await transaction.finish()
+        await updateEntitlements()
+    }
+
     /// Itera le entitlement correnti, salta le non verificate, e aggiorna
     /// sia lo stato subscription sia il flag `hasThemesPack`. Persiste i bridge.
     func updateEntitlements() async {
-        var foundActiveProduct: Product? = nil
-        var isPro = false
-        var packOwned = false
-        var lifetimeOwned = false
-
-        var transactions: [Transaction] = []
+        var listed: [OwnedPurchases.Purchase] = []
         for await result in Transaction.currentEntitlements {
             guard case .verified(let transaction) = result else { continue }
-            transactions.append(transaction)
+            listed.append(OwnedPurchases.Purchase(transaction))
             justBought[transaction.productID] = nil
         }
-
-        for transaction in transactions + justBought.values {
-            // Caso A: subscription auto-rinnovabile (Talky Pro)
-            if ProductID.subscriptionIDs.contains(transaction.productID) {
-                if transaction.revocationDate == nil {
-                    if let expiration = transaction.expirationDate, expiration < Date() {
-                        continue
-                    }
-                    isPro = true
-                    if let matching = products.first(where: { $0.id == transaction.productID }) {
-                        foundActiveProduct = matching
-                    }
-                }
-                continue
+        var owned = OwnedPurchases(listed: listed, others: justBought.values.map(OwnedPurchases.Purchase.init))
+        if owned.lost(pro: isProUser, themes: hasThemesPack, lifetime: hasLifetime) {
+            var latest: [OwnedPurchases.Purchase] = []
+            for id in ProductID.allIDs {
+                if case .verified(let transaction)? = await Transaction.latest(for: id) { latest.append(OwnedPurchases.Purchase(transaction)) }
             }
-
-            // Caso B: acquisto una tantum "per sempre". Vale Pro E temi: chi
-            // paga una volta sola non deve ritrovarsi un secondo paywall per i
-            // temi, altrimenti "per sempre" è una bugia. Nessuna scadenza da
-            // controllare — un non-consumable non scade, può solo essere
-            // revocato (rimborso).
-            if ProductID.isLifetime(transaction.productID) {
-                if transaction.revocationDate == nil {
-                    isPro = true
-                    packOwned = true
-                    lifetimeOwned = true
-                }
-                continue
-            }
-
-            // Caso C: themes pack non-consumable
-            if ProductID.isThemesPack(transaction.productID) {
-                if transaction.revocationDate == nil {
-                    packOwned = true
-                }
-                continue
-            }
+            owned = OwnedPurchases(listed: listed, others: justBought.values.map(OwnedPurchases.Purchase.init) + latest)
         }
+        #if DEBUG
+        var isPro = owned.pro
+        #else
+        let isPro = owned.pro
+        #endif
+        let packOwned = owned.themes
+        let lifetimeOwned = owned.lifetime
+        let foundActiveProduct = products.first { $0.id == owned.subscriptionID }
 
         #if DEBUG
         // La scelta Free/Pro dell'avvio vale gia' qui: assegnare prima il
@@ -424,11 +402,15 @@ final class IAPManager: ObservableObject {
         for await result in Transaction.updates {
             guard case .verified(let transaction) = result else { continue }
 
-            justBought[transaction.productID] = transaction
-            await transaction.finish()
-            await updateEntitlements()
+            await record(transaction)
 
             logger.logInfo("IAPManager: transaction update ricevuto per \(transaction.productID)")
         }
+    }
+}
+
+private extension OwnedPurchases.Purchase {
+    init(_ transaction: Transaction) {
+        self.init(productID: transaction.productID, isRevoked: transaction.revocationDate != nil, expires: transaction.expirationDate)
     }
 }

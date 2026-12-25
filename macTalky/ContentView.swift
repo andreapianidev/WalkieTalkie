@@ -176,7 +176,11 @@ struct ContentView: View {
             await proponiResta()
         }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
-            Task { await proponiResta() }
+            Task {
+                // Una scadenza o un rimborso non arrivano da soli: si rilegge al rientro, come su iPhone.
+                await iap.updateEntitlements()
+                await proponiResta()
+            }
         }
         .onChange(of: radio.blockedByPaywall) { _, blocked in
             if blocked {
