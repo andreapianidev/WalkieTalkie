@@ -30,8 +30,8 @@ enum ProductID: String, CaseIterable {
     /// sbagliata del messaggio "dammi un contributo".
     ///
     /// I prezzi veri stanno su App Store Connect e a schermo arrivano da
-    /// StoreKit. Dalla 4.4 il listino in area euro e' 24,99 per sempre e 19,99
-    /// all'anno: il "per sempre" costa poco piu' di un anno.
+    /// StoreKit. Dalla 4.4 il listino in area euro e' 29,90 per sempre e 19,99
+    /// all'anno: il "per sempre" costa un anno e mezzo.
     static let lifetimeID = "app.immaginet.talky.pro.lifetime"
 
     /// Tutti gli ID prodotto (subscription + non-consumable) per `Product.products(for:)`.

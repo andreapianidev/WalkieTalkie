@@ -47,8 +47,6 @@
 
 /* Offerta per chi ha spento il rinnovo, 4.3. Prezzi sempre da StoreKit. */
 "resta.title" = "Talky Pro ของคุณจะหมดอายุวันที่ %@";
-"resta.body" = "ใช้ต่อในราคาครึ่งเดียวนาน 1 ปี: %1$@ แทน %2$@";
-"resta.title.winback" = "กลับมาในราคาครึ่งเดียว";
 "resta.body.winback" = "Talky Pro 1 ปีในราคา %1$@ แทน %2$@";
 "resta.from_weekly" = "คุณจะเปลี่ยนจากแผนรายสัปดาห์เป็นแผนรายปี";
 "resta.accept" = "ใช้ Talky Pro ต่อ";
@@ -145,3 +143,5 @@
 "guide_done_title" = "ใช้ได้แล้ว ได้ยินกันแล้ว!";
 "guide_done_body" = "คราวหน้าแค่เปิด Talky ทั้งสองเครื่อง กดค้างแล้วพูดได้เลย";
 "guide_finish" = "เริ่มกันเลย";
+"resta.body" = "อยู่ต่อในราคาพิเศษ 1 ปี: %1$@ จากปกติ %2$@";
+"resta.title.winback" = "กลับมาในราคาที่ถูกลง";

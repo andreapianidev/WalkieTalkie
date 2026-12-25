@@ -47,8 +47,6 @@
 
 /* Offerta per chi ha spento il rinnovo, 4.3. Prezzi sempre da StoreKit. */
 "resta.title" = "Talky Pro anda tamat pada %@";
-"resta.body" = "Kekal pada separuh harga selama setahun: %1$@ dan bukan %2$@.";
-"resta.title.winback" = "Kembali pada separuh harga";
 "resta.body.winback" = "Setahun Talky Pro pada harga %1$@ dan bukan %2$@.";
 "resta.from_weekly" = "Anda bertukar daripada pelan mingguan kepada pelan tahunan.";
 "resta.accept" = "Kekal dengan Talky Pro";
@@ -145,3 +143,5 @@
 "guide_done_title" = "Jadi, dah boleh dengar!";
 "guide_done_body" = "Lain kali buka saja Talky di kedua-dua telefon, tahan dan cakap.";
 "guide_finish" = "Jom mula";
+"resta.body" = "Kekal setahun dengan harga lebih murah: %1$@, bukan %2$@.";
+"resta.title.winback" = "Kembali dengan harga murah";

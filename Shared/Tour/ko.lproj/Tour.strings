@@ -47,8 +47,6 @@
 
 /* Offerta per chi ha spento il rinnovo, 4.3. Prezzi sempre da StoreKit. */
 "resta.title" = "Talky Pro가 %@에 종료됩니다";
-"resta.body" = "1년 동안 반값으로 계속 이용하세요: %2$@ 대신 %1$@.";
-"resta.title.winback" = "반값으로 돌아오세요";
 "resta.body.winback" = "Talky Pro 1년을 %2$@ 대신 %1$@에.";
 "resta.from_weekly" = "주간 요금제에서 연간 요금제로 바뀝니다.";
 "resta.accept" = "Talky Pro 계속 이용하기";
@@ -145,3 +143,5 @@
 "guide_done_title" = "돼요, 서로 들려요!";
 "guide_done_body" = "다음엔 둘 다 Talky를 열고 길게 눌러 말하면 끝이에요.";
 "guide_finish" = "시작하기";
+"resta.body" = "1년 더 함께하면 할인가: %2$@ 대신 %1$@.";
+"resta.title.winback" = "할인가로 다시 오세요";

@@ -47,8 +47,6 @@
 
 /* Offerta per chi ha spento il rinnovo, 4.3. Prezzi sempre da StoreKit. */
 "resta.title" = "你的 Talky Pro 将于 %@ 结束";
-"resta.body" = "半价续用一年：%1$@，原价 %2$@。";
-"resta.title.winback" = "半价回来吧";
 "resta.body.winback" = "一年 Talky Pro 只需 %1$@，原价 %2$@。";
 "resta.from_weekly" = "你将从周度方案换成年度方案。";
 "resta.accept" = "继续使用 Talky Pro";
@@ -145,3 +143,5 @@
 "guide_done_title" = "成功了，你们能听到彼此了！";
 "guide_done_body" = "下次两台都打开 Talky，按住就能说。";
 "guide_finish" = "开始吧";
+"resta.body" = "续订一年享优惠价：%1$@，原价 %2$@。";
+"resta.title.winback" = "优惠价，欢迎回来";

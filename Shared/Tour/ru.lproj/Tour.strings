@@ -47,8 +47,6 @@
 
 /* Offerta per chi ha spento il rinnovo, 4.3. Prezzi sempre da StoreKit. */
 "resta.title" = "Ваш Talky Pro заканчивается %@";
-"resta.body" = "Оставайтесь за полцены на год: %1$@ вместо %2$@.";
-"resta.title.winback" = "Вернитесь за полцены";
 "resta.body.winback" = "Год Talky Pro за %1$@ вместо %2$@.";
 "resta.from_weekly" = "Вы переходите с недельного плана на годовой.";
 "resta.accept" = "Остаться с Talky Pro";
@@ -145,3 +143,5 @@
 "guide_done_title" = "Работает, вы слышите друг друга!";
 "guide_done_body" = "В следующий раз просто откройте Talky на обоих, зажмите и говорите.";
 "guide_finish" = "Начнём";
+"resta.body" = "Оставайтесь на год со скидкой: %1$@ вместо %2$@.";
+"resta.title.winback" = "Вернитесь со скидкой";

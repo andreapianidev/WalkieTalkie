@@ -47,8 +47,6 @@
 
 /* Offerta per chi ha spento il rinnovo, 4.3. Prezzi sempre da StoreKit. */
 "resta.title" = "Talky Pro'n %@ tarihinde bitiyor";
-"resta.body" = "Bir yıl boyunca yarı fiyatına kal: %2$@ yerine %1$@.";
-"resta.title.winback" = "Yarı fiyatına geri dön";
 "resta.body.winback" = "Bir yıllık Talky Pro, %2$@ yerine %1$@.";
 "resta.from_weekly" = "Haftalık plandan yıllık plana geçiyorsun.";
 "resta.accept" = "Talky Pro ile kal";
@@ -145,3 +143,5 @@
 "guide_done_title" = "Oldu, birbirinizi duyuyorsunuz!";
 "guide_done_body" = "Bir dahaki sefere ikisinde de Talky'yi açıp basılı tutarak konuşmanız yeter.";
 "guide_finish" = "Başlayalım";
+"resta.body" = "Bir yıl boyunca indirimli fiyatla kal: %2$@ yerine %1$@.";
+"resta.title.winback" = "İndirimle geri dön";

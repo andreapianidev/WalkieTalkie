@@ -47,8 +47,8 @@
 
 /* Offerta per chi ha spento il rinnovo, 4.3. Prezzi sempre da StoreKit. */
 "resta.title" = "Il tuo Talky Pro scade il %@";
-"resta.body" = "Resta a metà prezzo per un anno: %1$@ invece di %2$@.";
-"resta.title.winback" = "Torna a metà prezzo";
+"resta.body" = "Resta con lo sconto per un anno: %1$@ invece di %2$@.";
+"resta.title.winback" = "Torna con lo sconto";
 "resta.body.winback" = "Un anno di Talky Pro a %1$@ invece di %2$@.";
 "resta.from_weekly" = "Passi dal piano settimanale a quello annuale.";
 "resta.accept" = "Resta con Talky Pro";

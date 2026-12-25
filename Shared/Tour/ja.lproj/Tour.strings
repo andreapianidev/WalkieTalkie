@@ -47,8 +47,6 @@
 
 /* Offerta per chi ha spento il rinnovo, 4.3. Prezzi sempre da StoreKit. */
 "resta.title" = "Talky Proは%@に終了します";
-"resta.body" = "1年間、半額で続けられます：%2$@のところ%1$@。";
-"resta.title.winback" = "半額で戻ってきませんか";
 "resta.body.winback" = "Talky Pro 1年分が%2$@のところ%1$@。";
 "resta.from_weekly" = "週額プランから年額プランに切り替わります。";
 "resta.accept" = "Talky Proを続ける";
@@ -145,3 +143,5 @@
 "guide_done_title" = "成功！お互いの声が聞こえます";
 "guide_done_body" = "次からは、2台でTalkyを開いて、長押しして話すだけです。";
 "guide_finish" = "始めよう";
+"resta.body" = "1年間お得な価格で継続：%2$@のところ%1$@。";
+"resta.title.winback" = "お得な価格で再開";

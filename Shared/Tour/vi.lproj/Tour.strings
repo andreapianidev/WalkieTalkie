@@ -47,8 +47,6 @@
 
 /* Offerta per chi ha spento il rinnovo, 4.3. Prezzi sempre da StoreKit. */
 "resta.title" = "Talky Pro của bạn kết thúc vào %@";
-"resta.body" = "Ở lại với nửa giá trong một năm: %1$@ thay vì %2$@.";
-"resta.title.winback" = "Quay lại với nửa giá";
 "resta.body.winback" = "Một năm Talky Pro với giá %1$@ thay vì %2$@.";
 "resta.from_weekly" = "Bạn chuyển từ gói hằng tuần sang gói hằng năm.";
 "resta.accept" = "Tiếp tục dùng Talky Pro";
@@ -145,3 +143,5 @@
 "guide_done_title" = "Được rồi, nghe thấy nhau rồi!";
 "guide_done_body" = "Lần sau chỉ cần mở Talky trên cả hai máy, giữ nút và nói.";
 "guide_finish" = "Bắt đầu thôi";
+"resta.body" = "Ở lại thêm một năm với giá rẻ hơn: %1$@ thay vì %2$@.";
+"resta.title.winback" = "Quay lại với giá rẻ hơn";
