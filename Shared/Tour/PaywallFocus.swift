@@ -1,5 +1,5 @@
 //creato da Andrea Piani - 25/12/26 - https://www.andreapiani.com - PaywallFocus.swift
-//  WalkieTalkie
+//  Talky (iOS e Mac)
 //
 //  Di cosa parla la pagina di Talky Pro, a seconda di dove si e' aperta. Chi ha
 //  toccato lo SCAN legge dello SCAN, non "Tutto Talky senza limiti": fino alla
@@ -7,10 +7,12 @@
 
 import Foundation
 
-enum PaywallFocus: String, CaseIterable {
+enum PaywallFocus: String, CaseIterable, Identifiable {
     case onboarding, stations, live, scan, background, room, privateChannel, recording, sleep, equalizer, everything
 
     static let onboardingTrigger = "onboarding"
+
+    var id: String { rawValue }
 
     /// `feature` arriva solo dall'ascolto dal vivo (LiveRadio.ProPrompt).
     init(trigger: String, feature: String? = nil) {
@@ -32,21 +34,30 @@ enum PaywallFocus: String, CaseIterable {
         }
     }
 
-    /// Nome nelle chiavi `paywall.focus.<nome>.title` e `.subtitle`; nil per la
-    /// pagina generica, che ha il titolo di sempre.
-    var textKey: String? { self == .everything ? nil : "paywall.focus.\(rawValue)" }
+    /// Titolo e sottotitolo; nil per la pagina generica, che ha quelli di sempre.
+    var title: String? { self == .everything ? nil : Tour.text("paywall.focus.\(rawValue).title") }
 
-    /// I tre vantaggi sopra i prezzi: prima quello che si stava cercando.
-    var perks: [ProPerk] {
+    var subtitle: String? {
+        guard self != .everything else { return nil }
+        let text = Tour.text("paywall.focus.\(rawValue).subtitle")
+        // I minuti di prova stanno in un posto solo, FreeListening.
+        return text.contains("%d") ? String(format: text, FreeListening.secondsPerDay / 60) : text
+    }
+
+    /// I vantaggi sopra i prezzi: prima quello che si stava cercando, e solo
+    /// quelli che esistono su questa piattaforma.
+    var perks: [ProPerk] { Array(wanted.filter(ProPerk.here.contains).prefix(3)) }
+
+    private var wanted: [ProPerk] {
         switch self {
-        case .onboarding: [.stations, .live, .noAds]
-        case .stations: [.stations, .noAds, .sleepTimer]
-        case .live, .scan, .background, .room: [.live, .noAds, .widgets]
-        case .privateChannel: [.privateChannels, .recordings, .noAds]
+        case .onboarding: [.stations, .live, .noAds, .everyDevice]
+        case .stations: [.stations, .noAds, .sleepTimer, .live, .everyDevice]
+        case .live, .scan, .background, .room: [.live, .noAds, .widgets, .everyDevice]
+        case .privateChannel: [.privateChannels, .recordings, .noAds, .live, .everyDevice]
         case .recording: [.recordings, .history, .noAds]
         case .sleep: [.sleepTimer, .stations, .noAds]
         case .equalizer: [.equalizer, .stations, .noAds]
-        case .everything: [.live, .stations, .noAds]
+        case .everything: [.live, .stations, .noAds, .everyDevice]
         }
     }
 }

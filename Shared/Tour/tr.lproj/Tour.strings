@@ -71,3 +71,35 @@
 "resta.why.skip" = "Atla";
 "resta.why.note" = "E-posta uygulaman, cevap yazılmış halde açılır: göndermen yeterli. En altta uygulama sürümünü, cihazı ve dili görürsün.";
 "resta.why.thanks" = "Teşekkürler, her cevabı okuyorum.";
+
+/* Ascolto dell'onboarding, walkie senza nessuno vicino, pagina Pro per argomento (iPhone e Mac) */
+"onboarding_listen_title" = "Radyoyu hemen dinle";
+"onboarding_listen_body" = "Düğmeye dokun: ülkenden bir radyo başlasın. Kayıt yok, izin yok.";
+"onboarding_listen_button" = "Şimdi dinle";
+"onboarding_listen_live_title" = "Canlı dinliyorsun";
+"onboarding_listen_live_body" = "İnternet üzerinden dünyanın her yerinden 330'dan fazla radyo. Devam et: radyo çalmayı sürdürür.";
+"onboarding_listen_another" = "Başka radyo";
+"onboarding_listen_failed_title" = "Bu radyo yanıt vermiyor";
+"onboarding_listen_failed_body" = "Başka birini dene. Hiçbiri çalmıyorsa internet bağlantını kontrol et.";
+"walkie_alone" = "Yakında henüz başka Talky yok";
+"walkie_alone_listen" = "Bu arada radyo dinle";
+"paywall.focus.onboarding.title" = "İstediğin kadar radyo";
+"paywall.focus.onboarding.subtitle" = "Az önce bir radyo dinledin. Talky Pro ile hepsi senin, üstelik canlı CB ve kısa dalga da günlük sınır olmadan.";
+"paywall.focus.stations.title" = "Dünyanın tüm radyoları";
+"paywall.focus.stations.subtitle" = "Pro olmadan uluslararası radyoları günde %d dakika deneyebilirsin. Pro ile istediğin kadar dinle.";
+"paywall.focus.live.title" = "Canlı dinlemeye devam et";
+"paywall.focus.live.subtitle" = "Pro olmadan canlı CB, kısa dalga ve POC günde %d dakika sonra durur. Pro ile hiç durmaz.";
+"paywall.focus.scan.title" = "SCAN konuşanı bulur";
+"paywall.focus.scan.subtitle" = "CB kanallarını kendi tarar, bir ses duyunca durur. Pro ile günlük sınır yok.";
+"paywall.focus.background.title" = "Ekran kapalıyken dinle";
+"paywall.focus.background.subtitle" = "Telefonu cebine koy: Pro ile canlı CB, kısa dalga ve POC çalmaya devam eder.";
+"paywall.focus.room.title" = "Grubuna özel bir oda";
+"paywall.focus.room.subtitle" = "Sen Pro ile açarsın, davet ettiklerin ücretsiz girer. İnternet üzerinden, her mesafeden konuşursunuz.";
+"paywall.focus.privateChannel.title" = "Sadece size özel kanal";
+"paywall.focus.privateChannel.subtitle" = "Bir parola seç: seni yalnızca parolayı bilenler duyar.";
+"paywall.focus.recording.title" = "Söylediklerin kalsın";
+"paywall.focus.recording.subtitle" = "Konuşmalarını kaydet, istediğin zaman tekrar dinle.";
+"paywall.focus.sleep.title" = "Radyoyla uykuya dal";
+"paywall.focus.sleep.subtitle" = "Süreyi seç: kendi kendine kapanır.";
+"paywall.focus.equalizer.title" = "Radyo tam sevdiğin gibi";
+"paywall.focus.equalizer.subtitle" = "Daha güçlü bas, daha net sesler: ekolayzer Talky Pro'ya dahil.";

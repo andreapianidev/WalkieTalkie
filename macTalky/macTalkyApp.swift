@@ -29,13 +29,15 @@ final class AppBootstrap {
         let radio = RadioManager.shared
         let engine = WalkieEngine.shared
 
-        // Ascolto dal vivo: lo SCAN automatico e' Talky Pro.
+        // Ascolto dal vivo: 10 minuti gratis al giorno, SCAN compreso.
         LiveRadio.shared.proGate = { IAPManager.shared.isProUser }
         LiveRadio.shared.onSolidListen = { ReviewPrompt.shared.recordListening() }
         await IAPManager.shared.bootstrap()
         radio.setVolume(settings.radioVolume)
         engine.refreshMicPermission()
-        if settings.autoStartNetwork {
+        // Al primo avvio la rete parte a onboarding finito: la richiesta di macOS
+        // sulla rete locale non deve coprire la prima pagina.
+        if settings.autoStartNetwork, settings.hasSeenOnboarding {
             engine.start()
         }
         // Auto-ripresa radio (impostazione utente) oppure launch argument

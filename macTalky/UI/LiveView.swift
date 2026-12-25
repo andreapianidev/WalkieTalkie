@@ -10,7 +10,7 @@ import SwiftUI
 struct LiveView: View {
     @ObservedObject private var live = LiveRadio.shared
     @ObservedObject private var iap = IAPManager.shared
-    @Binding var showPaywall: Bool
+    @Binding var paywall: PaywallFocus?
     @State private var band: LiveRadio.Band = .hf
     @State private var typedFrequency = ""
     @State private var typedWrong = false
@@ -38,7 +38,7 @@ struct LiveView: View {
         .onChange(of: live.proPrompt) { _, prompt in
             guard prompt == .freeTime else { return }
             live.proPrompt = nil
-            showPaywall = true
+            paywall = .live
         }
         .onChange(of: iap.isProUser) { _, _ in live.entitlementsChanged() }
         // La banda mostrata segue quella del ricevitore: se la CB parte da un
@@ -99,7 +99,7 @@ struct LiveView: View {
                             }
                         }
                     } else {
-                        LiveRoomsList(showPaywall: $showPaywall)
+                        LiveRoomsList(paywall: $paywall)
                         if live.pocChannels.isEmpty {
                             HStack(spacing: 8) {
                                 if live.isScouting { ProgressView().controlSize(.small) }
@@ -247,7 +247,7 @@ struct LiveView: View {
                                                           : live.spectrumMissing ? MacString.spectrumMissing.text
                                                           : MacString.spectrumWaiting.text))
                         .frame(height: 230)
-                        .onTapGesture { if live.isOutOfFreeTime { showPaywall = true } }
+                        .onTapGesture { if live.isOutOfFreeTime { paywall = .live } }
                 }
 
                 HStack {
@@ -335,12 +335,12 @@ struct LiveView: View {
                     live.toggleScan()
                     if live.proPrompt != nil {
                         live.proPrompt = nil
-                        showPaywall = true
+                        paywall = .scan
                     }
                 } label: {
                     HStack(spacing: 6) {
                         Text(live.isScanning ? MacString.scanOn.text : MacString.scan.text)
-                        if !iap.isProUser { ProBadge() }
+                        if !iap.isProUser && live.isOutOfFreeTime { ProBadge() }
                     }
                 }
                 .buttonStyle(ChipButtonStyle(accent: Talky.teal, filled: live.isScanning))

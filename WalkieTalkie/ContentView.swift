@@ -90,7 +90,7 @@ struct ContentView: View {
         if connectedWalkiePeerCount == 0 {
             // "Disconnesso" a chi non si e' mai collegato suona come un guasto.
             let status = multipeerManager.connectionStatus
-            return status == "status.disconnected".localized ? "walkie_alone".localized : status
+            return status == "status.disconnected".localized ? Tour.text("walkie_alone") : status
         }
         if crossPlatformManager.connectedPeerCount > 0 && multipeerManager.connectedPeers.isEmpty {
             return String(format: "status.connected_crossplatform".localized, crossPlatformManager.connectedPeerCount)
@@ -1145,7 +1145,7 @@ struct ContentView: View {
                     .overlay(Capsule().stroke(Color.black.opacity(0.25), lineWidth: 1))
             }
             Button { switchMode(toRadio: true) } label: {
-                Label("walkie_alone_listen".localized, systemImage: "radio")
+                Label(Tour.text("walkie_alone_listen"), systemImage: "radio")
                     .font(.footnote.weight(.semibold))
                     .foregroundColor(Color("PrimaryTextColor").opacity(0.8))
                     .padding(.vertical, 6)

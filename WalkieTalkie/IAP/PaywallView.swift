@@ -370,16 +370,8 @@ struct PaywallView: View {
         .padding(.top, 4)
     }
 
-    private var title: String {
-        focus.textKey.map { "\($0).title".localized } ?? "paywall.title".localized
-    }
-
-    private var subtitle: String {
-        guard let key = focus.textKey else { return "paywall.subtitle".localized }
-        let text = "\(key).subtitle".localized
-        // I minuti di prova stanno in un posto solo, FreeListening.
-        return text.contains("%d") ? String(format: text, FreeListening.secondsPerDay / 60) : text
-    }
+    private var title: String { focus.title ?? "paywall.title".localized }
+    private var subtitle: String { focus.subtitle ?? "paywall.subtitle".localized }
 
     private var heroIcon: some View {
         ZStack {

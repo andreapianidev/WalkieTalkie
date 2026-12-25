@@ -27,7 +27,7 @@ struct RadioView: View {
     @EnvironmentObject private var iap: IAPManager
     @EnvironmentObject private var settings: SettingsManager
 
-    @Binding var showPaywall: Bool
+    @Binding var paywall: PaywallFocus?
 
     @State private var search = ""
     @State private var filter: RadioFilter = .all
@@ -35,33 +35,11 @@ struct RadioView: View {
     var body: some View {
         VStack(spacing: 16) {
             header
-            if radio.currentStation != nil { scopePanel }
+            if radio.currentStation != nil { StationScope(radio: radio).frame(height: 130) }
             stationList
             nowPlayingBar
         }
         .padding(24)
-    }
-
-    // MARK: - Display a barre
-
-    /// Quello che suona, a barre come un equalizzatore.
-    private var scopePanel: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 30, paused: !radio.isPlaying)) { _ in
-            let display = RadioScope.shared.display()
-            ZStack(alignment: .topLeading) {
-                RoundedRectangle(cornerRadius: 10).fill(Color.black)
-                SoundBandsView(display: display, color: Talky.amber)
-                    .padding(.horizontal, 8)
-                    .padding(.top, 20)
-                    .padding(.bottom, 6)
-                    .opacity(display.flowing ? 1 : 0.35)
-                Text(display.flowing ? MacString.radioOnAir.text : (radio.isPlaying ? MacString.tuning.text : MacString.paused.text))
-                    .font(.vfd(9, weight: .heavy))
-                    .foregroundStyle(display.flowing ? Talky.amber : Talky.dim)
-                    .padding(8)
-            }
-        }
-        .frame(height: 130)
     }
 
     // MARK: - Header
@@ -338,6 +316,29 @@ struct RadioView: View {
                     .frame(width: 110)
                     .tint(Talky.amber)
                 }
+            }
+        }
+    }
+}
+
+/// Quello che suona, a barre come un equalizzatore.
+struct StationScope: View {
+    @ObservedObject var radio: RadioManager
+
+    var body: some View {
+        TimelineView(.animation(minimumInterval: 1.0 / 30, paused: !radio.isPlaying)) { _ in
+            let display = RadioScope.shared.display()
+            ZStack(alignment: .topLeading) {
+                RoundedRectangle(cornerRadius: 10).fill(Color.black)
+                SoundBandsView(display: display, color: Talky.amber)
+                    .padding(.horizontal, 8)
+                    .padding(.top, 20)
+                    .padding(.bottom, 6)
+                    .opacity(display.flowing ? 1 : 0.35)
+                Text(display.flowing ? MacString.radioOnAir.text : (radio.isPlaying ? MacString.tuning.text : MacString.paused.text))
+                    .font(.vfd(9, weight: .heavy))
+                    .foregroundStyle(display.flowing ? Talky.amber : Talky.dim)
+                    .padding(8)
             }
         }
     }

@@ -71,3 +71,35 @@
 "resta.why.skip" = "スキップ";
 "resta.why.note" = "回答が入力された状態でメールが開くので、送信するだけです。末尾でアプリのバージョン、デバイス、言語を確認できます。";
 "resta.why.thanks" = "ありがとうございます。回答はすべて読んでいます。";
+
+/* Ascolto dell'onboarding, walkie senza nessuno vicino, pagina Pro per argomento (iPhone e Mac) */
+"onboarding_listen_title" = "今すぐラジオを聴こう";
+"onboarding_listen_body" = "ボタンをタップすると、あなたの国の局が流れます。登録も許可も不要です。";
+"onboarding_listen_button" = "今すぐ聴く";
+"onboarding_listen_live_title" = "ライブで受信中";
+"onboarding_listen_live_body" = "世界中の330局以上をインターネットで聴けます。先へ進んでもラジオは流れ続けます。";
+"onboarding_listen_another" = "別の局";
+"onboarding_listen_failed_title" = "この局は応答がありません";
+"onboarding_listen_failed_body" = "別の局を試してください。どれも流れないときは、インターネット接続を確認してください。";
+"walkie_alone" = "近くに他のTalkyはまだいません";
+"walkie_alone_listen" = "その間にラジオを聴く";
+"paywall.focus.onboarding.title" = "ラジオを好きなだけ";
+"paywall.focus.onboarding.subtitle" = "今聴いたのは1局だけ。Talky Proなら全局に加えて、CBと短波のライブも1日の制限なしで聴けます。";
+"paywall.focus.stations.title" = "世界中のすべての局を";
+"paywall.focus.stations.subtitle" = "Proなしだと、海外の局のお試しは1日%d分です。Proなら好きなだけ聴けます。";
+"paywall.focus.live.title" = "ライブを聴き続けよう";
+"paywall.focus.live.subtitle" = "Proなしだと、CB、短波、POCのライブは1日%d分で止まります。Proなら止まりません。";
+"paywall.focus.scan.title" = "SCANで話し声を発見";
+"paywall.focus.scan.subtitle" = "CBのチャンネルを自動で切り替え、声が聞こえたら止まります。Proなら1日の制限なし。";
+"paywall.focus.background.title" = "画面オフでも聴ける";
+"paywall.focus.background.subtitle" = "端末はポケットへ。ProならCB、短波、POCのライブが流れ続けます。";
+"paywall.focus.room.title" = "仲間だけのプライベートルーム";
+"paywall.focus.room.subtitle" = "Proで開けば、招待した人は無料で参加できます。インターネット経由なので、どんなに離れていても話せます。";
+"paywall.focus.privateChannel.title" = "自分たちだけのチャンネル";
+"paywall.focus.privateChannel.subtitle" = "パスワードを決めると、知っている人にだけ声が届きます。";
+"paywall.focus.recording.title" = "話した声を残そう";
+"paywall.focus.recording.subtitle" = "送信した声を録音して、いつでも聴き返せます。";
+"paywall.focus.sleep.title" = "ラジオを聴きながら眠ろう";
+"paywall.focus.sleep.subtitle" = "時間を選ぶと、自動でオフになります。";
+"paywall.focus.equalizer.title" = "ラジオを好みの音に";
+"paywall.focus.equalizer.subtitle" = "低音を強く、声をくっきり。イコライザーはTalky Proの機能です。";

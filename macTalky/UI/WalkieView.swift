@@ -13,7 +13,9 @@ struct WalkieView: View {
     @EnvironmentObject private var iap: IAPManager
     @StateObject private var channels = PrivateChannelManager.shared
 
-    @Binding var showPaywall: Bool
+    @Binding var paywall: PaywallFocus?
+    /// Porta alla radio chi non ha nessuno vicino.
+    let openRadio: () -> Void
 
     @State private var pttPressed = false
     @State private var showChannelSheet = false
@@ -50,7 +52,7 @@ struct WalkieView: View {
         }
         .padding(24)
         .sheet(isPresented: $showChannelSheet) {
-            ChannelSheet(showPaywall: $showPaywall)
+            ChannelSheet(paywall: $paywall)
         }
         .onAppear(perform: installKeyMonitor)
         .onDisappear(perform: removeKeyMonitor)
@@ -225,13 +227,19 @@ struct WalkieView: View {
 
                 if engine.peers.isEmpty {
                     VStack(spacing: 10) {
-                        Image(systemName: "antenna.radiowaves.left.and.right.slash")
+                        Image(systemName: "antenna.radiowaves.left.and.right")
                             .font(.system(size: 26))
                             .foregroundStyle(Talky.dim.opacity(0.6))
                         Text(MacString.scanningPeers.text)
                             .font(.system(size: 11))
                             .multilineTextAlignment(.center)
                             .foregroundStyle(Talky.dim)
+                        InviteLink()
+                            .buttonStyle(ChipButtonStyle(filled: true))
+                        Button(action: openRadio) {
+                            Label(Tour.text("walkie_alone_listen"), systemImage: "radio")
+                        }
+                        .buttonStyle(ChipButtonStyle(accent: Talky.dim))
                     }
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 28)
@@ -347,7 +355,7 @@ struct ChannelSheet: View {
     @StateObject private var channels = PrivateChannelManager.shared
     @Environment(\.dismiss) private var dismiss
 
-    @Binding var showPaywall: Bool
+    @Binding var paywall: PaywallFocus?
 
     @State private var name = ""
     @State private var password = ""
@@ -401,7 +409,7 @@ struct ChannelSheet: View {
                 Button(MacString.joinChannel.text) {
                     guard iap.isProUser else {
                         dismiss()
-                        showPaywall = true
+                        paywall = .privateChannel
                         return
                     }
                     if channels.joinChannel(name: name, password: password) {

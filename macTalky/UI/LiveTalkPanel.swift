@@ -172,7 +172,7 @@ struct LiveRulesSheet: View {
 /// Stanze private in cima alla lista del POC.
 struct LiveRoomsList: View {
     @ObservedObject private var live = LiveRadio.shared
-    @Binding var showPaywall: Bool
+    @Binding var paywall: PaywallFocus?
     @State private var typed = ""
     @State private var wrong = false
 
@@ -190,7 +190,7 @@ struct LiveRoomsList: View {
                     live.createRoom()
                     if live.proPrompt == .room {
                         live.proPrompt = nil
-                        showPaywall = true
+                        paywall = .room
                     }
                 } label: {
                     Label(MacString.roomCreate.text, systemImage: "plus.circle")

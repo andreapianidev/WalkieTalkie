@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Traduce con Sonnet le chiavi che mancano nei .strings di Talky per iPhone.
+"""Traduce con Sonnet le chiavi che mancano nei .strings di Talky: quelli dell'iPhone e la tabella Tour, comune al Mac.
 
     python3 scripts/traduci.py            traduce cio' che manca rispetto all'inglese e all'italiano
     python3 scripts/traduci.py --mancano  elenca soltanto
@@ -10,7 +10,8 @@ lingua: se si ferma, al giro dopo riparte da quelle che mancano. Si ferma oltre 
 import json, re, subprocess, sys
 from pathlib import Path
 
-RADICE = Path(__file__).resolve().parent.parent / "WalkieTalkie"
+RADICE = Path(__file__).resolve().parent.parent
+TABELLE = (("WalkieTalkie", "Localizable.strings"), ("Shared/Tour", "Tour.strings"))
 TETTO = 200_000
 VOCE = re.compile(r'^"((?:[^"\\]|\\.)+)"\s*=\s*"((?:[^"\\]|\\.)*)"\s*;', re.M)
 SEGNO = re.compile(r"%(?:\d+\$)?(?:lld|@|d|f)|%%")
@@ -20,8 +21,8 @@ CONTESTO = ("Talky is an iPhone app: internet radio stations, live CB/shortwave/
             "walkie-talkie between nearby phones that both have Talky. Its paid version is called Talky Pro.")
 
 
-def voci(lingua):
-    return dict(VOCE.findall((RADICE / f"{lingua}.lproj/Localizable.strings").read_text()))
+def voci(lingua, cartella, tabella):
+    return dict(VOCE.findall((RADICE / cartella / f"{lingua}.lproj" / tabella).read_text()))
 
 
 def difetto(lingua, inglese, testo):
@@ -54,23 +55,24 @@ def sonnet(lingua, blocco, esempi):
     return json.loads(corpo[corpo.index("{"):corpo.rindex("}") + 1]), uso["input_tokens"] + uso["output_tokens"]
 
 
-def main():
-    en, it = voci("en"), voci("it")
+def completa(posto, tabella, spesi):
+    """Una tabella in tutte le lingue: restituisce (testi rimasti fuori, token spesi finora)."""
+    en, it = voci("en", posto, tabella), voci("it", posto, tabella)
     if set(en) ^ set(it):
         print("solo in inglese o solo in italiano:", sorted(set(en) ^ set(it)))
-    spesi, falliti = 0, 0
-    for cartella in sorted(RADICE.glob("*.lproj")):
+    falliti = 0
+    for cartella in sorted((RADICE / posto).glob("*.lproj")):
         lingua = cartella.stem
         if lingua in ("en", "it", "Base"):
             continue
-        sue = voci(lingua)
+        sue = voci(lingua, posto, tabella)
         mancano = [k for k in en if k in it and k not in sue]
         if not mancano or "--mancano" in sys.argv:
             if mancano:
-                print(lingua, len(mancano), mancano)
+                print(tabella, lingua, len(mancano), mancano)
             continue
         esempi = {en[k]: sue[k] for k in ("onboarding_two_talky_body", "onboarding_start_solo_detail", "paywall.plan.lifetime_detail",
-                                          "invite_button_short", "live_pro_free_message") if k in sue and k in en}
+                                          "invite_button_short", "live_pro_free_message", "onboarding_listen_body", "paywall.focus.live.subtitle") if k in sue and k in en}
         for giro in range(3):
             if not mancano or spesi > TETTO:
                 break
@@ -83,11 +85,19 @@ def main():
                     print(f"  {lingua} {k}: {perche}: {fatte.get(k)!r}")
                 else:
                     buone[k] = fatte[k].replace('\\"', '"').replace('"', '\\"').replace("\n", "\\n")
-            with open(cartella / "Localizable.strings", "a") as f:
+            with open(cartella / tabella, "a") as f:
                 f.writelines(f'"{k}" = "{v}";\n' for k, v in buone.items())
             mancano = [k for k in mancano if k not in buone]
         falliti += len(mancano)
         print(f"{lingua}: ne mancano {len(mancano)}, token spesi finora {spesi}")
+    return falliti, spesi
+
+
+def main():
+    falliti, spesi = 0, 0
+    for posto, tabella in TABELLE:
+        rimasti, spesi = completa(posto, tabella, spesi)
+        falliti += rimasti
     sys.exit(1 if falliti else 0)
 
 

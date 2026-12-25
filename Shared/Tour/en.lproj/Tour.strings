@@ -71,3 +71,35 @@
 "resta.why.skip" = "Skip";
 "resta.why.note" = "Your email opens with the answer already written: just send it. At the bottom you'll see the app version, device and language.";
 "resta.why.thanks" = "Thank you, I read every answer.";
+
+/* Ascolto dell'onboarding, walkie senza nessuno vicino, pagina Pro per argomento (iPhone e Mac) */
+"onboarding_listen_title" = "Hear the radio right now";
+"onboarding_listen_body" = "Tap the button: a station from your country starts. No sign-up, no permissions.";
+"onboarding_listen_button" = "Listen now";
+"onboarding_listen_live_title" = "You're listening live";
+"onboarding_listen_live_body" = "Over 330 stations from around the world, over the internet. Go on: the radio keeps playing.";
+"onboarding_listen_another" = "Another station";
+"onboarding_listen_failed_title" = "This station isn't answering";
+"onboarding_listen_failed_body" = "Try another one. If none of them plays, check your internet connection.";
+"walkie_alone" = "No other Talky nearby yet";
+"walkie_alone_listen" = "Listen to the radio meanwhile";
+"paywall.focus.onboarding.title" = "All the radio you want";
+"paywall.focus.onboarding.subtitle" = "You've just heard one station. With Talky Pro you get them all, plus live CB and shortwave with no daily limit.";
+"paywall.focus.stations.title" = "Every station in the world";
+"paywall.focus.stations.subtitle" = "Without Pro you can try the international stations for %d minutes a day. With Pro you listen as long as you like.";
+"paywall.focus.live.title" = "Keep listening live";
+"paywall.focus.live.subtitle" = "Without Pro, live CB, shortwave and POC stop after %d minutes a day. With Pro they never stop.";
+"paywall.focus.scan.title" = "SCAN finds who's talking";
+"paywall.focus.scan.subtitle" = "It runs through the CB channels on its own and stops when it hears a voice. With Pro, no daily limit.";
+"paywall.focus.background.title" = "Listen with the screen off";
+"paywall.focus.background.subtitle" = "Put the phone in your pocket: with Pro, live CB, shortwave and POC keep playing.";
+"paywall.focus.room.title" = "A private room for your group";
+"paywall.focus.room.subtitle" = "You open it with Pro, the people you invite get in for free. You talk over the internet, at any distance.";
+"paywall.focus.privateChannel.title" = "A channel just for you";
+"paywall.focus.privateChannel.subtitle" = "Choose a password: only the people who know it can hear you.";
+"paywall.focus.recording.title" = "Keep what you said";
+"paywall.focus.recording.subtitle" = "Record your transmissions and listen to them again whenever you want.";
+"paywall.focus.sleep.title" = "Fall asleep to the radio";
+"paywall.focus.sleep.subtitle" = "Choose how long: it turns itself off.";
+"paywall.focus.equalizer.title" = "The radio, the way you like it";
+"paywall.focus.equalizer.subtitle" = "More bass, clearer voices: the equalizer is part of Talky Pro.";

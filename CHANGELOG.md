@@ -151,6 +151,27 @@ Analytics and Crashlytics. No Pro tier, no Live Activities, one base theme.
 
 ## macTalky (macOS)
 
+### [4.4] (187), with Talky iOS 4.4 · unreleased
+
+#### Added
+- The first page plays a real station from your country with one click, with the
+  dial and the level bars that follow the music.
+- Every day you can try the Talky Pro stations for 10 minutes.
+- The Talky Pro page talks about what you were trying to use: SCAN, stations,
+  private channels, rooms.
+- With nobody nearby the walkie-talkie offers to invite someone or to listen to
+  the radio meanwhile.
+
+#### Changed
+- Live CB, shortwave and POC are free for 10 minutes a day instead of 5, and SCAN
+  is included in those minutes.
+- "Forever" is the first plan on the Talky Pro page.
+- On the first launch macOS asks for the local network after the introduction,
+  not on top of it.
+
+#### Fixed
+- The subscription renewal note on the Talky Pro page was cut off.
+
 ### [4.3.4] (184), with Talky iOS 4.3.4 · unreleased
 
 - Pressing to talk no longer closes the app when the microphone changes rate at
@@ -370,7 +391,7 @@ Sandboxed, no ads, no tracking.
 
 ## Talky iOS
 
-### [4.4] (186) · unreleased, iPhone first
+### [4.4] (187) · unreleased
 
 #### Added
 - The first page plays a real station from your country with one tap, no sign-up

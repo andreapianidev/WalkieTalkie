@@ -39,7 +39,7 @@ struct ContentView: View {
     @EnvironmentObject private var settings: SettingsManager
 
     @State private var section: ConsoleSection
-    @State private var showPaywall = false
+    @State private var paywall: PaywallFocus?
     @State private var showOnboarding = false
     /// L'offerta a chi ha spento il rinnovo (Shared/Tour/Resta.swift).
     @StateObject private var resta = RestaOfferta.shared
@@ -92,7 +92,7 @@ struct ContentView: View {
             return
         }
         guard url.host?.lowercased() == "live" else {
-            showPaywall = !iap.isProUser
+            paywall = iap.isProUser ? nil : .everything
             return
         }
         let query = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
@@ -126,23 +126,35 @@ struct ContentView: View {
                 Group {
                     switch section {
                     case .walkie:
-                        WalkieView(showPaywall: $showPaywall)
+                        WalkieView(paywall: $paywall) {
+                            section = .radio
+                            if radio.currentStation == nil { radio.playStation(radio.resumeStation) }
+                        }
                     case .radio:
-                        RadioView(showPaywall: $showPaywall)
+                        RadioView(paywall: $paywall)
                     case .live:
-                        LiveView(showPaywall: $showPaywall)
+                        LiveView(paywall: $paywall)
                     }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }
-        .sheet(isPresented: $showPaywall, onDismiss: { ReviewPrompt.shared.paywallClosed() }) {
-            PaywallView()
+        .sheet(item: $paywall, onDismiss: {
+            ReviewPrompt.shared.paywallClosed()
+            radio.resumeAfterTaste()
+        }) { focus in
+            PaywallView(focus: focus)
                 .onAppear { ReviewPrompt.shared.paywallOnScreen = true }
         }
-        .sheet(isPresented: $showOnboarding) {
+        .sheet(isPresented: $showOnboarding, onDismiss: {
+            // Chi sta ascoltando arriva davanti alla radio che suona, con la
+            // pagina di Talky Pro aperta sopra.
+            if radio.currentStation != nil { section = .radio }
+            if !iap.isProUser { paywall = .onboarding }
+        }) {
             OnboardingView {
                 settings.hasSeenOnboarding = true
+                if settings.autoStartNetwork { engine.start() }
             }
             .environmentObject(engine)
             .interactiveDismissDisabled()
@@ -168,7 +180,7 @@ struct ContentView: View {
         }
         .onChange(of: radio.blockedByPaywall) { _, blocked in
             if blocked {
-                showPaywall = true
+                paywall = .stations
                 radio.blockedByPaywall = false
             }
         }
@@ -178,7 +190,7 @@ struct ContentView: View {
     /// partita), mai sopra paywall, onboarding o un'altra finestra modale.
     private func proponiResta() async {
         await resta.controlla(perSempre: iap.hasLifetime, primaSessione: AppBootstrap.shared.primaSessione) {
-            showPaywall || showOnboarding || NSApp.keyWindow?.attachedSheet != nil || NSApp.modalWindow != nil
+            paywall != nil || showOnboarding || NSApp.keyWindow?.attachedSheet != nil || NSApp.modalWindow != nil
         }
     }
 
@@ -255,7 +267,7 @@ struct ContentView: View {
             HStack(spacing: 8) {
                 if iap.isProUser {
                     // Apre la pagina del Pro: cosa e' sbloccato e dove si trova.
-                    Button { showPaywall = true } label: {
+                    Button { paywall = .everything } label: {
                         HStack(spacing: 6) {
                             Image(systemName: "checkmark.seal.fill")
                                 .foregroundStyle(Talky.amber)
@@ -296,7 +308,7 @@ struct ContentView: View {
     }
 
     private func showUpsell() {
-        showPaywall = true
+        paywall = .everything
     }
 
     private func backdropSwatch(_ item: ConsoleBackdrop) -> some View {
@@ -305,7 +317,7 @@ struct ContentView: View {
 
         return Button {
             if locked {
-                showPaywall = true
+                paywall = .everything
             } else {
                 withAnimation(.easeOut(duration: 0.25)) {
                     settings.backdropRaw = item.rawValue

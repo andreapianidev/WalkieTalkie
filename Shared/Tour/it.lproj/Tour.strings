@@ -71,3 +71,35 @@
 "resta.why.skip" = "Salta";
 "resta.why.note" = "Si apre la tua mail con la risposta già scritta: basta inviarla. In fondo vedi versione dell'app, dispositivo e lingua.";
 "resta.why.thanks" = "Grazie, leggo tutte le risposte.";
+
+/* Ascolto dell'onboarding, walkie senza nessuno vicino, pagina Pro per argomento (iPhone e Mac) */
+"onboarding_listen_title" = "Senti la radio, adesso";
+"onboarding_listen_body" = "Tocca il tasto: parte una radio del tuo Paese. Niente registrazione, niente permessi.";
+"onboarding_listen_button" = "Ascolta adesso";
+"onboarding_listen_live_title" = "Stai ascoltando in diretta";
+"onboarding_listen_live_body" = "Più di 330 radio da tutto il mondo, via internet. Vai avanti: la radio resta accesa.";
+"onboarding_listen_another" = "Un'altra radio";
+"onboarding_listen_failed_title" = "Questa radio non risponde";
+"onboarding_listen_failed_body" = "Provane un'altra. Se non ne parte nessuna, controlla la connessione a internet.";
+"walkie_alone" = "Ancora nessun altro Talky vicino";
+"walkie_alone_listen" = "Intanto ascolta la radio";
+"paywall.focus.onboarding.title" = "Tutta la radio che vuoi";
+"paywall.focus.onboarding.subtitle" = "Ne hai appena sentita una. Con Talky Pro le hai tutte, più CB e onde corte dal vivo senza limite al giorno.";
+"paywall.focus.stations.title" = "Tutte le radio del mondo";
+"paywall.focus.stations.subtitle" = "Senza Pro provi le radio internazionali per %d minuti al giorno. Con Pro le ascolti quanto vuoi.";
+"paywall.focus.live.title" = "Continua ad ascoltare dal vivo";
+"paywall.focus.live.subtitle" = "Senza Pro, CB, onde corte e POC dal vivo si fermano dopo %d minuti al giorno. Con Pro non si fermano mai.";
+"paywall.focus.scan.title" = "Lo SCAN trova chi parla";
+"paywall.focus.scan.subtitle" = "Scorre da solo i canali CB e si ferma quando sente una voce. Con Pro, senza limite al giorno.";
+"paywall.focus.background.title" = "Ascolta a schermo spento";
+"paywall.focus.background.subtitle" = "Metti il telefono in tasca: con Pro CB, onde corte e POC dal vivo continuano.";
+"paywall.focus.room.title" = "Una stanza privata per il tuo gruppo";
+"paywall.focus.room.subtitle" = "La apri tu con Pro, chi inviti entra gratis. Parlate via internet, a qualunque distanza.";
+"paywall.focus.privateChannel.title" = "Un canale solo vostro";
+"paywall.focus.privateChannel.subtitle" = "Scegli una password: ti sente solo chi la conosce.";
+"paywall.focus.recording.title" = "Conserva quello che dici";
+"paywall.focus.recording.subtitle" = "Registra le tue trasmissioni e riascoltale quando vuoi.";
+"paywall.focus.sleep.title" = "Addormentati con la radio";
+"paywall.focus.sleep.subtitle" = "Scegli per quanto tempo: si spegne da sola.";
+"paywall.focus.equalizer.title" = "La radio come piace a te";
+"paywall.focus.equalizer.subtitle" = "Più bassi, voci più chiare: l'equalizzatore fa parte di Talky Pro.";

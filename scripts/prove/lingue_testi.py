@@ -213,17 +213,18 @@ def somiglianza(atteso, letto):
 
 def schermate(cartella, lettore):
     errori = []
-    inglese, _ = leggi("WalkieTalkie/en.lproj/Localizable.strings")
+    inglese, _ = leggi("Shared/Tour/en.lproj/Tour.strings")
     for png in sorted(glob.glob(f"{cartella}/*.png")):
         lingua = os.path.basename(png)[:-4]
         voci, _ = leggi(f"WalkieTalkie/{lingua}.lproj/Localizable.strings")
+        ascolto = leggi(f"Shared/Tour/{lingua}.lproj/Tour.strings")[0]["onboarding_listen_title"]
         letto = subprocess.run([lettore, png, VISION[lingua], "en-US"], capture_output=True, text=True).stdout
-        titolo = somiglianza(voci["onboarding_listen_title"], letto)
+        titolo = somiglianza(ascolto, letto)
         bottone = somiglianza(voci["onboarding_continue"], letto)
         in_inglese = lingua != "en" and somiglianza(inglese["onboarding_listen_title"], letto) >= 0.8
         ok = titolo >= 0.8 and bottone >= 0.8 and not in_inglese
         print(f"{'ok    ' if ok else 'ERRORE'} {lingua:8} titolo {titolo:.2f}, bottone {bottone:.2f}"
-              f"{', ma in inglese' if in_inglese else ''}  ({voci['onboarding_listen_title']})")
+              f"{', ma in inglese' if in_inglese else ''}  ({ascolto})")
         if not ok:
             errori.append(lingua)
             print("        letto: " + " | ".join(letto.split("\n")[:12]))

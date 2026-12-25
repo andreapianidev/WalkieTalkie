@@ -71,3 +71,35 @@
 "resta.why.skip" = "Langkau";
 "resta.why.note" = "E-mel anda dibuka dengan jawapan yang sudah ditulis: hantar sahaja. Di bahagian bawah anda akan lihat versi aplikasi, peranti dan bahasa.";
 "resta.why.thanks" = "Terima kasih, saya baca semua jawapan.";
+
+/* Ascolto dell'onboarding, walkie senza nessuno vicino, pagina Pro per argomento (iPhone e Mac) */
+"onboarding_listen_title" = "Dengar radio sekarang";
+"onboarding_listen_body" = "Ketik butang: stesen dari negara anda akan dimainkan. Tanpa daftar, tanpa kebenaran.";
+"onboarding_listen_button" = "Dengar sekarang";
+"onboarding_listen_live_title" = "Anda mendengar secara langsung";
+"onboarding_listen_live_body" = "Lebih 330 stesen dari seluruh dunia, melalui internet. Teruskan: radio tetap dimainkan.";
+"onboarding_listen_another" = "Stesen lain";
+"onboarding_listen_failed_title" = "Stesen ini tak menjawab";
+"onboarding_listen_failed_body" = "Cuba yang lain. Kalau tiada satu pun berbunyi, semak sambungan internet anda.";
+"walkie_alone" = "Belum ada Talky lain berdekatan";
+"walkie_alone_listen" = "Dengar radio dulu";
+"paywall.focus.onboarding.title" = "Semua radio yang anda mahu";
+"paywall.focus.onboarding.subtitle" = "Anda baru dengar satu stesen. Dengan Talky Pro anda dapat semuanya, serta CB dan gelombang pendek langsung tanpa had harian.";
+"paywall.focus.stations.title" = "Semua stesen di dunia";
+"paywall.focus.stations.subtitle" = "Tanpa Pro, anda boleh cuba stesen antarabangsa %d minit sehari. Dengan Pro, dengar selama mana anda suka.";
+"paywall.focus.live.title" = "Terus dengar secara langsung";
+"paywall.focus.live.subtitle" = "Tanpa Pro, CB, gelombang pendek dan POC langsung berhenti selepas %d minit sehari. Dengan Pro, tak pernah berhenti.";
+"paywall.focus.scan.title" = "SCAN cari siapa bercakap";
+"paywall.focus.scan.subtitle" = "Ia menyemak saluran CB sendiri dan berhenti apabila terdengar suara. Dengan Pro, tanpa had harian.";
+"paywall.focus.background.title" = "Dengar dengan skrin tertutup";
+"paywall.focus.background.subtitle" = "Simpan telefon dalam poket: dengan Pro, CB, gelombang pendek dan POC langsung terus dimainkan.";
+"paywall.focus.room.title" = "Bilik peribadi untuk kumpulan anda";
+"paywall.focus.room.subtitle" = "Anda buka dengan Pro, jemputan masuk percuma. Bercakap melalui internet, pada sebarang jarak.";
+"paywall.focus.privateChannel.title" = "Saluran khas untuk anda";
+"paywall.focus.privateChannel.subtitle" = "Pilih kata laluan: hanya yang mengetahuinya boleh dengar anda.";
+"paywall.focus.recording.title" = "Simpan apa yang anda cakap";
+"paywall.focus.recording.subtitle" = "Rakam siaran anda dan dengar semula bila-bila masa.";
+"paywall.focus.sleep.title" = "Tidur ditemani radio";
+"paywall.focus.sleep.subtitle" = "Pilih tempohnya: radio akan tutup sendiri.";
+"paywall.focus.equalizer.title" = "Radio ikut cita rasa anda";
+"paywall.focus.equalizer.subtitle" = "Lebih bes, suara lebih jelas: penyama bunyi ada dalam Talky Pro.";

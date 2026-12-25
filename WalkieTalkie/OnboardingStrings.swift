@@ -9,14 +9,14 @@ import Foundation
 
 struct OnboardingStrings {
     // MARK: - Page 1: real listening
-    static let listenTitle = NSLocalizedString("onboarding_listen_title", comment: "Page 1 title, before anything plays")
-    static let listenBody = NSLocalizedString("onboarding_listen_body", comment: "Page 1 body, before anything plays")
-    static let listenButton = NSLocalizedString("onboarding_listen_button", comment: "Big round button that starts a radio station")
-    static let listenLiveTitle = NSLocalizedString("onboarding_listen_live_title", comment: "Page 1 title while a station plays")
-    static let listenLiveBody = NSLocalizedString("onboarding_listen_live_body", comment: "Page 1 body while a station plays")
-    static let listenAnother = NSLocalizedString("onboarding_listen_another", comment: "Button: play another station")
-    static let listenFailedTitle = NSLocalizedString("onboarding_listen_failed_title", comment: "The station did not start")
-    static let listenFailedBody = NSLocalizedString("onboarding_listen_failed_body", comment: "The station did not start: what to do")
+    static let listenTitle = NSLocalizedString("onboarding_listen_title", tableName: "Tour", comment: "Page 1 title, before anything plays")
+    static let listenBody = NSLocalizedString("onboarding_listen_body", tableName: "Tour", comment: "Page 1 body, before anything plays")
+    static let listenButton = NSLocalizedString("onboarding_listen_button", tableName: "Tour", comment: "Big round button that starts a radio station")
+    static let listenLiveTitle = NSLocalizedString("onboarding_listen_live_title", tableName: "Tour", comment: "Page 1 title while a station plays")
+    static let listenLiveBody = NSLocalizedString("onboarding_listen_live_body", tableName: "Tour", comment: "Page 1 body while a station plays")
+    static let listenAnother = NSLocalizedString("onboarding_listen_another", tableName: "Tour", comment: "Button: play another station")
+    static let listenFailedTitle = NSLocalizedString("onboarding_listen_failed_title", tableName: "Tour", comment: "The station did not start")
+    static let listenFailedBody = NSLocalizedString("onboarding_listen_failed_body", tableName: "Tour", comment: "The station did not start: what to do")
 
     // MARK: - Page 3: two Talky (the walkie needs Talky on the other phone too)
     static let twoTalkyTitle = NSLocalizedString("onboarding_two_talky_title", comment: "Page 2 title: the walkie needs two Talky")

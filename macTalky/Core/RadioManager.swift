@@ -109,6 +109,13 @@ class RadioManager: NSObject, ObservableObject {
     private var radioPlayer: AVPlayer?
     private let logger = Logger.shared
     private var listenCheck: DispatchWorkItem?
+    /// Le radio da provare se quella scelta non parte.
+    private var waitingStations: [RadioStation] = []
+    /// Le stazioni Pro si provano qualche minuto al giorno, come le bande dal vivo.
+    private let proTaste = DailyAllowance(dayKey: "pro_station_day", usedKey: "pro_station_used")
+    private var tasteClock: Timer?
+    /// La stazione fermata a prova finita: si riprende se arriva Talky Pro.
+    private var stationCutShort: RadioStation?
     
     @Published var isPlaying = false
     @Published var currentStation: RadioStation?
@@ -643,7 +650,7 @@ class RadioManager: NSObject, ObservableObject {
     func playStation(_ station: RadioStation) {
         // Pro gate: blocca la riproduzione delle stazioni internazionali premium per utenti non Pro.
         // La UI osserva `blockedByPaywall` e si occupa di mostrare il paywall.
-        if station.isPro && !UserDefaults.standard.bool(forKey: "fastboot_isProUser") {
+        if isBehindPaywall(station) {
             logger.logInfo("Riproduzione bloccata da paywall per stazione Pro: \(station.name)")
             blockedByPaywall = true
             return
@@ -708,6 +715,80 @@ class RadioManager: NSObject, ObservableObject {
         logger.logAudioInfo("Avviata riproduzione: \(station.name) - \(station.country)")
     }
 
+    /// La prima radio di chi non ne ha mai ascoltata una: se in otto secondi
+    /// non suona si passa alla successiva.
+    func playFirstStation() {
+        waitingStations = firstStations
+        playNextWaiting()
+    }
+
+    /// "Un'altra radio" nell'onboarding: il giro parte da quelle di casa e
+    /// continua con le altre gratuite, mai una Pro.
+    func playAnotherFreeStation() {
+        let home = firstStations
+        let homeIDs = Set(home.map(\.id))
+        let round = home + freeStations.filter { !homeIDs.contains($0.id) }
+        guard !round.isEmpty else { return }
+        let next = round.firstIndex { $0.id == currentStation?.id }.map { ($0 + 1) % round.count } ?? 0
+        waitingStations = Array(round[next...] + round[..<next])
+        playNextWaiting()
+    }
+
+    private func playNextWaiting() {
+        guard let station = waitingStations.first else { return }
+        let rest = Array(waitingStations.dropFirst())
+        playStation(station)
+        waitingStations = rest
+        DispatchQueue.main.asyncAfter(deadline: .now() + 8) { [weak self] in
+            guard let self, self.isPlaying, self.currentStation?.id == station.id,
+                  self.radioPlayer?.timeControlStatus != .playing else { return }
+            self.playNextWaiting()
+        }
+    }
+
+    // MARK: - Prova delle stazioni Pro
+
+    func needsPro(_ station: RadioStation) -> Bool {
+        station.isPro && !UserDefaults.standard.bool(forKey: "fastboot_isProUser")
+    }
+
+    /// Stazione Pro che oggi non si puo' piu' ascoltare gratis.
+    func isBehindPaywall(_ station: RadioStation) -> Bool {
+        needsPro(station) && proTaste.secondsLeft == 0
+    }
+
+    /// Chiuso il paywall aperto a prova finita: con Pro torna la stazione di
+    /// prima, senza Pro una gratuita. Chi ascoltava non resta in silenzio.
+    func resumeAfterTaste() {
+        guard let station = stationCutShort else { return }
+        stationCutShort = nil
+        guard currentStation == nil else { return }
+        playStation(isBehindPaywall(station) ? resumeStation : station)
+    }
+
+    private func startTasteClock() {
+        guard tasteClock == nil, let station = currentStation, needsPro(station) else { return }
+        tasteClock = Timer.scheduledTimer(withTimeInterval: 5, repeats: true) { [weak self] _ in
+            self?.spendTaste()
+        }
+    }
+
+    private func stopTasteClock() {
+        tasteClock?.invalidate()
+        tasteClock = nil
+    }
+
+    private func spendTaste() {
+        guard let station = currentStation, needsPro(station) else { return stopTasteClock() }
+        guard radioPlayer?.timeControlStatus == .playing else { return }
+        proTaste.spend(5)
+        guard proTaste.secondsLeft == 0 else { return }
+        logger.logInfo("Prova delle stazioni Pro finita per oggi: \(station.name)")
+        stopRadio()
+        stationCutShort = station
+        blockedByPaywall = true
+    }
+
     private func recordPlayedStation(_ station: RadioStation) {
         UserDefaults.standard.set(station.id, forKey: lastStationKey)
         // Sposta in cima ai recenti (rimuovi duplicato precedente)
@@ -731,6 +812,8 @@ class RadioManager: NSObject, ObservableObject {
     }
 
     func stopRadio(resyncWalkieAfter: Bool = true) {
+        waitingStations = []
+        stopTasteClock()
         teardownPlayer()
         RadioScope.shared.detach()
         isPlaying = false
@@ -1093,8 +1176,10 @@ class RadioManager: NSObject, ObservableObject {
                 guard let self = self, player === self.radioPlayer else { return }
                 switch player.timeControlStatus {
                 case .playing:
+                    self.waitingStations = []
                     self.isBuffering = false
                     self.isPlaying = true
+                    self.startTasteClock()
                     if let id = self.currentStation?.id {
                         StationHealth.shared.played(id)
                         self.scheduleListenCheck(stationID: id)
@@ -1120,7 +1205,11 @@ class RadioManager: NSObject, ObservableObject {
                 guard let self = self, item === self.radioPlayer?.currentItem else { return }
                 if item.status == .failed {
                     if let id = self.currentStation?.id { StationHealth.shared.failed(id) }
-                    self.handlePlaybackError(item.error)
+                    if self.waitingStations.isEmpty {
+                        self.handlePlaybackError(item.error)
+                    } else {
+                        self.playNextWaiting()
+                    }
                 }
             }
         }

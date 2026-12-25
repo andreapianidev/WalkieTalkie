@@ -2,7 +2,7 @@
 //  macTalky
 //
 //  Onboarding al primo avvio, replicato dallo spirito di quello iOS ma in
-//  forma di sheet desktop: 4 pagine (Walkie, Rete+Microfono, Live, Radio+Pro).
+//  forma di sheet desktop: 5 pagine, e la prima fa ascoltare una radio vera.
 //  Localizzato in-code in 18 lingue, le stesse di iOS (dalla 4.3.1 anche russo e arabo).
 
 import SwiftUI
@@ -14,7 +14,6 @@ private enum OBString {
     case welcomeTitle, welcomeBody
     case networkTitle, networkBody, networkTip, micGranted
     case liveTitle, liveBody
-    case radioTitle, radioBody
     case widgetsTitle, widgetsBody
     case proNote
     case next, back, start
@@ -38,9 +37,7 @@ private enum OBString {
             .networkTip: "All devices must be on the same Wi-Fi network. There's nothing to pair: everyone starts on the public channel and finds each other on their own.",
             .micGranted: "Microphone authorized",
             .liveTitle: "Real CB, shortwave and POC on your Mac",
-            .liveBody: "Real receivers and channels around the world, the one nearest to you, with its spectrum and waterfall live. On POC you can talk too. 5 free minutes a day, unlimited with Talky Pro.",
-            .radioTitle: "330+ world radio stations",
-            .radioBody: "Switch to the Radio module for stations from 80+ countries, with favorites, filters, media keys and level bars that follow the music.",
+            .liveBody: "Real receivers and channels around the world, the one nearest to you, with its spectrum and waterfall live. On POC you can talk too. 10 free minutes a day, unlimited with Talky Pro.",
             .proNote: "Talky Pro and the Themes Pack are shared with the iOS app: one purchase unlocks iPhone, iPad and Mac.",
             .widgetsTitle: "Widgets on your desktop",
             .widgetsBody: "Talky channel, Propagation and Sun & bands, with live SFI, Kp and band data. Right-click the desktop, Edit Widgets, search for Talky.",
@@ -57,9 +54,7 @@ private enum OBString {
             .networkTip: "Tutti i dispositivi devono stare sulla stessa rete Wi-Fi. Non c'è niente da abbinare a mano: si parte tutti dal canale pubblico e ci si trova da soli.",
             .micGranted: "Microfono autorizzato",
             .liveTitle: "CB, onde corte e POC veri sul tuo Mac",
-            .liveBody: "Ricevitori e canali veri in tutto il mondo, quello più vicino a te, con spettro e cascata dal vivo. Su POC puoi anche parlare. 5 minuti gratis al giorno, senza limiti con Talky Pro.",
-            .radioTitle: "Oltre 330 radio dal mondo",
-            .radioBody: "Passa al modulo Radio per stazioni da più di 80 paesi, con preferiti, filtri, tasti multimediali e barre del livello che seguono la musica.",
+            .liveBody: "Ricevitori e canali veri in tutto il mondo, quello più vicino a te, con spettro e cascata dal vivo. Su POC puoi anche parlare. 10 minuti gratis al giorno, senza limiti con Talky Pro.",
             .proNote: "Talky Pro e il Pacchetto Temi sono condivisi con l'app iOS: un solo acquisto sblocca iPhone, iPad e Mac.",
             .widgetsTitle: "Widget sulla scrivania",
             .widgetsBody: "Canale Talky, Propagazione e Sole e bande, con SFI, Kp e bande dal vivo. Clic destro sulla scrivania, Modifica widget, cerca Talky.",
@@ -76,9 +71,7 @@ private enum OBString {
             .networkTip: "Alle Geräte müssen im selben WLAN sein. Es gibt nichts zu koppeln: Alle starten auf dem öffentlichen Kanal und finden sich von selbst.",
             .micGranted: "Mikrofon autorisiert",
             .liveTitle: "Echter CB-Funk, Kurzwelle und POC auf deinem Mac",
-            .liveBody: "Echte Empfänger und Kanäle auf der ganzen Welt, der nächste zu dir, mit Spektrum und Wasserfall live. Auf POC kannst du auch sprechen. 5 Minuten täglich kostenlos, ohne Limit mit Talky Pro.",
-            .radioTitle: "Über 330 Sender aus aller Welt",
-            .radioBody: "Wechsle ins Radio-Modul für Sender aus mehr als 80 Ländern, mit Favoriten, Filtern, Medientasten und Pegelbalken, die der Musik folgen.",
+            .liveBody: "Echte Empfänger und Kanäle auf der ganzen Welt, der nächste zu dir, mit Spektrum und Wasserfall live. Auf POC kannst du auch sprechen. 10 Minuten täglich kostenlos, ohne Limit mit Talky Pro.",
             .proNote: "Talky Pro und das Themes-Paket werden mit der iOS-App geteilt: Ein Kauf schaltet iPhone, iPad und Mac frei.",
             .widgetsTitle: "Widgets auf dem Schreibtisch",
             .widgetsBody: "Talky-Kanal, Ausbreitung und Sonne & Bänder, mit aktuellen SFI-, Kp- und Banddaten. Rechtsklick auf den Schreibtisch, Widgets bearbeiten, nach Talky suchen.",
@@ -95,9 +88,7 @@ private enum OBString {
             .networkTip: "Todos los dispositivos deben estar en la misma red Wi-Fi. No hay nada que emparejar: todos empiezan en el canal público y se encuentran solos.",
             .micGranted: "Micrófono autorizado",
             .liveTitle: "CB, onda corta y POC reales en tu Mac",
-            .liveBody: "Receptores y canales reales en todo el mundo, el más cercano a ti, con su espectro y su cascada en directo. En POC también puedes hablar. 5 minutos gratis al día, sin límite con Talky Pro.",
-            .radioTitle: "Más de 330 radios del mundo",
-            .radioBody: "Pasa al módulo Radio para emisoras de más de 80 países, con favoritos, filtros, teclas multimedia y barras de nivel que siguen la música.",
+            .liveBody: "Receptores y canales reales en todo el mundo, el más cercano a ti, con su espectro y su cascada en directo. En POC también puedes hablar. 10 minutos gratis al día, sin límite con Talky Pro.",
             .proNote: "Talky Pro y el Pack de Temas se comparten con la app de iOS: una sola compra desbloquea iPhone, iPad y Mac.",
             .widgetsTitle: "Widgets en el escritorio",
             .widgetsBody: "Canal Talky, Propagación y Sol y bandas, con SFI, Kp y bandas en directo. Clic derecho en el escritorio, Editar widgets, busca Talky.",
@@ -114,9 +105,7 @@ private enum OBString {
             .networkTip: "Tous les appareils doivent être sur le même réseau Wi-Fi. Rien à appairer : tout le monde démarre sur le canal public et se trouve tout seul.",
             .micGranted: "Micro autorisé",
             .liveTitle: "La vraie CB, les ondes courtes et le POC sur votre Mac",
-            .liveBody: "De vrais récepteurs et canaux partout dans le monde, le plus proche de vous, avec son spectre et sa cascade en direct. Sur POC, vous pouvez aussi parler. 5 minutes gratuites par jour, sans limite avec Talky Pro.",
-            .radioTitle: "Plus de 330 radios du monde",
-            .radioBody: "Passez au module Radio pour des stations de plus de 80 pays, avec favoris, filtres, touches multimédia et barres de niveau qui suivent la musique.",
+            .liveBody: "De vrais récepteurs et canaux partout dans le monde, le plus proche de vous, avec son spectre et sa cascade en direct. Sur POC, vous pouvez aussi parler. 10 minutes gratuites par jour, sans limite avec Talky Pro.",
             .proNote: "Talky Pro et le Pack de thèmes sont partagés avec l'app iOS : un seul achat débloque iPhone, iPad et Mac.",
             .widgetsTitle: "Des widgets sur le bureau",
             .widgetsBody: "Canal Talky, Propagation et Soleil et bandes, avec SFI, Kp et bandes en direct. Clic droit sur le bureau, Modifier les widgets, cherchez Talky.",
@@ -133,9 +122,7 @@ private enum OBString {
             .networkTip: "すべての端末を同じWi-Fiネットワークに接続してください。手動でペアリングするものはありません。全員が公開チャンネルから始まり、自動で見つかります。",
             .micGranted: "マイク許可済み",
             .liveTitle: "本物のCB・短波・POCをMacで",
-            .liveBody: "世界中の本物の受信機とチャンネルから、いちばん近いものを選び、スペクトラムとウォーターフォールをライブ表示。POCでは話すこともできます。毎日5分無料、Talky Proなら無制限。",
-            .radioTitle: "世界330局以上のラジオ",
-            .radioBody: "ラジオモジュールで80か国以上の局を。お気に入り、フィルター、メディアキー、音楽に合わせて動くレベルバー付き。",
+            .liveBody: "世界中の本物の受信機とチャンネルから、いちばん近いものを選び、スペクトラムとウォーターフォールをライブ表示。POCでは話すこともできます。毎日10分無料、Talky Proなら無制限。",
             .proNote: "Talky ProとテーマパックはiOSアプリと共通。1回の購入でiPhone・iPad・Macすべてで使えます。",
             .widgetsTitle: "デスクトップにウィジェット",
             .widgetsBody: "Talkyチャンネル、伝搬、太陽とバンド。SFI・Kp・バンドをライブ表示。デスクトップを右クリック、ウィジェットを編集、Talkyを検索。",
@@ -152,9 +139,7 @@ private enum OBString {
             .networkTip: "모든 기기가 같은 Wi-Fi 네트워크에 있어야 합니다. 따로 페어링할 것은 없습니다. 모두 공개 채널에서 시작해 알아서 서로를 찾습니다.",
             .micGranted: "마이크 허용됨",
             .liveTitle: "Mac에서 진짜 CB, 단파, POC",
-            .liveBody: "전 세계의 실제 수신기와 채널 중 가장 가까운 것을 골라 스펙트럼과 워터폴을 실시간으로. POC에서는 말할 수도 있습니다. 매일 5분 무료, Talky Pro는 무제한.",
-            .radioTitle: "전 세계 330개 이상의 라디오",
-            .radioBody: "라디오 모듈에서 80개국 이상의 방송국을. 즐겨찾기, 필터, 미디어 키, 음악에 맞춰 움직이는 레벨 막대.",
+            .liveBody: "전 세계의 실제 수신기와 채널 중 가장 가까운 것을 골라 스펙트럼과 워터폴을 실시간으로. POC에서는 말할 수도 있습니다. 매일 10분 무료, Talky Pro는 무제한.",
             .proNote: "Talky Pro와 테마 팩은 iOS 앱과 공유됩니다. 한 번 구매로 iPhone, iPad, Mac 모두 잠금 해제.",
             .widgetsTitle: "데스크탑 위젯",
             .widgetsBody: "Talky 채널, 전파 상태, 태양과 밴드, 실시간 SFI, Kp, 밴드 데이터. 데스크탑에서 오른쪽 클릭, 위젯 편집, Talky 검색.",
@@ -171,9 +156,7 @@ private enum OBString {
             .networkTip: "Todos os aparelhos precisam estar na mesma rede Wi-Fi. Não há nada para parear: todo mundo começa no canal público e se encontra sozinho.",
             .micGranted: "Microfone autorizado",
             .liveTitle: "PX, ondas curtas e POC de verdade no seu Mac",
-            .liveBody: "Receptores e canais reais no mundo todo, o mais perto de você, com espectro e cascata ao vivo. No POC você também pode falar. 5 minutos grátis por dia, sem limite com o Talky Pro.",
-            .radioTitle: "Mais de 330 rádios do mundo",
-            .radioBody: "Passe para o módulo Rádio para estações de mais de 80 países, com favoritos, filtros, teclas de mídia e barras de nível que acompanham a música.",
+            .liveBody: "Receptores e canais reais no mundo todo, o mais perto de você, com espectro e cascata ao vivo. No POC você também pode falar. 10 minutos grátis por dia, sem limite com o Talky Pro.",
             .proNote: "O Talky Pro e o Pacote de Temas são compartilhados com o app iOS: uma compra desbloqueia iPhone, iPad e Mac.",
             .widgetsTitle: "Widgets na mesa",
             .widgetsBody: "Canal Talky, Propagação e Sol e faixas, com SFI, Kp e bandas ao vivo. Clique com o botão direito na mesa, Editar widgets, procure Talky.",
@@ -190,9 +173,7 @@ private enum OBString {
             .networkTip: "อุปกรณ์ทุกเครื่องต้องอยู่บนเครือข่าย Wi-Fi เดียวกัน ไม่มีอะไรต้องจับคู่ ทุกคนเริ่มที่ช่องสาธารณะและหากันเจอเอง",
             .micGranted: "อนุญาตไมโครโฟนแล้ว",
             .liveTitle: "CB คลื่นสั้น และ POC จริงบน Mac",
-            .liveBody: "เครื่องรับและช่องจริงทั่วโลก เลือกเครื่องที่ใกล้คุณที่สุด พร้อมสเปกตรัมและวอเตอร์ฟอลล์สด บน POC คุณพูดได้ด้วย ฟรีวันละ 5 นาที ไม่จำกัดด้วย Talky Pro",
-            .radioTitle: "สถานีวิทยุทั่วโลกกว่า 330 สถานี",
-            .radioBody: "เปลี่ยนไปที่โมดูลวิทยุเพื่อฟังสถานีจากกว่า 80 ประเทศ พร้อมรายการโปรด ตัวกรอง ปุ่มสื่อ และแถบระดับเสียงที่ขยับตามเพลง",
+            .liveBody: "เครื่องรับและช่องจริงทั่วโลก เลือกเครื่องที่ใกล้คุณที่สุด พร้อมสเปกตรัมและวอเตอร์ฟอลล์สด บน POC คุณพูดได้ด้วย ฟรีวันละ 10 นาที ไม่จำกัดด้วย Talky Pro",
             .proNote: "Talky Pro และแพ็กธีมใช้ร่วมกับแอป iOS: ซื้อครั้งเดียวปลดล็อกทั้ง iPhone, iPad และ Mac",
             .widgetsTitle: "วิดเจ็ตบนเดสก์ท็อป",
             .widgetsBody: "ช่อง Talky, การแพร่กระจายคลื่น และ ดวงอาทิตย์และย่าน พร้อมข้อมูล SFI, Kp และย่านความถี่สด คลิกขวาที่เดสก์ท็อป แก้ไขวิดเจ็ต แล้วค้นหา Talky",
@@ -209,9 +190,7 @@ private enum OBString {
             .networkTip: "Tüm cihazlar aynı Wi-Fi ağında olmalı. Eşleştirilecek bir şey yok: herkes ortak kanaldan başlar ve birbirini kendiliğinden bulur.",
             .micGranted: "Mikrofon izni verildi",
             .liveTitle: "Mac'inde gerçek CB, kısa dalga ve POC",
-            .liveBody: "Dünyanın her yerinden gerçek alıcılar ve kanallar, sana en yakını, spektrumu ve şelalesiyle canlı. POC'de konuşabilirsin de. Her gün 5 dakika ücretsiz, Talky Pro ile sınırsız.",
-            .radioTitle: "Dünyadan 330'dan fazla radyo",
-            .radioBody: "80'den fazla ülkenin istasyonları için Radyo modülüne geç: favoriler, filtreler, medya tuşları ve müziği izleyen seviye çubukları.",
+            .liveBody: "Dünyanın her yerinden gerçek alıcılar ve kanallar, sana en yakını, spektrumu ve şelalesiyle canlı. POC'de konuşabilirsin de. Her gün 10 dakika ücretsiz, Talky Pro ile sınırsız.",
             .proNote: "Talky Pro ve Tema Paketi iOS uygulamasıyla ortaktır: tek satın alma iPhone, iPad ve Mac'i açar.",
             .widgetsTitle: "Masaüstünde widget'lar",
             .widgetsBody: "Talky kanalı, Yayılım ve Güneş ve bantlar, canlı SFI, Kp ve bant verileriyle. Masaüstüne sağ tıkla, Widget'ları Düzenle, Talky'yi ara.",
@@ -228,9 +207,7 @@ private enum OBString {
             .networkTip: "Tất cả thiết bị phải ở cùng một mạng Wi-Fi. Không có gì phải ghép nối: mọi người đều bắt đầu ở kênh công khai và tự tìm thấy nhau.",
             .micGranted: "Đã cho phép micrô",
             .liveTitle: "CB, sóng ngắn và POC thật trên Mac",
-            .liveBody: "Máy thu và kênh thật khắp thế giới, chọn cái gần bạn nhất, với phổ tần và thác nước trực tiếp. Trên POC bạn cũng có thể nói. 5 phút miễn phí mỗi ngày, không giới hạn với Talky Pro.",
-            .radioTitle: "Hơn 330 đài phát thanh thế giới",
-            .radioBody: "Chuyển sang mô-đun Radio để nghe đài từ hơn 80 quốc gia, có yêu thích, bộ lọc, phím đa phương tiện và thanh mức âm chạy theo âm nhạc.",
+            .liveBody: "Máy thu và kênh thật khắp thế giới, chọn cái gần bạn nhất, với phổ tần và thác nước trực tiếp. Trên POC bạn cũng có thể nói. 10 phút miễn phí mỗi ngày, không giới hạn với Talky Pro.",
             .proNote: "Talky Pro và Gói chủ đề dùng chung với ứng dụng iOS: mua một lần, mở khóa iPhone, iPad và Mac.",
             .widgetsTitle: "Widget trên màn hình nền",
             .widgetsBody: "Kênh Talky, Truyền sóng và Mặt trời và băng tần, với dữ liệu SFI, Kp và băng tần trực tiếp. Bấm chuột phải vào màn hình nền, Sửa tiện ích, tìm Talky.",
@@ -247,9 +224,7 @@ private enum OBString {
             .networkTip: "Semua peranti mesti berada pada rangkaian Wi-Fi yang sama. Tiada apa-apa untuk digandingkan: semua bermula pada saluran awam dan menemui satu sama lain sendiri.",
             .micGranted: "Mikrofon dibenarkan",
             .liveTitle: "CB, gelombang pendek dan POC sebenar di Mac anda",
-            .liveBody: "Penerima dan saluran sebenar di seluruh dunia, yang paling dekat dengan anda, dengan spektrum dan air terjun secara langsung. Di POC anda juga boleh bercakap. 5 minit percuma sehari, tanpa had dengan Talky Pro.",
-            .radioTitle: "Lebih 330 stesen radio dunia",
-            .radioBody: "Tukar ke modul Radio untuk stesen dari lebih 80 negara, dengan kegemaran, penapis, kekunci media dan bar tahap yang mengikut muzik.",
+            .liveBody: "Penerima dan saluran sebenar di seluruh dunia, yang paling dekat dengan anda, dengan spektrum dan air terjun secara langsung. Di POC anda juga boleh bercakap. 10 minit percuma sehari, tanpa had dengan Talky Pro.",
             .proNote: "Talky Pro dan Pek Tema dikongsi dengan apl iOS: satu pembelian membuka iPhone, iPad dan Mac.",
             .widgetsTitle: "Widget di desktop",
             .widgetsBody: "Saluran Talky, Perambatan dan Matahari & jalur, dengan data SFI, Kp dan jalur secara langsung. Klik kanan pada desktop, Edit Widget, cari Talky.",
@@ -266,9 +241,7 @@ private enum OBString {
             .networkTip: "所有设备必须连到同一个 Wi-Fi 网络。没有什么需要手动配对：大家都从公开频道开始，会自己找到彼此。",
             .micGranted: "麦克风已授权",
             .liveTitle: "在 Mac 上收听真实的 CB、短波和 POC",
-            .liveBody: "来自全球的真实接收机和频道，为你选最近的一台，频谱和瀑布图实时显示。在 POC 上你也可以说话。每天免费 5 分钟，Talky Pro 不限时长。",
-            .radioTitle: "全球 330 多个电台",
-            .radioBody: "切换到电台模块，收听 80 多个国家的电台，支持收藏、筛选、媒体键，电平条随音乐跳动。",
+            .liveBody: "来自全球的真实接收机和频道，为你选最近的一台，频谱和瀑布图实时显示。在 POC 上你也可以说话。每天免费 10 分钟，Talky Pro 不限时长。",
             .proNote: "Talky Pro 和主题包与 iOS 应用通用:一次购买,解锁 iPhone、iPad 和 Mac。",
             .widgetsTitle: "桌面小组件",
             .widgetsBody: "Talky 频道、传播和太阳与波段，实时显示 SFI、Kp 和波段数据。在桌面上点按右键，编辑小组件，搜索 Talky。",
@@ -285,9 +258,7 @@ private enum OBString {
             .networkTip: "所有裝置必須連到同一個 Wi-Fi 網路。沒有什麼需要手動配對：大家都從公開頻道開始，會自己找到彼此。",
             .micGranted: "麥克風已授權",
             .liveTitle: "在 Mac 上收聽真實的 CB、短波和 POC",
-            .liveBody: "來自全球的真實接收機和頻道，為你選最近的一台，頻譜和瀑布圖即時顯示。在 POC 上你也可以說話。每天免費 5 分鐘，Talky Pro 不限時長。",
-            .radioTitle: "全球 330 多個電台",
-            .radioBody: "切換到電台模組，收聽 80 多個國家的電台，支援收藏、篩選、媒體鍵，音量條隨音樂跳動。",
+            .liveBody: "來自全球的真實接收機和頻道，為你選最近的一台，頻譜和瀑布圖即時顯示。在 POC 上你也可以說話。每天免費 10 分鐘，Talky Pro 不限時長。",
             .proNote: "Talky Pro 與主題包與 iOS 應用程式通用:一次購買,解鎖 iPhone、iPad 與 Mac。",
             .widgetsTitle: "桌面小工具",
             .widgetsBody: "Talky 頻道、傳播和太陽與波段，即時顯示 SFI、Kp 和波段資料。在桌面上按右鍵，編輯小工具，搜尋 Talky。",
@@ -304,9 +275,7 @@ private enum OBString {
             .networkTip: "Semua perangkat harus ada di jaringan Wi-Fi yang sama. Tidak ada yang perlu dipasangkan: semua mulai di saluran publik dan saling menemukan sendiri.",
             .micGranted: "Mikrofon diizinkan",
             .liveTitle: "CB, gelombang pendek, dan POC sungguhan di Mac-mu",
-            .liveBody: "Penerima dan saluran sungguhan di seluruh dunia, yang paling dekat denganmu, dengan spektrum dan waterfall langsung. Di POC kamu juga bisa bicara. Gratis 5 menit sehari, tanpa batas dengan Talky Pro.",
-            .radioTitle: "330+ stasiun radio dunia",
-            .radioBody: "Pindah ke modul Radio untuk stasiun dari 80+ negara, dengan favorit, filter, tombol media, dan bar level yang mengikuti musik.",
+            .liveBody: "Penerima dan saluran sungguhan di seluruh dunia, yang paling dekat denganmu, dengan spektrum dan waterfall langsung. Di POC kamu juga bisa bicara. Gratis 10 menit sehari, tanpa batas dengan Talky Pro.",
             .proNote: "Talky Pro dan Paket Tema berlaku juga di aplikasi iOS: satu pembelian membuka iPhone, iPad, dan Mac.",
             .widgetsTitle: "Widget di desktop",
             .widgetsBody: "Saluran Talky, Propagasi, dan Matahari & pita, dengan data SFI, Kp, dan pita langsung. Klik kanan desktop, Edit Widget, cari Talky.",
@@ -323,9 +292,7 @@ private enum OBString {
             .networkTip: "Wszystkie urządzenia muszą być w tej samej sieci Wi-Fi. Nie trzeba niczego parować: wszyscy zaczynają na kanale publicznym i znajdują się sami.",
             .micGranted: "Mikrofon dozwolony",
             .liveTitle: "Prawdziwe CB, fale krótkie i POC na Twoim Macu",
-            .liveBody: "Prawdziwe odbiorniki i kanały na całym świecie, ten najbliżej Ciebie, z widmem i wodospadem na żywo. Na POC możesz też mówić. 5 darmowych minut dziennie, bez ograniczeń z Talky Pro.",
-            .radioTitle: "Ponad 330 stacji radiowych ze świata",
-            .radioBody: "Przełącz na moduł Radio, aby słuchać stacji z ponad 80 krajów, z ulubionymi, filtrami, klawiszami multimedialnymi i wskaźnikami poziomu, które podążają za muzyką.",
+            .liveBody: "Prawdziwe odbiorniki i kanały na całym świecie, ten najbliżej Ciebie, z widmem i wodospadem na żywo. Na POC możesz też mówić. 10 darmowych minut dziennie, bez ograniczeń z Talky Pro.",
             .proNote: "Talky Pro i Pakiet motywów są wspólne z aplikacją na iOS: jeden zakup odblokowuje iPhone'a, iPada i Maca.",
             .widgetsTitle: "Widżety na biurku",
             .widgetsBody: "Kanał Talky, Propagacja oraz Słońce i pasma, z danymi SFI, Kp i pasm na żywo. Kliknij prawym przyciskiem biurko, Edytuj widżety, wyszukaj Talky.",
@@ -342,9 +309,7 @@ private enum OBString {
             .networkTip: "Все устройства должны быть в одной сети Wi-Fi. Ничего сопрягать не нужно: все начинают на общем канале и находят друг друга сами.",
             .micGranted: "Микрофон разрешён",
             .liveTitle: "Настоящий CB, короткие волны и POC на вашем Mac",
-            .liveBody: "Настоящие приёмники и каналы по всему миру, ближайший к вам, со спектром и водопадом в реальном времени. В POC можно и говорить. 5 бесплатных минут в день, без ограничений с Talky Pro.",
-            .radioTitle: "330+ радиостанций мира",
-            .radioBody: "Перейдите в модуль «Радио»: станции из 80+ стран, с избранным, фильтрами, медиаклавишами и индикаторами уровня в такт музыке.",
+            .liveBody: "Настоящие приёмники и каналы по всему миру, ближайший к вам, со спектром и водопадом в реальном времени. В POC можно и говорить. 10 бесплатных минут в день, без ограничений с Talky Pro.",
             .proNote: "Talky Pro и набор тем общие с приложением для iOS: одна покупка открывает iPhone, iPad и Mac.",
             .widgetsTitle: "Виджеты на рабочем столе",
             .widgetsBody: "Канал Talky, Прохождение и Солнце и диапазоны, с данными SFI, Kp и диапазонов в реальном времени. Щёлкните правой кнопкой по рабочему столу, «Изменить виджеты», найдите Talky.",
@@ -361,9 +326,7 @@ private enum OBString {
             .networkTip: "يجب أن تكون كل الأجهزة على شبكة Wi-Fi نفسها. لا شيء تحتاج إلى إقرانه: الجميع يبدأ على القناة العامة ويجد بعضهم بعضًا تلقائيًا.",
             .micGranted: "الميكروفون مسموح",
             .liveTitle: "CB حقيقي وموجات قصيرة وPOC على Mac",
-            .liveBody: "أجهزة استقبال وقنوات حقيقية حول العالم، أقربها إليك، مع الطيف والشلال مباشرة. على POC يمكنك التحدث أيضًا. 5 دقائق مجانية يوميًا، ودون حدود مع Talky Pro.",
-            .radioTitle: "أكثر من 330 محطة إذاعية عالمية",
-            .radioBody: "انتقل إلى وحدة الراديو لمحطات من أكثر من 80 بلدًا، مع المفضلة والفلاتر ومفاتيح الوسائط ومؤشرات مستوى تتبع الموسيقى.",
+            .liveBody: "أجهزة استقبال وقنوات حقيقية حول العالم، أقربها إليك، مع الطيف والشلال مباشرة. على POC يمكنك التحدث أيضًا. 10 دقائق مجانية يوميًا، ودون حدود مع Talky Pro.",
             .proNote: "يُشارك Talky Pro وحزمة السمات مع تطبيق iOS: شراء واحد يفتح iPhone وiPad وMac.",
             .widgetsTitle: "أدوات على سطح المكتب",
             .widgetsBody: "قناة Talky والانتشار والشمس والنطاقات، مع بيانات SFI وKp والنطاقات مباشرة. انقر بزر الماوس الأيمن على سطح المكتب، ثم «تعديل الأدوات»، وابحث عن Talky.",
@@ -383,6 +346,7 @@ struct OnboardingView: View {
 
     var onFinish: () -> Void
 
+    @ObservedObject private var radio = RadioManager.shared
     @State private var page = 0
     private let pageCount = 5
 
@@ -390,25 +354,22 @@ struct OnboardingView: View {
         VStack(spacing: 0) {
             Spacer(minLength: 26)
 
-            // La sheet ha altezza fissa (430) e la pagina di rete ora porta anche
+            // La sheet ha altezza fissa e la pagina di rete ora porta anche
             // il promemoria sulla stessa Wi-Fi: in tedesco e thai quel blocco
             // cresce parecchio, quindi il contenuto scorre invece di essere
             // tagliato contro il bordo inferiore.
             ScrollView(.vertical, showsIndicators: false) {
                 Group {
-                    // Prima la radio dal vivo, che e' la novita' della 2.1; il
-                    // walkie e il microfono subito dopo.
+                    // Prima un ascolto vero, poi le bande dal vivo, il walkie e il
+                    // microfono.
                     switch page {
-                    case 0: pageView(icon: "dot.radiowaves.left.and.right",
+                    case 0: ListenPage(radio: radio)
+                    case 1: pageView(icon: "dot.radiowaves.left.and.right",
                                      tint: Talky.amber,
                                      title: OBString.liveTitle.text,
                                      body: OBString.liveBody.text)
-                    case 1: walkiePage
-                    case 2: networkPage
-                    case 3: pageView(icon: "antenna.radiowaves.left.and.right.circle.fill",
-                                     tint: Talky.amber,
-                                     title: OBString.radioTitle.text,
-                                     body: OBString.radioBody.text)
+                    case 2: walkiePage
+                    case micPage: networkPage
                     default: widgetsPage
                     }
                 }
@@ -450,15 +411,19 @@ struct OnboardingView: View {
                 Button(page == pageCount - 1 ? OBString.start.text : OBString.next.text) {
                     advance()
                 }
-                .buttonStyle(ChipButtonStyle(filled: true))
-                .keyboardShortcut(.defaultAction)
+                // Finche' non suona niente il tasto pieno, e quello di Invio, e'
+                // "Ascolta adesso".
+                .buttonStyle(ChipButtonStyle(filled: !waitsForListening))
+                .keyboardShortcut(waitsForListening ? nil : .defaultAction)
             }
             .padding(.horizontal, 26)
             .padding(.bottom, 22)
         }
-        .frame(width: 480, height: 430)
+        .frame(width: 520, height: 520)
         .background(Talky.coal)
     }
+
+    private var waitsForListening: Bool { page == 0 && radio.currentStation == nil }
 
     private func finish() {
         onFinish()
@@ -466,7 +431,7 @@ struct OnboardingView: View {
     }
 
     /// Indice della pagina che spiega a cosa serve il microfono.
-    private var micPage: Int { 2 }
+    private var micPage: Int { 3 }
 
     /// Avanza di una pagina. Uscendo da `micPage` con il permesso ancora da
     /// decidere si presenta prima il prompt di sistema e si aspetta la risposta,
@@ -554,15 +519,10 @@ struct OnboardingView: View {
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 46)
                 .fixedSize(horizontal: false, vertical: true)
-            ShareLink(item: Self.storeURL, message: Text(OBString.inviteMessage.text)) {
-                Label(OBString.invite.text, systemImage: "square.and.arrow.up")
-            }
-            .buttonStyle(ChipButtonStyle(accent: Talky.teal))
+            InviteLink()
+                .buttonStyle(ChipButtonStyle(accent: Talky.teal))
         }
     }
-
-    /// Lo stesso link universale dell'invito iOS: dal Mac si manda a un telefono.
-    private static let storeURL = URL(string: "https://apps.apple.com/app/id6748584483")!
 
     private var widgetsPage: some View {
         VStack(spacing: 16) {
@@ -576,6 +536,118 @@ struct OnboardingView: View {
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 46)
                 .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+}
+
+/// L'invito a chi si ha vicino: dal Mac si manda il link a un telefono.
+struct InviteLink: View {
+    /// Lo stesso link universale dell'invito iOS.
+    private static let storeURL = URL(string: "https://apps.apple.com/app/id6748584483")!
+
+    var body: some View {
+        ShareLink(item: Self.storeURL, message: Text(OBString.inviteMessage.text)) {
+            Label(OBString.invite.text, systemImage: "square.and.arrow.up")
+        }
+    }
+}
+
+// MARK: - Ascolto vero
+
+/// Un tasto solo: parte una radio del Paese di chi ha davanti il Mac. L'audio
+/// non parte mai da solo.
+private struct ListenPage: View {
+    @ObservedObject var radio: RadioManager
+
+    private var isOnAir: Bool { radio.isPlaying && !radio.isBuffering && radio.currentStation != nil }
+    private var hasFailed: Bool { radio.currentStation != nil && !radio.isPlaying && !radio.isBuffering }
+
+    var body: some View {
+        VStack(spacing: 18) {
+            if let station = radio.currentStation {
+                receiver(station)
+                    .transition(.scale(scale: 0.94).combined(with: .opacity))
+            } else {
+                listenButton
+                    .transition(.scale(scale: 1.08).combined(with: .opacity))
+            }
+            VStack(spacing: 8) {
+                Text(text("title"))
+                    .font(.talkyTitle(21))
+                    .foregroundStyle(Talky.text)
+                Text(text("body"))
+                    .font(.system(size: 13, design: .rounded))
+                    .foregroundStyle(Talky.dim)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .multilineTextAlignment(.center)
+        }
+        .padding(.horizontal, 40)
+        .animation(.spring(response: 0.5, dampingFraction: 0.85), value: radio.currentStation == nil)
+    }
+
+    private func text(_ part: String) -> String {
+        let state = hasFailed ? "failed_" : radio.currentStation == nil ? "" : "live_"
+        return Tour.text("onboarding_listen_\(state)\(part)")
+    }
+
+    private var listenButton: some View {
+        Button { radio.playFirstStation() } label: {
+            ZStack {
+                BroadcastRings(color: Talky.amber)
+                    .frame(width: 250, height: 250)
+                Circle()
+                    .fill(Talky.amber)
+                    .frame(width: 140, height: 140)
+                VStack(spacing: 6) {
+                    Image(systemName: "play.fill")
+                        .font(.system(size: 36))
+                    Text(Tour.text("onboarding_listen_button"))
+                        .font(.system(size: 15, weight: .bold, design: .rounded))
+                        .multilineTextAlignment(.center)
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.6)
+                }
+                .foregroundStyle(Talky.coal)
+                .frame(width: 116)
+            }
+            .contentShape(Circle())
+        }
+        .buttonStyle(.plain)
+        .keyboardShortcut(.defaultAction)
+    }
+
+    private func receiver(_ station: RadioStation) -> some View {
+        VStack(spacing: 14) {
+            VStack(spacing: 10) {
+                HStack(spacing: 12) {
+                    Text(station.flagEmoji)
+                        .font(.system(size: 28))
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(station.name)
+                            .font(.system(size: 15, weight: .bold, design: .rounded))
+                            .foregroundStyle(Talky.text)
+                        Text("\(station.countryName) · \(station.genre)")
+                            .font(.system(size: 11, design: .rounded))
+                            .foregroundStyle(Talky.dim)
+                    }
+                    .lineLimit(1)
+                    Spacer(minLength: 0)
+                    if radio.isBuffering { ProgressView().controlSize(.small) }
+                }
+                TuningScale(position: TuningScale.position(frequency: station.frequency, id: station.id), settled: isOnAir)
+                    .frame(height: 30)
+                StationScope(radio: radio)
+                    .frame(height: 110)
+            }
+            .padding(14)
+            .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Color.black))
+            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Talky.stroke, lineWidth: 1))
+
+            Button { radio.playAnotherFreeStation() } label: {
+                Label(Tour.text("onboarding_listen_another"), systemImage: "forward.fill")
+            }
+            .buttonStyle(ChipButtonStyle())
         }
     }
 }

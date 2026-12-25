@@ -11,6 +11,8 @@ import StoreKit
 import AppKit
 
 struct PaywallView: View {
+    var focus = PaywallFocus.everything
+
     @EnvironmentObject private var iap: IAPManager
     @Environment(\.dismiss) private var dismiss
 
@@ -45,33 +47,33 @@ struct PaywallView: View {
                             .spaziata(4)
                             .foregroundStyle(Talky.amber)
                             .shadow(color: Talky.amberDeep.opacity(0.7), radius: 10)
-                        Text(MacString.onePurchase.text)
-                            .font(.system(size: 12, design: .rounded))
-                            .foregroundStyle(Talky.dim)
-                    }
-                    .padding(.top, 26)
-
-                    // Cosa comprende il Pro: la stessa lista della paywall iOS e di
-                    // "il tuo Talky Pro". Chi e' gia' Pro vede anche cosa fa ogni voce
-                    // e dove si trova, cosi' la paywall diventa la pagina del suo Pro.
-                    ConsolePanel(padding: 14) {
-                        VStack(alignment: .leading, spacing: iap.isProUser ? 12 : 9) {
-                            if iap.isProUser {
-                                Text(Tour.text("tour.yourpro.title").uppercased())
-                                    .font(.vfd(11, weight: .bold))
-                                    .spaziata(1.6)
-                                    .foregroundStyle(Talky.amber)
-                            }
-                            ForEach(ProPerk.here) { perk in
-                                feature(perk, detailed: iap.isProUser)
-                            }
+                        if !iap.isProUser, let title = focus.title, let subtitle = focus.subtitle {
+                            Text(title)
+                                .font(.system(size: 20, weight: .bold, design: .rounded))
+                                .foregroundStyle(Talky.text)
+                                .padding(.top, 8)
+                            Text(subtitle)
+                                .font(.system(size: 13, design: .rounded))
+                                .foregroundStyle(Talky.dim)
+                                .fixedSize(horizontal: false, vertical: true)
+                        } else {
+                            Text(MacString.onePurchase.text)
+                                .font(.system(size: 12, design: .rounded))
+                                .foregroundStyle(Talky.dim)
                         }
                     }
+                    .multilineTextAlignment(.center)
                     .frame(width: 380)
+                    .padding(.top, 26)
 
-                    if !iap.isProUser {
-                        supporterNote
-                            .frame(width: 380)
+                    // Chi e' gia' Pro vede tutta la lista, con cosa fa ogni voce e
+                    // dove si trova: la paywall diventa la pagina del suo Pro. Gli
+                    // altri vedono prima i tre vantaggi che c'entrano con quello che
+                    // stavano facendo, poi i prezzi, poi il resto.
+                    if iap.isProUser {
+                        perksPanel(ProPerk.here, title: Tour.text("tour.yourpro.title"), detailed: true)
+                    } else {
+                        perksPanel(focus.perks)
                     }
 
                     if iap.isProUser {
@@ -103,18 +105,17 @@ struct PaywallView: View {
                         .frame(width: 340)
                         .padding(.vertical, 10)
                     } else {
-                        // Il per sempre e' il terzo piano, accanto agli altri e con lo
-                        // stesso disegno: sotto, in piccolo, non lo vedeva nessuno, ed e'
-                        // quello che vende appena lo si vede. In evidenza resta l'annuale.
+                        // Prima il per sempre, in evidenza: costa poco piu' di un anno
+                        // ed e' quello che si compra di piu'.
                         HStack(spacing: 10) {
-                            if let weekly {
-                                planCard(weekly, title: MacString.weekly.text, highlight: false)
+                            if let lifetime, !iap.hasLifetime {
+                                planCard(lifetime, title: MacString.lifetimeCaps.text, highlight: true)
                             }
                             if let yearly {
-                                planCard(yearly, title: MacString.yearly.text, highlight: true)
+                                planCard(yearly, title: MacString.yearly.text, highlight: false)
                             }
-                            if let lifetime, !iap.hasLifetime {
-                                planCard(lifetime, title: MacString.lifetimeCaps.text, highlight: false)
+                            if let weekly {
+                                planCard(weekly, title: MacString.weekly.text, highlight: false)
                             }
                         }
                         .frame(width: 380)
@@ -144,6 +145,12 @@ struct PaywallView: View {
                             .buttonStyle(ChipButtonStyle(accent: Talky.teal))
                             .disabled(purchasing)
                         }
+                    }
+
+                    if !iap.isProUser {
+                        perksPanel(ProPerk.here.filter { !focus.perks.contains($0) })
+                        supporterNote
+                            .frame(width: 380)
                     }
 
                     if iap.hasLifetime {
@@ -197,6 +204,8 @@ struct PaywallView: View {
                     Text(MacString.renewal.text)
                         .frame(width: 380)
                         .multilineTextAlignment(.center)
+                        // Senza, sulla finestra bassa la frase finiva coi puntini.
+                        .fixedSize(horizontal: false, vertical: true)
                         .foregroundStyle(Talky.dim.opacity(0.7))
                 }
                 .font(.system(size: 10, design: .rounded))
@@ -258,6 +267,21 @@ struct PaywallView: View {
             RoundedRectangle(cornerRadius: 12, style: .continuous)
                 .strokeBorder(Talky.stroke, lineWidth: 1)
         )
+    }
+
+    private func perksPanel(_ perks: [ProPerk], title: String? = nil, detailed: Bool = false) -> some View {
+        ConsolePanel(padding: 14) {
+            VStack(alignment: .leading, spacing: detailed ? 12 : 9) {
+                if let title {
+                    Text(title.uppercased())
+                        .font(.vfd(11, weight: .bold))
+                        .spaziata(1.6)
+                        .foregroundStyle(Talky.amber)
+                }
+                ForEach(perks) { feature($0, detailed: detailed) }
+            }
+        }
+        .frame(width: 380)
     }
 
     private func feature(_ perk: ProPerk, detailed: Bool) -> some View {

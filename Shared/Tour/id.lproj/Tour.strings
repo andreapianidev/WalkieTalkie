@@ -71,3 +71,35 @@
 "resta.why.skip" = "Lewati";
 "resta.why.note" = "Emailmu akan terbuka dengan jawaban yang sudah tertulis: tinggal kirim. Di bagian bawah ada versi aplikasi, perangkat, dan bahasa.";
 "resta.why.thanks" = "Terima kasih, aku membaca semua jawaban.";
+
+/* Ascolto dell'onboarding, walkie senza nessuno vicino, pagina Pro per argomento (iPhone e Mac) */
+"onboarding_listen_title" = "Dengar radio sekarang";
+"onboarding_listen_body" = "Ketuk tombolnya: radio dari negaramu langsung diputar. Tanpa daftar, tanpa izin.";
+"onboarding_listen_button" = "Dengarkan";
+"onboarding_listen_live_title" = "Kamu mendengar siaran langsung";
+"onboarding_listen_live_body" = "Lebih dari 330 radio dari seluruh dunia, lewat internet. Lanjut saja: radio tetap menyala.";
+"onboarding_listen_another" = "Radio lain";
+"onboarding_listen_failed_title" = "Radio ini tidak merespons";
+"onboarding_listen_failed_body" = "Coba yang lain. Kalau tak ada yang bunyi, cek koneksi internetmu.";
+"walkie_alone" = "Belum ada Talky lain di dekatmu";
+"walkie_alone_listen" = "Dengar radio dulu";
+"paywall.focus.onboarding.title" = "Semua radio yang kamu mau";
+"paywall.focus.onboarding.subtitle" = "Kamu baru dengar satu. Dengan Talky Pro kamu dapat semuanya, plus CB dan gelombang pendek langsung tanpa batas harian.";
+"paywall.focus.stations.title" = "Semua radio di dunia";
+"paywall.focus.stations.subtitle" = "Tanpa Pro, kamu bisa coba radio internasional %d menit sehari. Dengan Pro, dengar sepuasnya.";
+"paywall.focus.live.title" = "Terus dengar langsung";
+"paywall.focus.live.subtitle" = "Tanpa Pro, CB, gelombang pendek, dan POC langsung berhenti setelah %d menit sehari. Dengan Pro tak pernah berhenti.";
+"paywall.focus.scan.title" = "SCAN cari yang bicara";
+"paywall.focus.scan.subtitle" = "Menjelajahi kanal CB sendiri dan berhenti saat ada suara. Dengan Pro, tanpa batas harian.";
+"paywall.focus.background.title" = "Dengar saat layar mati";
+"paywall.focus.background.subtitle" = "Kantongi ponselmu: dengan Pro, CB, gelombang pendek, dan POC langsung tetap diputar.";
+"paywall.focus.room.title" = "Ruang privat buat grupmu";
+"paywall.focus.room.subtitle" = "Kamu buka dengan Pro, yang kamu undang masuk gratis. Ngobrol lewat internet, sejauh apa pun.";
+"paywall.focus.privateChannel.title" = "Kanal khusus kalian";
+"paywall.focus.privateChannel.subtitle" = "Pilih kata sandi: hanya yang tahu yang bisa mendengarmu.";
+"paywall.focus.recording.title" = "Simpan ucapanmu";
+"paywall.focus.recording.subtitle" = "Rekam transmisimu dan putar lagi kapan saja.";
+"paywall.focus.sleep.title" = "Tidur ditemani radio";
+"paywall.focus.sleep.subtitle" = "Pilih durasinya: radio mati sendiri.";
+"paywall.focus.equalizer.title" = "Radio sesuai seleramu";
+"paywall.focus.equalizer.subtitle" = "Bass lebih mantap, suara lebih jernih: ekualiser ada di Talky Pro.";
