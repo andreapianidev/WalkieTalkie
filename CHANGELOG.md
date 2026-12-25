@@ -398,7 +398,7 @@ Sandboxed, no ads, no tracking.
 
 ## Talky iOS
 
-### [4.4] (192) · unreleased
+### [4.4] (192, App Store build 294) · sent for review on 2026-12-25
 
 #### Added
 - "Listen now", on the first page and in HF: Talky looks near you for someone who

@@ -175,8 +175,8 @@ def controlla_android():
 # ---------------------------------------------------------------- testi visibili
 
 def controlla_testi_visibili():
-    file_testo = [p for p in ROOT.rglob("*.strings") if "build" not in p.parts]
-    file_testo += [p for p in (ROOT / "Android").rglob("strings.xml") if "build" not in p.parts]
+    file_testo = [p for p in ROOT.rglob("*.strings") if not {"build", "build.noindex"} & set(p.parts)]
+    file_testo += [p for p in (ROOT / "Android").rglob("strings.xml") if not {"build", "build.noindex"} & set(p.parts)]
     for p in file_testo:
         testo = p.read_text(encoding="utf-8")
         # I commenti non li legge nessun utente: si svuotano tenendo le righe.
