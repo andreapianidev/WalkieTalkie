@@ -8,16 +8,6 @@
 import Foundation
 
 struct OnboardingStrings {
-    // MARK: - Page 1: real listening
-    static let listenTitle = NSLocalizedString("onboarding_listen_title", tableName: "Tour", comment: "Page 1 title, before anything plays")
-    static let listenBody = NSLocalizedString("onboarding_listen_body", tableName: "Tour", comment: "Page 1 body, before anything plays")
-    static let listenButton = NSLocalizedString("onboarding_listen_button", tableName: "Tour", comment: "Big round button that starts a radio station")
-    static let listenLiveTitle = NSLocalizedString("onboarding_listen_live_title", tableName: "Tour", comment: "Page 1 title while a station plays")
-    static let listenLiveBody = NSLocalizedString("onboarding_listen_live_body", tableName: "Tour", comment: "Page 1 body while a station plays")
-    static let listenAnother = NSLocalizedString("onboarding_listen_another", tableName: "Tour", comment: "Button: play another station")
-    static let listenFailedTitle = NSLocalizedString("onboarding_listen_failed_title", tableName: "Tour", comment: "The station did not start")
-    static let listenFailedBody = NSLocalizedString("onboarding_listen_failed_body", tableName: "Tour", comment: "The station did not start: what to do")
-
     // MARK: - Page 3: two Talky (the walkie needs Talky on the other phone too)
     static let twoTalkyTitle = NSLocalizedString("onboarding_two_talky_title", comment: "Page 2 title: the walkie needs two Talky")
     static let twoTalkyBody = NSLocalizedString("onboarding_two_talky_body", comment: "Page 2 body: install Talky on the other phone too")
@@ -27,14 +17,6 @@ struct OnboardingStrings {
     // MARK: - Page 3: push to talk
     static let p3Body = NSLocalizedString("onboarding_p3_ptt_body", comment: "Page 3 body")
 
-    // MARK: - Page 2: live bands
-    static let liveTitle = NSLocalizedString("onboarding.live.title", comment: "Live radio page title")
-    static let liveSubtitle = NSLocalizedString("onboarding.live.subtitle", comment: "Live radio page subtitle")
-    static let liveHF = NSLocalizedString("onboarding.live.hf", comment: "What HF offers")
-    static let liveCB = NSLocalizedString("onboarding.live.cb", comment: "What CB offers")
-    static let livePOC = NSLocalizedString("onboarding.live.poc", comment: "What POC offers")
-    static let liveNote = NSLocalizedString("onboarding.live.note", comment: "Listen only, free minutes per day (%d)")
-
     // MARK: - Permissions sheet
     static let micTitle = NSLocalizedString("onboarding_mic_title", comment: "Permissions sheet title, microphone only")
     static let permissionsDescription = NSLocalizedString("onboarding_mic_description", comment: "Why the microphone: the walkie; live CB and radio work without it")
@@ -43,10 +25,10 @@ struct OnboardingStrings {
 
     // MARK: - Page 4: where to start (before any permission)
     static let startTitle = NSLocalizedString("onboarding_start_title", comment: "Where do you start?")
-    static let startFriend = NSLocalizedString("onboarding_start_friend", comment: "I have a friend nearby")
-    static let startFriendDetail = NSLocalizedString("onboarding_start_friend_detail", comment: "Goes to the walkie")
+    static let startFriend = NSLocalizedString("start_pair", tableName: "Tour", comment: "I have a friend nearby")
+    static let startFriendDetail = NSLocalizedString("start_pair_detail", tableName: "Tour", comment: "Opens the pairing guide")
     static let startSolo = NSLocalizedString("onboarding_start_solo", comment: "I'm on my own")
-    static let startSoloDetail = NSLocalizedString("onboarding_start_solo_detail", comment: "Keeps the radio playing")
+    static let startSoloDetail = NSLocalizedString("start_solo_detail", tableName: "Tour", comment: "Keeps the live voice playing")
 
     // MARK: - Actions
     static let continueButton = NSLocalizedString("onboarding_continue", comment: "Continue button")

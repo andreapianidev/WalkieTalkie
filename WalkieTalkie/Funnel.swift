@@ -30,8 +30,14 @@ enum Funnel {
     /// Ultima pagina dell'onboarding: "friend" o "solo".
     static let onboardingPath = "onboarding_path"
     static let onboardingListenTapped = "onboarding_listen_tapped"
-    /// La radio dell'onboarding suona davvero, con i secondi dal tocco.
+    /// Nell'onboarding si sente davvero qualcuno, con i secondi dal tocco.
     static let onboardingListenPlaying = "onboarding_listen_playing"
+    /// La guida al primo collegamento: da dove si apre, il passo, il problema
+    /// mostrato, e a che punto si chiude.
+    static let guideOpened = "pairing_guide_opened"
+    static let guideStep = "pairing_guide_step"
+    static let guideObstacle = "pairing_guide_obstacle"
+    static let guideClosed = "pairing_guide_closed"
     static let whatsNewShown = "whats_new_shown"
     static let whatsNewTried = "whats_new_tried"
 

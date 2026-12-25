@@ -483,12 +483,6 @@
 "live_free_time_up" = "Menit gratis hari ini sudah habis. Ketuk untuk terus mendengar.";
 "live_free_left" = "Gratis hari ini %@";
 "live_pro_free_message" = "Kamu sudah memakai %d menit gratis radio langsung hari ini. Dengan Talky Pro kamu bisa mendengar tanpa batas, atau tonton video singkat untuk 3 jam.";
-"onboarding.live.title" = "Radio sungguhan, langsung";
-"onboarding.live.subtitle" = "Penerima sungguhan di seluruh dunia, yang paling dekat denganmu, dengan spektrum dan waterfall langsung di layar.";
-"onboarding.live.hf" = "Gelombang pendek: cuaca penerbangan, sinyal waktu, dan amatir radio.";
-"onboarding.live.cb" = "Semua 40 saluran CB dan panggilan DX di 27.555, dengan squelch otomatis dan SCAN.";
-"onboarding.live.poc" = "Saluran push-to-talk sungguhan di server publik.";
-"onboarding.live.note" = "Di POC kamu juga bisa bicara. %d menit gratis sehari, tanpa batas dengan Talky Pro.";
 "live_info_distance" = "Jarak";
 "live_info_signal" = "Sinyal";
 "live_info_mode" = "Mode";
@@ -593,10 +587,7 @@
 "onboarding_two_talky_range" = "Jangkauan 10 sampai 30 meter, dengan Wi-Fi dan Bluetooth menyala di keduanya. Tidak perlu internet atau jaringan.";
 "onboarding_mic_title" = "Satu izin: mikrofon";
 "onboarding_start_title" = "Mau mulai dari mana?";
-"onboarding_start_friend" = "Ada teman di dekatku";
-"onboarding_start_friend_detail" = "Ke walkie: temukan ponsel satu sama lain dan mulai bicara.";
 "onboarding_start_solo" = "Aku sendirian";
-"onboarding_start_solo_detail" = "Dengarkan CB langsung atau radio. Coba walkie saat ada orang bersamamu.";
 "whats_new_title" = "Yang baru di Talky %@";
 "whats_new_poc" = "Di saluran POC sekarang kamu bisa bicara, bukan cuma mendengar.";
 "whats_new_rooms" = "Ruang privat dengan undangan, untuk bicara dengan teman yang jauh juga. Butuh internet.";

@@ -1,5 +1,5 @@
 // Le pagine del Mac disegnate fuori schermo da prova_mac.sh: codice vero
-// dell'app, radio vera a volume zero, solo gli acquisti sono finti.
+// dell'app, ricevitori veri, solo gli acquisti sono finti.
 import SwiftUI
 import AppKit
 
@@ -51,21 +51,23 @@ struct Schermate {
         Task { @MainActor in
             let prima = apri(OnboardingView {})
             let pro = [PaywallFocus.onboarding, .scan, .privateChannel].map { ($0.rawValue, apri(PaywallView(focus: $0))) }
-            let walkie = apri(WalkieView(paywall: .constant(nil), openRadio: {}).frame(width: 880, height: 640).background(Talky.coal))
+            let walkie = apri(WalkieView(paywall: .constant(nil), listenLive: {}).frame(width: 880, height: 640).background(Talky.coal))
             try? await Task.sleep(for: .seconds(2))
             scatta("1-ascolta", prima)
             scatta("5-walkie", walkie)
             for (quale, finestra) in pro { scatta("4-pro-\(quale)", finestra) }
 
-            radio.playFirstStation()
-            for _ in 0..<40 where !(radio.isPlaying && !radio.isBuffering) { try? await Task.sleep(for: .milliseconds(500)) }
+            // Una persona che parla davvero, dal ricevitore vero.
+            let live = LiveRadio.shared
+            let inizio = Date()
+            live.findVoice()
+            try? await Task.sleep(for: .seconds(3))
+            scatta("2-cerca", prima)
+            for _ in 0..<120 where !((live.hunt == .voice || live.hunt == .weather) && live.state == .online) { try? await Task.sleep(for: .milliseconds(500)) }
+            print("trovato: \(live.hunt.map { "\($0)" } ?? "niente") in \(Int(Date().timeIntervalSince(inizio))) s, \(live.tuning.megahertzText) MHz, \(live.sourcePlace), \(live.receiverKm ?? -1) km")
             try? await Task.sleep(for: .seconds(4))
-            scatta("2-suona", prima)
-            let scelta = radio.currentStation?.name ?? "nessuna"
-            print("suona: \(scelta), \(radio.isPlaying && !radio.isBuffering)")
-            radio.playAnotherFreeStation()
-            try? await Task.sleep(for: .seconds(6))
-            print("un'altra: \(radio.currentStation?.name ?? "nessuna"), diversa \(radio.currentStation?.name != scelta), gratuita \(radio.currentStation?.isPro == false)")
+            scatta("3-voce", prima)
+            live.stop()
 
             // La prova delle stazioni Pro: parte, consuma i minuti, si ferma e chiede Pro.
             let prova = DailyAllowance(dayKey: "pro_station_day", usedKey: "pro_station_used")

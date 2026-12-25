@@ -9,6 +9,8 @@ struct ExploreView: View {
     var onListenCB: (() -> Void)? = nil
     /// Per chi e' lontano: le stanze private via internet.
     var onRooms: (() -> Void)? = nil
+    /// La guida passo passo al collegamento.
+    var onGuide: (() -> Void)? = nil
     @ObservedObject private var crossPlatformManager = TalkyCrossPlatformManager.shared
     @State private var searchWave: Bool = false
     @State private var showPaywall: Bool = false
@@ -232,6 +234,18 @@ struct ExploreView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
             
+            if let onGuide, multipeerManager.connectedPeers.isEmpty {
+                Button(action: onGuide) {
+                    Label(Tour.text("guide_open"), systemImage: "link")
+                        .font(.body.weight(.semibold))
+                        .foregroundColor(.black)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 12)
+                        .background(RoundedRectangle(cornerRadius: 12).fill(Color.yellow))
+                }
+                .buttonStyle(.plain)
+            }
+
             if detectedDevices.isEmpty {
                 PairingHelpCard(searchStarted: multipeerManager.ricercaDal, onSearchAgain: searchAgain,
                                 onListenCB: onListenCB, onRooms: onRooms)

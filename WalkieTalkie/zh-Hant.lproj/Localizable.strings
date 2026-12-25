@@ -485,12 +485,6 @@
 "live_free_time_up" = "今天的免費時間已用完。輕點繼續收聽。";
 "live_free_left" = "今日免費 %@";
 "live_pro_free_message" = "你已用完今天 %d 分鐘的免費直播電台。使用 Talky Pro 可無限收聽，或觀看一段短影片獲得 3 小時。";
-"onboarding.live.title" = "真正的電台，即時收聽";
-"onboarding.live.subtitle" = "來自全球的真實接收機，為你選最近的一台，頻譜和瀑布圖即時顯示在螢幕上。";
-"onboarding.live.hf" = "短波：航空氣象、標準時間訊號和業餘無線電。";
-"onboarding.live.cb" = "全部 40 個 CB 頻道和 27.555 DX 呼叫頻率，具備自動靜噪和掃描。";
-"onboarding.live.poc" = "公共伺服器上真實的一鍵通頻道。";
-"onboarding.live.note" = "在 POC 上你也可以說話。每天免費 %d 分鐘，Talky Pro 無限制。";
 "live_info_distance" = "距離";
 "live_info_signal" = "信號";
 "live_info_mode" = "模式";
@@ -595,10 +589,7 @@
 "onboarding_two_talky_range" = "通話距離 10 到 30 公尺，兩支手機都要開啟 Wi-Fi 和藍牙。不需要網際網路或網路。";
 "onboarding_mic_title" = "只需一項權限：麥克風";
 "onboarding_start_title" = "你想從哪裡開始？";
-"onboarding_start_friend" = "身邊有朋友";
-"onboarding_start_friend_detail" = "進入對講機：找到彼此的手機開始通話。";
 "onboarding_start_solo" = "我一個人";
-"onboarding_start_solo_detail" = "收聽 CB 直播或電台。有人在身邊時再試試對講機。";
 "whats_new_title" = "Talky %@ 新功能";
 "whats_new_poc" = "現在在 POC 頻道裡不只能聽，還能說話。";
 "whats_new_rooms" = "憑邀請進入的私人房間，遠方的朋友也能一起說話。需要網際網路。";

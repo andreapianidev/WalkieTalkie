@@ -18,13 +18,13 @@ s/\.font\(\.body/.font(.system(size: 17)/; s/\.font\(\.headline/.font(.system(si
 s/\.font\(\.footnote/.font(.system(size: 13)/; s/\.font\(\.caption/.font(.system(size: 12)/'
 adatta() { sed -E -e "$corpi" -e 's/Color\("/tinta("/g; s/^private (struct|extension)/\1/; /^import (FirebaseAnalytics|StoreKit|AVFoundation)$/d'; }
 { echo 'import SwiftUI'; echo 'import Combine'
-  sed -n '/^\/\/ MARK: - Ascolto vero/,/^\/\/ MARK: - Permesso del microfono/p' WalkieTalkie/OnboardingView.swift
+  sed -n '/^\/\/ MARK: - Il ponte/,/^\/\/ MARK: - Permesso del microfono/p' WalkieTalkie/OnboardingView.swift
   sed -n '/^enum OnboardingStartPath/,/^}/p' WalkieTalkie/OnboardingView.swift; } | adatta > "$d/Pagine.swift"
 adatta < WalkieTalkie/IAP/PaywallView.swift > "$d/Paywall.swift"
 xcrun swiftc -suppress-warnings -parse-as-library -o "$app/MacOS/Prova" "$d/Pagine.swift" "$d/Paywall.swift" \
   scripts/prove/onboarding_schermate.swift WalkieTalkie/OnboardingStrings.swift \
-  WalkieTalkie/IAP/{IAPProducts,PianiPaywall}.swift Shared/Tour/{PaywallFocus,TuningStage,ProPerks,Spaziatura,LegalPage}.swift \
-  Shared/RealRadio/LiveTypes.swift
+  WalkieTalkie/IAP/{IAPProducts,PianiPaywall}.swift Shared/Tour/{PaywallFocus,TuningStage,BridgeStage,ProPerks,Spaziatura,LegalPage}.swift \
+  Shared/RealRadio/{VoicePage,PanoramaView,Panorama,LiveTypes,KiwiSDR,LiveLinks,CitizensBand,MumbleWire,MumbleListener,MumbleTalk,MicTap}.swift
 for l in WalkieTalkie/*.lproj; do
   mkdir -p "$app/Resources/$(basename "$l")"
   cp "$l/Localizable.strings" "Shared/Tour/$(basename "$l")/Tour.strings" "$app/Resources/$(basename "$l")/" 2>/dev/null || true
@@ -34,5 +34,7 @@ for v in "CFBundleIdentifier com.andreapiani.talky.prova" "CFBundleExecutable Pr
   plutil -insert ${v% *} -string "${v#* }" "$app/Info.plist"
 done
 for lingua in "${@:-en it de ru ja ar}"; do for l in $lingua; do
-  NOME="$l" "$app/MacOS/Prova" -AppleLanguages "($l)" -AppleLocale "$l"
+  for fase in ferma cerca voce meteo rotto; do
+    FASE="$fase" NOME="$l" "$app/MacOS/Prova" -AppleLanguages "($l)" -AppleLocale "$l"
+  done
 done; done

@@ -483,12 +483,6 @@
 "live_free_time_up" = "Đã hết số phút miễn phí hôm nay. Chạm để tiếp tục nghe.";
 "live_free_left" = "Miễn phí hôm nay %@";
 "live_pro_free_message" = "Bạn đã dùng hết %d phút radio trực tiếp miễn phí hôm nay. Với Talky Pro bạn nghe không giới hạn, hoặc xem một video ngắn để dùng 3 giờ.";
-"onboarding.live.title" = "Radio thật, trực tiếp";
-"onboarding.live.subtitle" = "Máy thu thật khắp thế giới, chọn máy gần bạn nhất, với phổ tần và thác nước trực tiếp trên màn hình.";
-"onboarding.live.hf" = "Sóng ngắn: thời tiết hàng không, tín hiệu giờ và vô tuyến nghiệp dư.";
-"onboarding.live.cb" = "Đủ 40 kênh CB và tần số gọi DX 27.555, có squelch tự động và SCAN.";
-"onboarding.live.poc" = "Các kênh bấm-để-nói thật trên máy chủ công cộng.";
-"onboarding.live.note" = "Trên POC bạn cũng có thể nói. %d phút miễn phí mỗi ngày, không giới hạn với Talky Pro.";
 "live_info_distance" = "Khoảng cách";
 "live_info_signal" = "Tín hiệu";
 "live_info_mode" = "Chế độ";
@@ -593,10 +587,7 @@
 "onboarding_two_talky_range" = "Tầm từ 10 đến 30 mét, bật Wi-Fi và Bluetooth trên cả hai máy. Không cần internet hay mạng.";
 "onboarding_mic_title" = "Một quyền: micrô";
 "onboarding_start_title" = "Bạn muốn bắt đầu từ đâu?";
-"onboarding_start_friend" = "Tôi có bạn ở gần";
-"onboarding_start_friend_detail" = "Vào bộ đàm: tìm điện thoại của nhau và nói chuyện.";
 "onboarding_start_solo" = "Tôi chỉ có một mình";
-"onboarding_start_solo_detail" = "Nghe CB trực tiếp hoặc radio. Thử bộ đàm khi có ai đó ở cùng bạn.";
 "whats_new_title" = "Có gì mới trong Talky %@";
 "whats_new_poc" = "Trên các kênh POC giờ bạn có thể nói, không chỉ nghe.";
 "whats_new_rooms" = "Phòng riêng có lời mời, để nói chuyện cả với bạn bè ở xa. Cần internet.";

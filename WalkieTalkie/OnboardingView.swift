@@ -10,8 +10,9 @@ import AVFoundation
 import Combine
 import FirebaseAnalytics
 
-/// Quattro pagine: si ascolta una radio vera, si vedono le bande dal vivo, si
-/// capisce che il walkie vuole due Talky, si sceglie da dove cominciare.
+/// Quattro pagine: si sente una persona che sta parlando adesso, si vede come
+/// si parlano due telefoni, come quello in mezzo fa da ponte, e si sceglie da
+/// dove cominciare.
 ///
 /// Fino alla 4.3 erano otto pagine di testo e il primo suono arrivava, forse,
 /// dopo l'ultima: meta' di chi installava se ne andava senza aver sentito niente.
@@ -21,7 +22,8 @@ struct OnboardingView: View {
     @State private var paywall: PaywallOpening?
     @State private var lastTrackedPage = -1
     @Binding var isOnboardingComplete: Bool
-    @ObservedObject private var radio = RadioManager.shared
+    /// Vero dal primo "Ascolta adesso": da li' il tasto pieno e' "Continua".
+    @State private var hasListened = false
 
     private let choicePage = 3
 
@@ -31,8 +33,14 @@ struct OnboardingView: View {
         #if DEBUG && targetEnvironment(simulator)
         return UserDefaults.standard.integer(forKey: "screenshotOnboardingPage")
         #else
-        return 0
+        return firstPage
         #endif
+    }
+
+    /// I ricevitori dal vivo vogliono iOS 16: prima si comincia dai due telefoni.
+    private static var firstPage: Int {
+        if #available(iOS 16.0, *) { return 0 }
+        return 1
     }
 
     var body: some View {
@@ -42,7 +50,7 @@ struct OnboardingView: View {
 
             VStack(spacing: 0) {
                 HStack(spacing: 8) {
-                    ForEach(0...choicePage, id: \.self) { index in
+                    ForEach(Self.firstPage...choicePage, id: \.self) { index in
                         Capsule()
                             .fill(Color("PrimaryTextColor").opacity(index <= currentPage ? 1 : 0.25))
                             .frame(width: index == currentPage ? 24 : 8, height: 8)
@@ -55,9 +63,11 @@ struct OnboardingView: View {
                 // Ogni pagina scorre invece di essere tagliata: la UI troncata
                 // sugli schermi corti e' gia' costata recensioni da una stella.
                 TabView(selection: $currentPage) {
-                    ScrollableOnboardingPage { ListenPage(radio: radio) }.tag(0)
-                    ScrollableOnboardingPage { LiveBandsPage(isCurrent: currentPage == 1) }.tag(1)
-                    ScrollableOnboardingPage { TwoTalkyPage(isCurrent: currentPage == 2) }.tag(2)
+                    if #available(iOS 16.0, *) {
+                        ScrollableOnboardingPage { voicePage }.tag(0)
+                    }
+                    ScrollableOnboardingPage { TwoTalkyPage(isCurrent: currentPage == 1) }.tag(1)
+                    ScrollableOnboardingPage { BridgePage(isCurrent: currentPage == 2) }.tag(2)
                     ScrollableOnboardingPage { StartChoicePage(choose: choose) }.tag(choicePage)
                 }
                 .tabViewStyle(PageTabViewStyle(indexDisplayMode: .never))
@@ -80,9 +90,26 @@ struct OnboardingView: View {
         }
     }
 
+    @available(iOS 16.0, *)
+    private var voicePage: some View {
+        VoicePage(ink: Color("PrimaryTextColor"), paper: Color("BackgroundColor"),
+                  words: PanoramaWords(overNoise: "live_pan_over_noise".localized,
+                                       noiseOnly: "live_pan_noise_only".localized,
+                                       waiting: Tour.text("voice_waiting")),
+                  titleFont: .title.bold(), bodyFont: .body,
+                  onTap: {
+                      HapticManager.shared.lightTap()
+                      hasListened = true
+                      Funnel.log(Funnel.onboardingListenTapped)
+                  },
+                  onHeard: { seconds, kind in
+                      Funnel.log(Funnel.onboardingListenPlaying, ["seconds": seconds, "kind": kind])
+                  })
+    }
+
     private var footer: some View {
         HStack {
-            if currentPage > 0 {
+            if currentPage > Self.firstPage {
                 quietButton(OnboardingStrings.backButton) {
                     withAnimation { currentPage -= 1 }
                 }
@@ -97,7 +124,7 @@ struct OnboardingView: View {
 
             // Finche' non suona niente il tasto grande e' "Ascolta adesso":
             // due inviti pieni sulla stessa pagina se la contenderebbero.
-            if currentPage == 0 && radio.currentStation == nil {
+            if currentPage == 0 && !hasListened {
                 quietButton(OnboardingStrings.continueButton) {
                     withAnimation { currentPage += 1 }
                 }
@@ -116,7 +143,7 @@ struct OnboardingView: View {
             }
         }
         .frame(minHeight: 50)
-        .animation(.easeInOut(duration: 0.25), value: radio.currentStation?.id)
+        .animation(.easeInOut(duration: 0.25), value: hasListened)
         .padding(.horizontal, 24)
         .padding(.top, 8)
         .padding(.bottom, 24)
@@ -136,13 +163,13 @@ struct OnboardingView: View {
     private func choose(_ path: OnboardingStartPath) {
         switch path {
         case .friend:
-            // Il walkie si riprende l'audio: la radio smette prima del
+            // Il walkie si riprende l'audio: la voce smette prima del
             // microfono. `playAndRecord` la fermerebbe comunque, ma a meta'.
-            radio.stopRadio()
+            if #available(iOS 16.0, *) { LiveRadio.shared.stop() }
             showingPermissions = true
         case .solo:
             // Chi e' da solo non usa il microfono: nessun permesso da chiedere
-            // adesso, e la radio continua sotto la pagina di Talky Pro.
+            // adesso, e la voce continua sotto la pagina di Talky Pro.
             if IAPManager.shared.isProUser || IAPManager.shared.hasLifetime {
                 finish(.solo)
             } else {
@@ -154,9 +181,7 @@ struct OnboardingView: View {
 
     private func finish(_ path: OnboardingStartPath) {
         UserDefaults.standard.set(path.rawValue, forKey: OnboardingStartPath.key)
-        // Scritta prima che nasca ContentView: con la radio accesa il microfono
-        // e la Rete locale aspettano che si apra il walkie.
-        UserDefaults.standard.set(path == .solo, forKey: "talky_is_radio_mode")
+        UserDefaults.standard.set(false, forKey: "talky_is_radio_mode")
         // Chi installa adesso ha appena visto tutto: le novita' della versione
         // sono per chi aggiorna.
         WhatsNew.markSeen()
@@ -174,186 +199,57 @@ struct OnboardingView: View {
     }
 }
 
-// MARK: - Ascolto vero
+// MARK: - Il ponte
 
-/// Un tasto solo: al tocco parte una radio del Paese di chi ha il telefono in
-/// mano. L'audio non parte da solo, chi apre Talky in ufficio non lo perdona.
-private struct ListenPage: View {
-    @ObservedObject var radio: RadioManager
-    @State private var tappedAt: Date?
-    @State private var hasPlayed = false
-
-    private var isOnAir: Bool { radio.isPlaying && !radio.isBuffering && radio.currentStation != nil }
-    private var hasFailed: Bool { radio.currentStation != nil && !radio.isPlaying && !radio.isBuffering }
-
-    var body: some View {
-        VStack(spacing: 26) {
-            if let station = radio.currentStation {
-                receiver(station)
-                    .transition(.scale(scale: 0.92).combined(with: .opacity))
-            } else {
-                listenButton
-                    .transition(.scale(scale: 1.1).combined(with: .opacity))
-            }
-
-            VStack(spacing: 12) {
-                Text(title)
-                    .font(.largeTitle.bold())
-                    .minimumScaleFactor(0.7)
-                Text(detail)
-                    .font(.title3)
-                    .opacity(0.75)
-            }
-            .foregroundColor(Color("PrimaryTextColor"))
-            .multilineTextAlignment(.center)
-            .padding(.horizontal, 24)
-        }
-        .padding(.vertical)
-        .animation(.spring(response: 0.5, dampingFraction: 0.85), value: radio.currentStation == nil)
-        .onReceive(radio.$isBuffering.combineLatest(radio.$isPlaying)) { buffering, playing in
-            guard playing, !buffering, !hasPlayed, let tappedAt, let station = radio.currentStation else { return }
-            hasPlayed = true
-            Funnel.log(Funnel.onboardingListenPlaying, [
-                "country": station.country,
-                "seconds": Int(Date().timeIntervalSince(tappedAt).rounded())
-            ])
-        }
-    }
-
-    private var title: String {
-        if hasFailed { return OnboardingStrings.listenFailedTitle }
-        return radio.currentStation == nil ? OnboardingStrings.listenTitle : OnboardingStrings.listenLiveTitle
-    }
-
-    private var detail: String {
-        if hasFailed { return OnboardingStrings.listenFailedBody }
-        return radio.currentStation == nil ? OnboardingStrings.listenBody : OnboardingStrings.listenLiveBody
-    }
-
-    private var listenButton: some View {
-        Button {
-            HapticManager.shared.lightTap()
-            tappedAt = Date()
-            Funnel.log(Funnel.onboardingListenTapped)
-            radio.playFirstStation()
-        } label: {
-            ZStack {
-                BroadcastRings(color: Color("PrimaryTextColor"))
-                    .frame(width: 270, height: 270)
-                Circle()
-                    .fill(Color("PrimaryTextColor"))
-                    .frame(width: 148, height: 148)
-                VStack(spacing: 6) {
-                    Image(systemName: "play.fill")
-                        .font(.system(size: 40))
-                    Text(OnboardingStrings.listenButton)
-                        .font(.headline)
-                        .multilineTextAlignment(.center)
-                        .lineLimit(2)
-                        .minimumScaleFactor(0.6)
-                }
-                .foregroundColor(Color("BackgroundColor"))
-                .frame(width: 124)
-            }
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel(OnboardingStrings.listenButton)
-    }
-
-    private func receiver(_ station: RadioStation) -> some View {
-        VStack(spacing: 14) {
-            VStack(spacing: 12) {
-                HStack(spacing: 12) {
-                    Text(station.flagEmoji)
-                        .font(.system(size: 34))
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(station.name)
-                            .font(.headline)
-                            .foregroundColor(.white)
-                        Text("\(station.countryName) · \(station.genre)")
-                            .font(.caption)
-                            .foregroundColor(.white.opacity(0.65))
-                    }
-                    .lineLimit(1)
-                    Spacer(minLength: 0)
-                    if radio.isBuffering { ProgressView().tint(.yellow) }
-                }
-                TuningScale(position: TuningScale.position(frequency: station.frequency, id: station.id), settled: isOnAir)
-                    .frame(height: 38)
-                RadioScopeScreen(radio: radio)
-                    .frame(height: 130)
-            }
-            .padding(16)
-            .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(Color.black))
-            .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(Color.white.opacity(0.15), lineWidth: 1))
-
-            Button {
-                HapticManager.shared.lightTap()
-                radio.playAnotherFreeStation()
-            } label: {
-                Label(OnboardingStrings.listenAnother, systemImage: "forward.fill")
-                    .font(.body.weight(.semibold))
-                    .foregroundColor(Color("PrimaryTextColor"))
-                    .padding(.horizontal, 22)
-                    .padding(.vertical, 12)
-                    .background(Capsule().stroke(Color("PrimaryTextColor").opacity(0.5), lineWidth: 1.5))
-            }
-        }
-        .padding(.horizontal, 24)
-    }
-}
-
-// MARK: - Bande dal vivo
-
-/// La radio vera: tre bande che si ascoltano da ricevitori e server pubblici.
-private struct LiveBandsPage: View {
+/// La cosa che un walkie normale non fa: il telefono in mezzo passa la voce a
+/// chi e' troppo lontano, anche fra un iPhone, un Android e un Mac.
+private struct BridgePage: View {
     let isCurrent: Bool
 
     var body: some View {
         VStack(spacing: 24) {
-            SpectrumSketch(isRunning: isCurrent)
+            BridgeStage(ink: Color("PrimaryTextColor"), isRunning: isCurrent)
                 .frame(height: 150)
-                .padding(.horizontal, 24)
+                .padding(.horizontal, 28)
 
             VStack(spacing: 12) {
-                Text(OnboardingStrings.liveTitle)
+                Text(Tour.text("bridge_title"))
                     .font(.title.bold())
-                Text(OnboardingStrings.liveSubtitle)
+                Text(Tour.text("bridge_body"))
                     .font(.body)
-                    .opacity(0.75)
+                    .opacity(0.8)
             }
             .foregroundColor(Color("PrimaryTextColor"))
             .multilineTextAlignment(.center)
             .padding(.horizontal, 24)
 
-            VStack(alignment: .leading, spacing: 14) {
-                bandRow("HF", OnboardingStrings.liveHF).arrives(0, when: isCurrent)
-                bandRow("CB", OnboardingStrings.liveCB).arrives(1, when: isCurrent)
-                bandRow("POC", OnboardingStrings.livePOC).arrives(2, when: isCurrent)
+            VStack(alignment: .leading, spacing: 12) {
+                PageNote(symbol: "point.3.connected.trianglepath.dotted", text: Tour.text("bridge_auto")).arrives(0, when: isCurrent)
+                // Mac e Android parlano solo via TALKY1 su Bonjour/TCP: serve la
+                // stessa rete Wi-Fi, a differenza del link Apple-to-Apple.
+                PageNote(symbol: "wifi", text: OnboardingStrings.p2SameWiFi).arrives(1, when: isCurrent)
             }
             .padding(.horizontal, 28)
-
-            Text(String(format: OnboardingStrings.liveNote, FreeListening.secondsPerDay / 60))
-                .font(.footnote)
-                .foregroundColor(Color("PrimaryTextColor").opacity(0.65))
-                .multilineTextAlignment(.center)
-                .padding(.horizontal, 24)
         }
         .padding(.vertical)
     }
+}
 
-    private func bandRow(_ band: String, _ text: String) -> some View {
+private struct PageNote: View {
+    let symbol: String
+    let text: String
+
+    var body: some View {
         HStack(alignment: .top, spacing: 12) {
-            Text(band)
-                .font(.system(size: 13, weight: .heavy, design: .monospaced))
-                .foregroundColor(.yellow)
-                .frame(width: 46, height: 26)
-                .background(RoundedRectangle(cornerRadius: 7).fill(Color.black))
+            Image(systemName: symbol)
+                .font(.subheadline)
+                .frame(width: 24)
             Text(text)
                 .font(.subheadline)
-                .foregroundColor(Color("PrimaryTextColor"))
+                .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
         }
+        .foregroundColor(Color("PrimaryTextColor").opacity(0.85))
     }
 }
 
@@ -375,60 +271,6 @@ private struct Arrival: ViewModifier {
             .offset(y: shown || reduceMotion ? 0 : 18)
             .animation(reduceMotion ? nil : .spring(response: 0.5, dampingFraction: 0.8).delay(0.15 + Double(order) * 0.14),
                        value: shown)
-    }
-}
-
-/// Uno schizzo dello schermo HF/CB: la traccia dello spettro sopra e la
-/// cascata sotto, con due portanti. E' un disegno e non un segnale vero:
-/// l'onboarding non si collega a nessun ricevitore.
-private struct SpectrumSketch: View {
-    let isRunning: Bool
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
-    var body: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 12, paused: reduceMotion || !isRunning)) { timeline in
-            // Una riga di cascata ogni dodicesimo di secondo, come sul display vero.
-            sketch(scroll: reduceMotion ? 0 : Int(timeline.date.timeIntervalSinceReferenceDate * 12) % 100_000)
-        }
-        .background(Color.black)
-        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-        .accessibilityHidden(true)
-    }
-
-    private func sketch(scroll: Int) -> some View {
-        Canvas { ctx, size in
-            let w = size.width, h = size.height, split = h * 0.38
-            let carriers: [(CGFloat, CGFloat)] = [(0.32, 0.31), (0.61, 0.17)]
-            func level(_ x: CGFloat, _ row: Int) -> CGFloat {
-                let noise = (sin(x * 61 + CGFloat(row) * 1.7) + sin(x * 23 + CGFloat(row) * 0.9)) * 0.08
-                // Le due voci vanno e vengono, ognuna col suo ritmo.
-                var peaks: CGFloat = 0
-                for (center, pace) in carriers {
-                    let voice: CGFloat = 0.6 + 0.4 * sin(CGFloat(row) * pace)
-                    peaks += max(0, 1 - abs(x - center) * 40) * voice
-                }
-                return min(1, 0.2 + noise + peaks * 0.7)
-            }
-            let rows = 22
-            let rowH = (h - split) / CGFloat(rows)
-            for row in 0..<rows {
-                var x: CGFloat = 0
-                while x < w {
-                    let v = level(x / w, scroll - row)
-                    ctx.fill(Path(CGRect(x: x, y: split + CGFloat(row) * rowH, width: 3, height: rowH + 0.5)),
-                             with: .color(Color(red: 1, green: 0.78, blue: 0).opacity(Double(v) * 0.9)))
-                    x += 3
-                }
-            }
-            var line = Path()
-            var x: CGFloat = 0
-            while x <= w {
-                let y = split - 4 - level(x / w, scroll) * (split - 8)
-                if x == 0 { line.move(to: CGPoint(x: x, y: y)) } else { line.addLine(to: CGPoint(x: x, y: y)) }
-                x += 2
-            }
-            ctx.stroke(line, with: .color(.yellow), lineWidth: 1.5)
-        }
     }
 }
 
@@ -460,14 +302,14 @@ private struct ScrollableOnboardingPage<Content: View>: View {
 
 /// Il walkie parla solo con un altro dispositivo che ha Talky, e solo vicino.
 /// Con l'invito a portata di mano: chi e' con un amico gliela fa installare
-/// adesso, chi e' da solo sa che per lui ci sono la radio e l'ascolto dal vivo.
+/// adesso, chi e' da solo sa che per lui c'e' l'ascolto dal vivo.
 private struct TwoTalkyPage: View {
     let isCurrent: Bool
     @State private var showInvite = false
 
     var body: some View {
         VStack(spacing: 24) {
-            TwoPhones(isRunning: isCurrent)
+            PhonesTalking(isRunning: isCurrent)
                 .frame(height: 130)
                 .padding(.horizontal, 36)
 
@@ -483,11 +325,8 @@ private struct TwoTalkyPage: View {
             .padding(.horizontal, 24)
 
             VStack(alignment: .leading, spacing: 10) {
-                note("hand.tap", OnboardingStrings.p3Body).arrives(0, when: isCurrent)
-                note("wave.3.right", OnboardingStrings.twoTalkyRange).arrives(1, when: isCurrent)
-                // Mac e Android parlano solo via TALKY1 su Bonjour/TCP: serve la
-                // stessa rete Wi-Fi, a differenza del link Apple-to-Apple.
-                note("wifi", OnboardingStrings.p2SameWiFi).arrives(2, when: isCurrent)
+                PageNote(symbol: "hand.tap", text: OnboardingStrings.p3Body).arrives(0, when: isCurrent)
+                PageNote(symbol: "wave.3.right", text: OnboardingStrings.twoTalkyRange).arrives(1, when: isCurrent)
             }
             .padding(.horizontal, 28)
 
@@ -505,23 +344,10 @@ private struct TwoTalkyPage: View {
         .padding(.vertical)
         .sheet(isPresented: $showInvite) { InviteSheet(source: "onboarding") }
     }
-
-    private func note(_ symbol: String, _ text: String) -> some View {
-        HStack(alignment: .top, spacing: 10) {
-            Image(systemName: symbol)
-                .font(.footnote)
-                .frame(width: 18)
-            Text(text)
-                .font(.footnote)
-                .multilineTextAlignment(.leading)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .foregroundColor(Color("PrimaryTextColor").opacity(0.75))
-    }
 }
 
 /// Due telefoni che si passano la voce, una volta per uno.
-private struct TwoPhones: View {
+struct PhonesTalking: View {
     let isRunning: Bool
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -587,12 +413,12 @@ private struct StartChoicePage: View {
                 .padding(.horizontal, 24)
 
             VStack(spacing: 14) {
-                pathButton(.solo, icon: "radio",
-                           title: OnboardingStrings.startSolo,
-                           detail: OnboardingStrings.startSoloDetail)
                 pathButton(.friend, icon: "person.2.wave.2",
                            title: OnboardingStrings.startFriend,
                            detail: OnboardingStrings.startFriendDetail)
+                pathButton(.solo, icon: "waveform",
+                           title: OnboardingStrings.startSolo,
+                           detail: OnboardingStrings.startSoloDetail)
             }
             .padding(.horizontal, 20)
         }

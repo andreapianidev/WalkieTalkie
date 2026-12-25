@@ -127,8 +127,8 @@ struct ContentView: View {
                     switch section {
                     case .walkie:
                         WalkieView(paywall: $paywall) {
-                            section = .radio
-                            if radio.currentStation == nil { radio.playStation(radio.resumeStation) }
+                            section = .live
+                            LiveRadio.shared.findVoice()
                         }
                     case .radio:
                         RadioView(paywall: $paywall)
@@ -147,9 +147,9 @@ struct ContentView: View {
                 .onAppear { ReviewPrompt.shared.paywallOnScreen = true }
         }
         .sheet(isPresented: $showOnboarding, onDismiss: {
-            // Chi sta ascoltando arriva davanti alla radio che suona, con la
-            // pagina di Talky Pro aperta sopra.
-            if radio.currentStation != nil { section = .radio }
+            // Chi sta ascoltando qualcuno se lo ritrova davanti, con la pagina
+            // di Talky Pro aperta sopra.
+            if LiveRadio.shared.isOn { section = .live }
             if !iap.isProUser { paywall = .onboarding }
         }) {
             OnboardingView {

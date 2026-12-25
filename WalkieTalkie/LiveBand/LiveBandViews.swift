@@ -249,7 +249,7 @@ struct LiveDisplayView: View {
 
     private var headline: String {
         switch live.band {
-        case .hf: return "HF · \(live.currentHF.name)"
+        case .hf: return "HF · \(live.hfTitle)"
         case .cb:
             let where_ = live.cbChannel.map { "CH \($0)" } ?? (live.cbIsDX ? "DX" : "CB")
             return "CB · " + where_ + (live.squelchOn ? " · SQL" : "")
@@ -353,7 +353,7 @@ struct LiveStatusCard: View {
 
     private var place: String {
         if live.band?.isKiwi == true {
-            return (live.band == .cb ? HFChannel.Kind.citizens : live.currentHF.kind).subtitle
+            return (live.band == .cb ? HFChannel.Kind.citizens : live.hfKind).subtitle
         }
         // Su POC dalla 4.0 si parla: qui resta solo il server.
         return live.sourcePlace
@@ -370,6 +370,7 @@ struct LiveSecondaryRow: View {
     var body: some View {
         VStack(spacing: 10) {
             if live.band == .cb { cbRow }
+            if live.band == .hf { voiceButton }
             mainRow
         }
         .confirmationDialog("live_pro_title".localized,
@@ -402,6 +403,26 @@ struct LiveSecondaryRow: View {
         case .freeTime: return String(format: "live_pro_free_message".localized, FreeListening.secondsPerDay / 60)
         case .room: return "live_pro_room_message".localized
         }
+    }
+
+    /// Chi apre l'HF per la prima volta non sa dove si parla: ci pensa Talky.
+    private var voiceButton: some View {
+        Button {
+            HapticManager.shared.lightTap()
+            live.findVoice()
+        } label: {
+            Label(Tour.text(live.hunt == .searching ? "voice_searching_title" : live.hunt == .voice ? "voice_another" : "voice_someone"),
+                  systemImage: "waveform")
+                .font(.subheadline.weight(.bold))
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+                .foregroundColor(.black)
+                .frame(maxWidth: .infinity, minHeight: 40)
+                .background(Capsule().fill(Color.yellow))
+        }
+        .buttonStyle(.plain)
+        .disabled(live.hunt == .searching)
+        .padding(.horizontal, 30)
     }
 
     /// CB: parte (canali o DX), modo, squelch e sintonia fine.
@@ -803,7 +824,7 @@ struct LiveChannelsSheet: View {
                             }) {
                                 row(title: ch.name,
                                     subtitle: "\(ch.tuning.megahertzText) MHz \(ch.tuning.emission.rawValue) · \(ch.kind.subtitle)",
-                                    selected: i == live.hfIndex)
+                                    selected: live.hunt == nil && i == live.hfIndex)
                             }
                         }
                     } footer: {

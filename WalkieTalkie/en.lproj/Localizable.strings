@@ -483,12 +483,6 @@
 "live_free_time_up" = "Today's free minutes are used. Tap to keep listening.";
 "live_free_left" = "Free today %@";
 "live_pro_free_message" = "You have used today's %d free minutes of live radio. Talky Pro lets you listen without limits, or watch a short video for 3 hours.";
-"onboarding.live.title" = "Real radio, live";
-"onboarding.live.subtitle" = "Real receivers around the world, the one nearest to you, with its spectrum and waterfall live on screen.";
-"onboarding.live.hf" = "Shortwave: aviation weather, time signals and radio amateurs.";
-"onboarding.live.cb" = "All 40 CB channels and the DX call on 27.555, with automatic squelch and SCAN.";
-"onboarding.live.poc" = "Real push-to-talk channels on public servers.";
-"onboarding.live.note" = "On POC you can talk too. %d free minutes a day, unlimited with Talky Pro.";
 "live_info_distance" = "Distance";
 "live_info_signal" = "Signal";
 "live_info_mode" = "Mode";
@@ -593,10 +587,7 @@
 "onboarding_two_talky_range" = "Range from 10 to 30 meters, with Wi-Fi and Bluetooth on for both. No internet or network needed.";
 "onboarding_mic_title" = "One permission: the microphone";
 "onboarding_start_title" = "Where do you want to start?";
-"onboarding_start_friend" = "I have a friend nearby";
-"onboarding_start_friend_detail" = "Go to the walkie: find each other's phone and talk.";
 "onboarding_start_solo" = "I'm on my own";
-"onboarding_start_solo_detail" = "Listen to live CB or the radio. Try the walkie when someone is with you.";
 "whats_new_title" = "What's new in Talky %@";
 "whats_new_poc" = "On POC channels you can now talk, not just listen.";
 "whats_new_rooms" = "Private rooms with an invite, to talk with friends far away too. They need internet.";

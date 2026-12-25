@@ -37,6 +37,8 @@ final class FirstTimeEventTracker {
         logger.logInfo("Analytics: first-time event - \(eventName)")
         return true
     }
+
+    func hasFired(_ eventName: String) -> Bool { defaults.bool(forKey: keyPrefix + eventName) }
 }
 
 // MARK: - Event Names

@@ -93,7 +93,7 @@ struct LiveView: View {
                         ForEach(Array(live.hfChannels.enumerated()), id: \.element.id) { i, ch in
                             row(title: ch.name,
                                 subtitle: "\(ch.tuning.megahertzText) MHz \(ch.tuning.emission.rawValue) · \(kindText(ch.kind))",
-                                selected: live.band == .hf && i == live.hfIndex) {
+                                selected: live.band == .hf && live.hunt == nil && i == live.hfIndex) {
                                 live.selectHF(i)
                                 if live.band != .hf { live.start(.hf) }
                             }
@@ -210,7 +210,7 @@ struct LiveView: View {
                                 .foregroundStyle(Talky.signal)
                         }
                     }
-                    Text(live.currentHF.name + " · " + kindText(live.currentHF.kind))
+                    Text(live.hfTitle + " · " + kindText(live.hfKind))
                         .font(.vfd(11))
                         .foregroundStyle(Talky.text)
                 } else {
@@ -314,6 +314,13 @@ struct LiveView: View {
 
     private var mainControls: some View {
         HStack(spacing: 10) {
+            if band == .hf {
+                Button { live.findVoice() } label: {
+                    Label(Tour.text(live.hunt == .voice ? "voice_another" : "voice_someone"), systemImage: "waveform")
+                }
+                .buttonStyle(ChipButtonStyle(filled: true))
+                .disabled(live.hunt == .searching)
+            }
             Button { live.step(-1) } label: { Label(MacString.prev.text, systemImage: "backward.fill") }
                 .buttonStyle(ChipButtonStyle())
                 .keyboardShortcut(.leftArrow, modifiers: [])

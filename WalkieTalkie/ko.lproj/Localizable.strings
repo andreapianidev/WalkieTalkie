@@ -484,12 +484,6 @@
 "live_free_time_up" = "오늘의 무료 시간이 끝났습니다. 탭하여 계속 들으세요.";
 "live_free_left" = "오늘 무료 %@";
 "live_pro_free_message" = "오늘 라이브 무선 무료 %d분을 모두 사용했습니다. Talky Pro로 제한 없이 듣거나, 짧은 동영상을 보고 3시간 동안 이용하세요.";
-"onboarding.live.title" = "진짜 무선, 실시간으로";
-"onboarding.live.subtitle" = "전 세계의 실제 수신기 중 가장 가까운 것을 골라, 스펙트럼과 워터폴을 화면에 실시간으로 보여줍니다.";
-"onboarding.live.hf" = "단파: 항공 기상, 시보, 아마추어 무선.";
-"onboarding.live.cb" = "CB 40개 채널 전체와 27.555 DX 호출, 자동 스퀠치와 스캔 포함.";
-"onboarding.live.poc" = "공개 서버의 실제 푸시투토크 채널.";
-"onboarding.live.note" = "POC에서는 말할 수도 있습니다. 하루 %d분 무료, Talky Pro로 무제한.";
 "live_info_distance" = "거리";
 "live_info_signal" = "신호";
 "live_info_mode" = "모드";
@@ -594,10 +588,7 @@
 "onboarding_two_talky_range" = "범위는 10~30미터, 두 기기 모두 Wi-Fi와 Bluetooth를 켜세요. 인터넷이나 네트워크는 필요 없습니다.";
 "onboarding_mic_title" = "권한 하나: 마이크";
 "onboarding_start_title" = "어디서 시작할까요?";
-"onboarding_start_friend" = "근처에 친구가 있어요";
-"onboarding_start_friend_detail" = "무전기로 이동: 서로의 휴대폰을 찾아 대화하세요.";
 "onboarding_start_solo" = "혼자예요";
-"onboarding_start_solo_detail" = "CB 실시간 청취나 라디오를 들어보세요. 무전기는 누군가와 함께일 때 써보세요.";
 "whats_new_title" = "Talky %@의 새로운 기능";
 "whats_new_poc" = "이제 POC 채널에서 듣기만 하는 게 아니라 말할 수 있습니다.";
 "whats_new_rooms" = "초대 전용 비공개 방으로 멀리 있는 친구와도 대화하세요. 인터넷이 필요합니다.";

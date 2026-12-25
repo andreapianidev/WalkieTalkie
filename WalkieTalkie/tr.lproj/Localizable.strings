@@ -483,12 +483,6 @@
 "live_free_time_up" = "Bugünün ücretsiz dakikaları bitti. Dinlemeye devam etmek için dokunun.";
 "live_free_left" = "Bugün ücretsiz %@";
 "live_pro_free_message" = "Bugünün %d dakikalık ücretsiz canlı radyo süresini kullandınız. Talky Pro ile sınırsız dinleyin ya da 3 saat için kısa bir video izleyin.";
-"onboarding.live.title" = "Gerçek radyo, canlı";
-"onboarding.live.subtitle" = "Dünyanın her yerinden gerçek alıcılar, sana en yakını, spektrumu ve şelalesiyle ekranda canlı.";
-"onboarding.live.hf" = "Kısa dalga: havacılık meteorolojisi, zaman sinyalleri ve amatör telsizciler.";
-"onboarding.live.cb" = "40 CB kanalının tamamı ve 27.555 DX çağrısı, otomatik squelch ve SCAN ile.";
-"onboarding.live.poc" = "Herkese açık sunucularda gerçek bas-konuş kanalları.";
-"onboarding.live.note" = "POC'de konuşabilirsin de. Günde %d dakika ücretsiz, Talky Pro ile sınırsız.";
 "live_info_distance" = "Mesafe";
 "live_info_signal" = "Sinyal";
 "live_info_mode" = "Mod";
@@ -593,10 +587,7 @@
 "onboarding_two_talky_range" = "Menzil 10 ile 30 metre, ikisinde de Wi-Fi ve Bluetooth açık. İnternet ya da ağ gerekmez.";
 "onboarding_mic_title" = "Tek izin: mikrofon";
 "onboarding_start_title" = "Nereden başlamak istersin?";
-"onboarding_start_friend" = "Yakınımda bir arkadaşım var";
-"onboarding_start_friend_detail" = "Telsize git: birbirinizin telefonunu bulun ve konuşun.";
 "onboarding_start_solo" = "Yalnızım";
-"onboarding_start_solo_detail" = "CB'yi canlı ya da radyoyu dinle. Telsizi yanında biri olduğunda dene.";
 "whats_new_title" = "Talky %@ yenilikleri";
 "whats_new_poc" = "POC kanallarında artık sadece dinlemiyor, konuşuyorsun da.";
 "whats_new_rooms" = "Davetle girilen özel odalar, uzaktaki arkadaşlarla da konuşmak için. İnternet gerekir.";

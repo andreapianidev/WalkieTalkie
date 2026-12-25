@@ -483,12 +483,6 @@
 "live_free_time_up" = "Dzisiejsze darmowe minuty się skończyły. Stuknij, aby słuchać dalej.";
 "live_free_left" = "Dziś za darmo %@";
 "live_pro_free_message" = "Wykorzystano dzisiejsze darmowe minuty radia na żywo (%d). Z Talky Pro słuchasz bez ograniczeń, możesz też obejrzeć krótki film i mieć 3 godziny.";
-"onboarding.live.title" = "Prawdziwe radio, na żywo";
-"onboarding.live.subtitle" = "Prawdziwe odbiorniki na całym świecie, ten najbliżej Ciebie, z widmem i wodospadem na żywo na ekranie.";
-"onboarding.live.hf" = "Fale krótkie: pogoda lotnicza, sygnały czasu i radioamatorzy.";
-"onboarding.live.cb" = "Wszystkie 40 kanałów CB i wywołanie DX na 27.555, z automatycznym squelchem i SCAN.";
-"onboarding.live.poc" = "Prawdziwe kanały push-to-talk na publicznych serwerach.";
-"onboarding.live.note" = "Na POC możesz też mówić. Darmowe minuty dziennie: %d, bez ograniczeń z Talky Pro.";
 "live_info_distance" = "Odległość";
 "live_info_signal" = "Sygnał";
 "live_info_mode" = "Tryb";
@@ -593,10 +587,7 @@
 "onboarding_two_talky_range" = "Zasięg od 10 do 30 metrów, z włączonym Wi-Fi i Bluetooth na obu. Bez internetu i bez sieci.";
 "onboarding_mic_title" = "Jedno uprawnienie: mikrofon";
 "onboarding_start_title" = "Od czego chcesz zacząć?";
-"onboarding_start_friend" = "Mam znajomego w pobliżu";
-"onboarding_start_friend_detail" = "Przejdź do krótkofalówki: znajdźcie swoje telefony i rozmawiajcie.";
 "onboarding_start_solo" = "Jestem sam";
-"onboarding_start_solo_detail" = "Posłuchaj CB na żywo albo radia. Wypróbuj krótkofalówkę, gdy ktoś będzie z Tobą.";
 "whats_new_title" = "Nowości w Talky %@";
 "whats_new_poc" = "Na kanałach POC możesz teraz mówić, a nie tylko słuchać.";
 "whats_new_rooms" = "Pokoje prywatne z zaproszeniem, by rozmawiać też ze znajomymi z daleka. Wymagają internetu.";

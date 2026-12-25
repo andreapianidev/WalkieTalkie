@@ -722,18 +722,6 @@ class RadioManager: NSObject, ObservableObject {
         playNextWaiting()
     }
 
-    /// "Un'altra radio" nell'onboarding: il giro parte da quelle di casa e
-    /// continua con le altre gratuite, mai una Pro.
-    func playAnotherFreeStation() {
-        let home = firstStations
-        let homeIDs = Set(home.map(\.id))
-        let round = home + freeStations.filter { !homeIDs.contains($0.id) }
-        guard !round.isEmpty else { return }
-        let next = round.firstIndex { $0.id == currentStation?.id }.map { ($0 + 1) % round.count } ?? 0
-        waitingStations = Array(round[next...] + round[..<next])
-        playNextWaiting()
-    }
-
     private func playNextWaiting() {
         guard let station = waitingStations.first else { return }
         let rest = Array(waitingStations.dropFirst())

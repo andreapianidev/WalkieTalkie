@@ -483,12 +483,6 @@
 "live_free_time_up" = "Les minutes gratuites du jour sont épuisées. Touchez pour continuer à écouter.";
 "live_free_left" = "Gratuit aujourd'hui %@";
 "live_pro_free_message" = "Vous avez utilisé les %d minutes gratuites de radio en direct du jour. Avec Talky Pro, écoutez sans limite, ou regardez une courte vidéo pour 3 heures.";
-"onboarding.live.title" = "La vraie radio, en direct";
-"onboarding.live.subtitle" = "De vrais récepteurs partout dans le monde, le plus proche de vous, avec son spectre et sa cascade en direct à l'écran.";
-"onboarding.live.hf" = "Ondes courtes : météo aéronautique, signaux horaires et radioamateurs.";
-"onboarding.live.cb" = "Les 40 canaux CB et l'appel DX sur 27.555, avec squelch automatique et SCAN.";
-"onboarding.live.poc" = "De vrais canaux push-to-talk sur des serveurs publics.";
-"onboarding.live.note" = "Sur POC, vous pouvez aussi parler. %d minutes gratuites par jour, sans limite avec Talky Pro.";
 "live_info_distance" = "Distance";
 "live_info_signal" = "Signal";
 "live_info_mode" = "Mode";
@@ -593,10 +587,7 @@
 "onboarding_two_talky_range" = "Portée de 10 à 30 mètres, avec le Wi-Fi et le Bluetooth activés sur les deux. Ni internet ni réseau nécessaires.";
 "onboarding_mic_title" = "Une autorisation : le micro";
 "onboarding_start_title" = "Par où voulez-vous commencer ?";
-"onboarding_start_friend" = "J'ai un ami à côté";
-"onboarding_start_friend_detail" = "Allez au talkie : trouvez vos téléphones et parlez.";
 "onboarding_start_solo" = "Je suis seul";
-"onboarding_start_solo_detail" = "Écoutez la CB en direct ou la radio. Le talkie, vous l'essaierez quand quelqu'un sera avec vous.";
 "whats_new_title" = "Nouveautés de Talky %@";
 "whats_new_poc" = "Sur les canaux POC, on peut maintenant parler, pas seulement écouter.";
 "whats_new_rooms" = "Des salons privés sur invitation, pour parler aussi avec des amis éloignés. Internet nécessaire.";

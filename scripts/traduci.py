@@ -71,8 +71,8 @@ def completa(posto, tabella, spesi):
             if mancano:
                 print(tabella, lingua, len(mancano), mancano)
             continue
-        esempi = {en[k]: sue[k] for k in ("onboarding_two_talky_body", "onboarding_start_solo_detail", "paywall.plan.lifetime_detail",
-                                          "invite_button_short", "live_pro_free_message", "onboarding_listen_body", "paywall.focus.live.subtitle") if k in sue and k in en}
+        esempi = {en[k]: sue[k] for k in ("onboarding_two_talky_body", "paywall.plan.lifetime_detail",
+                                          "invite_button_short", "live_pro_free_message", "onboarding_two_talky_range", "paywall.focus.live.subtitle") if k in sue and k in en}
         for giro in range(3):
             if not mancano or spesi > TETTO:
                 break

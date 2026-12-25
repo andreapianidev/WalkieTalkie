@@ -35,6 +35,10 @@ struct ContentView: View {
     /// Il walkie ha gia' cominciato a cercare gli altri in questa sessione.
     @State private var walkieOpened = false
     @State private var showInvite = false
+    /// La guida al primo collegamento, con la schermata da cui si e' aperta.
+    @State private var pairingGuide: PairingGuideOpening?
+    /// Una volta per avvio: chi la chiude non se la ritrova a ogni cambio di banda.
+    @State private var guideOffered = false
     @State private var showModeSwitchHint = false
     @AppStorage("isOnboardingComplete") private var isOnboardingComplete = false
     
@@ -121,7 +125,8 @@ struct ContentView: View {
                         }
                     } else if selectedTab == 1 {
                         // Explore view
-                        ExploreView(multipeerManager: multipeerManager, onListenCB: listenCBAction, onRooms: roomsAction)
+                        ExploreView(multipeerManager: multipeerManager, onListenCB: listenCBAction, onRooms: roomsAction,
+                                    onGuide: { openGuide("explore") })
                     } else if selectedTab == 2 {
                         // Friends/Connections view
                         ConnectionsView(multipeerManager: multipeerManager)
@@ -285,26 +290,53 @@ struct ContentView: View {
         // L'ascolto HF/POC riparte solo quando l'utente sceglie la banda.
     }
 
-    /// L'ultima scelta dell'onboarding: "Ho un amico vicino" resta sul walkie
-    /// locale, "Sono da solo" fa partire una radio del suo Paese. Fino alla 4.3.2
-    /// accendeva la CB, che col silenziatore acceso suona solo quando qualcuno
-    /// parla: chi provava Talky da solo poteva trovare silenzio.
+    /// L'ultima scelta dell'onboarding: chi ha un amico vicino entra nella guida
+    /// al collegamento, chi e' da solo continua a sentire la persona trovata
+    /// nella prima pagina, o ne cerca una adesso.
     private func applyOnboardingStartPath() {
         guard let path = OnboardingStartPath.consume() else { return }
         selectedTab = 0
         switch path {
         case .friend:
             if isRadioMode { switchMode(toRadio: false) }
+            skipModeHintThisSession = true
+            openGuide("onboarding")
         case .solo:
             skipModeHintThisSession = true
-            // L'onboarding ha gia' messo la modalita' radio: se una stazione sta
-            // suonando la si lascia stare, ricominciare da capo si sente.
-            if !isRadioMode {
-                switchMode(toRadio: true)
-            } else if radioManager.currentStation == nil {
-                radioManager.playFirstStation()
-            }
+            listenToSomeone()
         }
+    }
+
+    /// Qualcuno che parla adesso, sulla banda HF. Dove i ricevitori dal vivo
+    /// non ci sono (iOS 15) resta la radio.
+    private func listenToSomeone() {
+        guard #available(iOS 16.0, *) else {
+            switchMode(toRadio: true)
+            return
+        }
+        selectedTab = 0
+        if isRadioMode { switchMode(toRadio: false) }
+        if !isPoweredOn { togglePower() }
+        walkieBand = .hf
+        let live = LiveRadio.shared
+        if live.hunt == nil || !live.isOn { live.findVoice() }
+    }
+
+    // MARK: Guida al primo collegamento
+
+    private func openGuide(_ source: String) {
+        guideOffered = true
+        pairingGuide = PairingGuideOpening(source: source)
+    }
+
+    /// Chi non si e' mai collegato a nessuno trova la guida aprendo il walkie,
+    /// invece di un tasto rosso che non fa niente.
+    private func offerGuide() {
+        guard !guideOffered, !hasWalkieConnection, !WhatsNew.isPending,
+              !FirstTimeEventTracker.shared.hasFired(Funnel.connectionEstablished),
+              paywall == nil, !showBrowser, !showInvite, !showLiveChannels,
+              !UserDefaults.standard.bool(forKey: "screenshotMode") else { return }
+        openGuide("walkie")
     }
 
     /// Dalla scheda d'aiuto di Esplora: walkie acceso, banda CB.
@@ -341,7 +373,7 @@ struct ContentView: View {
             for _ in 0..<15 {
                 try? await Task.sleep(nanoseconds: 2_000_000_000)
                 guard WhatsNew.isPending else { return }
-                var busy = paywall != nil || adManager.isPaywallVisible || adManager.appOpen.isPresenting
+                var busy = paywall != nil || pairingGuide != nil || adManager.isPaywallVisible || adManager.appOpen.isPresenting
                     || showBrowser || showSleepTimer
                     || showLiveChannels || isTransmitting || multipeerManager.isReceiving
                 if #available(iOS 16.0, *) { busy = busy || LiveRadio.shared.isTalking }
@@ -1135,8 +1167,8 @@ struct ContentView: View {
     /// possono fare adesso.
     private var aloneActions: some View {
         VStack(spacing: 8) {
-            Button { showInvite = true } label: {
-                Label("invite_button_short".localized, systemImage: "qrcode")
+            Button { openGuide("walkie_alone") } label: {
+                Label(Tour.text("guide_open"), systemImage: "link")
                     .font(.subheadline.weight(.semibold))
                     .foregroundColor(.black)
                     .padding(.horizontal, 18)
@@ -1144,8 +1176,8 @@ struct ContentView: View {
                     .background(Capsule().fill(Color.yellow))
                     .overlay(Capsule().stroke(Color.black.opacity(0.25), lineWidth: 1))
             }
-            Button { switchMode(toRadio: true) } label: {
-                Label(Tour.text("walkie_alone_listen"), systemImage: "radio")
+            Button { listenToSomeone() } label: {
+                Label(Tour.text("voice_someone"), systemImage: "waveform")
                     .font(.footnote.weight(.semibold))
                     .foregroundColor(Color("PrimaryTextColor").opacity(0.8))
                     .padding(.vertical, 6)
@@ -1198,10 +1230,23 @@ struct ContentView: View {
             .padding(.bottom, isCompactHeight ? 12 : 30)
         }
         .onAppear {
-            if !walkieCanWait { openWalkie() }
+            // Un giro dopo: la scelta dell'onboarding si applica in questo stesso istante.
+            DispatchQueue.main.async {
+                if !walkieCanWait { openWalkie() }
+            }
         }
         .onChange(of: isRadioMode) { radio in
-            if !radio { openWalkie() }
+            if !radio, !walkieCanWait { openWalkie() }
+        }
+        .onChange(of: walkieBand) { band in
+            if band == .local, !walkieCanWait { openWalkie() }
+        }
+        .fullScreenCover(item: $pairingGuide, onDismiss: { openWalkie() }) { opening in
+            PairingGuide(multipeer: multipeerManager, audio: audioManager, source: opening.source,
+                         startTalking: startTransmitting, stopTalking: stopTransmitting,
+                         onSearch: openWalkie,
+                         onRooms: roomsAction.map { rooms in { pairingGuide = nil; rooms() } },
+                         onClose: closeGuide)
         }
         .onChange(of: selectedTab) { tab in
             // Esplora e Connessioni cercano gli altri telefoni.
@@ -1220,7 +1265,8 @@ struct ContentView: View {
             }
         }
         .onReceive(multipeerManager.$receivedInvitation) { invitation in
-            showingConnectionAlert = invitation != nil
+            // Con la guida aperta la domanda la fa lei: un avviso sotto non si vedrebbe.
+            showingConnectionAlert = invitation != nil && pairingGuide == nil
         }
         // PTT dal Watch: lo stesso tasto dello schermo, con gli stessi controlli.
         .onReceive(NotificationCenter.default.publisher(for: WristLink.pttRequest)) { note in
@@ -1324,7 +1370,7 @@ struct ContentView: View {
             // paywall o un foglio aperto non si sovrappone niente: il trigger
             // non risulta mostrato, quindi PaywallTriggerManager lo riprova.
             let trigger = note.userInfo?["trigger"] as? String ?? "unknown"
-            guard paywall == nil, !showBrowser, !showLiveChannels, !showSleepTimer, !showWhatsNew, !showInvite else {
+            guard paywall == nil, !showBrowser, !showLiveChannels, !showSleepTimer, !showWhatsNew, !showInvite, pairingGuide == nil else {
                 PaywallFlowLog.log("paywall \(trigger) non aperto: schermata modale gia' aperta (paywall=\(paywall != nil), browser=\(showBrowser), canali=\(showLiveChannels), timer=\(showSleepTimer))")
                 return
             }
@@ -1637,10 +1683,17 @@ struct ContentView: View {
     
     // MARK: - Private Methods
 
-    /// Chi ha scelto "Sono da solo" ascolta la radio: microfono e Rete locale
-    /// si chiedono quando apre il walkie, non prima di averne bisogno.
+    /// Chi ha scelto "Sono da solo" ascolta: microfono e Rete locale si chiedono
+    /// quando apre il walkie, non prima di averne bisogno. Con la guida aperta la
+    /// ricerca parte al passo in cui serve.
     private var walkieCanWait: Bool {
-        isRadioMode && AVAudioSession.sharedInstance().recordPermission == .undetermined
+        pairingGuide != nil
+            || (isRadioMode || walkieBand != .local) && AVAudioSession.sharedInstance().recordPermission == .undetermined
+    }
+
+    private func closeGuide() {
+        pairingGuide = nil
+        settingsManager.hasSeenFirstRunCoach = true
     }
 
     private func openWalkie() {
@@ -1648,6 +1701,8 @@ struct ContentView: View {
         walkieOpened = true
         checkMicrophonePermission()
         setupMultipeerConnection()
+        // Prima le due domande di iOS (microfono e Rete locale), poi la guida.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2) { offerGuide() }
     }
 
     private func setupMultipeerConnection() {
@@ -1724,6 +1779,11 @@ struct ContentView: View {
         default: return "unknown".localized
         }
     }
+}
+
+struct PairingGuideOpening: Identifiable {
+    let source: String
+    var id: String { source }
 }
 
 private struct TabBarHeightKey: PreferenceKey {

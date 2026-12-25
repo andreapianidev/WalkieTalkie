@@ -2,7 +2,7 @@
 //  Disegna sul Mac, senza simulatore, le pagine dell'onboarding e del paywall
 //  dell'iPhone nella lingua dell'argomento -AppleLanguages. Le viste sono quelle
 //  dell'app (prova_onboarding.sh le copia qui accanto); qui sotto solo cio' che
-//  sul Mac non esiste: radio, acquisti, vibrazione, con dati finti.
+//  sul Mac non esiste: ricevitore, acquisti, vibrazione, con dati finti.
 
 import AppKit
 import Combine
@@ -25,31 +25,23 @@ extension String {
 
 // MARK: Radio finta
 
-struct RadioStation: Identifiable {
-    let id = 7, name = "Radio Capital", frequency = "95.8", country = "Italia", genre = "Rock & Pop", flagEmoji = "🇮🇹"
-    var countryName: String { Locale.current.localizedString(forRegionCode: "IT") ?? country }
-}
-
 final class RadioManager: ObservableObject {
     static let shared = RadioManager()
-    @Published var isPlaying = false
-    @Published var isBuffering = false
-    @Published var currentStation: RadioStation?
     let radioStations = Array(repeating: 0, count: 335)
-    func playFirstStation() {}
-    func playAnotherFreeStation() {}
 }
 
-struct RadioScopeScreen: View {
-    let radio: RadioManager
-    var body: some View {
-        HStack(alignment: .bottom, spacing: 3) {
-            ForEach(0..<28) { i in
-                Rectangle().fill(Color.yellow).frame(height: 20 + 70 * abs(sin(Double(i) * 0.7)))
-            }
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
-    }
+/// Il ricevitore dal vivo, fermo sullo stato chiesto da `FASE`.
+@MainActor final class LiveRadio: ObservableObject {
+    enum Hunt: Equatable { case searching, voice, weather, nothing }
+    static let shared = LiveRadio()
+    @Published var hunt: Hunt?
+    @Published var state = LinkState.idle
+    var tuning = Tuning(hz: 7_122_000, emission: .lsb, bandwidth: 2700)
+    let panorama = Panorama()
+    let sourcePlace = "Capiago Intimiano, Como, Italy"
+    let receiverKm: Int? = 30
+    let signalDBm: Double? = -71
+    func findVoice() {}
 }
 
 final class HapticManager { static let shared = HapticManager(); func lightTap() {} }
@@ -118,17 +110,32 @@ struct Schermate {
         // La barra delle pagine sopra e i tasti sotto, come in OnboardingView.
         let pagina = CGSize(width: schermo.width, height: schermo.height - 59 - 34 - 28 - 82)
 
-        let ferma = RadioManager(), accesa = RadioManager()
-        accesa.currentStation = RadioStation()
-        accesa.isPlaying = true
-        let rotta = RadioManager()
-        rotta.currentStation = RadioStation()
-        let viste: [(String, CGSize, AnyView)] = [
-            ("1-ascolta", pagina, AnyView(ListenPage(radio: ferma))),
-            ("2-suona", pagina, AnyView(ListenPage(radio: accesa))),
-            ("3-non-risponde", pagina, AnyView(ListenPage(radio: rotta))),
-            ("4-bande", pagina, AnyView(LiveBandsPage(isCurrent: true))),
-            ("5-due-talky", pagina, AnyView(TwoTalkyPage(isCurrent: true))),
+        let live = LiveRadio.shared
+        switch ambiente["FASE"] {
+        case "cerca": (live.hunt, live.state) = (.searching, .connecting)
+        case "voce": (live.hunt, live.state) = (.voice, .online)
+        case "meteo": (live.hunt, live.state) = (.weather, .online)
+        case "rotto": (live.hunt, live.state) = (.nothing, .refused(.down))
+        default: break
+        }
+        if live.hunt != nil {
+            // Una cascata con una voce: larga, che va e viene, e una portante.
+            for row in 0..<72 {
+                let line = (0..<1024).map { bin -> Float in
+                    let voice = (560...610).contains(bin) ? Float(28 * abs(sin(Double(row) * 0.5)) * abs(sin(Double(bin)))) : 0
+                    return -118 + Float.random(in: 0...6) + voice + (bin == 300 ? 30 : 0)
+                }
+                live.panorama.add(SpectrumSweep(startHz: 7_107_000, binHz: 30_000.0 / 1024, dBm: line), dialHz: 7_122_000, passband: (-2700, -300))
+            }
+        }
+        let voce = VoicePage(ink: tinta("PrimaryTextColor"), paper: tinta("BackgroundColor"),
+                             words: PanoramaWords(overNoise: "live_pan_over_noise".localized, noiseOnly: "live_pan_noise_only".localized,
+                                                  waiting: Tour.text("voice_waiting")),
+                             titleFont: .system(size: 28, weight: .bold), bodyFont: .system(size: 17))
+        let viste: [(String, CGSize, AnyView)] = live.hunt != nil ? [("2-\(ambiente["FASE"]!)", pagina, AnyView(voce))] : [
+            ("1-ascolta", pagina, AnyView(voce)),
+            ("3-due-talky", pagina, AnyView(TwoTalkyPage(isCurrent: true))),
+            ("4-ponte", pagina, AnyView(BridgePage(isCurrent: true))),
             ("6-scelta", pagina, AnyView(StartChoicePage(choose: { _ in })))
         ] + ["onboarding", "radio_pro_station", "live_feature_attempt", "second_session"].map {
             ("7-paywall-\($0)", CGSize(width: schermo.width, height: schermo.height - 59 - 34), AnyView(PaywallView(trigger: $0, feature: "scan")))

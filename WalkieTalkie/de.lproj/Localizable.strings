@@ -483,12 +483,6 @@
 "live_free_time_up" = "Die Gratisminuten für heute sind verbraucht. Tippen, um weiterzuhören.";
 "live_free_left" = "Heute gratis %@";
 "live_pro_free_message" = "Du hast die %d Gratisminuten Live-Funk für heute verbraucht. Mit Talky Pro hörst du ohne Limit, oder sieh dir ein kurzes Video für 3 Stunden an.";
-"onboarding.live.title" = "Echter Funk, live";
-"onboarding.live.subtitle" = "Echte Empfänger auf der ganzen Welt, der nächste zu dir, mit Spektrum und Wasserfall live auf dem Bildschirm.";
-"onboarding.live.hf" = "Kurzwelle: Flugwetter, Zeitzeichen und Funkamateure.";
-"onboarding.live.cb" = "Alle 40 CB-Kanäle und der DX-Anruf auf 27.555, mit automatischer Rauschsperre und SCAN.";
-"onboarding.live.poc" = "Echte Push-to-Talk-Kanäle auf öffentlichen Servern.";
-"onboarding.live.note" = "Auf POC kannst du auch sprechen. %d Gratisminuten am Tag, ohne Limit mit Talky Pro.";
 "live_info_distance" = "Entfernung";
 "live_info_signal" = "Signal";
 "live_info_mode" = "Modus";
@@ -593,10 +587,7 @@
 "onboarding_two_talky_range" = "Reichweite 10 bis 30 Meter, mit WLAN und Bluetooth auf beiden Geräten an. Kein Internet und kein Netzwerk nötig.";
 "onboarding_mic_title" = "Eine Berechtigung: das Mikrofon";
 "onboarding_start_title" = "Womit möchtest du anfangen?";
-"onboarding_start_friend" = "Ich habe jemanden in der Nähe";
-"onboarding_start_friend_detail" = "Zum Walkie: Findet eure Handys und sprecht.";
 "onboarding_start_solo" = "Ich bin allein";
-"onboarding_start_solo_detail" = "Hör CB-Funk live oder Radio. Das Walkie probierst du, wenn jemand bei dir ist.";
 "whats_new_title" = "Neu in Talky %@";
 "whats_new_poc" = "Auf POC-Kanälen kannst du jetzt sprechen, nicht nur zuhören.";
 "whats_new_rooms" = "Private Räume mit Einladung, um auch mit Freunden in der Ferne zu sprechen. Braucht Internet.";

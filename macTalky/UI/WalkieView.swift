@@ -15,7 +15,7 @@ struct WalkieView: View {
 
     @Binding var paywall: PaywallFocus?
     /// Porta alla radio chi non ha nessuno vicino.
-    let openRadio: () -> Void
+    let listenLive: () -> Void
 
     @State private var pttPressed = false
     @State private var showChannelSheet = false
@@ -236,8 +236,8 @@ struct WalkieView: View {
                             .foregroundStyle(Talky.dim)
                         InviteLink()
                             .buttonStyle(ChipButtonStyle(filled: true))
-                        Button(action: openRadio) {
-                            Label(Tour.text("walkie_alone_listen"), systemImage: "radio")
+                        Button(action: listenLive) {
+                            Label(Tour.text("voice_someone"), systemImage: "waveform")
                         }
                         .buttonStyle(ChipButtonStyle(accent: Talky.dim))
                     }

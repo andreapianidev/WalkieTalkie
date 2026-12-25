@@ -838,18 +838,6 @@ class RadioManager: NSObject, ObservableObject {
         playNextWaiting()
     }
 
-    /// "Un'altra radio" nell'onboarding: il giro parte da quelle di casa e
-    /// continua con le altre gratuite, mai una Pro.
-    func playAnotherFreeStation() {
-        let home = firstStations
-        let homeIDs = Set(home.map(\.id))
-        let round = home + freeStations.filter { !homeIDs.contains($0.id) }
-        guard !round.isEmpty else { return }
-        let next = round.firstIndex { $0.id == currentStation?.id }.map { ($0 + 1) % round.count } ?? 0
-        waitingStations = Array(round[next...] + round[..<next])
-        playNextWaiting()
-    }
-
     /// Chiuso il paywall aperto a prova finita: con Pro torna la stazione di
     /// prima, senza Pro una gratuita. Chi ascoltava non resta in silenzio.
     func resumeAfterTaste() {

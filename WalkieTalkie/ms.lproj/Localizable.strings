@@ -485,12 +485,6 @@
 "live_free_time_up" = "Minit percuma hari ini sudah habis. Ketik untuk terus mendengar.";
 "live_free_left" = "Percuma hari ini %@";
 "live_pro_free_message" = "Anda telah menggunakan %d minit percuma radio langsung hari ini. Dengan Talky Pro anda mendengar tanpa had, atau tonton video pendek untuk 3 jam.";
-"onboarding.live.title" = "Radio sebenar, secara langsung";
-"onboarding.live.subtitle" = "Penerima sebenar di seluruh dunia, yang paling dekat dengan anda, dengan spektrum dan air terjun secara langsung di skrin.";
-"onboarding.live.hf" = "Gelombang pendek: cuaca penerbangan, isyarat masa dan radio amatur.";
-"onboarding.live.cb" = "Kesemua 40 saluran CB dan panggilan DX pada 27.555, dengan squelch automatik dan SCAN.";
-"onboarding.live.poc" = "Saluran tekan-untuk-bercakap sebenar pada pelayan awam.";
-"onboarding.live.note" = "Di POC anda juga boleh bercakap. %d minit percuma sehari, tanpa had dengan Talky Pro.";
 "live_info_distance" = "Jarak";
 "live_info_signal" = "Isyarat";
 "live_info_mode" = "Mod";
@@ -595,10 +589,7 @@
 "onboarding_two_talky_range" = "Jarak 10 hingga 30 meter, dengan Wi-Fi dan Bluetooth dihidupkan pada kedua-duanya. Tidak perlu internet atau rangkaian.";
 "onboarding_mic_title" = "Satu kebenaran: mikrofon";
 "onboarding_start_title" = "Anda mahu mula dari mana?";
-"onboarding_start_friend" = "Ada kawan berdekatan";
-"onboarding_start_friend_detail" = "Pergi ke walkie: cari telefon masing-masing dan bercakap.";
 "onboarding_start_solo" = "Saya seorang diri";
-"onboarding_start_solo_detail" = "Dengar CB secara langsung atau radio. Cuba walkie apabila ada orang bersama anda.";
 "whats_new_title" = "Apa yang baharu dalam Talky %@";
 "whats_new_poc" = "Di saluran POC kini anda boleh bercakap, bukan sekadar mendengar.";
 "whats_new_rooms" = "Bilik peribadi dengan jemputan, untuk bercakap dengan kawan yang jauh juga. Perlukan internet.";

@@ -97,7 +97,7 @@ struct InviteSheet: View {
         }
     }
 
-    private static let qrImage: UIImage? = {
+    static let qrImage: UIImage? = {
         let filter = CIFilter.qrCodeGenerator()
         filter.message = Data(storeURL.absoluteString.utf8)
         filter.correctionLevel = "M"

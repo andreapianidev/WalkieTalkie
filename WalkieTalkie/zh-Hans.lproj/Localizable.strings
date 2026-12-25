@@ -484,12 +484,6 @@
 "live_free_time_up" = "今天的免费时间已用完。轻点继续收听。";
 "live_free_left" = "今日免费 %@";
 "live_pro_free_message" = "你已用完今天 %d 分钟的免费直播电台。使用 Talky Pro 可无限收听，或观看一段短视频获得 3 小时。";
-"onboarding.live.title" = "真正的电台，实时收听";
-"onboarding.live.subtitle" = "来自全球的真实接收机，为你选最近的一台，频谱和瀑布图实时显示在屏幕上。";
-"onboarding.live.hf" = "短波：航空气象、标准时间信号和业余无线电。";
-"onboarding.live.cb" = "全部 40 个 CB 信道和 27.555 DX 呼叫频率，带自动静噪和扫描。";
-"onboarding.live.poc" = "公共服务器上真实的一键通频道。";
-"onboarding.live.note" = "在 POC 上你也可以说话。每天免费 %d 分钟，Talky Pro 无限制。";
 "live_info_distance" = "距离";
 "live_info_signal" = "信号";
 "live_info_mode" = "模式";
@@ -594,10 +588,7 @@
 "onboarding_two_talky_range" = "通话距离 10 到 30 米，两部手机都要打开 Wi-Fi 和蓝牙。不需要互联网或网络。";
 "onboarding_mic_title" = "只需一项权限：麦克风";
 "onboarding_start_title" = "你想从哪里开始？";
-"onboarding_start_friend" = "身边有朋友";
-"onboarding_start_friend_detail" = "进入对讲机：找到彼此的手机开始通话。";
 "onboarding_start_solo" = "我一个人";
-"onboarding_start_solo_detail" = "收听 CB 直播或电台。有人在身边时再试试对讲机。";
 "whats_new_title" = "Talky %@ 新功能";
 "whats_new_poc" = "现在在 POC 频道里不仅能听，还能说话。";
 "whats_new_rooms" = "凭邀请进入的私人房间，远方的朋友也能一起说话。需要互联网。";

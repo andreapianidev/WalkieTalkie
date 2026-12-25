@@ -112,7 +112,7 @@ actor KiwiListener {
     /// Solo per la CB: decide pacchetto per pacchetto se l'audio passa.
     nonisolated let squelch: Squelch?
     /// Zoom della cascata (30 MHz / 2^zoom in vista), nil senza spettro.
-    nonisolated let spectrumZoom: Int?
+    private var spectrumZoom: Int?
 
     private let audioSink: AsyncStream<PCMChunk>.Continuation
     private let eventSink: AsyncStream<LiveEvent>.Continuation
@@ -201,8 +201,10 @@ actor KiwiListener {
         eventSink.finish()
     }
 
-    func tune(_ t: Tuning) {
+    /// `zoom`: quanta banda mostra la cascata da qui in poi, nil per lasciarla com'e'.
+    func tune(_ t: Tuning, zoom: Int? = nil) {
         tuning = t
+        if let zoom { spectrumZoom = zoom }
         // Raggruppa i giri veloci della manopola in ~25 comandi al secondo.
         guard pendingTune == nil else { return }
         pendingTune = Task { [weak self] in

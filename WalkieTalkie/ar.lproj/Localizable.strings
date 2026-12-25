@@ -483,12 +483,6 @@
 "live_free_time_up" = "انتهت الدقائق المجانية لليوم. اضغط لمتابعة الاستماع.";
 "live_free_left" = "المجاني اليوم %@";
 "live_pro_free_message" = "استخدمت دقائق اليوم المجانية (%d) من الراديو المباشر. مع Talky Pro تستمع دون حدود، أو شاهد فيديو قصيرًا لتحصل على 3 ساعات.";
-"onboarding.live.title" = "راديو حقيقي، مباشرة";
-"onboarding.live.subtitle" = "أجهزة استقبال حقيقية حول العالم، أقربها إليك، مع الطيف والشلال مباشرة على الشاشة.";
-"onboarding.live.hf" = "الموجات القصيرة: طقس الطيران وإشارات الوقت وهواة الراديو.";
-"onboarding.live.cb" = "كل قنوات CB الأربعين ونداء DX على 27.555، مع كاتم ضوضاء تلقائي وSCAN.";
-"onboarding.live.poc" = "قنوات «اضغط وتحدث» حقيقية على خوادم عامة.";
-"onboarding.live.note" = "على POC يمكنك التحدث أيضًا. %d دقيقة مجانية يوميًا، ودون حدود مع Talky Pro.";
 "live_info_distance" = "المسافة";
 "live_info_signal" = "الإشارة";
 "live_info_mode" = "الوضع";
@@ -593,10 +587,7 @@
 "onboarding_two_talky_range" = "المدى من 10 إلى 30 مترًا، مع تفعيل Wi-Fi وBluetooth لدى الاثنين. لا حاجة إلى إنترنت أو شبكة.";
 "onboarding_mic_title" = "إذن واحد: الميكروفون";
 "onboarding_start_title" = "من أين تريد أن تبدأ؟";
-"onboarding_start_friend" = "لدي صديق قريب";
-"onboarding_start_friend_detail" = "انتقل إلى اللاسلكي: ابحثا عن هاتفي بعضكما وتحدثا.";
 "onboarding_start_solo" = "أنا وحدي";
-"onboarding_start_solo_detail" = "استمع إلى CB مباشرة أو إلى الراديو. جرّب اللاسلكي عندما يكون أحد معك.";
 "whats_new_title" = "الجديد في Talky %@";
 "whats_new_poc" = "في قنوات POC يمكنك الآن التحدث، وليس الاستماع فقط.";
 "whats_new_rooms" = "غرف خاصة بدعوة، للتحدث مع الأصدقاء البعيدين أيضًا. تحتاج إلى الإنترنت.";
