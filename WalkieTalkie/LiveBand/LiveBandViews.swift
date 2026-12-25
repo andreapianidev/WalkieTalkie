@@ -387,7 +387,7 @@ struct LiveSecondaryRow: View {
                 })
             }
             Button("live_pro_discover".localized) {
-                PaywallTriggerManager.shared.requestForLiveFeature()
+                PaywallTriggerManager.shared.requestForLiveFeature(prompt.rawValue)
             }
             Button("cancel".localized, role: .cancel) {}
         } message: { prompt in
@@ -439,7 +439,7 @@ struct LiveSecondaryRow: View {
                         HStack(spacing: 4) {
                             Text("SCAN")
                                 .font(.system(size: 13, weight: .bold, design: .monospaced))
-                            if !live.proGate() {
+                            if !live.proGate(), live.isOutOfFreeTime {
                                 Text("PRO")
                                     .font(.system(size: 8, weight: .heavy))
                                     .foregroundColor(.black)

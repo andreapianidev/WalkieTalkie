@@ -200,8 +200,7 @@ final class LiveRadio: ObservableObject {
 
     private var listenTask: Task<Void, Never>?
     private let defaults = UserDefaults.standard
-    private static let freeDayKey = "live_free_day"
-    private static let freeUsedKey = "live_free_used"
+    private let freeTime = DailyAllowance(dayKey: "live_free_day", usedKey: "live_free_used")
     private static let cbHzKey = "live_cb_hz"
     private static let cbEmissionKey = "live_cb_emission"
     private static let squelchKey = "live_cb_squelch"
@@ -446,7 +445,9 @@ final class LiveRadio: ObservableObject {
 
     func startScan() {
         guard band == .cb, !isScanning else { return }
-        guard proGate() else {
+        // Lo SCAN si prova dentro i minuti gratis: chi non l'ha mai sentito
+        // fermarsi su una voce non sa perche' dovrebbe pagarlo.
+        guard proGate() || !isOutOfFreeTime else {
             proPrompt = .scan
             return
         }
@@ -553,11 +554,9 @@ final class LiveRadio: ObservableObject {
             freeSecondsLeft = nil
             return
         }
-        let used = usedToday + seconds
-        defaults.set(Self.today, forKey: Self.freeDayKey)
-        defaults.set(used, forKey: Self.freeUsedKey)
-        freeSecondsLeft = max(0, FreeListening.secondsPerDay - used)
-        guard used >= FreeListening.secondsPerDay else { return }
+        freeTime.spend(seconds)
+        freeSecondsLeft = freeTime.secondsLeft
+        guard freeSecondsLeft == 0 else { return }
         stopScan()
         disconnect()
         player.stop()
@@ -566,21 +565,12 @@ final class LiveRadio: ObservableObject {
         proPrompt = .freeTime
     }
 
-    private var usedToday: Int {
-        defaults.string(forKey: Self.freeDayKey) == Self.today ? defaults.integer(forKey: Self.freeUsedKey) : 0
-    }
-
-    private static var today: String {
-        let d = Calendar.current.dateComponents([.year, .month, .day], from: Date())
-        return "\(d.year ?? 0)-\(d.month ?? 0)-\(d.day ?? 0)"
-    }
-
     private func refreshFreeTime() {
         if proGate() {
             freeSecondsLeft = nil
             isOutOfFreeTime = false
         } else {
-            freeSecondsLeft = max(0, FreeListening.secondsPerDay - usedToday)
+            freeSecondsLeft = freeTime.secondsLeft
             isOutOfFreeTime = freeSecondsLeft == 0
         }
     }

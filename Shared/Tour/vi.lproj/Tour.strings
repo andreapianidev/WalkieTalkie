@@ -1,7 +1,7 @@
 /* Talky Pro: cosa comprende e dove si trova. Le stesse chiavi in tutte le 16 lingue. */
 
 "tour.perk.live.title" = "HF, CB và POC không giới hạn mỗi ngày";
-"tour.perk.live.detail" = "Không có Pro, nghe trực tiếp dừng sau 5 phút mỗi ngày. Có Pro, bạn nghe bao lâu tùy thích, có quét tự động và nghe cả khi tắt màn hình.";
+"tour.perk.live.detail" = "Không có Pro, nghe trực tiếp dừng sau 10 phút mỗi ngày. Có Pro, bạn nghe bao lâu tùy thích, có quét tự động và nghe cả khi tắt màn hình.";
 "tour.perk.widgets.title" = "Tất cả widget";
 "tour.perk.widgets.detail" = "Truyền sóng, Mặt trời và băng tần và các widget màn hình khóa, với dữ liệu SFI, Kp và băng tần thật.";
 "tour.perk.widgets.detail.mac" = "Truyền sóng và Mặt trời và băng tần trên màn hình nền, với dữ liệu SFI, Kp và băng tần thật.";

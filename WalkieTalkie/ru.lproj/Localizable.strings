@@ -51,7 +51,6 @@
 "walkie_talkie" = "WalkieTalkie";
 "device" = "Устройство";
 "status" = "Статус";
-"no_error" = "ошибок нет";
 "channel_1" = "Канал 1";
 "en" = "RU";
 "hold" = "ДЕРЖИ";
@@ -60,7 +59,6 @@
 "release" = "ОТПУСТИ";
 "to_send" = "ДЛЯ ОТПРАВКИ";
 "active" = "АКТИВНО";
-"no_connection" = "Нет соединения";
 "devices_connected" = "устройств подключено";
 "status.connected_crossplatform" = "Подключено · Mac/Android (%d)";
 "status.connected_mixed" = "Подключено (%1$d · %2$d Mac/Android)";
@@ -203,33 +201,17 @@
 "no_connected_peers" = "Нет подключённых устройств";
 
 // MARK: - Onboarding
-"onboarding_p1_title" = "Настоящее радио и рация в вашем iPhone";
-"onboarding_p1_subtitle" = "Слушайте CB, короткие волны и POC в прямом эфире, 330+ станций мира и говорите с друзьями даже там, где нет связи.";
 
-"onboarding_p2_range_caveat" = "Стены, холмы и перепады высоты уменьшают дальность.";
 "onboarding_p2_same_wifi" = "Чтобы связаться с Mac или телефоном Android, подключите все устройства к одной сети Wi-Fi: эта связь идёт через локальную сеть.";
 
-"onboarding_p3_ptt_title" = "Удерживайте, чтобы говорить";
 "onboarding_p3_ptt_body" = "Как у настоящей рации: удерживайте центральную кнопку, чтобы говорить, отпустите, чтобы слушать.";
-"onboarding_p3_ptt_rule" = "На одном канале говорит только один человек.";
 
-"onboarding_p4_frequency_title" = "Один канал, вас слышат все";
-"onboarding_p4_frequency_analogy" = "Ничего настраивать не нужно: каждый Talky начинает на общем канале, и устройства рядом находят друг друга сами.";
-"onboarding_p4_change_freq_hint" = "Кнопки ‹ и › перебирают частоты на дисплее. Передача идёт с основной частоты. Зелёная кнопка HOME возвращает к ней.";
-"onboarding_p4_private_channels_teaser" = "Нужен канал только для вашей компании? Создайте приватный канал с паролем: вас найдут только те, кто введёт тот же пароль, на iPhone, Mac и Android.";
 
-"onboarding_p5_steps_title" = "Готовы? Всего 3 шага";
-"onboarding_p5_step1" = "Откройте Talky на втором устройстве рядом: iPhone, iPad, Mac или Android";
-"onboarding_p5_step2" = "На iPhone и iPad откройте «Поиск» и нажмите + рядом с устройством, затем примите запрос на другом. Mac и Android подключаются сами через ту же сеть Wi-Fi";
-"onboarding_p5_step3" = "Когда подключитесь (зелёная точка), удерживайте центральную кнопку, чтобы говорить, отпустите, чтобы слушать";
 
-"onboarding_permissions_description" = "Это нужно Talky для работы.";
 "onboarding_microphone_permission" = "Микрофон";
 "onboarding_permission_mic_why" = "Чтобы записывать ваш голос, когда вы нажимаете кнопку.";
-"onboarding_permission_open_settings" = "Открыть настройки iOS";
 
 "onboarding_continue" = "Продолжить";
-"onboarding_get_started" = "Начнём";
 "onboarding_skip" = "Пропустить";
 "onboarding_back" = "Назад";
 
@@ -395,10 +377,6 @@
 // MARK: - Mode Switch & Onboarding Radio
 "mode_switch_hint" = "Нажмите кнопку вверху слева, чтобы переключаться между рацией и мировым радио";
 "got_it" = "Понятно";
-"onboarding.radio_mode.title" = "Рация + радио";
-"onboarding.radio_mode.subtitle" = "Переключайтесь одним касанием";
-"onboarding.radio_mode.body" = "Переключатель вверху переводит из рации в мировое радио: 330+ интернет-станций из 80+ стран, с индикаторами уровня в такт музыке.";
-"onboarding.radio_mode.streaming_note" = "Радио работает через интернет, а не через FM-антенну. Нужно подключение к сети (Wi-Fi или мобильный интернет).";
 // MARK: - Live Activities
 "live_activities.title" = "Активности Live";
 "live_activities.toggle" = "Показывать в фоне";
@@ -511,11 +489,6 @@
 "onboarding.live.cb" = "Все 40 каналов CB и вызывная DX 27.555, с автоматическим шумоподавителем и SCAN.";
 "onboarding.live.poc" = "Настоящие каналы «нажми и говори» на общедоступных серверах.";
 "onboarding.live.note" = "В POC можно и говорить. %d бесплатных минут в день, без ограничений с Talky Pro.";
-"onboarding.widgets.title" = "Виджеты с прохождением в реальном времени";
-"onboarding.widgets.subtitle" = "На экране «Домой» и экране блокировки, обновляются сами.";
-"onboarding.widgets.channel" = "Канал Talky: ваш канал CB и состояние диапазонов. Бесплатно.";
-"onboarding.widgets.propagation" = "Прохождение: SFI, Kp, диапазоны 11, 20, 40 и 80 м и прогноз Kp. Talky Pro.";
-"onboarding.widgets.sun" = "Солнце и диапазоны: восход, закат и лучший диапазон сейчас. Talky Pro.";
 "live_info_distance" = "Расстояние";
 "live_info_signal" = "Сигнал";
 "live_info_mode" = "Режим";
@@ -579,7 +552,6 @@
 "contact_send" = "Отправить";
 "contact_note_short" = "Сначала напишите пару слов: по пустому письму не понять, что вам нужно.";
 "contact_copy_message" = "Скопировать сообщение";
-"onboarding_p5_permission_note" = "Talky попросит разрешение «Локальная сеть»: так он находит устройства рядом. Если откажете, его можно включить позже в Настройки > Talky.";
 
 /* Parlare sul POC (Mumble), 4.0 */
 "mumble_hold_to_talk" = "Удерживайте, чтобы говорить";
@@ -670,3 +642,33 @@
 "error.network" = "Talky сейчас не может использовать Wi-Fi или Bluetooth. Проверьте, что оба включены.";
 "error.no_peers" = "Ни один телефон пока не подключён. Откройте «Поиск» и нажмите + рядом с другим телефоном.";
 "error.invalid_peer" = "Устройство с другого канала попыталось подключиться и было проигнорировано.";
+"onboarding_listen_title" = "Включите радио сейчас";
+"onboarding_listen_body" = "Нажмите кнопку: заиграет станция из вашей страны. Без регистрации и разрешений.";
+"onboarding_listen_button" = "Слушать";
+"onboarding_listen_live_title" = "Вы слушаете эфир";
+"onboarding_listen_live_body" = "Больше 330 станций со всего мира через интернет. Идите дальше: радио не выключится.";
+"onboarding_listen_another" = "Другая станция";
+"onboarding_listen_failed_title" = "Станция не отвечает";
+"onboarding_listen_failed_body" = "Попробуйте другую. Если не играет ни одна, проверьте подключение к интернету.";
+"walkie_alone" = "Других Talky рядом пока нет";
+"walkie_alone_listen" = "А пока послушать радио";
+"paywall.focus.onboarding.title" = "Всё радио, какое хотите";
+"paywall.focus.onboarding.subtitle" = "Вы услышали только одну станцию. С Talky Pro доступны все, а еще живые CB и короткие волны без дневного лимита.";
+"paywall.focus.stations.title" = "Все станции мира";
+"paywall.focus.stations.subtitle" = "Без Pro международные станции можно пробовать %d минут в день. С Pro слушайте сколько хотите.";
+"paywall.focus.live.title" = "Слушайте эфир дальше";
+"paywall.focus.live.subtitle" = "Без Pro живые CB, короткие волны и POC отключаются после %d минут в день. С Pro они не отключаются.";
+"paywall.focus.scan.title" = "SCAN найдет, кто говорит";
+"paywall.focus.scan.subtitle" = "Сам перебирает каналы CB и останавливается, когда слышит голос. С Pro без дневного лимита.";
+"paywall.focus.background.title" = "Слушайте с выключенным экраном";
+"paywall.focus.background.subtitle" = "Уберите телефон в карман: с Pro живые CB, короткие волны и POC продолжают играть.";
+"paywall.focus.room.title" = "Закрытая комната для своих";
+"paywall.focus.room.subtitle" = "Вы открываете ее с Pro, приглашенные входят бесплатно. Общайтесь через интернет на любом расстоянии.";
+"paywall.focus.privateChannel.title" = "Канал только для вас";
+"paywall.focus.privateChannel.subtitle" = "Задайте пароль: вас услышат только те, кто его знает.";
+"paywall.focus.recording.title" = "Сохраняйте свои слова";
+"paywall.focus.recording.subtitle" = "Записывайте свои передачи и переслушивайте, когда захотите.";
+"paywall.focus.sleep.title" = "Засыпайте под радио";
+"paywall.focus.sleep.subtitle" = "Выберите время: радио выключится само.";
+"paywall.focus.equalizer.title" = "Радио на ваш вкус";
+"paywall.focus.equalizer.subtitle" = "Больше баса, чище голоса: эквалайзер входит в Talky Pro.";

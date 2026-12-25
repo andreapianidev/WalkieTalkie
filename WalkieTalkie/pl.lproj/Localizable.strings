@@ -51,7 +51,6 @@
 "walkie_talkie" = "Krótkofalówka";
 "device" = "Urządzenie";
 "status" = "Stan";
-"no_error" = "brak błędów";
 "channel_1" = "Kanał 1";
 "en" = "PL";
 "hold" = "PRZYTRZYMAJ";
@@ -60,7 +59,6 @@
 "release" = "PUŚĆ";
 "to_send" = "ABY WYSŁAĆ";
 "active" = "AKTYWNY";
-"no_connection" = "Brak połączenia";
 "devices_connected" = "połączone urządzenia";
 "status.connected_crossplatform" = "Połączono · Mac/Android (%d)";
 "status.connected_mixed" = "Połączono (%1$d · %2$d Mac/Android)";
@@ -203,33 +201,17 @@
 "no_connected_peers" = "Brak połączonych urządzeń";
 
 // MARK: - Onboarding
-"onboarding_p1_title" = "Prawdziwe radio i krótkofalówka w Twoim iPhonie";
-"onboarding_p1_subtitle" = "Słuchaj na żywo CB, fal krótkich i POC, włącz ponad 330 stacji ze świata i rozmawiaj ze znajomymi nawet tam, gdzie nie ma zasięgu.";
 
-"onboarding_p2_range_caveat" = "Ściany, wzgórza i różnice wysokości zmniejszają zasięg.";
 "onboarding_p2_same_wifi" = "Aby połączyć się z Makiem lub telefonem z Androidem, podłącz wszystkie urządzenia do tej samej sieci Wi-Fi: to połączenie idzie przez sieć lokalną.";
 
-"onboarding_p3_ptt_title" = "Przytrzymaj, aby mówić";
 "onboarding_p3_ptt_body" = "Jak w prawdziwej krótkofalówce: przytrzymaj środkowy przycisk, aby mówić, puść, aby słuchać.";
-"onboarding_p3_ptt_rule" = "Na jednym kanale mówi tylko jedna osoba naraz.";
 
-"onboarding_p4_frequency_title" = "Jeden kanał, wszyscy Cię słyszą";
-"onboarding_p4_frequency_analogy" = "Nie trzeba niczego dopasowywać: każde Talky zaczyna na kanale publicznym, więc urządzenia w pobliżu znajdują się same.";
-"onboarding_p4_change_freq_hint" = "Przyciski ‹ i › przeszukują wyświetlacz częstotliwości. Nadajesz z częstotliwości domowej. Naciśnij zielony przycisk HOME, aby do niej wrócić.";
-"onboarding_p4_private_channels_teaser" = "Chcesz kanał tylko dla swojej grupy? Utwórz kanał prywatny z hasłem: znajdą Cię tylko ci, którzy wpiszą to samo hasło, na iPhonie, Macu i Androidzie.";
 
-"onboarding_p5_steps_title" = "Gotowy? Tylko 3 kroki";
-"onboarding_p5_step1" = "Otwórz Talky na drugim urządzeniu w pobliżu: iPhonie, iPadzie, Macu lub Androidzie";
-"onboarding_p5_step2" = "Na iPhonie i iPadzie otwórz Odkrywaj i stuknij + obok urządzenia, potem zaakceptuj na drugim. Mac i Android łączą się same, przez tę samą sieć Wi-Fi";
-"onboarding_p5_step3" = "Po połączeniu (zielona kropka) przytrzymaj środkowy przycisk, aby mówić, puść, aby słuchać";
 
-"onboarding_permissions_description" = "Talky potrzebuje tego do działania.";
 "onboarding_microphone_permission" = "Mikrofon";
 "onboarding_permission_mic_why" = "Aby nagrać Twój głos, gdy naciskasz przycisk mówienia.";
-"onboarding_permission_open_settings" = "Otwórz Ustawienia iOS";
 
 "onboarding_continue" = "Dalej";
-"onboarding_get_started" = "Zaczynamy";
 "onboarding_skip" = "Pomiń";
 "onboarding_back" = "Wstecz";
 
@@ -395,10 +377,6 @@
 // MARK: - Mode Switch & Onboarding Radio
 "mode_switch_hint" = "Stuknij przycisk w lewym górnym rogu, aby przełączać między krótkofalówką a radiem ze świata";
 "got_it" = "Rozumiem";
-"onboarding.radio_mode.title" = "Krótkofalówka + radio";
-"onboarding.radio_mode.subtitle" = "Zmieniaj tryb jednym stuknięciem";
-"onboarding.radio_mode.body" = "Przełącznik u góry przenosi Cię z krótkofalówki do radia ze świata: ponad 330 stacji internetowych z ponad 80 krajów, ze wskaźnikami poziomu, które podążają za muzyką.";
-"onboarding.radio_mode.streaming_note" = "Radio korzysta z transmisji internetowej, a nie z fizycznej anteny FM. Wymagane jest aktywne połączenie danych (Wi-Fi lub komórkowe).";
 // MARK: - Live Activities
 "live_activities.title" = "Aktywności na żywo";
 "live_activities.toggle" = "Pokazuj w tle";
@@ -511,11 +489,6 @@
 "onboarding.live.cb" = "Wszystkie 40 kanałów CB i wywołanie DX na 27.555, z automatycznym squelchem i SCAN.";
 "onboarding.live.poc" = "Prawdziwe kanały push-to-talk na publicznych serwerach.";
 "onboarding.live.note" = "Na POC możesz też mówić. Darmowe minuty dziennie: %d, bez ograniczeń z Talky Pro.";
-"onboarding.widgets.title" = "Widżety z propagacją na żywo";
-"onboarding.widgets.subtitle" = "Na ekranie początkowym i ekranie blokady, aktualizują się same.";
-"onboarding.widgets.channel" = "Kanał Talky: Twój kanał CB i stan pasm. Za darmo.";
-"onboarding.widgets.propagation" = "Propagacja: SFI, Kp, pasma 11, 20, 40 i 80 m oraz prognoza Kp. Talky Pro.";
-"onboarding.widgets.sun" = "Słońce i pasma: wschód, zachód i najlepsze pasmo w tej chwili. Talky Pro.";
 "live_info_distance" = "Odległość";
 "live_info_signal" = "Sygnał";
 "live_info_mode" = "Tryb";
@@ -579,7 +552,6 @@
 "contact_send" = "Wyślij";
 "contact_note_short" = "Najpierw napisz kilka słów: z pustego maila nie dowiem się, czego potrzebujesz.";
 "contact_copy_message" = "Kopiuj wiadomość";
-"onboarding_p5_permission_note" = "Talky poprosi o uprawnienie Sieć lokalna: dzięki niemu znajduje urządzenia w pobliżu. Jeśli odmówisz, możesz je włączyć później w Ustawienia > Talky.";
 
 /* Parlare sul POC (Mumble), 4.0 */
 "mumble_hold_to_talk" = "Przytrzymaj, aby mówić";
@@ -670,3 +642,33 @@
 "error.network" = "Talky nie może teraz używać Wi-Fi ani Bluetooth. Sprawdź, czy oba są włączone.";
 "error.no_peers" = "Żaden telefon nie jest jeszcze połączony. Otwórz Odkrywaj i stuknij + obok drugiego telefonu.";
 "error.invalid_peer" = "Urządzenie z innego kanału próbowało się połączyć i zostało zignorowane.";
+"onboarding_listen_title" = "Posłuchaj radia już teraz";
+"onboarding_listen_body" = "Stuknij przycisk: włączy się stacja z Twojego kraju. Bez rejestracji i bez uprawnień.";
+"onboarding_listen_button" = "Słuchaj teraz";
+"onboarding_listen_live_title" = "Słuchasz na żywo";
+"onboarding_listen_live_body" = "Ponad 330 stacji z całego świata, przez internet. Przejdź dalej: radio gra cały czas.";
+"onboarding_listen_another" = "Inna stacja";
+"onboarding_listen_failed_title" = "Ta stacja nie odpowiada";
+"onboarding_listen_failed_body" = "Spróbuj innej. Jeśli żadna nie gra, sprawdź połączenie z internetem.";
+"walkie_alone" = "Brak innych Talky w pobliżu";
+"walkie_alone_listen" = "Na razie posłuchaj radia";
+"paywall.focus.onboarding.title" = "Tyle radia, ile chcesz";
+"paywall.focus.onboarding.subtitle" = "To była dopiero jedna stacja. Z Talky Pro masz wszystkie, a do tego CB i fale krótkie na żywo bez dziennego limitu.";
+"paywall.focus.stations.title" = "Wszystkie stacje świata";
+"paywall.focus.stations.subtitle" = "Bez Pro wypróbujesz stacje zagraniczne przez %d min dziennie. Z Pro słuchasz, ile chcesz.";
+"paywall.focus.live.title" = "Słuchaj dalej na żywo";
+"paywall.focus.live.subtitle" = "Bez Pro CB, fale krótkie i POC na żywo milkną po %d min dziennie. Z Pro grają bez przerwy.";
+"paywall.focus.scan.title" = "SCAN znajdzie, kto mówi";
+"paywall.focus.scan.subtitle" = "Sam przeskakuje po kanałach CB i staje, gdy usłyszy głos. Z Pro bez dziennego limitu.";
+"paywall.focus.background.title" = "Słuchaj z wyłączonym ekranem";
+"paywall.focus.background.subtitle" = "Schowaj telefon do kieszeni: z Pro CB, fale krótkie i POC na żywo grają dalej.";
+"paywall.focus.room.title" = "Prywatny pokój dla ekipy";
+"paywall.focus.room.subtitle" = "Otwierasz go z Pro, zaproszeni wchodzą za darmo. Rozmawiacie przez internet na dowolną odległość.";
+"paywall.focus.privateChannel.title" = "Kanał tylko dla Was";
+"paywall.focus.privateChannel.subtitle" = "Ustaw hasło: słyszą Cię tylko ci, którzy je znają.";
+"paywall.focus.recording.title" = "Zachowaj to, co mówisz";
+"paywall.focus.recording.subtitle" = "Nagrywaj swoje nadawanie i odsłuchuj, kiedy chcesz.";
+"paywall.focus.sleep.title" = "Zasypiaj przy radiu";
+"paywall.focus.sleep.subtitle" = "Wybierz czas: radio wyłączy się samo.";
+"paywall.focus.equalizer.title" = "Radio tak, jak lubisz";
+"paywall.focus.equalizer.subtitle" = "Więcej basu, wyraźniejsze głosy: korektor dźwięku jest częścią Talky Pro.";

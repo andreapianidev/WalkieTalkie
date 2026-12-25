@@ -370,6 +370,28 @@ Sandboxed, no ads, no tracking.
 
 ## Talky iOS
 
+### [4.4] (186) · unreleased, iPhone first
+
+#### Added
+- The first page plays a real station from your country with one tap, no sign-up
+  and no permissions, with level bars that follow the music. "Another station"
+  goes to the next one, and the radio keeps playing while you go on.
+- Every day you can try the Talky Pro stations for 10 minutes. After that a free
+  station takes over, unless you go Pro.
+- The Talky Pro page talks about what you were trying to use: SCAN, stations,
+  screen off, private channels, recordings, sleep timer, equalizer.
+
+#### Changed
+- The introduction is four short animated pages instead of eight.
+- "I'm on my own" keeps the radio playing and asks for no permission: microphone
+  and Local Network are requested when you open the walkie-talkie.
+- The consent form for ads comes after the introduction, not on top of it.
+- Live CB, shortwave and POC are free for 10 minutes a day instead of 5, and SCAN
+  is included in those minutes.
+- With nobody nearby the walkie-talkie no longer shows red warnings: it offers to
+  invite the other phone or to listen to the radio meanwhile.
+- "Forever" is the first plan on the Talky Pro page.
+
 ### [4.3.4] (185) · unreleased
 
 - Talky no longer crashes a couple of seconds after opening, or when it comes

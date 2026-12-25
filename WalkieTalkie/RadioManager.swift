@@ -111,6 +111,12 @@ class RadioManager: NSObject, ObservableObject {
     private var listenCheck: DispatchWorkItem?
     /// Le radio ancora da provare per il primo ascolto (`playFirstStation`).
     private var waitingStations: [RadioStation] = []
+
+    /// Le stazioni Pro si provano qualche minuto al giorno, come le bande dal vivo.
+    private let proTaste = DailyAllowance(dayKey: "pro_station_day", usedKey: "pro_station_used")
+    private var tasteClock: Timer?
+    /// La stazione fermata a prova finita: si riprende se arriva Talky Pro.
+    private var stationCutShort: RadioStation?
     private let logger = Logger.shared
     private let firebaseManager = FirebaseManager.shared
     
@@ -832,6 +838,50 @@ class RadioManager: NSObject, ObservableObject {
         playNextWaiting()
     }
 
+    /// "Un'altra radio" nell'onboarding: il giro parte da quelle di casa e
+    /// continua con le altre gratuite, mai una Pro.
+    func playAnotherFreeStation() {
+        let home = firstStations
+        let homeIDs = Set(home.map(\.id))
+        let round = home + freeStations.filter { !homeIDs.contains($0.id) }
+        guard !round.isEmpty else { return }
+        let next = round.firstIndex { $0.id == currentStation?.id }.map { ($0 + 1) % round.count } ?? 0
+        waitingStations = Array(round[next...] + round[..<next])
+        playNextWaiting()
+    }
+
+    /// Chiuso il paywall aperto a prova finita: con Pro torna la stazione di
+    /// prima, senza Pro una gratuita. Chi ascoltava non resta in silenzio.
+    func resumeAfterTaste() {
+        guard let station = stationCutShort else { return }
+        stationCutShort = nil
+        guard currentStation == nil else { return }
+        playStation(isBehindPaywall(station) ? resumeStation : station)
+    }
+
+    private func startTasteClock() {
+        guard tasteClock == nil, let station = currentStation, needsPro(station) else { return }
+        tasteClock = Timer.scheduledTimer(withTimeInterval: 5, repeats: true) { [weak self] _ in
+            self?.spendTaste()
+        }
+    }
+
+    private func stopTasteClock() {
+        tasteClock?.invalidate()
+        tasteClock = nil
+    }
+
+    private func spendTaste() {
+        guard let station = currentStation, needsPro(station) else { return stopTasteClock() }
+        guard radioPlayer?.timeControlStatus == .playing else { return }
+        proTaste.spend(5)
+        guard proTaste.secondsLeft == 0 else { return }
+        logger.logInfo("Prova delle stazioni Pro finita per oggi: \(station.name)")
+        stopRadio()
+        stationCutShort = station
+        blockedByPaywall = true
+    }
+
     private func playNextWaiting() {
         guard let station = waitingStations.first else { return }
         let rest = Array(waitingStations.dropFirst())
@@ -862,6 +912,7 @@ class RadioManager: NSObject, ObservableObject {
 
     func stopRadio(resyncWalkieAfter: Bool = true) {
         waitingStations = []
+        stopTasteClock()
         teardownPlayer()
         RadioScope.shared.detach()
         isPlaying = false
@@ -1286,6 +1337,7 @@ class RadioManager: NSObject, ObservableObject {
                     self.waitingStations = []
                     self.isBuffering = false
                     self.isPlaying = true
+                    self.startTasteClock()
                     if let id = self.currentStation?.id {
                         StationHealth.shared.played(id)
                         self.scheduleListenCheck(stationID: id)
@@ -1410,8 +1462,13 @@ extension RadioManager {
         RadioShelf.saveOnAir(onAir)
     }
 
-    /// Stazione Pro senza Talky Pro e senza pass di 3 ore.
+    /// Stazione Pro che oggi non si puo' piu' ascoltare gratis.
     func isBehindPaywall(_ station: RadioStation) -> Bool {
+        needsPro(station) && proTaste.secondsLeft == 0
+    }
+
+    /// Stazione Pro senza Talky Pro e senza pass di 3 ore.
+    func needsPro(_ station: RadioStation) -> Bool {
         station.isPro
             && !UserDefaults.standard.bool(forKey: "fastboot_isProUser")
             && !StationPassManager.shared.isUnlocked(station.id)

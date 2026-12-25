@@ -98,10 +98,35 @@ nonisolated struct Tuning: Sendable, Hashable, Codable {
     }
 }
 
-/// Ascolto dal vivo gratis ogni giorno. Finito, l'ascolto si ferma finche'
-/// non arriva Talky Pro o il pass, oppure il giorno dopo.
+/// Quanto si prova gratis ogni giorno, SCAN compreso. Finito, l'ascolto si
+/// ferma finche' non arriva Talky Pro o il pass, oppure il giorno dopo.
 nonisolated enum FreeListening {
-    static let secondsPerDay = 300
+    static let secondsPerDay = 600
+}
+
+/// Il contatore di una prova giornaliera: riparte da zero quando cambia il giorno.
+nonisolated struct DailyAllowance {
+    let dayKey: String
+    let usedKey: String
+    var defaults: UserDefaults = .standard
+    var now: () -> Date = Date.init
+
+    private var today: String {
+        let d = Calendar.current.dateComponents([.year, .month, .day], from: now())
+        return "\(d.year ?? 0)-\(d.month ?? 0)-\(d.day ?? 0)"
+    }
+
+    private var used: Int {
+        defaults.string(forKey: dayKey) == today ? defaults.integer(forKey: usedKey) : 0
+    }
+
+    var secondsLeft: Int { max(0, FreeListening.secondsPerDay - used) }
+
+    func spend(_ seconds: Int) {
+        let total = used + seconds
+        defaults.set(today, forKey: dayKey)
+        defaults.set(total, forKey: usedKey)
+    }
 }
 
 /// Convenzione IARU per l'HF: S9 vale -73 dBm, ogni unita' S 6 dB.

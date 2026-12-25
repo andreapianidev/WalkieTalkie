@@ -51,7 +51,6 @@
 "walkie_talkie" = "WalkieTalkie";
 "device" = "Thiết bị";
 "status" = "Trạng thái";
-"no_error" = "không có lỗi";
 "channel_1" = "Kênh 1";
 "en" = "VI";
 "hold" = "GIỮ";
@@ -60,7 +59,6 @@
 "release" = "THẢ";
 "to_send" = "ĐỂ GỬI";
 "active" = "ĐANG BẬT";
-"no_connection" = "Không có kết nối";
 "devices_connected" = "thiết bị đã kết nối";
 "status.connected_crossplatform" = "Đã kết nối · Mac/Android (%d)";
 "status.connected_mixed" = "Đã kết nối (%1$d · %2$d Mac/Android)";
@@ -203,33 +201,17 @@
 "no_connected_peers" = "Chưa có thiết bị nào kết nối";
 
 // MARK: - Onboarding
-"onboarding_p1_title" = "Radio thật và bộ đàm trong iPhone của bạn";
-"onboarding_p1_subtitle" = "Nghe trực tiếp CB, sóng ngắn và POC, mở hơn 330 đài thế giới và nói chuyện với bạn bè cả ở nơi không có sóng.";
 
-"onboarding_p2_range_caveat" = "Tường, đồi và chênh lệch độ cao làm giảm tầm phủ.";
 "onboarding_p2_same_wifi" = "Để nối tới máy Mac hoặc điện thoại Android, hãy đặt tất cả thiết bị vào cùng một mạng Wi-Fi: đường truyền đó đi qua mạng nội bộ.";
 
-"onboarding_p3_ptt_title" = "Giữ để nói";
 "onboarding_p3_ptt_body" = "Y như bộ đàm thật: giữ nút ở giữa để nói, thả ra để nghe.";
-"onboarding_p3_ptt_rule" = "Trên cùng một kênh, mỗi lần chỉ một người nói.";
 
-"onboarding_p4_frequency_title" = "Một kênh duy nhất, ai cũng nghe thấy bạn";
-"onboarding_p4_frequency_analogy" = "Không có gì phải khớp cả: mọi Talky đều bắt đầu ở kênh công khai, nên các thiết bị ở gần tự tìm thấy nhau.";
-"onboarding_p4_change_freq_hint" = "Nút ‹ và › dùng để lướt qua các tần số trên màn hình. Việc truyền diễn ra ở tần số home. Nhấn nút HOME màu xanh để quay lại.";
-"onboarding_p4_private_channels_teaser" = "Muốn một kênh riêng cho nhóm của bạn? Hãy tạo Kênh riêng có mật khẩu: chỉ ai nhập đúng mật khẩu đó mới tìm thấy bạn, trên iPhone, Mac và Android như nhau.";
 
-"onboarding_p5_steps_title" = "Sẵn sàng chưa? Chỉ 3 bước";
-"onboarding_p5_step1" = "Mở Talky trên một thiết bị thứ hai ở gần: iPhone, iPad, Mac hoặc Android";
-"onboarding_p5_step2" = "Trên iPhone và iPad, mở Khám phá rồi chạm + bên cạnh thiết bị, sau đó chấp nhận trên máy kia. Mac và Android tự kết nối, trong cùng mạng Wi-Fi";
-"onboarding_p5_step3" = "Khi đã kết nối (chấm xanh), giữ nút ở giữa để nói, thả ra để nghe";
 
-"onboarding_permissions_description" = "Talky cần chúng để hoạt động.";
 "onboarding_microphone_permission" = "Micro";
 "onboarding_permission_mic_why" = "Để thu giọng của bạn khi bạn nhấn để nói.";
-"onboarding_permission_open_settings" = "Mở Cài đặt iOS";
 
 "onboarding_continue" = "Tiếp tục";
-"onboarding_get_started" = "Bắt đầu nào";
 "onboarding_skip" = "Bỏ qua";
 "onboarding_back" = "Quay lại";
 
@@ -395,10 +377,6 @@
 // MARK: - Mode Switch & Onboarding Radio
 "mode_switch_hint" = "Chạm nút góc trên bên trái để chuyển giữa bộ đàm và Radio thế giới";
 "got_it" = "Đã hiểu";
-"onboarding.radio_mode.title" = "Bộ đàm + radio";
-"onboarding.radio_mode.subtitle" = "Chuyển chế độ chỉ với một lần chạm";
-"onboarding.radio_mode.body" = "Công tắc ở trên đưa bạn từ bộ đàm sang radio thế giới: hơn 330 đài internet từ hơn 80 quốc gia, với thanh mức âm chạy theo âm nhạc.";
-"onboarding.radio_mode.streaming_note" = "Radio dùng luồng phát qua internet, không phải ăng-ten FM thật. Cần có kết nối dữ liệu (Wi-Fi hoặc di động).";
 // MARK: - Live Activities
 "live_activities.title" = "Hoạt động trực tiếp";
 "live_activities.toggle" = "Hiển thị khi chạy nền";
@@ -511,11 +489,6 @@
 "onboarding.live.cb" = "Đủ 40 kênh CB và tần số gọi DX 27.555, có squelch tự động và SCAN.";
 "onboarding.live.poc" = "Các kênh bấm-để-nói thật trên máy chủ công cộng.";
 "onboarding.live.note" = "Trên POC bạn cũng có thể nói. %d phút miễn phí mỗi ngày, không giới hạn với Talky Pro.";
-"onboarding.widgets.title" = "Widget hiển thị truyền sóng trực tiếp";
-"onboarding.widgets.subtitle" = "Trên Màn hình chính và màn hình khóa, tự cập nhật.";
-"onboarding.widgets.channel" = "Kênh Talky: kênh CB của bạn và tình trạng băng tần. Miễn phí.";
-"onboarding.widgets.propagation" = "Truyền sóng: SFI, Kp, các băng 11, 20, 40 và 80 m và dự báo Kp. Talky Pro.";
-"onboarding.widgets.sun" = "Mặt trời và băng tần: bình minh, hoàng hôn và băng tần tốt nhất lúc này. Talky Pro.";
 "live_info_distance" = "Khoảng cách";
 "live_info_signal" = "Tín hiệu";
 "live_info_mode" = "Chế độ";
@@ -579,7 +552,6 @@
 "contact_send" = "Gửi";
 "contact_note_short" = "Hãy viết vài chữ trước đã: email trống thì tôi không biết bạn cần gì.";
 "contact_copy_message" = "Sao chép tin nhắn";
-"onboarding_p5_permission_note" = "Talky sẽ xin quyền Mạng cục bộ: đó là cách ứng dụng tìm các thiết bị ở gần. Nếu bạn từ chối, có thể bật lại sau trong Cài đặt > Talky.";
 
 /* Parlare sul POC (Mumble), 4.0 */
 "mumble_hold_to_talk" = "Giữ để nói";
@@ -670,3 +642,33 @@
 "error.network" = "Talky hiện không thể dùng Wi-Fi hoặc Bluetooth. Hãy kiểm tra cả hai đã bật chưa.";
 "error.no_peers" = "Chưa có điện thoại nào kết nối. Mở Khám phá và chạm + bên cạnh điện thoại kia.";
 "error.invalid_peer" = "Một thiết bị ở kênh khác đã cố kết nối và bị bỏ qua.";
+"onboarding_listen_title" = "Nghe radio ngay";
+"onboarding_listen_body" = "Chạm nút: một đài ở nước bạn sẽ phát. Không cần đăng ký, không cần cấp quyền.";
+"onboarding_listen_button" = "Nghe ngay";
+"onboarding_listen_live_title" = "Bạn đang nghe trực tiếp";
+"onboarding_listen_live_body" = "Hơn 330 đài khắp thế giới, qua internet. Cứ tiếp tục: radio vẫn phát.";
+"onboarding_listen_another" = "Đài khác";
+"onboarding_listen_failed_title" = "Đài này không phản hồi";
+"onboarding_listen_failed_body" = "Thử đài khác nhé. Nếu không đài nào phát, hãy kiểm tra kết nối internet.";
+"walkie_alone" = "Chưa có Talky nào khác ở gần";
+"walkie_alone_listen" = "Nghe radio trong lúc chờ";
+"paywall.focus.onboarding.title" = "Radio thỏa thích";
+"paywall.focus.onboarding.subtitle" = "Bạn vừa nghe một đài. Với Talky Pro bạn có tất cả, thêm CB và sóng ngắn trực tiếp không giới hạn mỗi ngày.";
+"paywall.focus.stations.title" = "Mọi đài trên thế giới";
+"paywall.focus.stations.subtitle" = "Không có Pro, bạn nghe thử đài quốc tế %d phút mỗi ngày. Có Pro, nghe bao lâu tùy thích.";
+"paywall.focus.live.title" = "Nghe trực tiếp tiếp đi";
+"paywall.focus.live.subtitle" = "Không có Pro, CB, sóng ngắn và POC trực tiếp dừng sau %d phút mỗi ngày. Có Pro thì không bao giờ dừng.";
+"paywall.focus.scan.title" = "SCAN tìm người đang nói";
+"paywall.focus.scan.subtitle" = "Tự quét các kênh CB và dừng khi nghe thấy giọng nói. Có Pro, không giới hạn mỗi ngày.";
+"paywall.focus.background.title" = "Nghe khi tắt màn hình";
+"paywall.focus.background.subtitle" = "Cứ bỏ điện thoại vào túi: có Pro, CB, sóng ngắn và POC trực tiếp vẫn phát.";
+"paywall.focus.room.title" = "Phòng riêng cho nhóm bạn";
+"paywall.focus.room.subtitle" = "Bạn mở phòng bằng Pro, người được mời vào miễn phí. Nói chuyện qua internet, xa mấy cũng được.";
+"paywall.focus.privateChannel.title" = "Kênh của riêng bạn";
+"paywall.focus.privateChannel.subtitle" = "Chọn mật khẩu: chỉ ai biết mới nghe được bạn.";
+"paywall.focus.recording.title" = "Giữ lại lời bạn nói";
+"paywall.focus.recording.subtitle" = "Ghi âm các lượt nói của bạn và nghe lại bất cứ lúc nào.";
+"paywall.focus.sleep.title" = "Ngủ cùng tiếng radio";
+"paywall.focus.sleep.subtitle" = "Chọn thời gian: radio sẽ tự tắt.";
+"paywall.focus.equalizer.title" = "Radio đúng gu của bạn";
+"paywall.focus.equalizer.subtitle" = "Bass mạnh hơn, giọng rõ hơn: bộ chỉnh âm có trong Talky Pro.";

@@ -29,6 +29,9 @@ enum Funnel {
     static let pairingListenCB = "pairing_help_listen_cb"
     /// Ultima pagina dell'onboarding: "friend" o "solo".
     static let onboardingPath = "onboarding_path"
+    static let onboardingListenTapped = "onboarding_listen_tapped"
+    /// La radio dell'onboarding suona davvero, con i secondi dal tocco.
+    static let onboardingListenPlaying = "onboarding_listen_playing"
     static let whatsNewShown = "whats_new_shown"
     static let whatsNewTried = "whats_new_tried"
 

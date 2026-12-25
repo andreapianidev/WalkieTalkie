@@ -29,8 +29,10 @@ verifica(PianiPaywall.acceso(preferito: sempre, caricati: tutti) == sempre, "cat
 
 // Il caso del difetto: lo Store non ha restituito l'annuale.
 let senzaAnnuale: Set<String> = [settimanale, sempre]
-verifica(PianiPaywall.acceso(preferito: annuale, caricati: senzaAnnuale) == settimanale,
-         "senza annuale si accende il settimanale, non un piano senza prezzo")
+verifica(PianiPaywall.acceso(preferito: annuale, caricati: senzaAnnuale) == sempre,
+         "senza annuale si accende il per sempre, non un piano senza prezzo")
+verifica(PianiPaywall.acceso(preferito: sempre, caricati: [annuale, settimanale]) == annuale,
+         "senza il per sempre si accende l'annuale")
 verifica(!PianiPaywall.visibile(annuale, caricati: senzaAnnuale, risposto: true),
          "a risposta finita l'annuale mancante non si mostra")
 verifica(PianiPaywall.visibile(annuale, caricati: senzaAnnuale, risposto: false),
@@ -45,6 +47,33 @@ verifica(PianiPaywall.visibile(annuale, caricati: niente, risposto: true), "senz
 verifica(PianiPaywall.visibile(sempre, caricati: [ProductID.themesPackID], risposto: true),
          "con il solo pacchetto temi i piani restano visibili")
 verifica(PianiPaywall.acceso(preferito: annuale, caricati: niente) == annuale, "senza rete resta acceso l'annuale")
+
+// Di cosa parla la pagina: ogni trigger che l'app usa davvero.
+for (trigger, feature, atteso) in [
+    ("onboarding", nil, PaywallFocus.onboarding), ("radio_pro_station", nil, .stations), ("station_browser", nil, .stations),
+    ("live_feature_attempt", "scan", .scan), ("live_feature_attempt", "background", .background),
+    ("live_feature_attempt", "freeTime", .live), ("live_feature_attempt", "", .live), ("live_feature_attempt", "room", .room),
+    ("private_channel_attempt", nil, .privateChannel), ("recording_attempt", nil, .recording), ("history_locked", nil, .recording),
+    ("sleep_timer", nil, .sleep), ("sleep_timer_locked", nil, .sleep), ("equalizer_locked", nil, .equalizer),
+    ("second_session", nil, .everything), ("twentieth_transmission", nil, .everything), ("settings_manual", nil, .everything)
+] as [(String, String?, PaywallFocus)] {
+    verifica(PaywallFocus(trigger: trigger, feature: feature) == atteso, "\(trigger) \(feature ?? ""): \(atteso.rawValue)")
+}
+verifica(PaywallFocus.allCases.allSatisfy { Set($0.perks).count == 3 }, "tre vantaggi diversi sopra i prezzi")
+
+// La prova di dieci minuti, con un orologio finto.
+let cassetto = UserDefaults(suiteName: "talky.prova.minuti")!
+cassetto.removePersistentDomain(forName: "talky.prova.minuti")
+var adesso = Date(timeIntervalSince1970: 1_798_200_000)
+let minuti = DailyAllowance(dayKey: "g", usedKey: "u", defaults: cassetto, now: { adesso })
+verifica(minuti.secondsLeft == 600, "dieci minuti al giorno")
+for _ in 0..<119 { minuti.spend(5) }
+verifica(minuti.secondsLeft == 5, "dopo 9:55 restano 5 secondi")
+minuti.spend(5); minuti.spend(5)
+verifica(minuti.secondsLeft == 0, "finiti, e mai sotto zero")
+adesso += 86_400
+verifica(minuti.secondsLeft == 600, "il giorno dopo si ricomincia")
+cassetto.removePersistentDomain(forName: "talky.prova.minuti")
 
 print("\(fatti - falliti) su \(fatti) prove del paywall superate")
 exit(falliti == 0 ? 0 : 1)

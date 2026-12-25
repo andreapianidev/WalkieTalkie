@@ -8,9 +8,8 @@
 import Foundation
 
 enum PianiPaywall {
-    /// Ordine di ripiego quando il piano preferito non e' arrivato: l'annuale
-    /// resta il primo, come nella preselezione di sempre.
-    static let ordine = [ProductID.yearly.rawValue, ProductID.weekly.rawValue, ProductID.lifetimeID]
+    /// Ordine a schermo, e di ripiego quando il piano preferito non e' arrivato.
+    static let ordine = [ProductID.lifetimeID, ProductID.yearly.rawValue, ProductID.weekly.rawValue]
 
     /// Il piano preferito se lo Store l'ha restituito, altrimenti il primo
     /// arrivato. Prima restava acceso l'annuale anche senza prodotto: prezzo

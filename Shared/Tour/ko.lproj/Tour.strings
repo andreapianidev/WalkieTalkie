@@ -1,7 +1,7 @@
 /* Talky Pro: cosa comprende e dove si trova. Le stesse chiavi in tutte le 16 lingue. */
 
 "tour.perk.live.title" = "HF, CB, POC 하루 제한 없이";
-"tour.perk.live.detail" = "Pro가 없으면 라이브 청취는 하루 5분 후 멈춥니다. Pro라면 원하는 만큼 들을 수 있고, 자동 스캔과 화면 꺼짐 청취도 됩니다.";
+"tour.perk.live.detail" = "Pro가 없으면 라이브 청취는 하루 10분 후 멈춥니다. Pro라면 원하는 만큼 들을 수 있고, 자동 스캔과 화면 꺼짐 청취도 됩니다.";
 "tour.perk.widgets.title" = "모든 위젯";
 "tour.perk.widgets.detail" = "전파 상태, 태양과 밴드, 잠금 화면 위젯. 실제 SFI, Kp, 밴드 데이터를 보여줍니다.";
 "tour.perk.widgets.detail.mac" = "데스크탑의 전파 상태, 태양과 밴드 위젯. 실제 SFI, Kp, 밴드 데이터를 보여줍니다.";

@@ -51,7 +51,6 @@
 "walkie_talkie" = "WalkieTalkie";
 "device" = "设备";
 "status" = "状态";
-"no_error" = "无错误";
 "channel_1" = "频道 1";
 "en" = "ZH";
 "hold" = "按住";
@@ -60,7 +59,6 @@
 "release" = "松开";
 "to_send" = "发送";
 "active" = "运行中";
-"no_connection" = "未连接";
 "devices_connected" = "台设备已连接";
 "status.connected_crossplatform" = "已连接 · Mac/Android (%d)";
 "status.connected_mixed" = "已连接 (%1$d · 其中 Mac/Android %2$d)";
@@ -203,33 +201,17 @@
 "no_connected_peers" = "没有已连接的设备";
 
 // MARK: - Onboarding
-"onboarding_p1_title" = "iPhone 里的真无线电和对讲机";
-"onboarding_p1_subtitle" = "实时收听 CB、短波和 POC，播放全球 330 多个电台，没有信号的地方也能和朋友通话。";
 
-"onboarding_p2_range_caveat" = "墙壁、山丘和高度差会缩短通信距离。";
 "onboarding_p2_same_wifi" = "要连上 Mac 或 Android 手机，请让所有设备连到同一个 Wi-Fi 网络：这条链路走的是局域网。";
 
-"onboarding_p3_ptt_title" = "按住讲话";
 "onboarding_p3_ptt_body" = "和真正的对讲机一样：按住中间的按钮讲话，松开就能收听。";
-"onboarding_p3_ptt_rule" = "同一个频道里，一次只能有一个人讲话。";
 
-"onboarding_p4_frequency_title" = "一个频道，大家都听得到";
-"onboarding_p4_frequency_analogy" = "没有什么需要对齐：每台 Talky 都从公开频道开始，附近的设备会自己找到彼此。";
-"onboarding_p4_change_freq_hint" = "‹ 和 › 按键用来浏览屏幕上的频率。发话一律从 home 频率发出：按绿色 HOME 键即可回到该频率。";
-"onboarding_p4_private_channels_teaser" = "想要只属于你们这群人的频道吗？用密码创建私人频道：只有输入相同密码的人才找得到你，iPhone、Mac 和 Android 都一样。";
 
-"onboarding_p5_steps_title" = "准备好了？只要 3 步";
-"onboarding_p5_step1" = "在附近的第二台设备上打开 Talky：iPhone、iPad、Mac 或 Android";
-"onboarding_p5_step2" = "在 iPhone 和 iPad 上打开「探索」，点设备旁的 +，再到另一台上接受。Mac 和 Android 会自己连上，只要在同一个 Wi-Fi";
-"onboarding_p5_step3" = "连接成功后（绿点），按住中间的按钮讲话，松开即可收听";
 
-"onboarding_permissions_description" = "Talky 需要它们才能工作。";
 "onboarding_microphone_permission" = "麦克风";
 "onboarding_permission_mic_why" = "在你按下讲话时采集你的声音。";
-"onboarding_permission_open_settings" = "打开 iOS 设置";
 
 "onboarding_continue" = "继续";
-"onboarding_get_started" = "开始吧";
 "onboarding_skip" = "跳过";
 "onboarding_back" = "返回";
 
@@ -395,10 +377,6 @@
 // MARK: - Mode Switch & Onboarding Radio
 "mode_switch_hint" = "点左上角的按钮，在对讲和世界电台之间切换";
 "got_it" = "知道了";
-"onboarding.radio_mode.title" = "对讲 + 电台";
-"onboarding.radio_mode.subtitle" = "一点即可切换模式";
-"onboarding.radio_mode.body" = "顶部的开关让你从对讲机切换到世界电台：来自 80 多个国家的 330 多个网络电台，电平条随音乐跳动。";
-"onboarding.radio_mode.streaming_note" = "电台使用网络流媒体，而不是真正的 FM 天线，需要可用的数据连接（Wi-Fi 或蜂窝网络）。";
 
 // MARK: - Live Activities
 "live_activities.title" = "实时活动";
@@ -512,11 +490,6 @@
 "onboarding.live.cb" = "全部 40 个 CB 信道和 27.555 DX 呼叫频率，带自动静噪和扫描。";
 "onboarding.live.poc" = "公共服务器上真实的一键通频道。";
 "onboarding.live.note" = "在 POC 上你也可以说话。每天免费 %d 分钟，Talky Pro 无限制。";
-"onboarding.widgets.title" = "实时显示传播状况的小组件";
-"onboarding.widgets.subtitle" = "放在主屏幕和锁定屏幕，自动更新。";
-"onboarding.widgets.channel" = "Talky 频道：你的 CB 频道和波段状况。免费。";
-"onboarding.widgets.propagation" = "传播：SFI、Kp、11、20、40 和 80 米波段以及 Kp 预报。Talky Pro。";
-"onboarding.widgets.sun" = "太阳与波段：日出、日落和此刻最佳波段。Talky Pro。";
 "live_info_distance" = "距离";
 "live_info_signal" = "信号";
 "live_info_mode" = "模式";
@@ -580,7 +553,6 @@
 "contact_send" = "发送";
 "contact_note_short" = "请先写几个字：空白邮件我看不出你需要什么。";
 "contact_copy_message" = "复制消息";
-"onboarding_p5_permission_note" = "Talky 会请求本地网络权限，用来寻找附近的设备。如果你拒绝了，之后也可以在 设置 > Talky 中打开。";
 
 /* Parlare sul POC (Mumble), 4.0 */
 "mumble_hold_to_talk" = "按住说话";
@@ -671,3 +643,33 @@
 "error.network" = "Talky 现在无法使用 Wi-Fi 或蓝牙。请检查两者是否已打开。";
 "error.no_peers" = "还没有连接任何手机。打开“探索”，轻点另一部手机旁边的 +。";
 "error.invalid_peer" = "来自其他频道的设备尝试连接，已被忽略。";
+"onboarding_listen_title" = "现在就听电台";
+"onboarding_listen_body" = "点一下按钮：播放你所在国家的电台。无需注册，无需授权。";
+"onboarding_listen_button" = "立即收听";
+"onboarding_listen_live_title" = "正在直播收听";
+"onboarding_listen_live_body" = "全球 330 多个电台，通过互联网收听。继续吧：电台会一直播着。";
+"onboarding_listen_another" = "换个电台";
+"onboarding_listen_failed_title" = "这个电台没反应";
+"onboarding_listen_failed_body" = "换一个试试。如果都播不了，请检查网络连接。";
+"walkie_alone" = "附近还没有其他 Talky";
+"walkie_alone_listen" = "先听会儿电台";
+"paywall.focus.onboarding.title" = "电台随你听";
+"paywall.focus.onboarding.subtitle" = "你刚听了一个电台。有了 Talky Pro，全部电台都能听，还有 CB 和短波直播，每天不限时。";
+"paywall.focus.stations.title" = "全世界的电台";
+"paywall.focus.stations.subtitle" = "没有 Pro，国际电台每天可试听 %d 分钟。有了 Pro，想听多久听多久。";
+"paywall.focus.live.title" = "继续听直播";
+"paywall.focus.live.subtitle" = "没有 Pro，CB、短波和 POC 直播每天 %d 分钟后就停。有了 Pro，一直不停。";
+"paywall.focus.scan.title" = "SCAN 帮你找人声";
+"paywall.focus.scan.subtitle" = "它自动扫过 CB 频道，听到人声就停下。有了 Pro，每天不限时。";
+"paywall.focus.background.title" = "熄屏也能听";
+"paywall.focus.background.subtitle" = "把手机揣进口袋：有了 Pro，CB、短波和 POC 直播照样播。";
+"paywall.focus.room.title" = "你们小组的私密房间";
+"paywall.focus.room.subtitle" = "你用 Pro 开房间，受邀的人免费进。通过互联网通话，多远都行。";
+"paywall.focus.privateChannel.title" = "你们的专属频道";
+"paywall.focus.privateChannel.subtitle" = "设个密码：只有知道密码的人能听到你。";
+"paywall.focus.recording.title" = "留住你说过的话";
+"paywall.focus.recording.subtitle" = "录下你的发言，想什么时候回听都行。";
+"paywall.focus.sleep.title" = "听着电台入睡";
+"paywall.focus.sleep.subtitle" = "选好时长：到点自动关闭。";
+"paywall.focus.equalizer.title" = "电台音色随你调";
+"paywall.focus.equalizer.subtitle" = "低音更足，人声更清：均衡器是 Talky Pro 的功能。";

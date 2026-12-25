@@ -9,5 +9,7 @@
 /// l'utente l'aveva chiuso. Un valore solo, passato con `item`, non si separa.
 struct PaywallOpening: Identifiable {
     let trigger: String
+    /// La comodita' dell'ascolto dal vivo che si stava toccando, se e' quella.
+    var feature: String?
     var id: String { trigger }
 }

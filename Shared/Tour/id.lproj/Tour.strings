@@ -1,7 +1,7 @@
 /* Talky Pro: cosa comprende e dove si trova. Le stesse chiavi in tutte le 16 lingue. */
 
 "tour.perk.live.title" = "HF, CB, dan POC tanpa batas harian";
-"tour.perk.live.detail" = "Tanpa Pro, siaran langsung berhenti setelah 5 menit sehari. Dengan Pro siaran jalan selama yang kamu mau, dengan SCAN otomatis dan saat layar mati.";
+"tour.perk.live.detail" = "Tanpa Pro, siaran langsung berhenti setelah 10 menit sehari. Dengan Pro siaran jalan selama yang kamu mau, dengan SCAN otomatis dan saat layar mati.";
 "tour.perk.widgets.title" = "Semua widget";
 "tour.perk.widgets.detail" = "Propagasi, Matahari & pita, dan widget Layar Terkunci, dengan data SFI, Kp, dan pita yang nyata.";
 "tour.perk.widgets.detail.mac" = "Propagasi dan Matahari & pita di desktop, dengan data SFI, Kp, dan pita yang nyata.";

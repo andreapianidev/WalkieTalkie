@@ -51,7 +51,6 @@
 "walkie_talkie" = "WalkieTalkie";
 "device" = "อุปกรณ์";
 "status" = "สถานะ";
-"no_error" = "ไม่มีข้อผิดพลาด";
 "channel_1" = "ช่อง 1";
 "en" = "TH";
 "hold" = "กดค้าง";
@@ -60,7 +59,6 @@
 "release" = "ปล่อย";
 "to_send" = "เพื่อส่ง";
 "active" = "ทำงานอยู่";
-"no_connection" = "ไม่มีการเชื่อมต่อ";
 "devices_connected" = "อุปกรณ์ที่เชื่อมต่อ";
 "status.connected_crossplatform" = "เชื่อมต่อแล้ว · Mac/Android (%d)";
 "status.connected_mixed" = "เชื่อมต่อแล้ว (%1$d · Mac/Android %2$d)";
@@ -203,33 +201,17 @@
 "no_connected_peers" = "ไม่มีอุปกรณ์ที่เชื่อมต่อ";
 
 // MARK: - Onboarding
-"onboarding_p1_title" = "วิทยุจริงและวิทยุสื่อสารใน iPhone ของคุณ";
-"onboarding_p1_subtitle" = "ฟัง CB คลื่นสั้น และ POC สด เปิดสถานีวิทยุทั่วโลกกว่า 330 สถานี และคุยกับเพื่อนได้แม้ไม่มีสัญญาณ";
 
-"onboarding_p2_range_caveat" = "กำแพง เนินเขา และความต่างระดับทำให้ระยะสั้นลง";
 "onboarding_p2_same_wifi" = "หากต้องการเชื่อมกับ Mac หรือโทรศัพท์ Android ให้ทุกเครื่องอยู่บนเครือข่าย Wi-Fi เดียวกัน เพราะการเชื่อมต่อนั้นวิ่งผ่านเครือข่ายท้องถิ่น";
 
-"onboarding_p3_ptt_title" = "กดค้างเพื่อพูด";
 "onboarding_p3_ptt_body" = "เหมือนวิทยุสื่อสารของจริง: กดปุ่มตรงกลางค้างไว้เพื่อพูด ปล่อยเพื่อฟัง";
-"onboarding_p3_ptt_rule" = "ในช่องเดียวกัน พูดได้ทีละคนเท่านั้น";
 
-"onboarding_p4_frequency_title" = "ช่องเดียว ทุกคนได้ยินคุณ";
-"onboarding_p4_frequency_analogy" = "ไม่มีอะไรต้องตั้งให้ตรงกัน Talky ทุกเครื่องเริ่มที่ช่องสาธารณะ อุปกรณ์ที่อยู่ใกล้กันจึงหากันเจอเอง";
-"onboarding_p4_change_freq_hint" = "ปุ่ม ‹ และ › ใช้เลื่อนดูความถี่บนหน้าจอ การส่งสัญญาณทำจากความถี่ home กดปุ่มสีเขียว HOME เพื่อกลับมา";
-"onboarding_p4_private_channels_teaser" = "อยากได้ช่องเฉพาะกลุ่มของคุณไหม สร้างช่องส่วนตัวพร้อมรหัสผ่าน แล้วจะมีแค่คนที่พิมพ์รหัสผ่านเดียวกันที่หาคุณเจอ ทั้งบน iPhone, Mac และ Android";
 
-"onboarding_p5_steps_title" = "พร้อมไหม แค่ 3 ขั้นตอน";
-"onboarding_p5_step1" = "เปิด Talky บนอุปกรณ์เครื่องที่สองที่อยู่ใกล้ ๆ: iPhone, iPad, Mac หรือ Android";
-"onboarding_p5_step2" = "บน iPhone และ iPad ให้เปิด สำรวจ แล้วแตะ + ข้างอุปกรณ์ จากนั้นกดยอมรับบนอีกเครื่อง ส่วน Mac และ Android จะเชื่อมต่อเองบน Wi-Fi เดียวกัน";
-"onboarding_p5_step3" = "เมื่อเชื่อมต่อแล้ว (จุดสีเขียว) ให้กดปุ่มตรงกลางค้างไว้เพื่อพูด ปล่อยเพื่อฟัง";
 
-"onboarding_permissions_description" = "Talky ต้องใช้สิ่งเหล่านี้จึงจะทำงานได้";
 "onboarding_microphone_permission" = "ไมโครโฟน";
 "onboarding_permission_mic_why" = "เพื่อรับเสียงของคุณเมื่อคุณกดพูด";
-"onboarding_permission_open_settings" = "เปิดการตั้งค่า iOS";
 
 "onboarding_continue" = "ต่อไป";
-"onboarding_get_started" = "เริ่มกันเลย";
 "onboarding_skip" = "ข้าม";
 "onboarding_back" = "ย้อนกลับ";
 
@@ -395,10 +377,6 @@
 // MARK: - Mode Switch & Onboarding Radio
 "mode_switch_hint" = "แตะปุ่มมุมบนซ้ายเพื่อสลับระหว่างวิทยุสื่อสารกับวิทยุโลก";
 "got_it" = "เข้าใจแล้ว";
-"onboarding.radio_mode.title" = "วิทยุสื่อสาร + วิทยุ";
-"onboarding.radio_mode.subtitle" = "สลับโหมดได้ด้วยการแตะครั้งเดียว";
-"onboarding.radio_mode.body" = "สวิตช์ด้านบนพาคุณจากวิทยุสื่อสารไปยังวิทยุทั่วโลก: สถานีอินเทอร์เน็ตกว่า 330 สถานีจากกว่า 80 ประเทศ พร้อมแถบระดับเสียงที่ขยับตามเพลง";
-"onboarding.radio_mode.streaming_note" = "วิทยุใช้การสตรีมผ่านอินเทอร์เน็ต ไม่ใช่เสาอากาศ FM จริง จึงต้องมีการเชื่อมต่อข้อมูล (Wi-Fi หรือมือถือ)";
 
 // MARK: - Live Activities
 "live_activities.title" = "กิจกรรมสด";
@@ -512,11 +490,6 @@
 "onboarding.live.cb" = "CB ครบ 40 ช่องและการเรียก DX ที่ 27.555 พร้อมสเควลช์อัตโนมัติและ SCAN";
 "onboarding.live.poc" = "ช่องกดเพื่อพูดจริงบนเซิร์ฟเวอร์สาธารณะ";
 "onboarding.live.note" = "บน POC คุณพูดได้ด้วย ฟรีวันละ %d นาที ไม่จำกัดกับ Talky Pro";
-"onboarding.widgets.title" = "วิดเจ็ตแสดงการแพร่กระจายคลื่นแบบสด";
-"onboarding.widgets.subtitle" = "บนหน้าจอโฮมและหน้าจอล็อก อัปเดตเอง";
-"onboarding.widgets.channel" = "ช่อง Talky: ช่อง CB ของคุณและสภาพย่านความถี่ ฟรี";
-"onboarding.widgets.propagation" = "การแพร่กระจายคลื่น: SFI, Kp, ย่าน 11, 20, 40 และ 80 ม. และการพยากรณ์ Kp Talky Pro";
-"onboarding.widgets.sun" = "ดวงอาทิตย์และย่าน: เวลาพระอาทิตย์ขึ้น ตก และย่านที่ดีที่สุดตอนนี้ Talky Pro";
 "live_info_distance" = "ระยะทาง";
 "live_info_signal" = "สัญญาณ";
 "live_info_mode" = "โหมด";
@@ -580,7 +553,6 @@
 "contact_send" = "ส่ง";
 "contact_note_short" = "เขียนสักสองสามคำก่อนนะครับ อีเมลเปล่าไม่บอกผมว่าคุณต้องการอะไร";
 "contact_copy_message" = "คัดลอกข้อความ";
-"onboarding_p5_permission_note" = "Talky จะขอสิทธิ์เครือข่ายเฉพาะที่ เพื่อใช้ค้นหาอุปกรณ์ใกล้เคียง ถ้าคุณปฏิเสธ ก็เปิดได้ภายหลังที่ การตั้งค่า > Talky";
 
 /* Parlare sul POC (Mumble), 4.0 */
 "mumble_hold_to_talk" = "กดค้างเพื่อพูด";
@@ -671,3 +643,33 @@
 "error.network" = "ตอนนี้ Talky ใช้ Wi-Fi หรือบลูทูธไม่ได้ ตรวจสอบว่าเปิดทั้งสองอย่างแล้ว";
 "error.no_peers" = "ยังไม่มีโทรศัพท์ที่เชื่อมต่อ เปิดสำรวจแล้วแตะ + ข้างโทรศัพท์อีกเครื่อง";
 "error.invalid_peer" = "อุปกรณ์จากช่องอื่นพยายามเชื่อมต่อและถูกเพิกเฉย";
+"onboarding_listen_title" = "ฟังวิทยุได้เลยตอนนี้";
+"onboarding_listen_body" = "แตะปุ่ม แล้วสถานีจากประเทศคุณจะเล่นเลย ไม่ต้องสมัคร ไม่ต้องขอสิทธิ์";
+"onboarding_listen_button" = "ฟังเลย";
+"onboarding_listen_live_title" = "คุณกำลังฟังสด";
+"onboarding_listen_live_body" = "กว่า 330 สถานีจากทั่วโลก ผ่านอินเทอร์เน็ต ไปต่อได้เลย วิทยุยังเล่นอยู่";
+"onboarding_listen_another" = "สถานีอื่น";
+"onboarding_listen_failed_title" = "สถานีนี้ไม่ตอบสนอง";
+"onboarding_listen_failed_body" = "ลองสถานีอื่นดู ถ้าไม่มีสถานีไหนเล่นเลย ให้เช็กอินเทอร์เน็ต";
+"walkie_alone" = "ยังไม่มี Talky อื่นอยู่ใกล้ๆ";
+"walkie_alone_listen" = "ฟังวิทยุไปก่อน";
+"paywall.focus.onboarding.title" = "วิทยุเต็มที่ตามใจคุณ";
+"paywall.focus.onboarding.subtitle" = "คุณเพิ่งฟังไปหนึ่งสถานี Talky Pro ให้ฟังได้ครบทุกสถานี พร้อม CB และคลื่นสั้นสด ไม่จำกัดรายวัน";
+"paywall.focus.stations.title" = "ทุกสถานีทั่วโลก";
+"paywall.focus.stations.subtitle" = "ไม่มี Pro ลองฟังสถานีต่างประเทศได้วันละ %d นาที มี Pro ฟังได้นานเท่าที่ชอบ";
+"paywall.focus.live.title" = "ฟังสดต่อได้เรื่อยๆ";
+"paywall.focus.live.subtitle" = "ไม่มี Pro CB คลื่นสั้น และ POC สดจะหยุดเมื่อครบวันละ %d นาที มี Pro ไม่มีหยุด";
+"paywall.focus.scan.title" = "SCAN หาคนที่กำลังพูด";
+"paywall.focus.scan.subtitle" = "ไล่ช่อง CB ให้เอง แล้วหยุดเมื่อได้ยินเสียง มี Pro ไม่จำกัดรายวัน";
+"paywall.focus.background.title" = "ปิดจอก็ยังฟังได้";
+"paywall.focus.background.subtitle" = "เก็บโทรศัพท์ใส่กระเป๋าได้เลย มี Pro แล้ว CB คลื่นสั้น และ POC สดยังเล่นต่อ";
+"paywall.focus.room.title" = "ห้องส่วนตัวสำหรับกลุ่มคุณ";
+"paywall.focus.room.subtitle" = "คุณเปิดห้องด้วย Pro คนที่คุณเชิญเข้าฟรี คุยผ่านอินเทอร์เน็ตได้ทุกระยะ";
+"paywall.focus.privateChannel.title" = "ช่องสำหรับพวกคุณเท่านั้น";
+"paywall.focus.privateChannel.subtitle" = "ตั้งรหัสผ่าน แล้วเฉพาะคนที่รู้รหัสจะได้ยินคุณ";
+"paywall.focus.recording.title" = "เก็บสิ่งที่คุณพูดไว้";
+"paywall.focus.recording.subtitle" = "บันทึกเสียงที่คุณส่ง แล้วเปิดฟังอีกเมื่อไหร่ก็ได้";
+"paywall.focus.sleep.title" = "หลับไปพร้อมวิทยุ";
+"paywall.focus.sleep.subtitle" = "เลือกเวลาได้ ครบแล้วปิดเอง";
+"paywall.focus.equalizer.title" = "วิทยุในแบบที่คุณชอบ";
+"paywall.focus.equalizer.subtitle" = "เบสแน่นขึ้น เสียงพูดชัดขึ้น อีควอไลเซอร์มีใน Talky Pro";

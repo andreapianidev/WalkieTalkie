@@ -32,6 +32,9 @@ struct ContentView: View {
     @State private var showSleepTimer = false
     /// Il paywall a schermo e da dove è stato aperto.
     @State private var paywall: PaywallOpening?
+    /// Il walkie ha gia' cominciato a cercare gli altri in questa sessione.
+    @State private var walkieOpened = false
+    @State private var showInvite = false
     @State private var showModeSwitchHint = false
     @AppStorage("isOnboardingComplete") private var isOnboardingComplete = false
     
@@ -85,7 +88,9 @@ struct ContentView: View {
 
     private var walkieConnectionStatusText: String {
         if connectedWalkiePeerCount == 0 {
-            return multipeerManager.connectionStatus
+            // "Disconnesso" a chi non si e' mai collegato suona come un guasto.
+            let status = multipeerManager.connectionStatus
+            return status == "status.disconnected".localized ? "walkie_alone".localized : status
         }
         if crossPlatformManager.connectedPeerCount > 0 && multipeerManager.connectedPeers.isEmpty {
             return String(format: "status.connected_crossplatform".localized, crossPlatformManager.connectedPeerCount)
@@ -292,7 +297,13 @@ struct ContentView: View {
             if isRadioMode { switchMode(toRadio: false) }
         case .solo:
             skipModeHintThisSession = true
-            switchMode(toRadio: true)
+            // L'onboarding ha gia' messo la modalita' radio: se una stazione sta
+            // suonando la si lascia stare, ricominciare da capo si sente.
+            if !isRadioMode {
+                switchMode(toRadio: true)
+            } else if radioManager.currentStation == nil {
+                radioManager.playFirstStation()
+            }
         }
     }
 
@@ -557,9 +568,9 @@ struct ContentView: View {
                         }
                     }
                     
-                    Text("status".localized + ": \(walkieConnectionStatusText)")
+                    Text(walkieConnectionStatusText)
                         .font(.caption)
-                        .foregroundColor(hasWalkieConnection ? .green : .red)
+                        .foregroundColor(hasWalkieConnection ? .green : Color("PrimaryTextColor").opacity(0.7))
                     
                     // Mostra errore se presente
                     if let error = multipeerManager.lastError {
@@ -567,10 +578,6 @@ struct ContentView: View {
                             .font(.caption2)
                             .foregroundColor(.red)
                             .lineLimit(1)
-                    } else {
-                        Text("no_error".localized)
-                            .font(.caption2)
-                            .foregroundColor(.green)
                     }
                 }
             }
@@ -578,7 +585,7 @@ struct ContentView: View {
             Spacer()
             
             Circle()
-                .fill(isRadioMode ? (radioManager.isPlaying ? Color.green : Color.orange) : (hasWalkieConnection ? Color.green : Color.red))
+                .fill(isRadioMode ? (radioManager.isPlaying ? Color.green : Color.orange) : (hasWalkieConnection ? Color.green : Color("PrimaryTextColor").opacity(0.3)))
                 .frame(width: 12, height: 12)
         }
         .padding(.horizontal, 20)
@@ -1082,14 +1089,7 @@ struct ContentView: View {
     @ViewBuilder
     private var localSpeakerStatus: some View {
                     if !hasWalkieConnection {
-                        HStack {
-                            Image(systemName: "exclamationmark.triangle.fill")
-                                .foregroundColor(.red)
-                                .font(.caption)
-                            Text("no_connection".localized)
-                                .font(.caption)
-                                .foregroundColor(.red)
-                        }
+                        aloneActions
                     } else {
                         HStack {
                             Image(systemName: "checkmark.circle.fill")
@@ -1124,11 +1124,34 @@ struct ContentView: View {
                                 .fontWeight(.bold)
                                 .foregroundColor(.blue)
                         }
-                    } else {
+                    } else if hasWalkieConnection {
                         Text("no_transmission".localized)
                             .font(.caption2)
                             .foregroundColor(.gray)
                     }
+    }
+
+    /// Nessun altro Talky vicino: invece di un avviso, le due cose che si
+    /// possono fare adesso.
+    private var aloneActions: some View {
+        VStack(spacing: 8) {
+            Button { showInvite = true } label: {
+                Label("invite_button_short".localized, systemImage: "qrcode")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundColor(.black)
+                    .padding(.horizontal, 18)
+                    .padding(.vertical, 10)
+                    .background(Capsule().fill(Color.yellow))
+                    .overlay(Capsule().stroke(Color.black.opacity(0.25), lineWidth: 1))
+            }
+            Button { switchMode(toRadio: true) } label: {
+                Label("walkie_alone_listen".localized, systemImage: "radio")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundColor(Color("PrimaryTextColor").opacity(0.8))
+                    .padding(.vertical, 6)
+            }
+        }
+        .buttonStyle(.plain)
     }
 
     private var tabBarView: some View {
@@ -1175,7 +1198,14 @@ struct ContentView: View {
             .padding(.bottom, isCompactHeight ? 12 : 30)
         }
         .onAppear {
-            setupMultipeerConnection()
+            if !walkieCanWait { openWalkie() }
+        }
+        .onChange(of: isRadioMode) { radio in
+            if !radio { openWalkie() }
+        }
+        .onChange(of: selectedTab) { tab in
+            // Esplora e Connessioni cercano gli altri telefoni.
+            if tab == 1 || tab == 2 { openWalkie() }
         }
         .alert("connection_request".localized, isPresented: $showingConnectionAlert) {
             Button("accept".localized) {
@@ -1235,6 +1265,7 @@ struct ContentView: View {
         .sheet(isPresented: $showBrowser) {
             StationBrowserSheet()
         }
+        .sheet(isPresented: $showInvite) { InviteSheet(source: "walkie_alone") }
         .sheet(isPresented: $showLiveChannels) {
             if #available(iOS 16.0, *) {
                 LiveChannelsSheet()
@@ -1266,8 +1297,9 @@ struct ContentView: View {
         }
         .fullScreenCover(item: $paywall, onDismiss: {
             radioManager.blockedByPaywall = false
+            radioManager.resumeAfterTaste()
         }) { opening in
-            PaywallView(trigger: opening.trigger)
+            PaywallView(trigger: opening.trigger, feature: opening.feature)
         }
         .onChange(of: isRadioMode) { radio in
             // La radio partita da un widget mette l'app in modalita' radio
@@ -1292,11 +1324,11 @@ struct ContentView: View {
             // paywall o un foglio aperto non si sovrappone niente: il trigger
             // non risulta mostrato, quindi PaywallTriggerManager lo riprova.
             let trigger = note.userInfo?["trigger"] as? String ?? "unknown"
-            guard paywall == nil, !showBrowser, !showLiveChannels, !showSleepTimer, !showWhatsNew else {
+            guard paywall == nil, !showBrowser, !showLiveChannels, !showSleepTimer, !showWhatsNew, !showInvite else {
                 PaywallFlowLog.log("paywall \(trigger) non aperto: schermata modale gia' aperta (paywall=\(paywall != nil), browser=\(showBrowser), canali=\(showLiveChannels), timer=\(showSleepTimer))")
                 return
             }
-            paywall = PaywallOpening(trigger: trigger)
+            paywall = PaywallOpening(trigger: trigger, feature: note.userInfo?["feature"] as? String)
         }
         .onReceive(NotificationCenter.default.publisher(for: PaywallTriggerManager.presentFailed)) { _ in
             // `paywall` pieno senza paywall a schermo bloccherebbe ogni
@@ -1305,10 +1337,6 @@ struct ContentView: View {
             if paywall != nil && !adManager.isPaywallVisible {
                 paywall = nil
             }
-        }
-        .onAppear {
-            // Controlla i permessi all'avvio
-            checkMicrophonePermission()
         }
     }
 
@@ -1582,9 +1610,11 @@ struct ContentView: View {
             if #available(iOS 16.0, *) { LiveRadio.shared.stop() }
         } else {
             // Riaccendi le funzionalità quando viene riacceso
-            multipeerManager.startBrowsing()
-            multipeerManager.startAdvertising()
-            
+            if walkieOpened {
+                multipeerManager.startBrowsing()
+                multipeerManager.startAdvertising()
+            }
+
             // Riprende l'ascolto della banda HF/POC su cui era rimasto
             if #available(iOS 16.0, *), let live = walkieBand.live {
                 LiveRadio.shared.start(live)
@@ -1606,13 +1636,22 @@ struct ContentView: View {
     }
     
     // MARK: - Private Methods
-    
+
+    /// Chi ha scelto "Sono da solo" ascolta la radio: microfono e Rete locale
+    /// si chiedono quando apre il walkie, non prima di averne bisogno.
+    private var walkieCanWait: Bool {
+        isRadioMode && AVAudioSession.sharedInstance().recordPermission == .undetermined
+    }
+
+    private func openWalkie() {
+        guard !walkieOpened else { return }
+        walkieOpened = true
+        checkMicrophonePermission()
+        setupMultipeerConnection()
+    }
+
     private func setupMultipeerConnection() {
-        // Verifica e richiedi permessi audio se necessario
-        if !audioManager.hasAudioPermission {
-            audioManager.requestAudioPermission()
-        }
-        
+        TalkyCrossPlatformManager.shared.start()
         // La domanda sulla Rete locale la fa iOS alla prima ricerca vera; chiusa
         // quella, `riprendiDopoPrimoPiano` fa ripartire la ricerca da capo.
         multipeerManager.startAdvertising()

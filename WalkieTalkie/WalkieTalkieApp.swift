@@ -71,8 +71,8 @@ struct WalkieTalkieApp: App {
             }
             #endif
             .task {
-                // Ascolto dal vivo: 5 minuti gratis al giorno; senza limite, con
-                // SCAN e schermo spento, con Pro o con il pass di 3 ore.
+                // Ascolto dal vivo: 10 minuti gratis al giorno, SCAN compreso;
+                // senza limite e a schermo spento con Pro o col pass di 3 ore.
                 // Pro, segnalazioni e Push to Talk delle stanze partono in
                 // AppDelegate: questa .task non gira se iOS lancia Talky in
                 // background per una notifica pushtotalk.
@@ -115,17 +115,17 @@ struct WalkieTalkieApp: App {
                 // Prima del bootstrap annunci e non dopo: se in questa sessione
                 // tocca al paywall, l'app-open va spento prima che possa partire.
                 // Il paywall stesso aspetta che consenso e ATT siano chiusi.
-                if isOnboardingComplete {
-                    PaywallTriggerManager.shared.registerSession()
-                }
+                // Consenso e tracciamento aspettano la fine dell'onboarding: due
+                // finestre di sistema sopra la prima pagina mandavano via chi
+                // non aveva ancora visto niente (vedi `onChange` in fondo).
+                guard isOnboardingComplete else { return }
+                PaywallTriggerManager.shared.registerSession()
                 await adManager.bootstrap()
                 // Cold start app-open ad after consent + first UI frame.
                 // Delayed: the user may already be interacting with the UI, so
                 // we add the same idle guard as the resume path to avoid
                 // accidental taps inflating the CTR.
-                if isOnboardingComplete {
-                    adManager.showAppOpenIfAllowed(afterDelay: true)
-                }
+                adManager.showAppOpenIfAllowed(afterDelay: true)
                 proponiResta()
             }
             .sheet(isPresented: Binding(get: { resta.proposta != nil },
@@ -172,7 +172,7 @@ struct WalkieTalkieApp: App {
                     // Mai sopra un paywall aperto: il modulo di consenso gli
                     // finirebbe davanti. Un bootstrap gia' in corso non riparte,
                     // lo gestisce `AdManager.bootstrap()`.
-                    if adManager.canRetryBootstrap && !adManager.isPaywallVisible {
+                    if isOnboardingComplete && adManager.canRetryBootstrap && !adManager.isPaywallVisible {
                         Task { await adManager.bootstrap() }
                     }
                     // Un annuncio tenuto in cache scade dopo 55 minuti: al
@@ -193,6 +193,11 @@ struct WalkieTalkieApp: App {
             .onChange(of: isOnboardingComplete) { completed in
                 if completed {
                     FirstTimeEventTracker.shared.fireOnce(FirstTimeEventTracker.Events.onboardingComplete)
+                    Task {
+                        // Il tempo di vedere la schermata su cui si e' arrivati.
+                        try? await Task.sleep(nanoseconds: 3_000_000_000)
+                        await adManager.bootstrap()
+                    }
                 }
             }
         }

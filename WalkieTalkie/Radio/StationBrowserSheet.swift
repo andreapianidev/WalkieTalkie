@@ -78,6 +78,7 @@ struct StationBrowserSheet: View {
         }
         .fullScreenCover(isPresented: $showPaywall, onDismiss: {
             radioManager.blockedByPaywall = false
+            radioManager.resumeAfterTaste()
         }) {
             PaywallView(trigger: "station_browser")
         }
@@ -350,7 +351,10 @@ struct StationBrowserSheet: View {
         // Un pass a 3 ore vinto col rewarded apre la stazione come se fosse
         // Pro, finche' dura.
         let passRemaining = stationPasses.remainingShortDescription(for: station.id)
-        let isLocked = station.isPro && !isProUser && passRemaining == nil
+        let needsPro = station.isPro && !isProUser && passRemaining == nil
+        // Finche' ci sono minuti di prova la riga suona: il bollino PRO resta,
+        // il lucchetto no.
+        let isLocked = needsPro && radioManager.isBehindPaywall(station)
         let isCurrent = radioManager.currentStation?.id == station.id
 
         return Button {
@@ -364,7 +368,7 @@ struct StationBrowserSheet: View {
             dismiss()
         } label: {
             HStack(spacing: 12) {
-                flagWithProPill(station: station, isLocked: isLocked, passRemaining: passRemaining)
+                flagWithProPill(station: station, needsPro: needsPro, passRemaining: passRemaining)
 
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(spacing: 6) {
@@ -430,13 +434,13 @@ struct StationBrowserSheet: View {
     }
 
     private func flagWithProPill(station: RadioStation,
-                                 isLocked: Bool,
+                                 needsPro: Bool,
                                  passRemaining: String? = nil) -> some View {
         ZStack(alignment: .topTrailing) {
             Text(station.flagEmoji)
                 .font(.title2)
                 .frame(width: 36, height: 36)
-            if isLocked {
+            if needsPro {
                 Text("pro_badge".localized)
                     .font(.system(size: 8, weight: .bold))
                     .foregroundColor(.black)

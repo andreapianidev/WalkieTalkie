@@ -51,7 +51,6 @@
 "walkie_talkie" = "WalkieTalkie";
 "device" = "Cihaz";
 "status" = "Durum";
-"no_error" = "hata yok";
 "channel_1" = "Kanal 1";
 "en" = "TR";
 "hold" = "BASILI TUT";
@@ -60,7 +59,6 @@
 "release" = "BIRAK";
 "to_send" = "GÖNDERMEK İÇİN";
 "active" = "ETKİN";
-"no_connection" = "Bağlantı yok";
 "devices_connected" = "cihaz bağlı";
 "status.connected_crossplatform" = "Bağlı · Mac/Android (%d)";
 "status.connected_mixed" = "Bağlı (%1$d · %2$d Mac/Android)";
@@ -203,33 +201,17 @@
 "no_connected_peers" = "Bağlı cihaz yok";
 
 // MARK: - Onboarding
-"onboarding_p1_title" = "iPhone'unda gerçek telsiz ve walkie-talkie";
-"onboarding_p1_subtitle" = "CB, kısa dalga ve POC'yi canlı dinle, dünyadan 330'dan fazla radyo aç ve çekmeyen yerlerde bile arkadaşlarınla konuş.";
 
-"onboarding_p2_range_caveat" = "Duvarlar, tepeler ve yükseklik farkı menzili kısaltır.";
 "onboarding_p2_same_wifi" = "Bir Mac'e ya da Android telefona ulaşmak için tüm cihazları aynı Wi-Fi ağına bağla: bu bağlantı yerel ağ üzerinden gider.";
 
-"onboarding_p3_ptt_title" = "Konuşmak için basılı tut";
 "onboarding_p3_ptt_body" = "Tıpkı gerçek bir telsiz gibi: konuşmak için ortadaki düğmeyi basılı tut, dinlemek için bırak.";
-"onboarding_p3_ptt_rule" = "Aynı kanalda aynı anda yalnızca bir kişi konuşabilir.";
 
-"onboarding_p4_frequency_title" = "Tek kanal, herkes seni duyuyor";
-"onboarding_p4_frequency_analogy" = "Eşleştirilecek bir şey yok: her Talky ortak kanaldan başlar, bu yüzden yakındaki cihazlar birbirini kendiliğinden bulur.";
-"onboarding_p4_change_freq_hint" = "‹ ve › düğmeleri ekrandaki frekanslar arasında gezinir. Yayın home frekansından yapılır. Geri dönmek için yeşil HOME düğmesine bas.";
-"onboarding_p4_private_channels_teaser" = "Yalnızca kendi grubuna özel bir kanal mı istiyorsun? Parolalı bir Özel Kanal oluştur: seni yalnızca aynı parolayı yazanlar bulur, iPhone'da, Mac'te ve Android'de aynı şekilde.";
 
-"onboarding_p5_steps_title" = "Hazır mısın? Yalnızca 3 adım";
-"onboarding_p5_step1" = "Yakındaki ikinci bir cihazda Talky'yi aç: iPhone, iPad, Mac ya da Android";
-"onboarding_p5_step2" = "iPhone ve iPad'de Keşfet'i aç, cihazın yanındaki + simgesine dokun, sonra diğerinde kabul et. Mac ve Android aynı Wi-Fi'de kendiliğinden bağlanır";
-"onboarding_p5_step3" = "Bağlandıktan sonra (yeşil nokta), konuşmak için ortadaki düğmeyi basılı tut, dinlemek için bırak";
 
-"onboarding_permissions_description" = "Talky'nin çalışması için bunlar gerekli.";
 "onboarding_microphone_permission" = "Mikrofon";
 "onboarding_permission_mic_why" = "Konuşmak için bastığında sesini almak için.";
-"onboarding_permission_open_settings" = "iOS Ayarları'nı aç";
 
 "onboarding_continue" = "Devam";
-"onboarding_get_started" = "Başlayalım";
 "onboarding_skip" = "Atla";
 "onboarding_back" = "Geri";
 
@@ -395,10 +377,6 @@
 // MARK: - Mode Switch & Onboarding Radio
 "mode_switch_hint" = "Telsiz ile Dünya Radyosu arasında geçiş yapmak için sol üstteki düğmeye dokun";
 "got_it" = "Anladım";
-"onboarding.radio_mode.title" = "Telsiz + radyo";
-"onboarding.radio_mode.subtitle" = "Modlar arasında tek dokunuşla geçiş yap";
-"onboarding.radio_mode.body" = "Üstteki anahtar seni telsizden dünya radyosuna götürür: 80'den fazla ülkeden 330'dan fazla internet istasyonu, müziği izleyen seviye çubuklarıyla.";
-"onboarding.radio_mode.streaming_note" = "Radyo internet yayını kullanır, fiziksel bir FM anteni değil. Etkin bir veri bağlantısı (Wi-Fi ya da hücresel) gerekir.";
 // MARK: - Live Activities
 "live_activities.title" = "Canlı Etkinlikler";
 "live_activities.toggle" = "Arka planda göster";
@@ -511,11 +489,6 @@
 "onboarding.live.cb" = "40 CB kanalının tamamı ve 27.555 DX çağrısı, otomatik squelch ve SCAN ile.";
 "onboarding.live.poc" = "Herkese açık sunucularda gerçek bas-konuş kanalları.";
 "onboarding.live.note" = "POC'de konuşabilirsin de. Günde %d dakika ücretsiz, Talky Pro ile sınırsız.";
-"onboarding.widgets.title" = "Canlı yayılım gösteren widget'lar";
-"onboarding.widgets.subtitle" = "Ana ekranda ve kilit ekranında, kendiliğinden güncellenir.";
-"onboarding.widgets.channel" = "Talky kanalı: CB kanalın ve bantların durumu. Ücretsiz.";
-"onboarding.widgets.propagation" = "Yayılım: SFI, Kp, 11, 20, 40 ve 80 m bantları ve Kp tahmini. Talky Pro.";
-"onboarding.widgets.sun" = "Güneş ve bantlar: gün doğumu, gün batımı ve şu anki en iyi bant. Talky Pro.";
 "live_info_distance" = "Mesafe";
 "live_info_signal" = "Sinyal";
 "live_info_mode" = "Mod";
@@ -579,7 +552,6 @@
 "contact_send" = "Gönder";
 "contact_note_short" = "Önce birkaç kelime yaz: boş bir e-postadan neye ihtiyacın olduğunu anlayamam.";
 "contact_copy_message" = "Mesajı kopyala";
-"onboarding_p5_permission_note" = "Talky, Yerel Ağ iznini isteyecek: yakındaki cihazları bu sayede bulur. Reddedersen daha sonra Ayarlar > Talky bölümünden açabilirsin.";
 
 /* Parlare sul POC (Mumble), 4.0 */
 "mumble_hold_to_talk" = "Konuşmak için basılı tut";
@@ -670,3 +642,33 @@
 "error.network" = "Talky şu anda Wi-Fi veya Bluetooth kullanamıyor. İkisinin de açık olduğunu kontrol et.";
 "error.no_peers" = "Henüz bağlı telefon yok. Keşfet'i aç ve diğer telefonun yanındaki + simgesine dokun.";
 "error.invalid_peer" = "Başka bir kanaldaki bir cihaz bağlanmaya çalıştı ve yok sayıldı.";
+"onboarding_listen_title" = "Radyoyu hemen dinle";
+"onboarding_listen_body" = "Düğmeye dokun: ülkenden bir radyo başlasın. Kayıt yok, izin yok.";
+"onboarding_listen_button" = "Şimdi dinle";
+"onboarding_listen_live_title" = "Canlı dinliyorsun";
+"onboarding_listen_live_body" = "İnternet üzerinden dünyanın her yerinden 330'dan fazla radyo. Devam et: radyo çalmayı sürdürür.";
+"onboarding_listen_another" = "Başka radyo";
+"onboarding_listen_failed_title" = "Bu radyo yanıt vermiyor";
+"onboarding_listen_failed_body" = "Başka birini dene. Hiçbiri çalmıyorsa internet bağlantını kontrol et.";
+"walkie_alone" = "Yakında henüz başka Talky yok";
+"walkie_alone_listen" = "Bu arada radyo dinle";
+"paywall.focus.onboarding.title" = "İstediğin kadar radyo";
+"paywall.focus.onboarding.subtitle" = "Az önce bir radyo dinledin. Talky Pro ile hepsi senin, üstelik canlı CB ve kısa dalga da günlük sınır olmadan.";
+"paywall.focus.stations.title" = "Dünyanın tüm radyoları";
+"paywall.focus.stations.subtitle" = "Pro olmadan uluslararası radyoları günde %d dakika deneyebilirsin. Pro ile istediğin kadar dinle.";
+"paywall.focus.live.title" = "Canlı dinlemeye devam et";
+"paywall.focus.live.subtitle" = "Pro olmadan canlı CB, kısa dalga ve POC günde %d dakika sonra durur. Pro ile hiç durmaz.";
+"paywall.focus.scan.title" = "SCAN konuşanı bulur";
+"paywall.focus.scan.subtitle" = "CB kanallarını kendi tarar, bir ses duyunca durur. Pro ile günlük sınır yok.";
+"paywall.focus.background.title" = "Ekran kapalıyken dinle";
+"paywall.focus.background.subtitle" = "Telefonu cebine koy: Pro ile canlı CB, kısa dalga ve POC çalmaya devam eder.";
+"paywall.focus.room.title" = "Grubuna özel bir oda";
+"paywall.focus.room.subtitle" = "Sen Pro ile açarsın, davet ettiklerin ücretsiz girer. İnternet üzerinden, her mesafeden konuşursunuz.";
+"paywall.focus.privateChannel.title" = "Sadece size özel kanal";
+"paywall.focus.privateChannel.subtitle" = "Bir parola seç: seni yalnızca parolayı bilenler duyar.";
+"paywall.focus.recording.title" = "Söylediklerin kalsın";
+"paywall.focus.recording.subtitle" = "Konuşmalarını kaydet, istediğin zaman tekrar dinle.";
+"paywall.focus.sleep.title" = "Radyoyla uykuya dal";
+"paywall.focus.sleep.subtitle" = "Süreyi seç: kendi kendine kapanır.";
+"paywall.focus.equalizer.title" = "Radyo tam sevdiğin gibi";
+"paywall.focus.equalizer.subtitle" = "Daha güçlü bas, daha net sesler: ekolayzer Talky Pro'ya dahil.";

@@ -51,7 +51,6 @@
 "walkie_talkie" = "Walkie Talkie";
 "device" = "Peranti";
 "status" = "Status";
-"no_error" = "tiada ralat";
 "channel_1" = "Saluran 1";
 "en" = "MS";
 "hold" = "TAHAN";
@@ -60,7 +59,6 @@
 "release" = "LEPASKAN";
 "to_send" = "UNTUK HANTAR";
 "active" = "AKTIF";
-"no_connection" = "Tiada sambungan";
 "devices_connected" = "peranti disambung";
 "transmission_in_progress" = "PENGHANTARAN SEDANG BERLANGSUNG";
 "reception_in_progress" = "PENERIMAAN SEDANG BERLANGSUNG";
@@ -188,30 +186,14 @@
 "no_connected_peers" = "Tiada peranti disambung";
 
 // MARK: - Onboarding
-"onboarding_p1_title" = "Radio sebenar dan walkie-talkie dalam iPhone anda";
-"onboarding_p1_subtitle" = "Dengar CB, gelombang pendek dan POC secara langsung, mainkan lebih 330 stesen dunia dan bercakap dengan rakan walaupun tiada isyarat.";
 
-"onboarding_p2_range_caveat" = "Dinding, bukit dan kecerunan mengurangkan jangkauan.";
-"onboarding_p3_ptt_title" = "Tekan dan tahan untuk bercakap";
 "onboarding_p3_ptt_body" = "Seperti walkie-talkie sebenar: tekan dan tahan butang tengah untuk bercakap, lepaskan untuk mendengar.";
-"onboarding_p3_ptt_rule" = "Hanya satu suara pada satu masa di saluran yang sama.";
 
-"onboarding_p4_frequency_title" = "Satu saluran, semua dengar anda";
-"onboarding_p4_frequency_analogy" = "Tiada apa-apa yang perlu dipadankan: setiap Talky bermula pada saluran awam, jadi peranti berdekatan menemui satu sama lain sendiri.";
-"onboarding_p4_change_freq_hint" = "Butang ‹ dan › mengimbas frekuensi pada paparan. Anda menghantar dari frekuensi home: tekan butang hijau HOME untuk kembali.";
-"onboarding_p4_private_channels_teaser" = "Mahu saluran khas untuk kumpulan anda? Cipta Saluran Peribadi dengan kata laluan: hanya orang yang menaip kata laluan sama akan menemui anda, pada iPhone, Mac dan Android.";
-"onboarding_p5_steps_title" = "Sedia? Cuma 3 langkah";
-"onboarding_p5_step1" = "Buka Talky pada peranti kedua berdekatan: iPhone, iPad, Mac atau Android";
-"onboarding_p5_step2" = "Pada iPhone dan iPad buka Teroka dan ketik + di sebelah peranti, kemudian terima pada peranti satu lagi. Mac dan Android bersambung sendiri, pada Wi-Fi yang sama";
-"onboarding_p5_step3" = "Apabila tersambung (titik hijau), tekan dan tahan butang tengah untuk bercakap, lepaskan untuk mendengar";
 
-"onboarding_permissions_description" = "Talky memerlukan ini untuk berfungsi.";
 "onboarding_microphone_permission" = "Mikrofon";
 "onboarding_permission_mic_why" = "Untuk merakam suara anda apabila anda tekan untuk bercakap.";
-"onboarding_permission_open_settings" = "Buka Tetapan iOS";
 
 "onboarding_continue" = "Teruskan";
-"onboarding_get_started" = "Mari mula";
 "onboarding_skip" = "Langkau";
 "onboarding_back" = "Kembali";
 
@@ -386,10 +368,6 @@
 // MARK: - Mode Switch & Onboarding Radio
 "mode_switch_hint" = "Ketuk butang kiri atas untuk bertukar antara Walkie Talkie dan Radio Dunia";
 "got_it" = "Faham";
-"onboarding.radio_mode.title" = "Walkie-Talkie + Radio";
-"onboarding.radio_mode.subtitle" = "Bertukar mod dengan satu ketukan";
-"onboarding.radio_mode.body" = "Suis di atas membawa anda dari walkie-talkie ke radio dunia: lebih 330 stesen internet dari lebih 80 negara, dengan bar tahap yang mengikut muzik.";
-"onboarding.radio_mode.streaming_note" = "Radio menggunakan penstriman internet, bukan antena FM fizikal. Sambungan data aktif (Wi-Fi atau selular) diperlukan.";
 // MARK: - Live Activities
 "live_activities.title" = "Aktiviti Langsung";
 "live_activities.toggle" = "Papar di latar belakang";
@@ -513,11 +491,6 @@
 "onboarding.live.cb" = "Kesemua 40 saluran CB dan panggilan DX pada 27.555, dengan squelch automatik dan SCAN.";
 "onboarding.live.poc" = "Saluran tekan-untuk-bercakap sebenar pada pelayan awam.";
 "onboarding.live.note" = "Di POC anda juga boleh bercakap. %d minit percuma sehari, tanpa had dengan Talky Pro.";
-"onboarding.widgets.title" = "Widget dengan perambatan secara langsung";
-"onboarding.widgets.subtitle" = "Di Skrin Utama dan skrin kunci, dikemas kini sendiri.";
-"onboarding.widgets.channel" = "Saluran Talky: saluran CB anda dan keadaan jalur. Percuma.";
-"onboarding.widgets.propagation" = "Perambatan: SFI, Kp, jalur 11, 20, 40 dan 80 m dan ramalan Kp. Talky Pro.";
-"onboarding.widgets.sun" = "Matahari & jalur: matahari terbit, terbenam dan jalur terbaik sekarang. Talky Pro.";
 "live_info_distance" = "Jarak";
 "live_info_signal" = "Isyarat";
 "live_info_mode" = "Mod";
@@ -581,7 +554,6 @@
 "contact_send" = "Hantar";
 "contact_note_short" = "Tulis beberapa patah perkataan dahulu: e-mel kosong tidak memberitahu saya apa yang anda perlukan.";
 "contact_copy_message" = "Salin mesej";
-"onboarding_p5_permission_note" = "Talky akan meminta kebenaran Rangkaian Setempat: itulah cara ia mencari peranti berdekatan. Jika anda menolak, anda boleh menghidupkannya kemudian di Seting > Talky.";
 
 /* Parlare sul POC (Mumble), 4.0 */
 "mumble_hold_to_talk" = "Tekan lama untuk bercakap";
@@ -672,3 +644,33 @@
 "error.network" = "Talky tidak dapat menggunakan Wi-Fi atau Bluetooth sekarang. Pastikan kedua-duanya hidup.";
 "error.no_peers" = "Belum ada telefon bersambung. Buka Terokai dan ketik + di sebelah telefon lain.";
 "error.invalid_peer" = "Peranti daripada saluran lain cuba bersambung dan telah diabaikan.";
+"onboarding_listen_title" = "Dengar radio sekarang";
+"onboarding_listen_body" = "Ketik butang: stesen dari negara anda akan dimainkan. Tanpa daftar, tanpa kebenaran.";
+"onboarding_listen_button" = "Dengar sekarang";
+"onboarding_listen_live_title" = "Anda mendengar secara langsung";
+"onboarding_listen_live_body" = "Lebih 330 stesen dari seluruh dunia, melalui internet. Teruskan: radio tetap dimainkan.";
+"onboarding_listen_another" = "Stesen lain";
+"onboarding_listen_failed_title" = "Stesen ini tak menjawab";
+"onboarding_listen_failed_body" = "Cuba yang lain. Kalau tiada satu pun berbunyi, semak sambungan internet anda.";
+"walkie_alone" = "Belum ada Talky lain berdekatan";
+"walkie_alone_listen" = "Dengar radio dulu";
+"paywall.focus.onboarding.title" = "Semua radio yang anda mahu";
+"paywall.focus.onboarding.subtitle" = "Anda baru dengar satu stesen. Dengan Talky Pro anda dapat semuanya, serta CB dan gelombang pendek langsung tanpa had harian.";
+"paywall.focus.stations.title" = "Semua stesen di dunia";
+"paywall.focus.stations.subtitle" = "Tanpa Pro, anda boleh cuba stesen antarabangsa %d minit sehari. Dengan Pro, dengar selama mana anda suka.";
+"paywall.focus.live.title" = "Terus dengar secara langsung";
+"paywall.focus.live.subtitle" = "Tanpa Pro, CB, gelombang pendek dan POC langsung berhenti selepas %d minit sehari. Dengan Pro, tak pernah berhenti.";
+"paywall.focus.scan.title" = "SCAN cari siapa bercakap";
+"paywall.focus.scan.subtitle" = "Ia menyemak saluran CB sendiri dan berhenti apabila terdengar suara. Dengan Pro, tanpa had harian.";
+"paywall.focus.background.title" = "Dengar dengan skrin tertutup";
+"paywall.focus.background.subtitle" = "Simpan telefon dalam poket: dengan Pro, CB, gelombang pendek dan POC langsung terus dimainkan.";
+"paywall.focus.room.title" = "Bilik peribadi untuk kumpulan anda";
+"paywall.focus.room.subtitle" = "Anda buka dengan Pro, jemputan masuk percuma. Bercakap melalui internet, pada sebarang jarak.";
+"paywall.focus.privateChannel.title" = "Saluran khas untuk anda";
+"paywall.focus.privateChannel.subtitle" = "Pilih kata laluan: hanya yang mengetahuinya boleh dengar anda.";
+"paywall.focus.recording.title" = "Simpan apa yang anda cakap";
+"paywall.focus.recording.subtitle" = "Rakam siaran anda dan dengar semula bila-bila masa.";
+"paywall.focus.sleep.title" = "Tidur ditemani radio";
+"paywall.focus.sleep.subtitle" = "Pilih tempohnya: radio akan tutup sendiri.";
+"paywall.focus.equalizer.title" = "Radio ikut cita rasa anda";
+"paywall.focus.equalizer.subtitle" = "Lebih bes, suara lebih jelas: penyama bunyi ada dalam Talky Pro.";

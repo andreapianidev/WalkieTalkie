@@ -1,7 +1,7 @@
 /* Talky Pro: cosa comprende e dove si trova. Le stesse chiavi in tutte le 16 lingue. */
 
 "tour.perk.live.title" = "HF, CB dan POC tanpa had harian";
-"tour.perk.live.detail" = "Tanpa Pro, pendengaran langsung berhenti selepas 5 minit sehari. Dengan Pro ia berterusan selama yang anda mahu, dengan imbasan automatik dan juga ketika skrin dimatikan.";
+"tour.perk.live.detail" = "Tanpa Pro, pendengaran langsung berhenti selepas 10 minit sehari. Dengan Pro ia berterusan selama yang anda mahu, dengan imbasan automatik dan juga ketika skrin dimatikan.";
 "tour.perk.widgets.title" = "Semua widget";
 "tour.perk.widgets.detail" = "Perambatan, Matahari & jalur dan widget skrin kunci, dengan data SFI, Kp dan jalur yang sebenar.";
 "tour.perk.widgets.detail.mac" = "Perambatan dan Matahari & jalur di desktop, dengan data SFI, Kp dan jalur yang sebenar.";

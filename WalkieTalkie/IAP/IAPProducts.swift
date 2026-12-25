@@ -29,15 +29,9 @@ enum ProductID: String, CaseIterable {
     /// un'app scritta da una persona sola, l'abbonamento settimanale è la forma
     /// sbagliata del messaggio "dammi un contributo".
     ///
-    /// Prezzo vero a listino: **€39,99** in area euro, verificato su App Store
-    /// Connect il 20/09/26. Questo commento diceva €14,99: era il prezzo
-    /// pensato in fase di progetto, mai quello messo in vendita, e per un mese
-    /// ha fatto credere il contrario a chi leggeva il codice. Anche
-    /// `Talky.storekit` portava 14.99 e ora e' allineato.
-    ///
-    /// L'annuale e' a €9,99 in area euro (verificato su App Store Connect il
-    /// 20/12/26; €19,99 lo pagano solo gli abbonati con il prezzo vecchio
-    /// conservato): il "per sempre" vale quattro anni di annuale.
+    /// I prezzi veri stanno su App Store Connect e a schermo arrivano da
+    /// StoreKit. Dalla 4.4 il listino in area euro e' 24,99 per sempre e 19,99
+    /// all'anno: il "per sempre" costa poco piu' di un anno.
     static let lifetimeID = "app.immaginet.talky.pro.lifetime"
 
     /// Tutti gli ID prodotto (subscription + non-consumable) per `Product.products(for:)`.

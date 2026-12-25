@@ -1,7 +1,7 @@
 /* Talky Pro: cosa comprende e dove si trova. Le stesse chiavi in tutte le 16 lingue. */
 
 "tour.perk.live.title" = "HF・CB・POCを1日の制限なしで";
-"tour.perk.live.detail" = "Proなしではライブ受信は1日5分で止まります。Proなら好きなだけ聴けて、自動スキャンも画面オフでの受信もできます。";
+"tour.perk.live.detail" = "Proなしではライブ受信は1日10分で止まります。Proなら好きなだけ聴けて、自動スキャンも画面オフでの受信もできます。";
 "tour.perk.widgets.title" = "すべてのウィジェット";
 "tour.perk.widgets.detail" = "伝搬、太陽とバンド、ロック画面のウィジェット。SFI・Kp・バンドの実データを表示します。";
 "tour.perk.widgets.detail.mac" = "デスクトップに伝搬と太陽とバンド。SFI・Kp・バンドの実データを表示します。";

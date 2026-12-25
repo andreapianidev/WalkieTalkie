@@ -1,7 +1,7 @@
 /* Talky Pro: cosa comprende e dove si trova. Le stesse chiavi in tutte le 16 lingue. */
 
 "tour.perk.live.title" = "HF, CB and POC with no daily limit";
-"tour.perk.live.detail" = "Without Pro, live listening stops after 5 minutes a day. With Pro it plays as long as you want, with automatic SCAN and with the screen off.";
+"tour.perk.live.detail" = "Without Pro, live listening stops after 10 minutes a day. With Pro it plays as long as you want, with automatic SCAN and with the screen off.";
 "tour.perk.widgets.title" = "Every widget";
 "tour.perk.widgets.detail" = "Propagation, Sun & bands and the Lock Screen widgets, with real SFI, Kp and band data.";
 "tour.perk.widgets.detail.mac" = "Propagation and Sun & bands on the desktop, with real SFI, Kp and band data.";

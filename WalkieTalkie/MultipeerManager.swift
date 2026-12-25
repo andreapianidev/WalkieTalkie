@@ -163,10 +163,10 @@ class MultipeerManager: NSObject, ObservableObject {
         advertiser.delegate = self
         browser.delegate = self
 
-        // Richiedi permessi audio
-        audioManager.requestAudioPermission()
-        
-        setupAudio()
+        // Con la radio accesa la sessione audio e' sua: prenderla adesso farebbe
+        // saltare la stazione partita nell'onboarding. `startTransmitting` la
+        // configura comunque, e fermare la radio la restituisce al walkie.
+        if RadioManager.shared.currentStation == nil { setupAudio() }
         // Tornati da un'altra app o dallo schermo spento il browser Multipeer
         // spesso non vede piu' nessuno finche' non riparte: si riparte da capo.
         attivaObserver = NotificationCenter.default.addObserver(
@@ -183,7 +183,6 @@ class MultipeerManager: NSObject, ObservableObject {
         }
         TalkyCrossPlatformManager.shared.comincia = { [weak self] in self?.mostraRicezione(da: $0) }
         TalkyCrossPlatformManager.shared.finisce = { [weak self] in self?.ricezioneFinita(da: $0, byte: $1) }
-        TalkyCrossPlatformManager.shared.start()
     }
     
     deinit {

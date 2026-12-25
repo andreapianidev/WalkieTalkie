@@ -51,7 +51,6 @@
 "walkie_talkie" = "WalkieTalkie";
 "device" = "الجهاز";
 "status" = "الحالة";
-"no_error" = "لا أخطاء";
 "channel_1" = "القناة 1";
 "en" = "AR";
 "hold" = "اضغط";
@@ -60,7 +59,6 @@
 "release" = "أفلِت";
 "to_send" = "للإرسال";
 "active" = "نشط";
-"no_connection" = "لا يوجد اتصال";
 "devices_connected" = "أجهزة متصلة";
 "status.connected_crossplatform" = "متصل · Mac/Android (%d)";
 "status.connected_mixed" = "متصل (%1$d · %2$d Mac/Android)";
@@ -203,33 +201,17 @@
 "no_connected_peers" = "لا توجد أجهزة متصلة";
 
 // MARK: - Onboarding
-"onboarding_p1_title" = "راديو حقيقي وجهاز لاسلكي في iPhone";
-"onboarding_p1_subtitle" = "استمع مباشرة إلى CB والموجات القصيرة وPOC، وشغّل أكثر من 330 محطة عالمية، وتحدث مع أصدقائك حتى حيث لا توجد تغطية.";
 
-"onboarding_p2_range_caveat" = "الجدران والتلال وفروق الارتفاع تقلل المدى.";
 "onboarding_p2_same_wifi" = "للوصول إلى Mac أو هاتف Android ضع كل الأجهزة على شبكة Wi-Fi نفسها: هذا الاتصال يمر عبر الشبكة المحلية.";
 
-"onboarding_p3_ptt_title" = "اضغط مع الاستمرار للتحدث";
 "onboarding_p3_ptt_body" = "تمامًا مثل جهاز لاسلكي حقيقي: اضغط مع الاستمرار على الزر الأوسط لتتحدث، وأفلته لتستمع.";
-"onboarding_p3_ptt_rule" = "صوت واحد فقط في كل مرة على القناة نفسها.";
 
-"onboarding_p4_frequency_title" = "قناة واحدة، والجميع يسمعك";
-"onboarding_p4_frequency_analogy" = "لا شيء تحتاج إلى مطابقته: كل Talky يبدأ على القناة العامة، فتجد الأجهزة القريبة بعضها من تلقاء نفسها.";
-"onboarding_p4_change_freq_hint" = "زرّا ‹ و› يتنقلان بين الترددات على الشاشة. يتم الإرسال من التردد الأساسي، واضغط الزر الأخضر HOME للعودة إليه.";
-"onboarding_p4_private_channels_teaser" = "تريد قناة لمجموعتك فقط؟ أنشئ قناة خاصة بكلمة مرور: لن يجدك إلا من يكتب كلمة المرور نفسها، على iPhone وMac وAndroid.";
 
-"onboarding_p5_steps_title" = "جاهز؟ 3 خطوات فقط";
-"onboarding_p5_step1" = "افتح Talky على جهاز ثانٍ قريب: iPhone أو iPad أو Mac أو Android";
-"onboarding_p5_step2" = "على iPhone وiPad افتح «استكشاف» واضغط + بجانب الجهاز، ثم اقبل على الجهاز الآخر. يتصل Mac وAndroid من تلقاء نفسيهما عبر شبكة Wi-Fi نفسها";
-"onboarding_p5_step3" = "بعد الاتصال (نقطة خضراء) اضغط مع الاستمرار على الزر الأوسط لتتحدث، وأفلته لتستمع";
 
-"onboarding_permissions_description" = "يحتاج Talky إلى ما يلي ليعمل.";
 "onboarding_microphone_permission" = "الميكروفون";
 "onboarding_permission_mic_why" = "لالتقاط صوتك عندما تضغط للتحدث.";
-"onboarding_permission_open_settings" = "فتح إعدادات iOS";
 
 "onboarding_continue" = "متابعة";
-"onboarding_get_started" = "لنبدأ";
 "onboarding_skip" = "تخطٍّ";
 "onboarding_back" = "رجوع";
 
@@ -395,10 +377,6 @@
 // MARK: - Mode Switch & Onboarding Radio
 "mode_switch_hint" = "اضغط الزر في أعلى الشاشة للتبديل بين اللاسلكي وراديو العالم";
 "got_it" = "فهمت";
-"onboarding.radio_mode.title" = "لاسلكي + راديو";
-"onboarding.radio_mode.subtitle" = "بدّل بين الوضعين بلمسة واحدة";
-"onboarding.radio_mode.body" = "المفتاح في الأعلى ينقلك من اللاسلكي إلى راديو العالم: أكثر من 330 محطة إنترنت من أكثر من 80 بلدًا، مع مؤشرات مستوى تتبع الموسيقى.";
-"onboarding.radio_mode.streaming_note" = "يعمل الراديو عبر البث على الإنترنت وليس عبر هوائي FM. يلزم اتصال بيانات نشط (Wi-Fi أو بيانات الجوال).";
 // MARK: - Live Activities
 "live_activities.title" = "الأنشطة المباشرة";
 "live_activities.toggle" = "العرض في الخلفية";
@@ -511,11 +489,6 @@
 "onboarding.live.cb" = "كل قنوات CB الأربعين ونداء DX على 27.555، مع كاتم ضوضاء تلقائي وSCAN.";
 "onboarding.live.poc" = "قنوات «اضغط وتحدث» حقيقية على خوادم عامة.";
 "onboarding.live.note" = "على POC يمكنك التحدث أيضًا. %d دقيقة مجانية يوميًا، ودون حدود مع Talky Pro.";
-"onboarding.widgets.title" = "أدوات بالانتشار المباشر";
-"onboarding.widgets.subtitle" = "على الشاشة الرئيسية وشاشة القفل، تتحدث من تلقاء نفسها.";
-"onboarding.widgets.channel" = "قناة Talky: قناة CB الخاصة بك وحالة النطاقات. مجانًا.";
-"onboarding.widgets.propagation" = "الانتشار: SFI وKp ونطاقات 11 و20 و40 و80 م وتوقعات Kp. Talky Pro.";
-"onboarding.widgets.sun" = "الشمس والنطاقات: الشروق والغروب وأفضل نطاق الآن. Talky Pro.";
 "live_info_distance" = "المسافة";
 "live_info_signal" = "الإشارة";
 "live_info_mode" = "الوضع";
@@ -579,7 +552,6 @@
 "contact_send" = "إرسال";
 "contact_note_short" = "اكتب بضع كلمات أولًا: البريد الفارغ لا يخبرني بما تحتاجه.";
 "contact_copy_message" = "نسخ الرسالة";
-"onboarding_p5_permission_note" = "سيطلب Talky إذن «الشبكة المحلية»: هكذا يجد الأجهزة القريبة. إن رفضته يمكنك تفعيله لاحقًا من الإعدادات > Talky.";
 
 /* Parlare sul POC (Mumble), 4.0 */
 "mumble_hold_to_talk" = "اضغط مع الاستمرار للتحدث";
@@ -670,3 +642,33 @@
 "error.network" = "لا يستطيع Talky استخدام Wi-Fi أو Bluetooth الآن. تحقق من أنهما مفعّلان.";
 "error.no_peers" = "لا يوجد هاتف متصل بعد. افتح «استكشاف» واضغط + بجانب الهاتف الآخر.";
 "error.invalid_peer" = "حاول جهاز من قناة أخرى الاتصال وتم تجاهله.";
+"onboarding_listen_title" = "اسمع الراديو الآن";
+"onboarding_listen_body" = "اضغط الزر: تشتغل محطة من بلدك. بلا تسجيل ولا أذونات.";
+"onboarding_listen_button" = "استمع الآن";
+"onboarding_listen_live_title" = "أنت تستمع مباشرة";
+"onboarding_listen_live_body" = "أكثر من 330 محطة من حول العالم عبر الإنترنت. تابع: الراديو يبقى شغالًا.";
+"onboarding_listen_another" = "محطة أخرى";
+"onboarding_listen_failed_title" = "هذه المحطة لا ترد";
+"onboarding_listen_failed_body" = "جرّب غيرها. إذا لم تشتغل أي واحدة، تحقق من اتصالك بالإنترنت.";
+"walkie_alone" = "لا يوجد Talky آخر بالقرب بعد";
+"walkie_alone_listen" = "استمع إلى الراديو الآن";
+"paywall.focus.onboarding.title" = "كل الراديو الذي تريده";
+"paywall.focus.onboarding.subtitle" = "سمعت للتو محطة واحدة. مع Talky Pro تحصل عليها كلها، ومعها CB والموجات القصيرة مباشرة دون حد يومي.";
+"paywall.focus.stations.title" = "كل محطات العالم";
+"paywall.focus.stations.subtitle" = "دون Pro تجرّب المحطات الدولية %d دقيقة في اليوم. مع Pro تستمع كما تشاء.";
+"paywall.focus.live.title" = "واصل الاستماع المباشر";
+"paywall.focus.live.subtitle" = "دون Pro يتوقف CB والموجات القصيرة وPOC المباشر بعد %d دقيقة في اليوم. مع Pro لا تتوقف أبدًا.";
+"paywall.focus.scan.title" = "SCAN يجد من يتكلم";
+"paywall.focus.scan.subtitle" = "يمر على قنوات CB وحده ويتوقف عندما يسمع صوتًا. مع Pro دون حد يومي.";
+"paywall.focus.background.title" = "استمع والشاشة مطفأة";
+"paywall.focus.background.subtitle" = "ضع الهاتف في جيبك: مع Pro يستمر CB والموجات القصيرة وPOC المباشر.";
+"paywall.focus.room.title" = "غرفة خاصة لمجموعتك";
+"paywall.focus.room.subtitle" = "تفتحها أنت مع Pro، ومن تدعوه يدخل مجانًا. تتكلمون عبر الإنترنت من أي مسافة.";
+"paywall.focus.privateChannel.title" = "قناة لكم وحدكم";
+"paywall.focus.privateChannel.subtitle" = "اختر كلمة سر: لا يسمعك إلا من يعرفها.";
+"paywall.focus.recording.title" = "احتفظ بما تقوله";
+"paywall.focus.recording.subtitle" = "سجّل إرسالك واسمعه من جديد متى شئت.";
+"paywall.focus.sleep.title" = "نَم على صوت الراديو";
+"paywall.focus.sleep.subtitle" = "اختر المدة: ينطفئ وحده.";
+"paywall.focus.equalizer.title" = "الراديو كما تحبه";
+"paywall.focus.equalizer.subtitle" = "جهير أقوى وأصوات أوضح: المعادل جزء من Talky Pro.";

@@ -107,7 +107,7 @@ Full list in the [Changelog](CHANGELOG.md). Screenshots of 4.0 will replace the
 - **World radio**: 330+ stations from 80+ countries, now with their own screen and level bars that follow the audio, HLS streams included.
 - **Widgets** on the Home Screen and the Lock Screen (iOS 17+), and on the Mac desktop: your CB channel for free; with Talky Pro, band propagation with SFI, Kp, the 11/20/40/80 m bands and the Kp forecast, plus sunrise, sunset and the best band right now.
 - **"Your Talky Pro"**: after buying, a page lists everything Pro unlocks and where to find it, in 16 languages.
-- 5 minutes of live listening are free every day; Talky Pro removes the limit and adds auto SCAN and listening with the screen off.
+- 10 minutes of live listening are free every day, auto SCAN included; Talky Pro removes the limit and adds listening with the screen off.
 
 Screenshots taken on an iPhone 15 Plus on 3 November 2026, real receivers, real signals.
 
@@ -256,7 +256,7 @@ cp keystore.properties.sample keystore.properties   # then edit values, or remov
 | Capability | Free | Talky Pro |
 |---|:--:|:--:|
 | Push-to-talk over Multipeer (up to 8 peers) | ✅ | ✅ |
-| Live HF, CB 27 MHz and POC listening (real receivers) | 5 min a day | ✅ unlimited |
+| Live HF, CB 27 MHz and POC listening (real receivers) | 10 min a day | ✅ unlimited |
 | Talk on POC channels (where the server allows it) | ✅ | ✅ |
 | Private rooms: join with a code | ✅ | ✅ |
 | Private rooms: open one, Apple Push to Talk | ❌ | ✅ |
@@ -264,7 +264,7 @@ cp keystore.properties.sample keystore.properties   # then edit values, or remov
 | Widgets: Channel | ✅ | ✅ |
 | Widgets: Propagation, Sun and bands, Lock Screen | ❌ | ✅ |
 | CB channel step, fine tuning, mode, squelch, typed frequency | ✅ | ✅ |
-| Auto SCAN (CB) | 24 h with a rewarded video (iPhone) | ✅ |
+| Auto SCAN (CB) | 10 minutes a day, 3 h more with a rewarded video (iPhone) | ✅ |
 | Live listening with the screen off | ❌ | ✅ |
 | Radio stations available | free selection | **All 330+** |
 | Station browser (search / favorites / recents / nearby) | ✅ | ✅ |
@@ -398,9 +398,9 @@ The hinge code is compiled only with the iOS 27.1 SDK and runs only on iOS
 
 ### Free minutes and Talky Pro
 
-Live listening is free for 5 minutes a day. After that the audio stops and
-Talky offers Talky Pro (unlimited listening, auto SCAN, screen off) or, on
-iPhone, a short video that unlocks the same for 24 hours. A new day, a
+Live listening is free for 10 minutes a day, on iPhone and Mac. After that the audio stops and
+Talky offers Talky Pro (unlimited listening, screen off) or, on
+iPhone, a short video that unlocks the same for 3 hours. A new day, a
 purchase or the video resume listening on the same band by themselves.
 
 ---
@@ -525,7 +525,7 @@ A complete, **policy-compliant** AdMob stack lives under [`Ads/`](WalkieTalkie/W
 |---|---|---|
 | **App Open** | `AppOpenAdManager` | Cold launch + return-from-background |
 | **Interstitial** | `InterstitialAdCoordinator` | Natural breaks (frequency-capped: 5/day, 180s min interval) |
-| **Rewarded** | `RewardedAdCoordinator` | Two opt-in rewards: "remove ads for 1 hour", and (2.46) "unlock this Pro station for 24 hours" from the station browser |
+| **Rewarded** | `RewardedAdCoordinator` | Two opt-in rewards: "remove ads for 1 hour", and (2.46) "unlock the Pro stations for 3 hours" from the station browser |
 | ~~**Native Advanced**~~ | `NativeAdCoordinator` + `NativeAdCardView` | **Not wired.** Removed from `AdManager` after 14 days at $0.00 with 9 impressions. The files stay for a future placement; the `nativowalkie` unit on AdMob receives no requests. |
 
 Implementation notes:

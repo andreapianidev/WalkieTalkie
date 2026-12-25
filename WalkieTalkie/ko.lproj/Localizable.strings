@@ -51,7 +51,6 @@
 "walkie_talkie" = "WalkieTalkie";
 "device" = "기기";
 "status" = "상태";
-"no_error" = "오류 없음";
 "channel_1" = "채널 1";
 "en" = "KO";
 "hold" = "길게 누르기";
@@ -60,7 +59,6 @@
 "release" = "놓기";
 "to_send" = "보내려면";
 "active" = "작동 중";
-"no_connection" = "연결 없음";
 "devices_connected" = "대 연결됨";
 "status.connected_crossplatform" = "연결됨 · Mac/Android (%d)";
 "status.connected_mixed" = "연결됨 (%1$d · Mac/Android %2$d)";
@@ -203,33 +201,17 @@
 "no_connected_peers" = "연결된 기기가 없습니다";
 
 // MARK: - Onboarding
-"onboarding_p1_title" = "iPhone 속 진짜 무선과 무전기";
-"onboarding_p1_subtitle" = "CB, 단파, POC를 실시간으로 듣고, 전 세계 330개 이상의 라디오를 틀고, 신호가 없는 곳에서도 친구와 이야기하세요.";
 
-"onboarding_p2_range_caveat" = "벽과 언덕, 고저차가 있으면 도달 거리가 줄어듭니다.";
 "onboarding_p2_same_wifi" = "Mac이나 Android 기기와 연결하려면 모든 기기를 같은 Wi-Fi 네트워크에 두세요. 이 연결은 로컬 네트워크를 지나갑니다.";
 
-"onboarding_p3_ptt_title" = "누른 채로 말하기";
 "onboarding_p3_ptt_body" = "진짜 무전기처럼, 가운데 버튼을 누른 채로 말하고 놓으면 듣습니다.";
-"onboarding_p3_ptt_rule" = "같은 채널에서는 한 번에 한 사람만 말할 수 있습니다.";
 
-"onboarding_p4_frequency_title" = "채널 하나로, 모두가 듣습니다";
-"onboarding_p4_frequency_analogy" = "맞출 것은 아무것도 없습니다. 모든 Talky는 공개 채널에서 시작하므로 가까운 기기끼리 알아서 서로를 찾습니다.";
-"onboarding_p4_change_freq_hint" = "‹ 와 › 버튼은 화면의 주파수를 넘깁니다. 송신은 home 주파수에서 이뤄집니다. 초록색 HOME 버튼으로 돌아오세요.";
-"onboarding_p4_private_channels_teaser" = "우리끼리만 쓰는 채널이 필요한가요? 비밀번호로 비공개 채널을 만들면 같은 비밀번호를 입력한 사람만 당신을 찾습니다. iPhone, Mac, Android 모두 같습니다.";
 
-"onboarding_p5_steps_title" = "준비됐나요? 딱 3단계";
-"onboarding_p5_step1" = "근처의 두 번째 기기에서 Talky를 여세요: iPhone, iPad, Mac 또는 Android";
-"onboarding_p5_step2" = "iPhone과 iPad에서는 탐색을 열고 기기 옆의 +를 누른 뒤 상대 기기에서 수락하세요. Mac과 Android는 같은 Wi-Fi에서 알아서 연결됩니다";
-"onboarding_p5_step3" = "연결되면(초록 점) 가운데 버튼을 누른 채로 말하고, 놓으면 듣습니다";
 
-"onboarding_permissions_description" = "Talky가 작동하려면 필요합니다.";
 "onboarding_microphone_permission" = "마이크";
 "onboarding_permission_mic_why" = "눌러서 말할 때 목소리를 담기 위해 필요합니다.";
-"onboarding_permission_open_settings" = "iOS 설정 열기";
 
 "onboarding_continue" = "계속";
-"onboarding_get_started" = "시작하기";
 "onboarding_skip" = "건너뛰기";
 "onboarding_back" = "뒤로";
 
@@ -395,10 +377,6 @@
 // MARK: - Mode Switch & Onboarding Radio
 "mode_switch_hint" = "왼쪽 위 버튼을 누르면 무전기와 월드 라디오를 전환할 수 있습니다";
 "got_it" = "알겠어요";
-"onboarding.radio_mode.title" = "무전기 + 라디오";
-"onboarding.radio_mode.subtitle" = "한 번의 탭으로 모드 전환";
-"onboarding.radio_mode.body" = "위쪽 스위치로 무전기에서 세계 라디오로. 80개국 이상, 330개 이상의 인터넷 방송국을 음악에 맞춰 움직이는 레벨 막대와 함께.";
-"onboarding.radio_mode.streaming_note" = "라디오는 인터넷 스트리밍을 사용합니다. 실제 FM 안테나가 아닙니다. 데이터 연결(Wi-Fi 또는 셀룰러)이 필요합니다.";
 
 // MARK: - Live Activities
 "live_activities.title" = "실시간 현황";
@@ -512,11 +490,6 @@
 "onboarding.live.cb" = "CB 40개 채널 전체와 27.555 DX 호출, 자동 스퀠치와 스캔 포함.";
 "onboarding.live.poc" = "공개 서버의 실제 푸시투토크 채널.";
 "onboarding.live.note" = "POC에서는 말할 수도 있습니다. 하루 %d분 무료, Talky Pro로 무제한.";
-"onboarding.widgets.title" = "실시간 전파 상태 위젯";
-"onboarding.widgets.subtitle" = "홈 화면과 잠금 화면에서 스스로 업데이트됩니다.";
-"onboarding.widgets.channel" = "Talky 채널: CB 채널과 밴드 상태. 무료.";
-"onboarding.widgets.propagation" = "전파 상태: SFI, Kp, 11·20·40·80m 밴드와 Kp 예보. Talky Pro.";
-"onboarding.widgets.sun" = "태양과 밴드: 일출, 일몰, 지금 가장 좋은 밴드. Talky Pro.";
 "live_info_distance" = "거리";
 "live_info_signal" = "신호";
 "live_info_mode" = "모드";
@@ -580,7 +553,6 @@
 "contact_send" = "보내기";
 "contact_note_short" = "먼저 몇 마디 적어 주세요. 빈 메일로는 무엇이 필요한지 알 수 없습니다.";
 "contact_copy_message" = "메시지 복사";
-"onboarding_p5_permission_note" = "Talky는 로컬 네트워크 권한을 요청합니다. 주변 기기를 찾는 데 쓰입니다. 거부하더라도 나중에 설정 > Talky에서 켤 수 있습니다.";
 
 /* Parlare sul POC (Mumble), 4.0 */
 "mumble_hold_to_talk" = "길게 눌러 말하기";
@@ -671,3 +643,33 @@
 "error.network" = "지금 Talky가 Wi-Fi 또는 블루투스를 사용할 수 없습니다. 둘 다 켜져 있는지 확인하세요.";
 "error.no_peers" = "아직 연결된 휴대폰이 없습니다. 탐색을 열고 상대 휴대폰 옆의 +를 누르세요.";
 "error.invalid_peer" = "다른 채널의 기기가 연결을 시도해 무시했습니다.";
+"onboarding_listen_title" = "지금 바로 라디오 듣기";
+"onboarding_listen_body" = "버튼을 누르면 내 나라 방송이 나와요. 가입도 권한도 필요 없어요.";
+"onboarding_listen_button" = "지금 듣기";
+"onboarding_listen_live_title" = "실시간으로 듣는 중";
+"onboarding_listen_live_body" = "전 세계 330곳 넘는 방송을 인터넷으로. 넘어가도 라디오는 계속 나와요.";
+"onboarding_listen_another" = "다른 방송";
+"onboarding_listen_failed_title" = "이 방송은 응답이 없어요";
+"onboarding_listen_failed_body" = "다른 방송을 골라보세요. 다 안 나오면 인터넷 연결을 확인하세요.";
+"walkie_alone" = "근처에 다른 Talky가 아직 없어요";
+"walkie_alone_listen" = "그동안 라디오 듣기";
+"paywall.focus.onboarding.title" = "원하는 라디오를 전부";
+"paywall.focus.onboarding.subtitle" = "방금 한 곳을 들었어요. Talky Pro면 모든 방송에 CB, 단파 실시간까지 하루 제한 없이.";
+"paywall.focus.stations.title" = "전 세계 모든 방송";
+"paywall.focus.stations.subtitle" = "Pro 없이는 해외 방송을 하루 %d분 체험할 수 있어요. Pro면 마음껏 들어요.";
+"paywall.focus.live.title" = "실시간 청취 계속하기";
+"paywall.focus.live.subtitle" = "Pro 없이는 CB, 단파, POC 실시간이 하루 %d분 후 멈춰요. Pro면 안 멈춰요.";
+"paywall.focus.scan.title" = "SCAN이 말소리를 찾아요";
+"paywall.focus.scan.subtitle" = "CB 채널을 알아서 훑다가 목소리가 들리면 멈춰요. Pro면 하루 제한 없음.";
+"paywall.focus.background.title" = "화면 끄고 듣기";
+"paywall.focus.background.subtitle" = "폰을 주머니에 넣으세요. Pro면 CB, 단파, POC 실시간이 계속 나와요.";
+"paywall.focus.room.title" = "우리끼리 쓰는 비공개 방";
+"paywall.focus.room.subtitle" = "Pro로 방을 열면 초대받은 사람은 무료. 거리 상관없이 인터넷으로 대화해요.";
+"paywall.focus.privateChannel.title" = "우리만의 채널";
+"paywall.focus.privateChannel.subtitle" = "비밀번호를 정하세요. 아는 사람만 내 말을 들을 수 있어요.";
+"paywall.focus.recording.title" = "내가 한 말 남기기";
+"paywall.focus.recording.subtitle" = "송신한 말을 녹음하고 언제든 다시 들어보세요.";
+"paywall.focus.sleep.title" = "라디오 들으며 잠들기";
+"paywall.focus.sleep.subtitle" = "시간을 정하면 알아서 꺼져요.";
+"paywall.focus.equalizer.title" = "라디오를 내 취향대로";
+"paywall.focus.equalizer.subtitle" = "더 풍성한 저음, 더 또렷한 목소리. 이퀄라이저는 Talky Pro에 있어요.";

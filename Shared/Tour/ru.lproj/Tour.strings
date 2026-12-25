@@ -1,7 +1,7 @@
 /* Talky Pro: cosa comprende e dove si trova. Le stesse chiavi in tutte le 16 lingue. */
 
 "tour.perk.live.title" = "КВ, CB и POC без дневного лимита";
-"tour.perk.live.detail" = "Без Pro прямой эфир останавливается после 5 минут в день. С Pro он играет сколько угодно, с автоматическим SCAN и при выключенном экране.";
+"tour.perk.live.detail" = "Без Pro прямой эфир останавливается после 10 минут в день. С Pro он играет сколько угодно, с автоматическим SCAN и при выключенном экране.";
 "tour.perk.widgets.title" = "Все виджеты";
 "tour.perk.widgets.detail" = "Прохождение, Солнце и диапазоны и виджеты экрана блокировки, с настоящими данными SFI, Kp и диапазонов.";
 "tour.perk.widgets.detail.mac" = "Прохождение и Солнце и диапазоны на рабочем столе, с настоящими данными SFI, Kp и диапазонов.";

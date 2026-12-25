@@ -24,6 +24,10 @@ struct PaywallView: View {
 
     /// Identifica da dove è stato aperto il paywall (es. "settings", "ad_limit", "feature_lock").
     let trigger: String
+    /// La comodita' dell'ascolto dal vivo toccata, quando si arriva da li'.
+    var feature: String?
+
+    private var focus: PaywallFocus { PaywallFocus(trigger: trigger, feature: feature) }
 
     /// Repo pubblico di Talky. Linkato dalla nota "supporter" per rendere
     /// verificabile l'affermazione "il codice è pubblico" — è un link
@@ -41,7 +45,9 @@ struct PaywallView: View {
 
     // MARK: - State
 
-    @State private var selectedProductID: String = ProductID.yearly.rawValue
+    /// Il per sempre fa due terzi degli incassi anche quando stava in terza fila:
+    /// primo e gia' acceso.
+    @State private var selectedProductID: String = ProductID.lifetimeID
     /// Vero quando lo Store ha finito di rispondere (con i tentativi): da li'
     /// un piano che non e' arrivato non si mostra piu' in attesa.
     @State private var catalogoRisposto = false
@@ -196,15 +202,14 @@ struct PaywallView: View {
         ZStack {
             backgroundLayer
 
-            // I tre piani subito sotto il titolo: prima stavano dopo vantaggi e
-            // nota dello sviluppatore, e il "per sempre" (quello che vende appena
-            // lo si vede) restava sotto la piega anche su un telefono grande.
-            // Vantaggi e nota restano, dopo il bottone, per chi vuole leggere.
+            // Titolo, tre vantaggi, piani e bottone stanno tutti sopra la piega;
+            // gli altri vantaggi e la nota seguono, per chi vuole leggere.
             GeometryReader { geo in
                 ScrollView(showsIndicators: false) {
                     VStack(alignment: .leading, spacing: 20) {
                         topBar
-                        heroSection(showIcon: geo.size.height >= 700)
+                        heroSection(showIcon: geo.size.height >= 830)
+                        perkRows(focus.perks)
                         // Chi ha gia' il per sempre non trova niente da
                         // comprare: un tocco sull'annuale preselezionato lo
                         // abbonerebbe a quello che ha gia'.
@@ -216,7 +221,7 @@ struct PaywallView: View {
                         }
                         lifetimeOwned
                         hairlineDivider
-                        featuresList
+                        perkRows(ProPerk.here.filter { !focus.perks.contains($0) })
                         hairlineDivider
                         supporterNote
                         rewardedSecondaryCTA
@@ -269,12 +274,6 @@ struct PaywallView: View {
             }
         }
         .task {
-            // Chi ha gia' chiuso due volte senza comprare ha detto no
-            // all'abbonamento: alla terza trova selezionato il "per sempre",
-            // che da solo fa due terzi degli incassi pur stando in terza fila.
-            if PaywallTriggerManager.shared.metrics.dismissed >= 2 {
-                selectedProductID = ProductID.lifetimeID
-            }
             await iap.loadMissingProducts()
             catalogoRisposto = true
             selectedProductID = PianiPaywall.acceso(preferito: selectedProductID,
@@ -342,8 +341,8 @@ struct PaywallView: View {
 
     // MARK: - Hero
 
-    /// Sugli schermi bassi (iPhone SE, 8) senza l'icona: sono 110 punti che
-    /// servono ai tre piani per stare tutti sopra la piega.
+    /// L'icona solo sugli iPhone piu' alti (Plus, Pro Max): altrove sono 110
+    /// punti che spingono il bottone sotto la piega.
     private func heroSection(showIcon: Bool) -> some View {
         VStack(alignment: .leading, spacing: 14) {
             if showIcon {
@@ -353,13 +352,13 @@ struct PaywallView: View {
             }
 
             VStack(alignment: .leading, spacing: 6) {
-                Text("paywall.title".localized)
+                Text(title)
                     .font(.system(size: 30, weight: .bold, design: .rounded))
                     .foregroundColor(ink)
                     .lineSpacing(-2)
                     .multilineTextAlignment(.leading)
 
-                Text("paywall.subtitle".localized)
+                Text(subtitle)
                     .font(.system(size: 15))
                     .foregroundColor(inkSecondary)
                     .multilineTextAlignment(.leading)
@@ -369,6 +368,17 @@ struct PaywallView: View {
             .offset(y: heroAppeared ? 0 : 8)
         }
         .padding(.top, 4)
+    }
+
+    private var title: String {
+        focus.textKey.map { "\($0).title".localized } ?? "paywall.title".localized
+    }
+
+    private var subtitle: String {
+        guard let key = focus.textKey else { return "paywall.subtitle".localized }
+        let text = "\(key).subtitle".localized
+        // I minuti di prova stanno in un posto solo, FreeListening.
+        return text.contains("%d") ? String(format: text, FreeListening.secondsPerDay / 60) : text
     }
 
     private var heroIcon: some View {
@@ -398,11 +408,11 @@ struct PaywallView: View {
 
     // MARK: - Features
 
-    /// La stessa lista di "il tuo Talky Pro": quello che si promette qui e'
+    /// Dalla stessa lista di "il tuo Talky Pro": quello che si promette qui e'
     /// quello che si ritrova dopo l'acquisto.
-    private var featuresList: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            ForEach(ProPerk.here) { perk in
+    private func perkRows(_ perks: [ProPerk]) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            ForEach(perks) { perk in
                 featureRow(perk.symbol, perk.title(stations: RadioManager.shared.radioStations.count))
             }
         }
@@ -498,18 +508,28 @@ struct PaywallView: View {
 
     // MARK: - Piani
 
-    /// Settimanale, annuale e per sempre, uno sotto l'altro e disegnati allo
-    /// stesso modo: il per sempre e' un piano come gli altri, non una riga in
-    /// piccolo sotto il bottone. Preselezionato resta l'annuale.
+    /// Per sempre, annuale e settimanale, uno sotto l'altro e disegnati allo
+    /// stesso modo.
     private var planRows: some View {
         VStack(spacing: 10) {
-            if mostra(ProductID.weekly.rawValue) {
+            if mostra(ProductID.lifetimeID) {
                 planRow(
-                    title: "paywall.plan.weekly".localized,
-                    product: weeklyProduct,
-                    periodSuffix: "paywall.plan.weekly_suffix".localized,
-                    productID: ProductID.weekly.rawValue
-                ) { EmptyView() }
+                    title: "paywall.plan.lifetime".localized,
+                    product: lifetimeProduct,
+                    periodSuffix: "paywall.plan.lifetime_suffix".localized,
+                    productID: ProductID.lifetimeID
+                ) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("paywall.plan.lifetime_detail".localized)
+                            .font(.system(size: 12, weight: .semibold))
+                        if let compare = lifetimeComparisonText {
+                            Text(compare)
+                                .font(.system(size: 11))
+                                .opacity(0.75)
+                        }
+                    }
+                    .fixedSize(horizontal: false, vertical: true)
+                }
             }
 
             if mostra(ProductID.yearly.rawValue) {
@@ -531,24 +551,13 @@ struct PaywallView: View {
                 }
             }
 
-            if mostra(ProductID.lifetimeID) {
+            if mostra(ProductID.weekly.rawValue) {
                 planRow(
-                    title: "paywall.plan.lifetime".localized,
-                    product: lifetimeProduct,
-                    periodSuffix: "paywall.plan.lifetime_suffix".localized,
-                    productID: ProductID.lifetimeID
-                ) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("paywall.plan.lifetime_detail".localized)
-                            .font(.system(size: 12, weight: .semibold))
-                        if let compare = lifetimeComparisonText {
-                            Text(compare)
-                                .font(.system(size: 11))
-                                .opacity(0.75)
-                        }
-                    }
-                    .fixedSize(horizontal: false, vertical: true)
-                }
+                    title: "paywall.plan.weekly".localized,
+                    product: weeklyProduct,
+                    periodSuffix: "paywall.plan.weekly_suffix".localized,
+                    productID: ProductID.weekly.rawValue
+                ) { EmptyView() }
             }
         }
         .padding(.top, 4)
@@ -765,7 +774,9 @@ struct PaywallView: View {
     /// `source` = `trigger`, così su Firebase vediamo quale funnel converte.
     @ViewBuilder
     private var rewardedSecondaryCTA: some View {
-        if !adManager.adsRemoved {
+        // Alla fine dell'onboarding il consenso agli annunci non c'e' ancora:
+        // il video non potrebbe partire.
+        if !adManager.adsRemoved, focus != .onboarding {
             Button {
                 adManager.presentRewardedRemoveAds(source: trigger)
             } label: {

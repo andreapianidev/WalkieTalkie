@@ -1,7 +1,7 @@
 /* Talky Pro: cosa comprende e dove si trova. Le stesse chiavi in tutte le 16 lingue. */
 
 "tour.perk.live.title" = "HF, PX e POC sem limite diário";
-"tour.perk.live.detail" = "Sem o Pro, a escuta ao vivo para depois de 5 minutos por dia. Com o Pro toca o quanto você quiser, com SCAN automático e também com a tela desligada.";
+"tour.perk.live.detail" = "Sem o Pro, a escuta ao vivo para depois de 10 minutos por dia. Com o Pro toca o quanto você quiser, com SCAN automático e também com a tela desligada.";
 "tour.perk.widgets.title" = "Todos os widgets";
 "tour.perk.widgets.detail" = "Propagação, Sol e faixas e os widgets da tela bloqueada, com dados reais de SFI, Kp e bandas.";
 "tour.perk.widgets.detail.mac" = "Propagação e Sol e faixas na mesa, com dados reais de SFI, Kp e bandas.";

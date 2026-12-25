@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""Traduce con Sonnet le chiavi che mancano nei .strings di Talky per iPhone.
+
+    python3 scripts/traduci.py            traduce cio' che manca rispetto all'inglese e all'italiano
+    python3 scripts/traduci.py --mancano  elenca soltanto
+
+Italiano e inglese si scrivono a mano. Per le altre lingue ogni risposta passa i controlli (chiavi,
+segnaposto, lineette, alfabeto, inglese rimasto) prima di finire nel file, e si salva lingua per
+lingua: se si ferma, al giro dopo riparte da quelle che mancano. Si ferma oltre TETTO token."""
+import json, re, subprocess, sys
+from pathlib import Path
+
+RADICE = Path(__file__).resolve().parent.parent / "WalkieTalkie"
+TETTO = 200_000
+VOCE = re.compile(r'^"((?:[^"\\]|\\.)+)"\s*=\s*"((?:[^"\\]|\\.)*)"\s*;', re.M)
+SEGNO = re.compile(r"%(?:\d+\$)?(?:lld|@|d|f)|%%")
+ALFABETO = {"ar": "\u0600-\u06ff", "ja": "\u3040-\u30ff\u4e00-\u9fff", "ko": "\uac00-\ud7af", "ru": "\u0400-\u04ff",
+            "th": "\u0e00-\u0e7f", "zh-Hans": "\u4e00-\u9fff", "zh-Hant": "\u4e00-\u9fff"}
+CONTESTO = ("Talky is an iPhone app: internet radio stations, live CB/shortwave/POC listening from real receivers, and a "
+            "walkie-talkie between nearby phones that both have Talky. Its paid version is called Talky Pro.")
+
+
+def voci(lingua):
+    return dict(VOCE.findall((RADICE / f"{lingua}.lproj/Localizable.strings").read_text()))
+
+
+def difetto(lingua, inglese, testo):
+    if not isinstance(testo, str) or not testo.strip():
+        return "vuota"
+    if sorted(SEGNO.findall(inglese)) != sorted(SEGNO.findall(testo)):
+        return "segnaposto"
+    if re.search("[\u2013\u2014]", testo):
+        return "lineetta"
+    if lingua in ALFABETO and not re.search(f"[{ALFABETO[lingua]}]", testo):
+        return "alfabeto"
+    if len(inglese) > 12 and testo == inglese:
+        return "rimasta in inglese"
+    return None
+
+
+def sonnet(lingua, blocco, esempi):
+    richiesta = (f"{CONTESTO}\n\nTranslate these interface texts into the language with code {lingua}. Informal, natural, "
+                 "short: buttons and titles have little room. Keep Talky, Talky Pro, SCAN, CB, HF, POC, Wi-Fi, Bluetooth and "
+                 "every placeholder (%d, %@, %%) as they are. Never use the characters U+2014 or U+2013. The app already "
+                 f"speaks like this, keep the same words and form of address:\n{json.dumps(esempi, ensure_ascii=False)}\n\n"
+                 "Each text comes in English and Italian. Answer with a JSON object only, same keys, translated strings as "
+                 f"values:\n{json.dumps(blocco, ensure_ascii=False, indent=1)}")
+    esito = subprocess.run(["claude", "-p", "--model", "claude-sonnet-5-6", "--output-format", "json", "--tools", "",
+                            "--strict-mcp-config", "--setting-sources", ""], input=richiesta, text=True,
+                           capture_output=True, timeout=400, check=True)
+    risposta = json.loads(esito.stdout)
+    uso = risposta["usage"]
+    corpo = risposta["result"]
+    return json.loads(corpo[corpo.index("{"):corpo.rindex("}") + 1]), uso["input_tokens"] + uso["output_tokens"]
+
+
+def main():
+    en, it = voci("en"), voci("it")
+    if set(en) ^ set(it):
+        print("solo in inglese o solo in italiano:", sorted(set(en) ^ set(it)))
+    spesi, falliti = 0, 0
+    for cartella in sorted(RADICE.glob("*.lproj")):
+        lingua = cartella.stem
+        if lingua in ("en", "it", "Base"):
+            continue
+        sue = voci(lingua)
+        mancano = [k for k in en if k in it and k not in sue]
+        if not mancano or "--mancano" in sys.argv:
+            if mancano:
+                print(lingua, len(mancano), mancano)
+            continue
+        esempi = {en[k]: sue[k] for k in ("onboarding_two_talky_body", "onboarding_start_solo_detail", "paywall.plan.lifetime_detail",
+                                          "invite_button_short", "live_pro_free_message") if k in sue and k in en}
+        for giro in range(3):
+            if not mancano or spesi > TETTO:
+                break
+            fatte, token = sonnet(lingua, {k: {"en": en[k], "it": it[k]} for k in mancano}, esempi)
+            spesi += token
+            buone = {}
+            for k in mancano:
+                perche = difetto(lingua, en[k], fatte.get(k))
+                if perche:
+                    print(f"  {lingua} {k}: {perche}: {fatte.get(k)!r}")
+                else:
+                    buone[k] = fatte[k].replace('\\"', '"').replace('"', '\\"').replace("\n", "\\n")
+            with open(cartella / "Localizable.strings", "a") as f:
+                f.writelines(f'"{k}" = "{v}";\n' for k, v in buone.items())
+            mancano = [k for k in mancano if k not in buone]
+        falliti += len(mancano)
+        print(f"{lingua}: ne mancano {len(mancano)}, token spesi finora {spesi}")
+    sys.exit(1 if falliti else 0)
+
+
+main()

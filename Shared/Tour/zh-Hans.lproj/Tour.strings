@@ -1,7 +1,7 @@
 /* Talky Pro: cosa comprende e dove si trova. Le stesse chiavi in tutte le 16 lingue. */
 
 "tour.perk.live.title" = "HF、CB 和 POC 不限每日时长";
-"tour.perk.live.detail" = "没有 Pro 时，实时收听每天 5 分钟后停止。有了 Pro，想听多久就听多久，还能自动扫描和息屏收听。";
+"tour.perk.live.detail" = "没有 Pro 时，实时收听每天 10 分钟后停止。有了 Pro，想听多久就听多久，还能自动扫描和息屏收听。";
 "tour.perk.widgets.title" = "全部小组件";
 "tour.perk.widgets.detail" = "传播、太阳与波段以及锁定屏幕小组件，显示真实的 SFI、Kp 和波段数据。";
 "tour.perk.widgets.detail.mac" = "桌面上的传播和太阳与波段，显示真实的 SFI、Kp 和波段数据。";

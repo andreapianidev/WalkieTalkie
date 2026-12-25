@@ -47,7 +47,7 @@ UGUALI_OVUNQUE = {"settings.pro.title", "paywall.brand_label", "w_control_name",
 UGUALI_IN_ALFABETO_LATINO = {
     "walkie_talkie", "theme.name.cyberpunk", "equalizer.preset.rock", "live_info_squelch",
     "theme.name.hacker", "theme.name.festival", "wr_radio", "radio_info_bitrate", "audio",
-    "theme.name.aurora", "status", "genre", "offline", "online", "onboarding.radio_mode.title",
+    "theme.name.aurora", "status", "genre", "offline", "online",
     "radio_info_genre", "radio_info_state", "radio_info_volume", "theme.name.stealth",
     "live_server", "live_band_local", "contact_subject_idea", "wr_stop", "version",
     "equalizer.title", "equalizer.preset.bass", "settings.personalization.equalizer.title",
@@ -218,12 +218,12 @@ def schermate(cartella, lettore):
         lingua = os.path.basename(png)[:-4]
         voci, _ = leggi(f"WalkieTalkie/{lingua}.lproj/Localizable.strings")
         letto = subprocess.run([lettore, png, VISION[lingua], "en-US"], capture_output=True, text=True).stdout
-        titolo = somiglianza(voci["onboarding_p1_title"], letto)
+        titolo = somiglianza(voci["onboarding_listen_title"], letto)
         bottone = somiglianza(voci["onboarding_continue"], letto)
-        in_inglese = lingua != "en" and somiglianza(inglese["onboarding_p1_title"], letto) >= 0.8
+        in_inglese = lingua != "en" and somiglianza(inglese["onboarding_listen_title"], letto) >= 0.8
         ok = titolo >= 0.8 and bottone >= 0.8 and not in_inglese
         print(f"{'ok    ' if ok else 'ERRORE'} {lingua:8} titolo {titolo:.2f}, bottone {bottone:.2f}"
-              f"{', ma in inglese' if in_inglese else ''}  ({voci['onboarding_p1_title']})")
+              f"{', ma in inglese' if in_inglese else ''}  ({voci['onboarding_listen_title']})")
         if not ok:
             errori.append(lingua)
             print("        letto: " + " | ".join(letto.split("\n")[:12]))

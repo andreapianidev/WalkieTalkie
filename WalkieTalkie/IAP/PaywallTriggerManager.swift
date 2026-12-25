@@ -205,9 +205,18 @@ final class PaywallTriggerManager {
     @discardableResult
     func requestForRecording() -> Bool { request(.recordingAttempt) }
 
-    /// L'utente ha scelto "Scopri Talky Pro" da una comodita' dell'ascolto dal vivo.
+    /// L'utente ha scelto "Scopri Talky Pro" da una comodita' dell'ascolto dal
+    /// vivo. `feature` dice quale (scan, background, freeTime, room): la pagina
+    /// parla di quella.
     @discardableResult
-    func requestForLiveFeature() -> Bool { request(.liveFeatureAttempt) }
+    func requestForLiveFeature(_ feature: String? = nil) -> Bool { request(.liveFeatureAttempt, feature: feature) }
+
+    /// La pagina di Talky Pro alla fine dell'onboarding. La apre l'onboarding,
+    /// qui si conta e si fa partire la distanza di 48 ore dal prossimo invito.
+    func onboardingPaywallShown() {
+        noteReactivePresentation(PaywallFocus.onboardingTrigger)
+        defaults.set(Date(), forKey: Keys.lastShown)
+    }
 
     // MARK: - Decisione
 
@@ -215,7 +224,7 @@ final class PaywallTriggerManager {
     /// e' partita, che NON vuol dire che il paywall sia comparso: il trigger si
     /// consuma solo in `paywallDidAppear`.
     @discardableResult
-    private func request(_ trigger: Trigger) -> Bool {
+    private func request(_ trigger: Trigger, feature: String? = nil) -> Bool {
         guard canPresent(trigger) else { return false }
         guard awaitingConfirmation == nil else {
             PaywallFlowLog.log("paywall \(trigger.rawValue) non richiesto: un'altra richiesta attende conferma")
@@ -233,7 +242,7 @@ final class PaywallTriggerManager {
 
         NotificationCenter.default.post(
             name: Self.presentRequest, object: nil,
-            userInfo: ["trigger": trigger.rawValue])
+            userInfo: ["trigger": trigger.rawValue, "feature": feature ?? ""])
 
         Task { @MainActor in
             try? await Task.sleep(nanoseconds: confirmationTimeout)

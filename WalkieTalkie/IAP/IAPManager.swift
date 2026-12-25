@@ -188,10 +188,12 @@ final class IAPManager: ObservableObject {
                 }
 
             case .userCancelled:
+                Analytics.logEvent("purchase_cancelled", parameters: ["product_id": product.id])
                 logger.logInfo("IAPManager: utente ha annullato l'acquisto \(product.id)")
                 return false
 
             case .pending:
+                Analytics.logEvent("purchase_pending", parameters: ["product_id": product.id])
                 logger.logInfo("IAPManager: purchase pending per \(product.id)")
                 return false
 
