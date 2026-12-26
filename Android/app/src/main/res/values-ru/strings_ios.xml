@@ -4,6 +4,13 @@
     <string name="family_free">Создание комнаты входит в Talky Pro. Приглашённые заходят бесплатно.</string>
     <string name="family_open">Открыть приватные комнаты</string>
     <string name="family_title">Личный канал для семьи</string>
+    <string name="guide_invite">Отправь приглашение тем, с кем хочешь общаться.</string>
+    <string name="guide_invite_text">Пообщаемся в Talky! Открой ссылку и заходи в мою комнату: %1$s . Код: %2$s.</string>
+    <string name="guide_join">Они открывают ссылку: она поможет установить Talky и войти. Платить им не нужно.</string>
+    <string name="guide_news">Приватные комнаты теперь ведут по шагам: отправляешь приглашение, другие открывают ссылку и заходят, потом держишь кнопку и говоришь.</string>
+    <string name="guide_send">Отправить приглашение</string>
+    <string name="guide_talk">Когда кто-то появится, удерживай кнопку и говори. Отпусти, чтобы слушать.</string>
+    <string name="guide_title">Пока в комнате только ты</string>
     <string name="ios_ads_removed_active">Реклама отключена</string>
     <string name="ios_ads_removed_remaining">Осталось: %1$d мин</string>
     <string name="ios_ads_section_title">Реклама и конфиденциальность</string>
@@ -334,7 +341,6 @@
     <string name="ios_room_footer">Комнату слышите только вы и те, у кого есть код, даже на большом расстоянии: нужен интернет. Открыть комнату можно с Talky Pro, войти по приглашению бесплатно.</string>
     <string name="ios_room_header">Приватные комнаты</string>
     <string name="ios_room_invite">Пригласить</string>
-    <string name="ios_room_invite_text">Поговорим в Talky! Заходи в мою комнату с кодом %1$s: %2$s . Если у тебя нет Talky: %3$s</string>
     <string name="ios_room_join">Войти</string>
     <string name="ios_room_leave">Выйти из комнаты</string>
     <string name="ios_room_rejoin">Вернуться в %1$s</string>

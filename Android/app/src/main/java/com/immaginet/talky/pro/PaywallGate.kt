@@ -35,10 +35,11 @@ object PaywallRules {
     // non fa niente per due giorni sembra un'app rotta.
     val proactive = setOf(SECOND_SESSION, TWENTIETH_TRANSMISSION)
 
-    fun allows(source: String, memory: PaywallMemory, isPro: Boolean, talking: Boolean, nowMs: Long): Boolean {
+    fun allows(source: String, memory: PaywallMemory, isPro: Boolean, talking: Boolean, nowMs: Long, inRoom: Boolean = false): Boolean {
         if (isPro || talking) return false
         if (source !in proactive) return true
-        if (source in memory.fired) return false
+        // Entrare con un invito e' gratis: davanti alla stanza non si vende. Si riprova un'altra volta.
+        if (inRoom || source in memory.fired) return false
         val last = memory.lastShownMs ?: return true
         return nowMs - last >= MIN_INTERVAL_MS
     }
@@ -71,6 +72,9 @@ object PaywallGate {
     /** Vero mentre si parla o si riceve: in quel momento non si apre niente. */
     var talking = false
 
+    /** Dentro una stanza privata, o in arrivo da un invito. */
+    var inRoom = false
+
     var memory = PaywallMemory()
         private set
 
@@ -88,7 +92,7 @@ object PaywallGate {
     }
 
     fun ask(source: String) {
-        if (!PaywallRules.allows(source, memory, ProStore.isPro, talking, System.currentTimeMillis())) return
+        if (!PaywallRules.allows(source, memory, ProStore.isPro, talking, System.currentTimeMillis(), inRoom)) return
         // Interrompere per vendere quello che qui non si puo' comprare (copia da GitHub, niente Play) non serve a nessuno.
         if (source in PaywallRules.proactive && ProStore.shop.value.status == ShopStatus.UNAVAILABLE) return
         asked = source

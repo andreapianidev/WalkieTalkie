@@ -12,8 +12,6 @@
 "wr_talking" = "發射中";
 "wr_phone_mic" = "你的聲音透過 iPhone 麥克風發出。";
 "wr_peers" = "已連線 %d 台";
-"wr_nobody" = "沒有人連線到 iPhone 對講機。";
-"wr_phone_away" = "iPhone 不在範圍內。";
 "wr_pro_bands" = "波段狀況屬於 Talky Pro。";
 "wr_best" = "目前最佳";
 "wr_noaa" = "沒有 NOAA 資料。";
@@ -22,3 +20,7 @@
 "wr_room_wait" = "正在連到房間，等一下再試。";
 "wr_open_phone" = "先在 iPhone 上打開 Talky。";
 "wr_mic_denied" = "Talky 無法使用麥克風。到 Watch 的設定裡開啟。";
+
+"wr_room_how" = "想跟遠方的人講話，就在 iPhone 上的 Talky 開一個私人房間。";
+"wr_press_again" = "麥克風準備好了，再按住一次。";
+"wr_phone_bring" = "找不到 iPhone。拿近一點，然後打開 Talky。";

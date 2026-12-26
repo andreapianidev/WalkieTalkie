@@ -12,8 +12,6 @@
 "wr_talking" = "送信中";
 "wr_phone_mic" = "声はiPhoneのマイクから送られます。";
 "wr_peers" = "%d台接続中";
-"wr_nobody" = "iPhoneのトランシーバーに接続している人はいません。";
-"wr_phone_away" = "iPhoneが範囲外です。";
 "wr_pro_bands" = "バンド状況はTalky Proの機能です。";
 "wr_best" = "今のベスト";
 "wr_noaa" = "NOAAのデータがありません。";
@@ -22,3 +20,6 @@
 "wr_room_wait" = "ルームに接続中。少ししてからもう一度試してね。";
 "wr_open_phone" = "先にiPhoneでTalkyを開いてね。";
 "wr_mic_denied" = "Talkyがマイクを使えないよ。Watchの設定でオンにしてね。";
+"wr_room_how" = "離れた相手と話すには、iPhoneのTalkyでプライベートルームを開いてください。";
+"wr_press_again" = "マイクの準備ができました。もう一度長押ししてください。";
+"wr_phone_bring" = "iPhoneにつながりません。近づけてTalkyを開いてください。";

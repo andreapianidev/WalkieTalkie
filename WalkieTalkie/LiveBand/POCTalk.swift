@@ -40,6 +40,15 @@ struct POCTalkControls: View {
                 }
             }
         }
+        // Appena dentro la stanza, non alla prima pressione: dal polso le regole
+        // non si possono accettare, e il tasto del Watch direbbe solo di no.
+        .task(id: live.room != nil && live.state == .online) {
+            guard live.room != nil, live.state == .online, !MumbleManners.rulesAccepted else { return }
+            // Un foglio chiesto mentre un altro si chiude (l'elenco, le novita')
+            // non compare, e showRules resterebbe vero senza mostrarlo piu'.
+            try? await Task.sleep(nanoseconds: 1_000_000_000)
+            if !Task.isCancelled { showRules = true }
+        }
         .sheet(isPresented: $showRules) { POCRulesSheet() }
         .alert("mumble_report_done".localized,
                isPresented: Binding(get: { report != nil }, set: { if !$0 { report = nil } }),
@@ -214,6 +223,7 @@ struct POCRulesSheet: View {
             }
         }
         .presentationDetents([.medium, .large])
+        .readingDirection()
     }
 }
 
@@ -233,7 +243,7 @@ struct POCRoomsSection: View {
                     Label(room.display, systemImage: "lock.fill")
                         .font(.body.monospaced())
                     Spacer()
-                    ShareLink(item: POCRoomInvite.text(room)) {
+                    ShareLink(item: RoomGuide.invite(room)) {
                         Label("room_invite".localized, systemImage: "square.and.arrow.up")
                     }
                 }
@@ -290,20 +300,11 @@ struct POCRoomBadge: View {
         HStack(spacing: 10) {
             Label(room.display, systemImage: "lock.fill")
                 .font(.caption.monospaced())
-            ShareLink(item: POCRoomInvite.text(room)) {
+            ShareLink(item: RoomGuide.invite(room)) {
                 Label("room_invite".localized, systemImage: "square.and.arrow.up")
                     .font(.caption)
             }
         }
         .foregroundColor(.secondary)
-    }
-}
-
-enum POCRoomInvite {
-    static let store = "https://apps.apple.com/app/id6748584483"
-
-    @available(iOS 16.0, *)
-    static func text(_ room: TalkyRoom) -> String {
-        String(format: "room_invite_text".localized, room.display, room.link.absoluteString, store)
     }
 }

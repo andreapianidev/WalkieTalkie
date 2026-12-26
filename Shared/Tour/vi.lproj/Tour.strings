@@ -150,3 +150,11 @@
 "family_watch" = "Mới: nói được cả từ Apple Watch. Giữ nút trên cổ tay, nói, rồi nghe trả lời ngay đó. Nhớ để iPhone ở gần.";
 "family_free" = "Tạo phòng thuộc Talky Pro. Ai được bạn mời thì vào miễn phí.";
 "family_open" = "Mở phòng riêng";
+"guide_title" = "Hiện trong phòng chỉ có mình bạn";
+"guide_invite" = "Gửi lời mời cho người bạn muốn nói chuyện.";
+"guide_join" = "Họ mở link: link giúp cài Talky và vào phòng. Họ không phải trả tiền.";
+"guide_talk" = "Khi có người vào, giữ nút và nói. Thả ra để nghe.";
+"guide_watch" = "Trên Apple Watch: mở Talky và giữ nút. Để iPhone ở gần.";
+"guide_send" = "Gửi lời mời";
+"guide_invite_text" = "Nói chuyện trên Talky nhé! Mở link này để vào phòng của mình: %@ . Mã là %@.";
+"guide_news" = "Phòng riêng giờ hướng dẫn bạn từng bước: gửi lời mời, mọi người mở liên kết để vào, rồi giữ nút và nói.";

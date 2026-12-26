@@ -12,8 +12,6 @@
 "wr_talking" = "กำลังพูด";
 "wr_phone_mic" = "เสียงของคุณออกทางไมโครโฟนของ iPhone";
 "wr_peers" = "เชื่อมต่อ %d เครื่อง";
-"wr_nobody" = "ไม่มีใครเชื่อมต่อกับวอล์กกี้ของ iPhone";
-"wr_phone_away" = "iPhone อยู่นอกระยะ";
 "wr_pro_bands" = "สภาพย่านความถี่เป็นส่วนหนึ่งของ Talky Pro";
 "wr_best" = "ดีที่สุดตอนนี้";
 "wr_noaa" = "ไม่มีข้อมูล NOAA";
@@ -22,3 +20,6 @@
 "wr_room_wait" = "กำลังต่อเข้าห้อง รอแป๊บแล้วลองใหม่นะ";
 "wr_open_phone" = "เปิด Talky บน iPhone ก่อนนะ";
 "wr_mic_denied" = "Talky ใช้ไมค์ไม่ได้ ไปเปิดในการตั้งค่าของ Watch นะ";
+"wr_room_how" = "อยากคุยจากที่ไกล ๆ ให้เปิดห้องส่วนตัวใน Talky บน iPhone";
+"wr_press_again" = "ไมค์พร้อมแล้ว กดปุ่มค้างอีกครั้ง";
+"wr_phone_bring" = "ติดต่อ iPhone ไม่ได้ ขยับเข้ามาใกล้ ๆ แล้วเปิด Talky";

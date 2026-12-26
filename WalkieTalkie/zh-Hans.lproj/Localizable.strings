@@ -574,7 +574,6 @@
 "room_invite" = "邀请";
 "room_code_wrong" = "代码有 8 个字符，例如 K7P2-QX9A";
 "room_footer" = "房间只有你和拥有代码的人能听到，即使相隔很远：需要联网。开房间属于 Talky Pro，凭邀请进入免费。";
-"room_invite_text" = "来 Talky 聊天吧！用代码 %@ 进入我的房间：%@ 。如果你还没有 Talky：%@";
 "live_pro_room_message" = "开私人房间是 Talky Pro 的功能。你邀请的人可以免费进入。";
 "paywall.plan.lifetime" = "永久";
 "paywall.plan.lifetime_suffix" = "一次";

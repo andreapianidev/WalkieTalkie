@@ -4,6 +4,13 @@
     <string name="family_free">Créer un salon fait partie de Talky Pro. Tes invités entrent gratis.</string>
     <string name="family_open">Ouvrir les salons privés</string>
     <string name="family_title">Un canal privé pour ta famille</string>
+    <string name="guide_invite">Envoie l\'invitation aux personnes à qui tu veux parler.</string>
+    <string name="guide_invite_text">Parlons sur Talky ! Ouvre ce lien et entre dans mon salon : %1$s . Le code est %2$s.</string>
+    <string name="guide_join">Elles ouvrent le lien : il les aide à installer Talky et à entrer. Sans payer.</string>
+    <string name="guide_news">Les salons privés te guident maintenant pas à pas : tu envoies l\'invitation, les autres ouvrent le lien et entrent, puis tu maintiens le bouton et tu parles.</string>
+    <string name="guide_send">Envoyer l\'invitation</string>
+    <string name="guide_talk">Quand quelqu\'un est là, maintiens le bouton et parle. Relâche pour écouter.</string>
+    <string name="guide_title">Pour l\'instant, tu es seul dans le salon</string>
     <string name="ios_ads_removed_active">Publicités désactivées</string>
     <string name="ios_ads_removed_remaining">Restant : %1$d min</string>
     <string name="ios_ads_section_title">Publicité et confidentialité</string>
@@ -334,7 +341,6 @@
     <string name="ios_room_footer">Un salon, seuls toi et ceux qui ont le code l\'entendent, même de loin : il faut internet. L\'ouvrir fait partie de Talky Pro, y entrer avec une invitation est gratuit.</string>
     <string name="ios_room_header">Salons privés</string>
     <string name="ios_room_invite">Inviter</string>
-    <string name="ios_room_invite_text">Parlons sur Talky ! Rejoins mon salon avec le code %1$s : %2$s . Si tu n\'as pas Talky : %3$s</string>
     <string name="ios_room_join">Entrer</string>
     <string name="ios_room_leave">Quitter le salon</string>
     <string name="ios_room_rejoin">Revenir dans %1$s</string>

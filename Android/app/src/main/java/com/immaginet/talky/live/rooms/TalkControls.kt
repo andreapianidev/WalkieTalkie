@@ -118,6 +118,10 @@ internal fun TalkControls(rooms: Rooms, state: RoomsState, compact: Boolean) {
     // Con l'app non piu' davanti il dito non c'e': il microfono non resta acceso.
     LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { rooms.stopTalking() }
 
+    // Regole e nome appena dentro la stanza: cosi' la prima pressione parla davvero.
+    val entered = state.room != null && state.link == LinkState.ONLINE
+    LaunchedEffect(entered) { if (entered && !rooms.manners.rulesAccepted) showRules = true }
+
     if (state.link == LinkState.ONLINE) {
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
             if (state.canTalk) {
@@ -159,7 +163,7 @@ internal fun TalkControls(rooms: Rooms, state: RoomsState, compact: Boolean) {
         }
     }
 
-    if (showRules) RulesDialog(rooms.manners, onClose = { showRules = false })
+    if (showRules) ReadingDirection { RulesDialog(rooms.manners, onClose = { showRules = false }) }
     reported?.let { reason ->
         AlertDialog(
             onDismissRequest = { reported = null },

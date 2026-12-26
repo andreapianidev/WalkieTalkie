@@ -573,7 +573,6 @@
 "room_invite" = "Mời";
 "room_code_wrong" = "Mã có 8 ký tự, ví dụ K7P2-QX9A";
 "room_footer" = "Chỉ bạn và người có mã mới nghe được phòng, kể cả khi ở xa: cần có internet. Mở phòng là của Talky Pro, vào bằng lời mời thì miễn phí.";
-"room_invite_text" = "Nói chuyện trên Talky nhé! Vào phòng của mình bằng mã %@: %@ . Nếu chưa có Talky: %@";
 "live_pro_room_message" = "Mở phòng riêng là tính năng của Talky Pro. Người bạn mời vào miễn phí.";
 "paywall.plan.lifetime" = "Trọn đời";
 "paywall.plan.lifetime_suffix" = "một lần";

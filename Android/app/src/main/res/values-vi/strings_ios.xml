@@ -4,6 +4,13 @@
     <string name="family_free">Tạo phòng thuộc Talky Pro. Ai được bạn mời thì vào miễn phí.</string>
     <string name="family_open">Mở phòng riêng</string>
     <string name="family_title">Kênh riêng cho gia đình</string>
+    <string name="guide_invite">Gửi lời mời cho người bạn muốn nói chuyện.</string>
+    <string name="guide_invite_text">Nói chuyện trên Talky nhé! Mở link này để vào phòng của mình: %1$s . Mã là %2$s.</string>
+    <string name="guide_join">Họ mở link: link giúp cài Talky và vào phòng. Họ không phải trả tiền.</string>
+    <string name="guide_news">Phòng riêng giờ hướng dẫn bạn từng bước: gửi lời mời, mọi người mở liên kết để vào, rồi giữ nút và nói.</string>
+    <string name="guide_send">Gửi lời mời</string>
+    <string name="guide_talk">Khi có người vào, giữ nút và nói. Thả ra để nghe.</string>
+    <string name="guide_title">Hiện trong phòng chỉ có mình bạn</string>
     <string name="ios_ads_removed_active">Đã tắt quảng cáo</string>
     <string name="ios_ads_removed_remaining">Còn lại: %1$d phút</string>
     <string name="ios_ads_section_title">Quảng cáo và quyền riêng tư</string>
@@ -334,7 +341,6 @@
     <string name="ios_room_footer">Chỉ bạn và người có mã mới nghe được phòng, kể cả khi ở xa: cần có internet. Mở phòng là của Talky Pro, vào bằng lời mời thì miễn phí.</string>
     <string name="ios_room_header">Phòng riêng</string>
     <string name="ios_room_invite">Mời</string>
-    <string name="ios_room_invite_text">Nói chuyện trên Talky nhé! Vào phòng của mình bằng mã %1$s: %2$s . Nếu chưa có Talky: %3$s</string>
     <string name="ios_room_join">Vào</string>
     <string name="ios_room_leave">Rời phòng</string>
     <string name="ios_room_rejoin">Quay lại %1$s</string>

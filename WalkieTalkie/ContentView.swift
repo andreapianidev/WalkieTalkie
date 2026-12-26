@@ -376,7 +376,7 @@ struct ContentView: View {
                 var busy = paywall != nil || pairingGuide != nil || adManager.isPaywallVisible || adManager.appOpen.isPresenting
                     || showBrowser || showSleepTimer
                     || showLiveChannels || isTransmitting || multipeerManager.isReceiving
-                if #available(iOS 16.0, *) { busy = busy || LiveRadio.shared.isTalking }
+                if #available(iOS 16.0, *) { busy = busy || LiveRadio.shared.isTalking || LiveRadio.shared.room != nil }
                 #if DEBUG
                 busy = busy || (!iapManager.debugTierChosen && !UserDefaults.standard.bool(forKey: "screenshotMode"))
                 #endif
@@ -412,6 +412,7 @@ struct ContentView: View {
         guard !UserDefaults.standard.bool(forKey: "talky_seen_mode_switch_hint") else { return }
         guard !showModeSwitchHint else { return }
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+            guard !skipModeHintThisSession else { return }
             withAnimation(.easeOut(duration: 0.25)) {
                 showModeSwitchHint = true
             }
@@ -1534,6 +1535,10 @@ struct ContentView: View {
         // talky://room/K7P2QX9A, dal link d'invito a una stanza privata.
         if url.host?.lowercased() == "room" {
             guard #available(iOS 16.0, *), let room = TalkyRoom(code: url.lastPathComponent) else { return }
+            // Chi arriva da un invito vuole la stanza, le novita' possono aspettare.
+            showWhatsNew = false
+            skipModeHintThisSession = true
+            showModeSwitchHint = false
             selectedTab = 0
             if isRadioMode { switchMode(toRadio: false) }
             if !isPoweredOn { togglePower() }
@@ -1621,7 +1626,9 @@ struct ContentView: View {
     
     private func playFrequencyChangeSound() {
         // Suono di "click" del selettore di frequenza
+        #if !targetEnvironment(simulator)
         AudioServicesPlaySystemSound(1104) // Suono di "click" del sistema
+        #endif
     }
     
     private func showFrequencyChangeIndicator() {

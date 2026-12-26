@@ -648,19 +648,31 @@ struct DialReadings: View {
 /// schermo del ricevitore a tutta larghezza e le letture che servono.
 @available(iOS 16.0, *)
 struct LiveListeningDeck: View {
+    @ObservedObject private var live = LiveRadio.shared
     let band: WalkieBand
     let compact: Bool
 
     var body: some View {
         VStack(spacing: compact ? 8 : 12) {
-            if band == .poc {
-                LiveSoundScreen(compact: compact)
-            } else {
-                LivePanoramaScreen(compact: compact)
+            // Nella stanza il tasto viene prima di tutto: sotto i passi finirebbe
+            // dietro la barra, e cosi' non si sposta quando entra qualcuno.
+            if band == .poc, live.room != nil {
+                POCTalkControls(compact: compact)
             }
-            LiveReadings(band: band, compact: compact)
-            LiveSpeakerStatus()
-            if band == .poc {
+            if band == .poc, live.isAloneInRoom, let room = live.room {
+                RoomGuide(room: room, hasWatch: WristLink.shared.hasTalkyOnWatch, ink: Color("PrimaryTextColor"),
+                          accent: Color("PrimaryTextColor"), onAccent: Color("BackgroundColor"))
+                    .padding(.horizontal, 12)
+            } else {
+                if band == .poc {
+                    LiveSoundScreen(compact: compact)
+                } else {
+                    LivePanoramaScreen(compact: compact)
+                }
+                LiveReadings(band: band, compact: compact)
+                LiveSpeakerStatus()
+            }
+            if band == .poc, live.room == nil {
                 POCTalkControls(compact: compact)
             }
         }

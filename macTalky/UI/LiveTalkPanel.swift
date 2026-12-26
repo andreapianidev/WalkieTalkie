@@ -23,10 +23,8 @@ struct LiveTalkPanel: View {
                     .foregroundStyle(Talky.dim)
             }
             VStack(alignment: .leading, spacing: 6) {
-                HStack(spacing: 12) {
-                    if let room = live.room { LiveRoomBadge(room: room) }
-                    safetyMenu
-                }
+                // Codice e invito stanno gia' nella lista accanto, sempre in vista.
+                safetyMenu
                 if live.micDenied {
                     Button {
                         NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone")!)
@@ -41,6 +39,9 @@ struct LiveTalkPanel: View {
         }
         .opacity(live.state == .online ? 1 : 0.4)
         .disabled(live.state != .online)
+        .task(id: live.room != nil && live.state == .online) {
+            if live.room != nil, live.state == .online, !MumbleManners.rulesAccepted { showRules = true }
+        }
         .sheet(isPresented: $showRules) { LiveRulesSheet() }
         .alert(MacString.reportMailed.text, isPresented: $reported) {
             Button("OK", role: .cancel) {}
@@ -238,8 +239,7 @@ struct LiveRoomBadge: View {
             Label(room.display, systemImage: "lock.fill")
                 .font(.system(size: 12, weight: .bold, design: .monospaced))
                 .foregroundStyle(Talky.amber)
-            ShareLink(item: MacString.roomInviteText.format(room.display, room.link.absoluteString,
-                                                             "https://apps.apple.com/app/id6748584483")) {
+            ShareLink(item: RoomGuide.invite(room)) {
                 Label(MacString.roomInvite.text, systemImage: "square.and.arrow.up")
             }
             .font(.system(size: 11))

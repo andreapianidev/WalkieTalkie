@@ -43,7 +43,9 @@ final class ThemeSoundManager: ObservableObject {
 
         let systemSoundID = systemSound(for: packID, event: event)
         guard let systemSoundID else { return }
+        #if !targetEnvironment(simulator)
         AudioServicesPlaySystemSound(systemSoundID)
+        #endif
         logger.logAudioDebug("ThemeSound: \(packID) / \(event) → systemSound \(systemSoundID)")
     }
 

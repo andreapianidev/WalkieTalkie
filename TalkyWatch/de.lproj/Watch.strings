@@ -12,8 +12,6 @@
 "wr_talking" = "SENDEN";
 "wr_phone_mic" = "Deine Stimme geht über das iPhone-Mikrofon raus.";
 "wr_peers" = "%d verbunden";
-"wr_nobody" = "Niemand ist mit dem Walkie des iPhone verbunden.";
-"wr_phone_away" = "iPhone nicht erreichbar.";
 "wr_pro_bands" = "Bandbedingungen gehören zu Talky Pro.";
 "wr_best" = "Jetzt am besten";
 "wr_noaa" = "NOAA-Daten nicht verfügbar.";
@@ -22,3 +20,6 @@
 "wr_room_wait" = "Verbinde mit dem Raum, versuch es gleich nochmal.";
 "wr_open_phone" = "Öffne zuerst Talky auf dem iPhone.";
 "wr_mic_denied" = "Talky kann das Mikrofon nicht nutzen. Aktiviere es in den Watch-Einstellungen.";
+"wr_room_how" = "Um aus der Ferne zu reden, öffne in Talky auf dem iPhone einen privaten Raum.";
+"wr_press_again" = "Das Mikrofon ist bereit. Halte die Taste nochmal gedrückt.";
+"wr_phone_bring" = "Ich erreiche das iPhone nicht. Bring es näher und öffne Talky.";

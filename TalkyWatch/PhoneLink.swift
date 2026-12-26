@@ -59,6 +59,9 @@ final class PhoneLink: NSObject, ObservableObject {
         #endif
         guard WCSession.isSupported(), WCSession.default.delegate == nil else { return }
         WCSession.default.delegate = self
+        #if DEBUG && targetEnvironment(simulator)
+        SimulatedLink.startIfAsked()
+        #endif
         WCSession.default.activate()
     }
 

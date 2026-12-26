@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 d=$(mktemp -d); server=; trap 'kill $server 2>/dev/null; rm -rf "$d"' EXIT
 swiftc -parse-as-library -o "$d/prova" scripts/prove/kiwi_muto.swift \
-  Shared/RealRadio/{KiwiSDR,LiveLinks,LiveTypes,CitizensBand,Panorama,MumbleWire,MumbleListener,MumbleTalk}.swift
+  Shared/RealRadio/{KiwiSDR,LiveLinks,LiveTypes,CitizensBand,Panorama,MumbleWire,MumbleListener,MumbleTalk,MicTap}.swift
 python3 - "$d/porta" <<'PY' &
 import base64, hashlib, re, socket, sys, time
 s = socket.socket(); s.bind(("127.0.0.1", 0)); s.listen()

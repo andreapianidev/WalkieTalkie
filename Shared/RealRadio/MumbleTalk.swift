@@ -382,6 +382,10 @@ nonisolated struct TalkyRoom: Sendable, Hashable {
 
     /// Link d'invito: apre Talky nella stanza; chi non ce l'ha usa il codice.
     var link: URL { URL(string: "talky://room/\(code)")! }
+    /// La pagina dell'invito: nelle chat un talky:// non si tocca, e chi non ha
+    /// Talky li' trova da dove scaricarla. Il codice sta dopo il #, che al
+    /// server non arriva.
+    var page: URL { URL(string: "https://www.andreapiani.com/talky/room/#\(code)")! }
 
     private static func hex(_ s: String) -> String {
         SHA256.hash(data: Data(s.utf8)).map { String(format: "%02x", $0) }.joined()

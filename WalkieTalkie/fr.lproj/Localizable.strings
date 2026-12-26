@@ -573,7 +573,6 @@
 "room_invite" = "Inviter";
 "room_code_wrong" = "Le code a 8 caractères, par exemple K7P2-QX9A";
 "room_footer" = "Un salon, seuls toi et ceux qui ont le code l'entendent, même de loin : il faut internet. L'ouvrir fait partie de Talky Pro, y entrer avec une invitation est gratuit.";
-"room_invite_text" = "Parlons sur Talky ! Rejoins mon salon avec le code %@ : %@ . Si tu n'as pas Talky : %@";
 "live_pro_room_message" = "Ouvrir un salon privé est une fonction de Talky Pro. Les personnes invitées entrent gratuitement.";
 "paywall.plan.lifetime" = "À vie";
 "paywall.plan.lifetime_suffix" = "une fois";

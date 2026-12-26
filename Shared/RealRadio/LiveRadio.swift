@@ -986,6 +986,9 @@ final class LiveRadio: ObservableObject {
         return .talking
     }
 
+    /// Nella stanza, collegati, e non c'e' ancora nessun altro.
+    var isAloneInRoom: Bool { room != nil && state == .online && inRoom && audience == 0 }
+
     enum WristPress { case talking, notReady, needsPhone }
 
     func wristVoice(_ samples: [Float]) {

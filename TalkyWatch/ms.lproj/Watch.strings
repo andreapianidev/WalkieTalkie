@@ -12,8 +12,6 @@
 "wr_talking" = "BERCAKAP";
 "wr_phone_mic" = "Suara anda keluar dari mikrofon iPhone.";
 "wr_peers" = "%d bersambung";
-"wr_nobody" = "Tiada sesiapa bersambung ke walkie iPhone.";
-"wr_phone_away" = "iPhone di luar jangkauan.";
 "wr_pro_bands" = "Keadaan jalur adalah sebahagian Talky Pro.";
 "wr_best" = "Terbaik sekarang";
 "wr_noaa" = "Data NOAA tidak tersedia.";
@@ -22,3 +20,6 @@
 "wr_room_wait" = "Tengah sambung ke bilik, cuba lagi kejap.";
 "wr_open_phone" = "Buka Talky kat iPhone dulu.";
 "wr_mic_denied" = "Talky tak boleh guna mikrofon. Hidupkan dalam tetapan Watch.";
+"wr_room_how" = "Nak bercakap dari jauh, buka bilik peribadi dalam Talky di iPhone.";
+"wr_press_again" = "Mikrofon dah sedia. Tahan butang sekali lagi.";
+"wr_phone_bring" = "iPhone tak dapat dihubungi. Dekatkan dan buka Talky.";

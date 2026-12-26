@@ -43,7 +43,7 @@ def difetto(lingua, inglese, testo):
 
 def sonnet(lingua, blocco, esempi):
     richiesta = (f"{CONTESTO}\n\nTranslate these interface texts into the language with code {lingua}. Informal, natural, "
-                 "short: buttons and titles have little room. Keep Talky, Talky Pro, Apple Watch, iPhone, SCAN, CB, HF, POC, Wi-Fi, Bluetooth and "
+                 "short: buttons and titles have little room. Arabic is Modern Standard Arabic, never dialect; Japanese uses the polite form. Keep Talky, Talky Pro, Apple Watch, iPhone, SCAN, CB, HF, POC, Wi-Fi, Bluetooth and "
                  "every placeholder (%d, %@, %%) as they are. Never use the characters U+2014 or U+2013. The app already "
                  f"speaks like this, keep the same words and form of address:\n{json.dumps(esempi, ensure_ascii=False)}\n\n"
                  "Each text comes in English and Italian. Answer with a JSON object only, same keys, translated strings as "
@@ -54,7 +54,7 @@ def sonnet(lingua, blocco, esempi):
     risposta = json.loads(esito.stdout)
     uso = risposta["usage"]
     corpo = risposta["result"]
-    return json.loads(corpo[corpo.index("{"):corpo.rindex("}") + 1]), uso["input_tokens"] + uso["output_tokens"]
+    return json.JSONDecoder().raw_decode(corpo, corpo.index("{"))[0], uso["input_tokens"] + uso["output_tokens"]
 
 
 def completa(posto, tabella, spesi):

@@ -573,7 +573,6 @@
 "room_invite" = "Zaproś";
 "room_code_wrong" = "Kod ma 8 znaków, na przykład K7P2-QX9A";
 "room_footer" = "Pokój słyszysz tylko Ty i osoby z kodem, nawet z daleka: potrzebny jest internet. Otwarcie pokoju to Talky Pro, dołączenie z zaproszenia jest darmowe.";
-"room_invite_text" = "Pogadajmy w Talky! Dołącz do mojego pokoju z kodem %@: %@ . Jeśli nie masz Talky: %@";
 "live_pro_room_message" = "Otwarcie pokoju prywatnego to funkcja Talky Pro. Zaproszone osoby dołączają za darmo.";
 "paywall.plan.lifetime" = "Na zawsze";
 "paywall.plan.lifetime_suffix" = "jednorazowo";

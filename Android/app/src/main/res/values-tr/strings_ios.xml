@@ -4,6 +4,13 @@
     <string name="family_free">Oda oluşturmak Talky Pro\'ya dahil. Davet ettiğin herkes ücretsiz katılır.</string>
     <string name="family_open">Özel odaları aç</string>
     <string name="family_title">Ailen için özel bir kanal</string>
+    <string name="guide_invite">Konuşmak istediğin kişilere daveti gönder.</string>
+    <string name="guide_invite_text">Talky\'de konuşalım! Bu linki aç ve odama gir: %1$s . Kod: %2$s.</string>
+    <string name="guide_join">Linki açmaları yeter: Talky\'yi yükleyip girmelerine yardım eder. Ücret ödemezler.</string>
+    <string name="guide_news">Özel odalar artık seni adım adım yönlendiriyor: daveti gönder, diğerleri bağlantıyı açıp girsin, sonra tuşu basılı tut ve konuş.</string>
+    <string name="guide_send">Daveti gönder</string>
+    <string name="guide_talk">Biri gelince düğmeyi basılı tut ve konuş. Dinlemek için bırak.</string>
+    <string name="guide_title">Şimdilik odada tek sensin</string>
     <string name="ios_ads_removed_active">Reklamlar kapatıldı</string>
     <string name="ios_ads_removed_remaining">Kalan: %1$d dk</string>
     <string name="ios_ads_section_title">Reklam ve gizlilik</string>
@@ -334,7 +341,6 @@
     <string name="ios_room_footer">Bir odayı yalnızca sen ve kodu olanlar duyar, uzakta olsanız bile: internet gerekir. Oda açmak Talky Pro\'dadır, davetle girmek ücretsizdir.</string>
     <string name="ios_room_header">Özel odalar</string>
     <string name="ios_room_invite">Davet et</string>
-    <string name="ios_room_invite_text">Talky\'de konuşalım! %1$s koduyla odama gir: %2$s . Talky\'n yoksa: %3$s</string>
     <string name="ios_room_join">Gir</string>
     <string name="ios_room_leave">Odadan çık</string>
     <string name="ios_room_rejoin">%1$s odasına dön</string>

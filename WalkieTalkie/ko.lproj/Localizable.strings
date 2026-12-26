@@ -574,7 +574,6 @@
 "room_invite" = "초대";
 "room_code_wrong" = "코드는 8자입니다. 예: K7P2-QX9A";
 "room_footer" = "방은 당신과 코드를 가진 사람만 들을 수 있습니다. 멀리 있어도 되지만 인터넷이 필요합니다. 방을 여는 것은 Talky Pro, 초대로 입장하는 것은 무료입니다.";
-"room_invite_text" = "Talky에서 이야기해요! 코드 %@(으)로 내 방에 들어오세요: %@ . Talky가 없다면: %@";
 "live_pro_room_message" = "비공개 방을 여는 것은 Talky Pro 기능입니다. 초대받은 사람은 무료로 입장합니다.";
 "paywall.plan.lifetime" = "평생";
 "paywall.plan.lifetime_suffix" = "한 번";

@@ -783,6 +783,9 @@ class RadioManager: NSObject, ObservableObject {
         let player = AVPlayer(url: url)
         player.volume = volume
         radioPlayer = player
+        #if targetEnvironment(simulator)
+        player.isMuted = true
+        #endif
         // La forma d'onda sullo schermo della radio.
         RadioScope.shared.attach(url: url, player: player)
 

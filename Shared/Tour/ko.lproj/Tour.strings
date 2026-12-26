@@ -150,3 +150,11 @@
 "family_watch" = "새 기능: Apple Watch로도 대화해요. 손목의 버튼을 길게 누르고 말하면 답도 바로 거기서 들려요. iPhone은 가까이 두세요.";
 "family_free" = "방 만들기는 Talky Pro 기능이에요. 초대받은 사람은 무료로 참여해요.";
 "family_open" = "비공개 방 열기";
+"guide_title" = "지금은 방에 혼자 있어요";
+"guide_invite" = "이야기하고 싶은 사람에게 초대를 보내세요.";
+"guide_join" = "받은 사람이 링크를 열면 Talky 설치부터 입장까지 안내해 줘요. 돈은 내지 않아요.";
+"guide_talk" = "누가 들어오면 버튼을 길게 누르고 말하세요. 손을 떼면 들려요.";
+"guide_watch" = "Apple Watch에서는 Talky를 열고 버튼을 길게 누르세요. iPhone은 가까이 두세요.";
+"guide_send" = "초대 보내기";
+"guide_invite_text" = "Talky에서 얘기하자! 이 링크를 열고 내 방에 들어와: %@ . 코드는 %@.";
+"guide_news" = "이제 비공개 방에서 단계별로 안내해요: 초대를 보내면 상대가 링크를 열고 들어와요. 그런 다음 버튼을 길게 누르고 말하면 돼요.";

@@ -24,6 +24,15 @@ releases and from the git history, so they are less detailed than what follows.
 
 ## Talky Android
 
+### [1.7] (30)
+
+- When you are the only one in a private room, Talky now tells you what to do, in
+  three steps with the invite button right there, instead of a silent screen.
+- The invite is a normal web link. Whoever gets it can tap it in any chat, finds
+  where to install Talky, and enters the room with one more tap.
+- The rules and your name come up as soon as you enter a room, so the first press
+  of the button already talks.
+
 ### [1.6] (29) · sent to Google Play review on 2026-12-26, replaces 1.5
 
 - The welcome tour and the what's new sheet explain private rooms for the family:
@@ -156,6 +165,15 @@ Analytics and Crashlytics. No Pro tier, no Live Activities, one base theme.
 ---
 
 ## macTalky (macOS)
+
+### [4.6] (195), with Talky iOS 4.6
+
+- When you are the only one in a private room, Talky now tells you what to do, in
+  three steps with the invite button right there, instead of a silent screen.
+- The invite is a normal web link. Whoever gets it can tap it in any chat, finds
+  where to install Talky, and enters the room with one more tap.
+- The rules and your name come up as soon as you enter a room, so the first press
+  of the button already talks.
 
 ### [4.5] (194, App Store build 297) · sent for review on 2026-12-26, replaces 4.3.3
 
@@ -419,6 +437,19 @@ Sandboxed, no ads, no tracking.
 ---
 
 ## Talky iOS
+
+### [4.6] (195), replaces 4.5 before it was reviewed
+
+- When you are the only one in a private room, Talky now tells you what to do, in
+  three steps with the invite button right there, instead of a silent screen.
+- The invite is a normal web link. Whoever gets it can tap it in any chat, finds
+  where to install Talky, and enters the room with one more tap.
+- The rules and your name come up as soon as you enter a room, so the first press
+  of the button already talks.
+- Apple Watch: every message says what to do next. With no room open it explains
+  how to talk from far away, after the microphone question it says to hold the
+  button again, and with a room open the watch goes straight to the button.
+- Apple Watch: the list of stations is sent once, not again at every message.
 
 ### [4.5] (194, App Store build 296) · sent for review on 2026-12-26, replaces 4.4
 

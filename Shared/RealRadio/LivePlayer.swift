@@ -32,6 +32,10 @@ nonisolated final class LivePlayer: @unchecked Sendable {
     init() {
         engine.attach(player)
         engine.connect(player, to: engine.mainMixerNode, format: output)
+        // Il simulatore suona nelle casse del Mac: le prove misurano i campioni, non l'aria.
+        #if targetEnvironment(simulator)
+        engine.mainMixerNode.outputVolume = 0
+        #endif
         #if os(iOS)
         NotificationCenter.default.addObserver(forName: AVAudioSession.interruptionNotification,
                                                object: nil, queue: nil) { [weak self] note in

@@ -150,3 +150,11 @@
 "family_watch" = "Nowość: gadaj też z Apple Watch. Przytrzymaj przycisk na nadgarstku, mów i tam słuchaj odpowiedzi. Miej iPhone blisko.";
 "family_free" = "Tworzenie pokoju to część Talky Pro. Zaproszeni wchodzą za darmo.";
 "family_open" = "Otwórz prywatne pokoje";
+"guide_title" = "Na razie w pokoju jesteś tylko Ty";
+"guide_invite" = "Wyślij zaproszenie osobom, z którymi chcesz pogadać.";
+"guide_join" = "Otwierają link: pomoże im zainstalować Talky i wejść. Nic nie płacą.";
+"guide_talk" = "Gdy ktoś jest, przytrzymaj przycisk i mów. Puść, żeby słuchać.";
+"guide_watch" = "Na Apple Watch: otwórz Talky i przytrzymaj przycisk. Miej iPhone'a blisko.";
+"guide_send" = "Wyślij zaproszenie";
+"guide_invite_text" = "Pogadajmy na Talky! Otwórz ten link i wejdź do mojego pokoju: %@ . Kod to %@.";
+"guide_news" = "Prywatne pokoje prowadzą teraz krok po kroku: wysyłasz zaproszenie, inni otwierają link i wchodzą, potem przytrzymujesz przycisk i mówisz.";

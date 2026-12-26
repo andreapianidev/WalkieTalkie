@@ -4,6 +4,13 @@
     <string name="family_free">Tworzenie pokoju to część Talky Pro. Zaproszeni wchodzą za darmo.</string>
     <string name="family_open">Otwórz prywatne pokoje</string>
     <string name="family_title">Prywatny kanał dla rodziny</string>
+    <string name="guide_invite">Wyślij zaproszenie osobom, z którymi chcesz pogadać.</string>
+    <string name="guide_invite_text">Pogadajmy na Talky! Otwórz ten link i wejdź do mojego pokoju: %1$s . Kod to %2$s.</string>
+    <string name="guide_join">Otwierają link: pomoże im zainstalować Talky i wejść. Nic nie płacą.</string>
+    <string name="guide_news">Prywatne pokoje prowadzą teraz krok po kroku: wysyłasz zaproszenie, inni otwierają link i wchodzą, potem przytrzymujesz przycisk i mówisz.</string>
+    <string name="guide_send">Wyślij zaproszenie</string>
+    <string name="guide_talk">Gdy ktoś jest, przytrzymaj przycisk i mów. Puść, żeby słuchać.</string>
+    <string name="guide_title">Na razie w pokoju jesteś tylko Ty</string>
     <string name="ios_ads_removed_active">Reklamy wyłączone</string>
     <string name="ios_ads_removed_remaining">Pozostało: %1$d min</string>
     <string name="ios_ads_section_title">Reklamy i prywatność</string>
@@ -334,7 +341,6 @@
     <string name="ios_room_footer">Pokój słyszysz tylko Ty i osoby z kodem, nawet z daleka: potrzebny jest internet. Otwarcie pokoju to Talky Pro, dołączenie z zaproszenia jest darmowe.</string>
     <string name="ios_room_header">Pokoje prywatne</string>
     <string name="ios_room_invite">Zaproś</string>
-    <string name="ios_room_invite_text">Pogadajmy w Talky! Dołącz do mojego pokoju z kodem %1$s: %2$s . Jeśli nie masz Talky: %3$s</string>
     <string name="ios_room_join">Dołącz</string>
     <string name="ios_room_leave">Opuść pokój</string>
     <string name="ios_room_rejoin">Wróć do %1$s</string>

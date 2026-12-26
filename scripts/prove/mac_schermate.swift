@@ -29,6 +29,7 @@ struct Schermate {
         let cartella = URL(fileURLWithPath: ambiente["USCITA"]!), nome = ambiente["NOME"]!
         let radio = RadioManager.shared
         radio.setVolume(0)
+        LiveRadio.shared.volume = 0
 
         func apri(_ vista: some View) -> NSWindow {
             let ospite = NSHostingView(rootView: vista
@@ -46,6 +47,23 @@ struct Schermate {
             vista.cacheDisplay(in: vista.bounds, to: immagine)
             try? immagine.representation(using: .png, properties: [:])?.write(to: cartella.appendingPathComponent("\(nome)-\(titolo).png"))
             print("\(nome) \(titolo): \(Int(vista.bounds.width))x\(Int(vista.bounds.height))")
+        }
+
+        // SOLO=stanza: una stanza vera appena aperta, con i passi e il tasto.
+        if ambiente["SOLO"] == "stanza" {
+            Task { @MainActor in
+                let live = LiveRadio.shared
+                live.joinRoom(TalkyRoom.make())
+                for _ in 0..<60 where !live.isAloneInRoom { try? await Task.sleep(for: .milliseconds(500)) }
+                MumbleManners.rulesAccepted = true
+                let stanza = apri(LiveView(paywall: .constant(nil)).frame(width: 880, height: 640).background(Talky.coal))
+                try? await Task.sleep(for: .seconds(2))
+                scatta("6-stanza", stanza)
+                print("da soli nella stanza: \(live.isAloneInRoom)")
+                live.leaveRoom()
+                exit(0)
+            }
+            app.run()
         }
 
         Task { @MainActor in

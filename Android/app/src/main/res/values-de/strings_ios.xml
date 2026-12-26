@@ -4,6 +4,13 @@
     <string name="family_free">Räume erstellen gehört zu Talky Pro. Wer eingeladen ist, macht gratis mit.</string>
     <string name="family_open">Private Räume öffnen</string>
     <string name="family_title">Ein privater Kanal für die Familie</string>
+    <string name="guide_invite">Schick die Einladung an alle, mit denen du reden willst.</string>
+    <string name="guide_invite_text">Lass uns auf Talky reden! Öffne diesen Link und komm in meinen Raum: %1$s . Der Code ist %2$s.</string>
+    <string name="guide_join">Sie öffnen den Link: Er hilft ihnen, Talky zu installieren und reinzukommen. Sie zahlen nichts.</string>
+    <string name="guide_news">Private Räume führen dich jetzt Schritt für Schritt: Einladung senden, die anderen öffnen den Link und kommen rein, dann Taste halten und sprechen.</string>
+    <string name="guide_send">Einladung senden</string>
+    <string name="guide_talk">Ist jemand da, halt die Taste gedrückt und sprich. Zum Hören loslassen.</string>
+    <string name="guide_title">Noch bist du allein im Raum</string>
     <string name="ios_ads_removed_active">Werbung deaktiviert</string>
     <string name="ios_ads_removed_remaining">Verbleibend: %1$d Min.</string>
     <string name="ios_ads_section_title">Werbung &amp; Datenschutz</string>
@@ -334,7 +341,6 @@
     <string name="ios_room_footer">Einen Raum hörst nur du und wer den Code hat, auch aus der Ferne: Internet ist nötig. Einen Raum öffnen gehört zu Talky Pro, mit einer Einladung beitreten ist kostenlos.</string>
     <string name="ios_room_header">Private Räume</string>
     <string name="ios_room_invite">Einladen</string>
-    <string name="ios_room_invite_text">Lass uns auf Talky sprechen! Komm mit dem Code %1$s in meinen Raum: %2$s . Falls du Talky nicht hast: %3$s</string>
     <string name="ios_room_join">Beitreten</string>
     <string name="ios_room_leave">Raum verlassen</string>
     <string name="ios_room_rejoin">Zurück in %1$s</string>

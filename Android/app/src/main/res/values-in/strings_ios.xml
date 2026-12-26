@@ -4,6 +4,13 @@
     <string name="family_free">Membuat ruang adalah bagian dari Talky Pro. Semua yang kamu undang gabung gratis.</string>
     <string name="family_open">Buka ruang pribadi</string>
     <string name="family_title">Kanal pribadi untuk keluarga</string>
+    <string name="guide_invite">Kirim undangan ke orang yang mau kamu ajak bicara.</string>
+    <string name="guide_invite_text">Yuk ngobrol di Talky! Buka tautan ini dan masuk ke ruangku: %1$s . Kodenya %2$s.</string>
+    <string name="guide_join">Mereka buka tautannya: dibantu pasang Talky lalu masuk. Mereka tidak bayar.</string>
+    <string name="guide_news">Ruang privat kini memandumu langkah demi langkah: kirim undangannya, yang lain membuka tautan dan masuk, lalu tahan tombol dan bicara.</string>
+    <string name="guide_send">Kirim undangan</string>
+    <string name="guide_talk">Kalau ada orang, tahan tombol lalu bicara. Lepas untuk mendengar.</string>
+    <string name="guide_title">Kamu masih sendirian di ruang ini</string>
     <string name="ios_ads_removed_active">Iklan dinonaktifkan</string>
     <string name="ios_ads_removed_remaining">Sisa: %1$d mnt</string>
     <string name="ios_ads_section_title">Iklan &amp; Privasi</string>
@@ -334,7 +341,6 @@
     <string name="ios_room_footer">Hanya kamu dan yang punya kodenya yang bisa mendengar ruang ini, bahkan dari jauh: butuh internet. Membuka ruang adalah fitur Talky Pro, bergabung lewat undangan gratis.</string>
     <string name="ios_room_header">Ruang privat</string>
     <string name="ios_room_invite">Undang</string>
-    <string name="ios_room_invite_text">Ayo ngobrol di Talky! Gabung ke ruanganku dengan kode %1$s: %2$s . Kalau belum punya Talky: %3$s</string>
     <string name="ios_room_join">Gabung</string>
     <string name="ios_room_leave">Keluar dari ruang</string>
     <string name="ios_room_rejoin">Kembali ke %1$s</string>

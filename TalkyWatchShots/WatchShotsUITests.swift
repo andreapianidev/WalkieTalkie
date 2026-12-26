@@ -21,6 +21,26 @@ final class WatchShotsUITests: XCTestCase {
         }
     }
 
+    /// Il tasto vero, tre passaggi in una stanza aperta sull'iPhone accoppiato.
+    /// Da solo non dice niente: le misure le legge prova_stanza_watch.sh.
+    func testStanza() throws {
+        guard let stanza = ProcessInfo.processInfo.environment["STANZA"] else { throw XCTSkip("serve prova_stanza_watch.sh") }
+        let app = XCUIApplication()
+        app.launchArguments = ["-wristPage", "1", "-wristTone", "1", "-wristPipe", "1", "-AppleLanguages", "(en)"]
+        app.launch()
+        XCTAssertTrue(app.staticTexts[stanza].waitForExistence(timeout: 150), "la stanza non arriva al Watch")
+        sleep(6)
+        for giro in 1 ... 3 {
+            app.descendants(matching: .any)["ptt"].firstMatch.press(forDuration: 3)
+            sleep(3)
+            let foto = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+            foto.name = "ascolto-\(giro)"
+            foto.lifetime = .keepAlways
+            add(foto)
+            sleep(5)
+        }
+    }
+
     private func scatta(_ scheda: String, _ n: Int, _ l: (lingua: String, regione: String), _ scena: [String], attesa: UInt32) {
         let app = XCUIApplication()
         app.launchArguments = ["-wristShots", "1", "-AppleLanguages", "(\(l.lingua))", "-AppleLocale", l.regione] + scena

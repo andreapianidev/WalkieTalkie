@@ -43,6 +43,10 @@ is on TestFlight: **[join the Talky beta](https://testflight.apple.com/join/qkJr
 - **Private rooms** (4.5): with a room open on the iPhone, talk into the Watch and
   hear the others from its speaker. Voice crosses to the iPhone as 16 kHz mu-law
   ([`WristVoice.swift`](Shared/WidgetLink/WristVoice.swift)), which speaks to the room.
+  Alone in the room, every app shows what to do in three steps
+  ([`RoomGuide.swift`](Shared/Tour/RoomGuide.swift)); the invite is a web page
+  that opens the room, or leads to the store, and the room code never reaches
+  the site.
 - **Bands and a complication**: Kp, solar flux and which bands are open now,
   from NOAA data, on a page and on the watch face (Talky Pro).
 

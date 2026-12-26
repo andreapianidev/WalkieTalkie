@@ -22,13 +22,17 @@ struct LiveView: View {
                 channelList
                     .frame(width: 300)
                 VStack(spacing: 16) {
-                    display
-                        // Spettro, cascata e scala: frequenze basse a sinistra anche in arabo.
-                        .environment(\.layoutDirection, .leftToRight)
+                    if band == .poc, live.isAloneInRoom, let room = live.room {
+                        RoomGuide(room: room, hasWatch: false, ink: .white, accent: Talky.amber, onAccent: .black)
+                    } else {
+                        display
+                            // Spettro, cascata e scala: frequenze basse a sinistra anche in arabo.
+                            .environment(\.layoutDirection, .leftToRight)
+                    }
                     controls
                     if band == .poc { LiveTalkPanel() }
                     Spacer(minLength: 0)
-                    footnote
+                    if live.room == nil { footnote }
                 }
             }
         }

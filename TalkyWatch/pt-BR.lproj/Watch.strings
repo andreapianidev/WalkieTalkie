@@ -12,8 +12,6 @@
 "wr_talking" = "NO AR";
 "wr_phone_mic" = "Sua voz sai pelo microfone do iPhone.";
 "wr_peers" = "%d conectados";
-"wr_nobody" = "Ninguém conectado ao walkie do iPhone.";
-"wr_phone_away" = "iPhone fora de alcance.";
 "wr_pro_bands" = "As condições das bandas fazem parte do Talky Pro.";
 "wr_best" = "Melhor agora";
 "wr_noaa" = "Dados da NOAA indisponíveis.";
@@ -22,3 +20,6 @@
 "wr_room_wait" = "Conectando à sala, tente de novo daqui a pouco.";
 "wr_open_phone" = "Abra o Talky no iPhone primeiro.";
 "wr_mic_denied" = "O Talky não pode usar o microfone. Ative nos ajustes do Watch.";
+"wr_room_how" = "Para falar de longe, abra uma sala privada no Talky do iPhone.";
+"wr_press_again" = "O microfone está pronto. Segure o botão de novo.";
+"wr_phone_bring" = "Não encontro o iPhone. Chegue mais perto dele e abra o Talky.";

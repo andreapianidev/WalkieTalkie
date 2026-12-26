@@ -50,12 +50,13 @@ struct WalkiePage: View {
                 .onChange(of: held) { _, down in down ? press() : release() }
                 .accessibilityLabel("wr_hold".wrist)
                 .accessibilityAddTraits(.isButton)
+                .accessibilityIdentifier("ptt")
 
             Text(status)
                 .font(.footnote)
                 .multilineTextAlignment(.center)
-                .foregroundStyle(problem != nil || (!inRoom && phone.peers == 0) ? TalkyDial.color(.closed) : .secondary)
-                .lineLimit(3)
+                .foregroundStyle(problem != nil && problem != "wr_press_again" ? TalkyDial.color(.closed) : .secondary)
+                .lineLimit(4)
                 .minimumScaleFactor(0.7)
         }
         .padding(.horizontal, 4)
@@ -77,7 +78,7 @@ struct WalkiePage: View {
             if !phone.talker.isEmpty { return phone.talker }
             return phone.roomPeers == 0 ? "wr_room_empty".wrist : String(format: "wr_peers".wrist, phone.roomPeers)
         }
-        if phone.peers == 0 { return "wr_nobody".wrist }
+        if phone.peers == 0 { return "wr_room_how".wrist }
         if pressed { return "wr_phone_mic".wrist }
         return String(format: "wr_peers".wrist, phone.peers)
     }
@@ -87,25 +88,27 @@ struct WalkiePage: View {
         pressed = true
         pressedInRoom = inRoom
         problem = nil
-        WKInterfaceDevice.current().play(.start)
+        tap(.start)
         Task {
             if pressedInRoom {
                 let result = await phone.pressRoom()
                 switch result {
                 case .onAir: break
-                case .askedMic: pressed = false
+                case .askedMic:
+                    pressed = false
+                    problem = "wr_press_again"
                 case .connecting: fail("wr_room_wait")
                 case .openPhone: fail("wr_open_phone")
                 case .micDenied: fail("wr_mic_denied")
-                case .phoneAway: fail("wr_phone_away")
+                case .phoneAway: fail("wr_phone_bring")
                 }
                 // Lasciato mentre l'iPhone rispondeva: il microfono non resta acceso.
                 if result == .onAir, !pressed { phone.releaseRoom() }
             } else {
                 switch await phone.ptt(true) {
-                case .phoneAway: fail("wr_phone_away")
+                case .phoneAway: fail("wr_phone_bring")
                 // Nessuno dall'altra parte: lo si sente subito, senza guardare.
-                case .sent(peers: 0): WKInterfaceDevice.current().play(.failure)
+                case .sent(peers: 0): tap(.failure)
                 case .sent: break
                 }
             }
@@ -115,7 +118,7 @@ struct WalkiePage: View {
     private func release() {
         guard pressed else { return }
         pressed = false
-        WKInterfaceDevice.current().play(.stop)
+        tap(.stop)
         if pressedInRoom {
             phone.releaseRoom()
         } else {
@@ -126,7 +129,7 @@ struct WalkiePage: View {
     private func fail(_ why: String) {
         problem = why
         pressed = false
-        WKInterfaceDevice.current().play(.failure)
+        tap(.failure)
     }
 }
 
@@ -140,4 +143,11 @@ private struct RoomLabel: LabelStyle {
             configuration.title
         }
     }
+}
+
+/// La vibrazione al polso. Nel simulatore e' un suono nelle casse del Mac: si salta.
+@MainActor func tap(_ kind: WKHapticType) {
+    #if !targetEnvironment(simulator)
+    WKInterfaceDevice.current().play(kind)
+    #endif
 }

@@ -12,8 +12,6 @@
 "wr_talking" = "ĐANG NÓI";
 "wr_phone_mic" = "Giọng bạn phát ra từ micro của iPhone.";
 "wr_peers" = "%d đã kết nối";
-"wr_nobody" = "Không ai kết nối với bộ đàm của iPhone.";
-"wr_phone_away" = "iPhone ngoài tầm.";
 "wr_pro_bands" = "Tình trạng băng tần thuộc Talky Pro.";
 "wr_best" = "Tốt nhất lúc này";
 "wr_noaa" = "Không có dữ liệu NOAA.";
@@ -22,3 +20,7 @@
 "wr_room_wait" = "Đang kết nối vào phòng, chờ chút rồi thử lại.";
 "wr_open_phone" = "Mở Talky trên iPhone trước đã.";
 "wr_mic_denied" = "Talky không dùng được micro. Hãy bật trong phần cài đặt của Watch.";
+
+"wr_room_how" = "Để nói chuyện từ xa, hãy mở phòng riêng trong Talky trên iPhone.";
+"wr_press_again" = "Micro sẵn sàng rồi. Nhấn giữ nút lần nữa.";
+"wr_phone_bring" = "Không tìm thấy iPhone. Đưa lại gần và mở Talky nhé.";

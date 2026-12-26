@@ -288,7 +288,8 @@ fun TalkyHome(
         // "Sono da solo": una radio del suo Paese. La CB tace finche' nessuno parla.
         if (settings.startPath == StartPath.SOLO) switchMode(AppMode.RADIO)
         settings.startPath = null
-        if (WhatsNew.isPending(BuildConfig.VERSION_NAME, settings.seenNotesVersion)) show(Screen.WhatsNew)
+        // Chi arriva da un invito vuole la stanza: le novita' al prossimo avvio.
+        if (link == null && WhatsNew.isPending(BuildConfig.VERSION_NAME, settings.seenNotesVersion)) show(Screen.WhatsNew)
         PaywallGate.requests.collect { show(Screen.Paywall(it)) }
     }
     // La stanza ripartita da sola, perche' qualcuno parlava, si deve vedere riaprendo l'app.
@@ -297,11 +298,15 @@ fun TalkyHome(
             .collect { if (it) goTo(WalkieBand.POC) }
     }
     LaunchedEffect(transmitting, receiving) { PaywallGate.talking = transmitting || receiving }
+    LaunchedEffect(service) {
+        service.rooms.state.map { it.room != null }.distinctUntilChanged().collect { PaywallGate.inRoom = it }
+    }
     LaunchedEffect(link) {
         if (link == null) return@LaunchedEffect
         onLinkOpened()
         val room = TalkyRoom.fromLink(link)
         if (room != null) {
+            PaywallGate.inRoom = true
             goTo(WalkieBand.POC)
             service.rooms.joinRoom(room)
             return@LaunchedEffect

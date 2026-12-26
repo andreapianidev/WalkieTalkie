@@ -25,11 +25,14 @@ struct TalkyWatchApp: App {
             .tint(TalkyDial.amber)
             .environmentObject(phone)
             .environmentObject(radio)
+            // Con una stanza aperta si alza il polso per parlare: il tasto e' gia' davanti.
+            .onChange(of: phone.room) { _, room in if !room.isEmpty, radio.station == nil { page = 1 } }
             .task {
                 phone.onRoomAudio = { [radio] in if radio.station != nil { radio.stop() } }
                 phone.start()
                 #if DEBUG
                 if let station = phone.stations.first(where: { $0.id == ShotMode.play }) { await radio.play(station) }
+                if ShotMode.mic { await ShotMode.runMic() }
                 if ShotMode.probe { await ShotMode.runProbe(phone) }
                 #endif
             }
@@ -40,9 +43,10 @@ struct TalkyWatchApp: App {
 extension TalkyWatchApp {
     private static var firstPage: Int {
         #if DEBUG
-        if ShotMode.on { return ShotMode.page }
-        #endif
+        return ShotMode.page
+        #else
         return 0
+        #endif
     }
 }
 

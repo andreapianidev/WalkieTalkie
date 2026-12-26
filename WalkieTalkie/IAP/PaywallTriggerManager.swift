@@ -292,6 +292,12 @@ final class PaywallTriggerManager {
             return false
         }
 
+        // Entrare con un invito e' gratis: davanti alla stanza non si vende. Si riprova un'altra volta.
+        if trigger.isProactive, #available(iOS 16.0, *), LiveRadio.shared.room != nil {
+            PaywallFlowLog.log("paywall \(trigger.rawValue) rimandato: stanza aperta")
+            return false
+        }
+
         if trigger.isOneShot {
             let fired = defaults.stringArray(forKey: Keys.firedOneShots) ?? []
             if fired.contains(trigger.rawValue) { return false }

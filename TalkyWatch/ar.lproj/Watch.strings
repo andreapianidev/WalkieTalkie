@@ -12,8 +12,6 @@
 "wr_talking" = "تتحدث الآن";
 "wr_phone_mic" = "يخرج صوتك من ميكروفون iPhone.";
 "wr_peers" = "متصل: %d";
-"wr_nobody" = "لا أحد متصل بلاسلكي iPhone.";
-"wr_phone_away" = "‏iPhone خارج النطاق.";
 "wr_pro_bands" = "حالة النطاقات جزء من Talky Pro.";
 "wr_best" = "الأفضل الآن";
 "wr_noaa" = "بيانات NOAA غير متاحة.";
@@ -22,3 +20,6 @@
 "wr_room_wait" = "جارٍ الاتصال بالغرفة، حاول بعد لحظة.";
 "wr_open_phone" = "افتح Talky على iPhone أولًا.";
 "wr_mic_denied" = "Talky ما يقدر يستخدم الميكروفون. فعّله من إعدادات الساعة.";
+"wr_room_how" = "للتحدث من بعيد، افتح غرفة خاصة في Talky على iPhone.";
+"wr_press_again" = "الميكروفون جاهز. اضغط على الزر مطولًا مرة ثانية.";
+"wr_phone_bring" = "تعذّر الوصول إلى iPhone. قرّبه وافتح Talky.";

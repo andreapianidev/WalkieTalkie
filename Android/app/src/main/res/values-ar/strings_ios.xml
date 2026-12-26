@@ -4,6 +4,13 @@
     <string name="family_free">إنشاء غرفة جزء من Talky Pro. كل من تدعوه ينضم مجانًا.</string>
     <string name="family_open">افتح الغرف الخاصة</string>
     <string name="family_title">قناة خاصة لعائلتك</string>
+    <string name="guide_invite">أرسل الدعوة لمن تريد التحدث معهم.</string>
+    <string name="guide_invite_text">لنتحدث على Talky! افتح هذا الرابط وادخل غرفتي: %1$s . الرمز هو %2$s.</string>
+    <string name="guide_join">يفتحون الرابط: يساعدهم على تثبيت Talky والدخول. ولا يدفعون.</string>
+    <string name="guide_news">الغرف الخاصة ترشدك الآن خطوة بخطوة: أرسل الدعوة، ويفتح الآخرون الرابط ويدخلون، ثم اضغط مطولًا على الزر وتكلّم.</string>
+    <string name="guide_send">أرسل الدعوة</string>
+    <string name="guide_talk">عندما يكون هناك أحد، اضغط مطولًا على الزر وتكلم. اتركه لتسمع.</string>
+    <string name="guide_title">أنت وحدك في الغرفة حاليًا</string>
     <string name="ios_ads_removed_active">الإعلانات متوقفة</string>
     <string name="ios_ads_removed_remaining">المتبقي: %1$d دقيقة</string>
     <string name="ios_ads_section_title">الإعلانات والخصوصية</string>
@@ -334,7 +341,6 @@
     <string name="ios_room_footer">لا يسمع الغرفة إلا أنت ومن لديه الرمز، حتى من بعيد: تحتاج إلى الإنترنت. فتح غرفة ميزة في Talky Pro، والانضمام بدعوة مجاني.</string>
     <string name="ios_room_header">الغرف الخاصة</string>
     <string name="ios_room_invite">دعوة</string>
-    <string name="ios_room_invite_text">لنتحدث على Talky! انضم إلى غرفتي بالرمز %1$s: %2$s . إن لم يكن لديك Talky: %3$s</string>
     <string name="ios_room_join">انضمام</string>
     <string name="ios_room_leave">مغادرة الغرفة</string>
     <string name="ios_room_rejoin">العودة إلى %1$s</string>

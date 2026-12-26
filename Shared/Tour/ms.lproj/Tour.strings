@@ -150,3 +150,11 @@
 "family_watch" = "Baharu: boleh juga bercakap dari Apple Watch. Tahan butang di pergelangan tangan, cakap dan dengar balasan terus di situ. Pastikan iPhone berdekatan.";
 "family_free" = "Buat bilik ialah sebahagian daripada Talky Pro. Semua yang dijemput boleh sertai secara percuma.";
 "family_open" = "Buka bilik peribadi";
+"guide_title" = "Awak seorang je dalam bilik buat masa ni";
+"guide_invite" = "Hantar jemputan kepada orang yang awak nak ajak berbual.";
+"guide_join" = "Mereka buka pautan: ia bantu mereka pasang Talky dan masuk. Mereka tak perlu bayar.";
+"guide_talk" = "Bila ada orang, tahan butang dan cakap. Lepaskan untuk dengar.";
+"guide_watch" = "Di Apple Watch: buka Talky dan tahan butang. Pastikan iPhone berdekatan.";
+"guide_send" = "Hantar jemputan";
+"guide_invite_text" = "Jom borak di Talky! Buka pautan ni dan masuk bilik saya: %@ . Kodnya %@.";
+"guide_news" = "Bilik peribadi kini bimbing anda langkah demi langkah: hantar jemputan, yang lain buka pautan dan masuk, kemudian tahan butang dan bercakap.";

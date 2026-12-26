@@ -4,6 +4,13 @@
     <string name="family_free">Buat bilik ialah sebahagian daripada Talky Pro. Semua yang dijemput boleh sertai secara percuma.</string>
     <string name="family_open">Buka bilik peribadi</string>
     <string name="family_title">Saluran peribadi untuk keluarga</string>
+    <string name="guide_invite">Hantar jemputan kepada orang yang awak nak ajak berbual.</string>
+    <string name="guide_invite_text">Jom borak di Talky! Buka pautan ni dan masuk bilik saya: %1$s . Kodnya %2$s.</string>
+    <string name="guide_join">Mereka buka pautan: ia bantu mereka pasang Talky dan masuk. Mereka tak perlu bayar.</string>
+    <string name="guide_news">Bilik peribadi kini bimbing anda langkah demi langkah: hantar jemputan, yang lain buka pautan dan masuk, kemudian tahan butang dan bercakap.</string>
+    <string name="guide_send">Hantar jemputan</string>
+    <string name="guide_talk">Bila ada orang, tahan butang dan cakap. Lepaskan untuk dengar.</string>
+    <string name="guide_title">Awak seorang je dalam bilik buat masa ni</string>
     <string name="ios_ads_removed_active">Iklan dinyahaktifkan</string>
     <string name="ios_ads_removed_remaining">Baki: %1$d minit</string>
     <string name="ios_ads_section_title">Iklan &amp; Privasi</string>
@@ -334,7 +341,6 @@
     <string name="ios_room_footer">Bilik hanya didengar oleh anda dan sesiapa yang ada kod, walaupun berjauhan: perlu internet. Membuka bilik ialah Talky Pro, masuk dengan jemputan adalah percuma.</string>
     <string name="ios_room_header">Bilik peribadi</string>
     <string name="ios_room_invite">Jemput</string>
-    <string name="ios_room_invite_text">Jom bercakap di Talky! Masuk ke bilik saya dengan kod %1$s: %2$s . Jika tiada Talky: %3$s</string>
     <string name="ios_room_join">Masuk</string>
     <string name="ios_room_leave">Keluar dari bilik</string>
     <string name="ios_room_rejoin">Kembali ke %1$s</string>

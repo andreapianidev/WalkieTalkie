@@ -24,9 +24,19 @@ nonisolated final class WristTalk: @unchecked Sendable {
     private var queued = 0
     private var arrivals = 0
 
+    #if DEBUG
+    private let meter = WristMeter("dalla stanza")
+    private let sentMeter = WristMeter("dal Watch, partiti")
+    private var tone: DispatchSourceTimer?
+    #endif
+
     init() {
         mouth.attach(player)
         mouth.connect(player, to: mouth.mainMixerNode, format: wire)
+        // Muto nel simulatore, come LivePlayer.
+        #if targetEnvironment(simulator)
+        mouth.mainMixerNode.outputVolume = 0
+        #endif
     }
 
     // MARK: parlare
@@ -36,6 +46,9 @@ nonisolated final class WristTalk: @unchecked Sendable {
         queue.sync {
             hush()
             guard takeSession() else { return false }
+            #if DEBUG
+            if ShotMode.tone { return startTone(packet) }
+            #endif
             let input = ear.inputNode
             let format = input.inputFormat(forBus: 0)
             guard format.sampleRate > 0, format.channelCount > 0,
@@ -63,6 +76,14 @@ nonisolated final class WristTalk: @unchecked Sendable {
     func stopMic() {
         queue.sync {
             guard onVoice != nil else { return }
+            #if DEBUG
+            if let tone {
+                tone.cancel()
+                self.tone = nil
+                onVoice = nil
+                return
+            }
+            #endif
             ear.inputNode.removeTap(onBus: 0)
             ear.stop()
             if !spoken.isEmpty { onVoice?(WristVoice.pack(spoken)) }
@@ -70,6 +91,24 @@ nonisolated final class WristTalk: @unchecked Sendable {
             onVoice = nil
         }
     }
+
+    #if DEBUG
+    private func startTone(_ packet: @escaping (Data) -> Void) -> Bool {
+        onVoice = packet
+        var frame = 0
+        let timer = DispatchSource.makeTimerSource(queue: queue)
+        timer.schedule(deadline: .now() + 0.12, repeating: 0.12, leeway: .milliseconds(5))
+        timer.setEventHandler { [sentMeter] in
+            let voice = (frame ..< frame + WristVoice.packetFrames).map { 0.4 * sinf(2 * .pi * 440 * Float($0 % 16_000) / 16_000) }
+            frame += WristVoice.packetFrames
+            packet(WristVoice.pack(voice))
+            sentMeter.add(voice)
+        }
+        timer.resume()
+        tone = timer
+        return true
+    }
+    #endif
 
     private func ingest(_ buffer: AVAudioPCMBuffer) {
         guard let converter, let onVoice,
@@ -96,6 +135,9 @@ nonisolated final class WristTalk: @unchecked Sendable {
             guard onVoice == nil, let buffer = AVAudioPCMBuffer(pcmFormat: wire, frameCapacity: AVAudioFrameCount(voice.count)),
                   !voice.isEmpty else { return }
             let samples = WristVoice.unpack(voice)
+            #if DEBUG
+            if ShotMode.tone { meter.add(samples) }
+            #endif
             buffer.frameLength = AVAudioFrameCount(samples.count)
             samples.withUnsafeBufferPointer { buffer.floatChannelData![0].update(from: $0.baseAddress!, count: $0.count) }
             if !mouth.isRunning {
@@ -132,6 +174,9 @@ nonisolated final class WristTalk: @unchecked Sendable {
         waiting.forEach(schedule)
         waiting = []
         if !player.isPlaying { player.play() }
+        #if DEBUG
+        if ShotMode.tone { WristMeter.log.notice("altoparlante: \(self.player.isPlaying && self.mouth.isRunning ? "suona" : "MUTO")") }
+        #endif
     }
 
     private func schedule(_ buffer: AVAudioPCMBuffer) {

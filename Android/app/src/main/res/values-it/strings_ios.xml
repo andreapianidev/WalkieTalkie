@@ -4,6 +4,13 @@
     <string name="family_free">Creare una stanza fa parte di Talky Pro. Chi inviti entra gratis.</string>
     <string name="family_open">Apri le stanze private</string>
     <string name="family_title">Un canale privato per la famiglia</string>
+    <string name="guide_invite">Manda l\'invito alle persone con cui vuoi parlare.</string>
+    <string name="guide_invite_text">Parliamo su Talky! Apri questo link ed entra nella mia stanza: %1$s . Il codice è %2$s.</string>
+    <string name="guide_join">Loro aprono il link: le aiuta a installare Talky e a entrare. Non pagano.</string>
+    <string name="guide_news">Le stanze private ora ti guidano passo passo: mandi l\'invito, gli altri aprono il link ed entrano, poi tieni premuto il tasto e parli.</string>
+    <string name="guide_send">Manda l\'invito</string>
+    <string name="guide_talk">Quando c\'è qualcuno, tieni premuto il tasto e parla. Lascialo per ascoltare.</string>
+    <string name="guide_title">Per ora nella stanza ci sei solo tu</string>
     <string name="ios_ads_removed_active">Pubblicità disattivata</string>
     <string name="ios_ads_removed_remaining">Tempo rimanente: %1$d min</string>
     <string name="ios_ads_section_title">Pubblicità e Privacy</string>
@@ -334,7 +341,6 @@
     <string name="ios_room_footer">Una stanza la sentite solo tu e chi ha il codice, anche lontani: serve internet. Aprirla è di Talky Pro, entrarci con un invito è gratis.</string>
     <string name="ios_room_header">Stanze private</string>
     <string name="ios_room_invite">Invita</string>
-    <string name="ios_room_invite_text">Parliamo su Talky! Entra nella mia stanza con il codice %1$s: %2$s . Se non hai Talky: %3$s</string>
     <string name="ios_room_join">Entra</string>
     <string name="ios_room_leave">Esci dalla stanza</string>
     <string name="ios_room_rejoin">Rientra in %1$s</string>

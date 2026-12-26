@@ -49,9 +49,14 @@ final class WristLink: NSObject {
 
     private var session: WCSession? { WCSession.isSupported() ? WCSession.default : nil }
 
+    var hasTalkyOnWatch: Bool { session.map { $0.activationState == .activated && $0.isPaired && $0.isWatchAppInstalled } ?? false }
+
     func start() {
         guard let session, session.delegate == nil else { return }
         session.delegate = self
+        #if DEBUG && targetEnvironment(simulator)
+        SimulatedLink.startIfAsked()
+        #endif
         session.activate()
         // receive(on:) perche' @Published avvisa prima di cambiare il valore.
         RadioManager.shared.$favoriteStationIds.dropFirst().receive(on: RunLoop.main)
@@ -162,7 +167,7 @@ final class WristLink: NSObject {
     private func push() {
         guard let session, session.activationState == .activated,
               session.isPaired, session.isWatchAppInstalled else {
-            log.notice("Watch non pronto: niente contesto")
+            log.notice("Watch non pronto: attiva \(self.session?.activationState == .activated), accoppiato \(self.session?.isPaired == true), Talky sul Watch \(self.session?.isWatchAppInstalled == true)")
             return
         }
         let radio = RadioManager.shared
@@ -170,7 +175,11 @@ final class WristLink: NSObject {
             WristStation(id: $0.id, name: $0.name, flag: $0.flagEmoji, place: $0.countryName,
                          dial: $0.displayLabel, url: $0.streamURL, isPro: $0.isPro)
         }
-        guard let catalog = try? JSONEncoder().encode(stations) else { return }
+        // Chiavi in ordine: senza, le stesse stazioni danno ogni volta byte
+        // diversi e ripartivano tutte a ogni passaggio, insieme alla voce.
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = .sortedKeys
+        guard let catalog = try? encoder.encode(stations) else { return }
         let favorites = radio.radioStations.map(\.id).filter { radio.favoriteStationIds.contains($0) }
         let now = Snapshot(catalog: catalog, favorites: favorites, pro: IAPManager.shared.isProUser,
                            peers: peers, channel: channel, room: room, roomPeers: roomPeers)
@@ -186,7 +195,7 @@ final class WristLink: NSObject {
                 WristKey.roomPeers: now.roomPeers,
             ])
             sent = now
-            log.notice("al Watch \(stations.count) stazioni, \(favorites.count) preferite, \(now.peers) collegati")
+            log.notice("al Watch \(stations.count) stazioni, \(favorites.count) preferite, \(now.peers) collegati, \(now.roomPeers) nella stanza, \(catalog.count) byte")
         } catch {
             log.error("contesto al Watch non mandato: \(error.localizedDescription)")
         }

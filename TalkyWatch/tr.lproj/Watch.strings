@@ -12,8 +12,6 @@
 "wr_talking" = "YAYINDA";
 "wr_phone_mic" = "Sesin iPhone mikrofonundan çıkar.";
 "wr_peers" = "%d bağlı";
-"wr_nobody" = "iPhone telsizine bağlı kimse yok.";
-"wr_phone_away" = "iPhone menzil dışında.";
 "wr_pro_bands" = "Bant koşulları Talky Pro'nun parçasıdır.";
 "wr_best" = "Şu an en iyi";
 "wr_noaa" = "NOAA verisi yok.";
@@ -22,3 +20,7 @@
 "wr_room_wait" = "Odaya bağlanılıyor, birazdan tekrar dene.";
 "wr_open_phone" = "Önce iPhone'da Talky'yi aç.";
 "wr_mic_denied" = "Talky mikrofonu kullanamıyor. Watch ayarlarından aç.";
+
+"wr_room_how" = "Uzaktan konuşmak için iPhone'da Talky'de özel bir oda aç.";
+"wr_press_again" = "Mikrofon hazır. Düğmeyi yine basılı tut.";
+"wr_phone_bring" = "iPhone'a ulaşamıyorum. Yaklaştır ve Talky'yi aç.";

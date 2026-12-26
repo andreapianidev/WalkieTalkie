@@ -4,6 +4,13 @@
     <string name="family_free">방 만들기는 Talky Pro 기능이에요. 초대받은 사람은 무료로 참여해요.</string>
     <string name="family_open">비공개 방 열기</string>
     <string name="family_title">우리 가족 전용 채널</string>
+    <string name="guide_invite">이야기하고 싶은 사람에게 초대를 보내세요.</string>
+    <string name="guide_invite_text">Talky에서 얘기하자! 이 링크를 열고 내 방에 들어와: %1$s . 코드는 %2$s.</string>
+    <string name="guide_join">받은 사람이 링크를 열면 Talky 설치부터 입장까지 안내해 줘요. 돈은 내지 않아요.</string>
+    <string name="guide_news">이제 비공개 방에서 단계별로 안내해요: 초대를 보내면 상대가 링크를 열고 들어와요. 그런 다음 버튼을 길게 누르고 말하면 돼요.</string>
+    <string name="guide_send">초대 보내기</string>
+    <string name="guide_talk">누가 들어오면 버튼을 길게 누르고 말하세요. 손을 떼면 들려요.</string>
+    <string name="guide_title">지금은 방에 혼자 있어요</string>
     <string name="ios_ads_removed_active">광고가 꺼졌습니다</string>
     <string name="ios_ads_removed_remaining">남은 시간: %1$d분</string>
     <string name="ios_ads_section_title">광고 및 개인정보</string>
@@ -334,7 +341,6 @@
     <string name="ios_room_footer">방은 당신과 코드를 가진 사람만 들을 수 있습니다. 멀리 있어도 되지만 인터넷이 필요합니다. 방을 여는 것은 Talky Pro, 초대로 입장하는 것은 무료입니다.</string>
     <string name="ios_room_header">비공개 방</string>
     <string name="ios_room_invite">초대</string>
-    <string name="ios_room_invite_text">Talky에서 이야기해요! 코드 %1$s(으)로 내 방에 들어오세요: %2$s . Talky가 없다면: %3$s</string>
     <string name="ios_room_join">입장</string>
     <string name="ios_room_leave">방 나가기</string>
     <string name="ios_room_rejoin">%1$s(으)로 돌아가기</string>

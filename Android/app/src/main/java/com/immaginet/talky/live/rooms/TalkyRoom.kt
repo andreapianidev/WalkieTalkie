@@ -41,6 +41,9 @@ class TalkyRoom private constructor(val code: String) {
     /** Lo stesso link di iPhone e Mac. */
     val link: String get() = "talky://room/$code"
 
+    /** La pagina dell'invito, la stessa di iPhone e Mac. Il codice sta dopo il #: al server non arriva. */
+    val page: String get() = "https://www.andreapiani.com/talky/room/#$code"
+
     override fun equals(other: Any?) = other is TalkyRoom && other.code == code
     override fun hashCode() = code.hashCode()
 

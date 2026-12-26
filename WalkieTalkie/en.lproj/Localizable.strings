@@ -573,7 +573,6 @@
 "room_invite" = "Invite";
 "room_code_wrong" = "The code has 8 characters, for example K7P2-QX9A";
 "room_footer" = "Only you and whoever has the code can hear a room, even far apart: it needs internet. Opening one is Talky Pro, joining with an invite is free.";
-"room_invite_text" = "Let's talk on Talky! Join my room with the code %@: %@ . If you don't have Talky: %@";
 "live_pro_room_message" = "Opening a private room is a Talky Pro feature. The people you invite join for free.";
 "paywall.plan.lifetime" = "Forever";
 "paywall.plan.lifetime_suffix" = "once";

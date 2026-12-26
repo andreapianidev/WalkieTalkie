@@ -4,6 +4,13 @@
     <string name="family_free">Criar uma sala faz parte do Talky Pro. Quem você convidar entra de graça.</string>
     <string name="family_open">Abrir salas privadas</string>
     <string name="family_title">Um canal privado para a família</string>
+    <string name="guide_invite">Mande o convite pra quem você quer conversar.</string>
+    <string name="guide_invite_text">Vamos conversar no Talky! Abra este link e entre na minha sala: %1$s . O código é %2$s.</string>
+    <string name="guide_join">A pessoa abre o link, que ajuda a instalar o Talky e entrar. Ela não paga.</string>
+    <string name="guide_news">Agora as salas privadas te guiam passo a passo: você manda o convite, os outros abrem o link e entram, depois é só segurar o botão e falar.</string>
+    <string name="guide_send">Mandar convite</string>
+    <string name="guide_talk">Quando tiver alguém, segure o botão e fale. Solte pra ouvir.</string>
+    <string name="guide_title">Por enquanto só você está na sala</string>
     <string name="ios_ads_removed_active">Anúncios desativados</string>
     <string name="ios_ads_removed_remaining">Restam: %1$d min</string>
     <string name="ios_ads_section_title">Anúncios e privacidade</string>
@@ -334,7 +341,6 @@
     <string name="ios_room_footer">Uma sala só você e quem tem o código ouvem, mesmo de longe: precisa de internet. Abrir é do Talky Pro, entrar com um convite é grátis.</string>
     <string name="ios_room_header">Salas privadas</string>
     <string name="ios_room_invite">Convidar</string>
-    <string name="ios_room_invite_text">Vamos conversar no Talky! Entre na minha sala com o código %1$s: %2$s . Se você não tem o Talky: %3$s</string>
     <string name="ios_room_join">Entrar</string>
     <string name="ios_room_leave">Sair da sala</string>
     <string name="ios_room_rejoin">Voltar para %1$s</string>

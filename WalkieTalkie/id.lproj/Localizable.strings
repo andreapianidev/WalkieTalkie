@@ -573,7 +573,6 @@
 "room_invite" = "Undang";
 "room_code_wrong" = "Kodenya 8 karakter, misalnya K7P2-QX9A";
 "room_footer" = "Hanya kamu dan yang punya kodenya yang bisa mendengar ruang ini, bahkan dari jauh: butuh internet. Membuka ruang adalah fitur Talky Pro, bergabung lewat undangan gratis.";
-"room_invite_text" = "Ayo ngobrol di Talky! Gabung ke ruanganku dengan kode %@: %@ . Kalau belum punya Talky: %@";
 "live_pro_room_message" = "Membuka ruang privat adalah fitur Talky Pro. Orang yang kamu undang bergabung gratis.";
 "paywall.plan.lifetime" = "Selamanya";
 "paywall.plan.lifetime_suffix" = "sekali";

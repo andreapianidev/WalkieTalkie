@@ -133,6 +133,12 @@ fun PocDeck(rooms: Rooms, scopeHeight: Dp, compact: Boolean) {
     val none = "--"
     // Collegati, il tasto viene prima di tutto: anche su un telefono basso si parla senza scorrere.
     if (state.canTalk) TalkControls(rooms, state, compact)
+    val alone = state.room?.takeIf { state.link == LinkState.ONLINE && state.inRoom && state.audience == 0 }
+    if (alone != null) {
+        RoomGuide(alone)
+        if (!state.canTalk) TalkControls(rooms, state, compact)
+        return
+    }
     SoundScope(
         rooms.soundBands, state.link == LinkState.ONLINE, Modifier.height(if (state.canTalk) minOf(scopeHeight, 132.dp) else scopeHeight),
         tag = state.talker ?: state.room?.display ?: state.channelName,

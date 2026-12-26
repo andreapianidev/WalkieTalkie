@@ -150,3 +150,11 @@
 "family_watch" = "Nouveau : parle aussi depuis ton Apple Watch. Maintiens le bouton au poignet, parle et écoute la réponse là. Garde ton iPhone à côté.";
 "family_free" = "Créer un salon fait partie de Talky Pro. Tes invités entrent gratis.";
 "family_open" = "Ouvrir les salons privés";
+"guide_title" = "Pour l'instant, tu es seul dans le salon";
+"guide_invite" = "Envoie l'invitation aux personnes à qui tu veux parler.";
+"guide_join" = "Elles ouvrent le lien : il les aide à installer Talky et à entrer. Sans payer.";
+"guide_talk" = "Quand quelqu'un est là, maintiens le bouton et parle. Relâche pour écouter.";
+"guide_watch" = "Sur ton Apple Watch : ouvre Talky et maintiens le bouton. Garde l'iPhone près.";
+"guide_send" = "Envoyer l'invitation";
+"guide_invite_text" = "Parlons sur Talky ! Ouvre ce lien et entre dans mon salon : %@ . Le code est %@.";
+"guide_news" = "Les salons privés te guident maintenant pas à pas : tu envoies l'invitation, les autres ouvrent le lien et entrent, puis tu maintiens le bouton et tu parles.";

@@ -173,6 +173,10 @@ class AudioManager: ObservableObject {
         } else {
             engine.connect(player, to: engine.mainMixerNode, format: format)
         }
+        // Muto nel simulatore, come LivePlayer.
+        #if targetEnvironment(simulator)
+        engine.mainMixerNode.outputVolume = 0
+        #endif
         do {
             try engine.start()
         } catch {

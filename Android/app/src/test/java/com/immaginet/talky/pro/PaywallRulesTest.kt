@@ -41,4 +41,12 @@ class PaywallRulesTest {
         assertFalse(allows("private_channel_attempt", PaywallMemory(), talking = true))
         assertFalse(allows("private_channel_attempt", PaywallMemory(), isPro = true))
     }
+
+    @Test
+    fun `whoever comes in with an invite sees the room, not a milestone`() {
+        val memory = PaywallMemory(sessions = 2)
+        assertFalse(PaywallRules.allows(PaywallRules.SECOND_SESSION, memory, false, false, now, inRoom = true))
+        assertTrue(PaywallRules.allows("sleep_timer", memory, false, false, now, inRoom = true))
+        assertTrue(PaywallRules.allows(PaywallRules.SECOND_SESSION, memory, false, false, now))
+    }
 }

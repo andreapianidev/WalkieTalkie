@@ -4,6 +4,13 @@
     <string name="family_free">ルーム作成はTalky Proの機能。招待された人は無料で参加できるよ。</string>
     <string name="family_open">プライベートルームを開く</string>
     <string name="family_title">家族専用のプライベートチャンネル</string>
+    <string name="guide_invite">話したい人に招待を送ってください。</string>
+    <string name="guide_invite_text">Talkyで話そう！このリンクを開いて私のルームに入ってね: %1$s 。コードは%2$sだよ。</string>
+    <string name="guide_join">相手がリンクを開くと、Talkyのインストールから入室まで案内されます。相手は無料です。</string>
+    <string name="guide_news">プライベートルームで手順を順に案内するようになりました。招待を送り、相手がリンクを開いて入ったら、ボタンを長押しして話します。</string>
+    <string name="guide_send">招待を送る</string>
+    <string name="guide_talk">誰かが来たら、ボタンを長押しして話します。離すと聞けます。</string>
+    <string name="guide_title">今、ルームにいるのはあなただけです</string>
     <string name="ios_ads_removed_active">広告はオフです</string>
     <string name="ios_ads_removed_remaining">残り%1$d分</string>
     <string name="ios_ads_section_title">広告とプライバシー</string>
@@ -334,7 +341,6 @@
     <string name="ios_room_footer">ルームの声は、あなたとコードを持つ人だけに聞こえます。離れていても使えますが、インターネットが必要です。ルームを開くのはTalky Pro、招待で入るのは無料です。</string>
     <string name="ios_room_header">プライベートルーム</string>
     <string name="ios_room_invite">招待</string>
-    <string name="ios_room_invite_text">Talkyで話そう！コード %1$s で私のルームに入って：%2$s 。Talkyがない場合：%3$s</string>
     <string name="ios_room_join">入る</string>
     <string name="ios_room_leave">ルームを出る</string>
     <string name="ios_room_rejoin">%1$s に戻る</string>

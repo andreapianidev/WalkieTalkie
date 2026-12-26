@@ -12,8 +12,6 @@
 "wr_talking" = "发射中";
 "wr_phone_mic" = "你的声音通过 iPhone 麦克风发出。";
 "wr_peers" = "已连接 %d 台";
-"wr_nobody" = "没有人连接到 iPhone 对讲机。";
-"wr_phone_away" = "iPhone 不在范围内。";
 "wr_pro_bands" = "波段状况属于 Talky Pro。";
 "wr_best" = "当前最佳";
 "wr_noaa" = "没有 NOAA 数据。";
@@ -22,3 +20,7 @@
 "wr_room_wait" = "正在连接房间，稍后再试。";
 "wr_open_phone" = "先在 iPhone 上打开 Talky。";
 "wr_mic_denied" = "Talky 无法使用麦克风。请在手表设置中开启。";
+
+"wr_room_how" = "想远距离对讲，请在 iPhone 上的 Talky 里开一个私人房间。";
+"wr_press_again" = "麦克风准备好了。再按住按钮一次。";
+"wr_phone_bring" = "连不上 iPhone。把它拿近点，然后打开 Talky。";

@@ -150,3 +150,11 @@
 "family_watch" = "新功能：Apple Watch 也能对讲了。按住手腕上的按钮说话，回复直接在手表上听。iPhone 要放在附近。";
 "family_free" = "创建房间是 Talky Pro 的功能。受邀的人免费加入。";
 "family_open" = "打开私密房间";
+"guide_title" = "房间里现在只有你";
+"guide_invite" = "把邀请发给你想聊天的人。";
+"guide_join" = "对方打开链接，就能按提示装好 Talky 进来。不用付钱。";
+"guide_talk" = "有人来了，按住按钮说话。松开收听。";
+"guide_watch" = "用 Apple Watch：打开 Talky，按住按钮。iPhone 要在旁边。";
+"guide_send" = "发送邀请";
+"guide_invite_text" = "来 Talky 聊聊！打开这个链接进我的房间：%@ 。代码是 %@。";
+"guide_news" = "私人房间现在会一步步引导你：发出邀请，其他人打开链接进来，然后按住按钮说话。";

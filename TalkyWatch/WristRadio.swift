@@ -42,6 +42,9 @@ final class WristRadio: ObservableObject {
         let item = AVPlayerItem(url: url)
         let player = AVPlayer(playerItem: item)
         self.player = player
+        #if targetEnvironment(simulator)
+        player.isMuted = true
+        #endif
         player.publisher(for: \.timeControlStatus)
             .receive(on: RunLoop.main)
             .sink { [weak self] status in

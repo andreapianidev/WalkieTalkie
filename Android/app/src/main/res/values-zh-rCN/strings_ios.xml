@@ -4,6 +4,13 @@
     <string name="family_free">创建房间是 Talky Pro 的功能。受邀的人免费加入。</string>
     <string name="family_open">打开私密房间</string>
     <string name="family_title">给家人的私密频道</string>
+    <string name="guide_invite">把邀请发给你想聊天的人。</string>
+    <string name="guide_invite_text">来 Talky 聊聊！打开这个链接进我的房间：%1$s 。代码是 %2$s。</string>
+    <string name="guide_join">对方打开链接，就能按提示装好 Talky 进来。不用付钱。</string>
+    <string name="guide_news">私人房间现在会一步步引导你：发出邀请，其他人打开链接进来，然后按住按钮说话。</string>
+    <string name="guide_send">发送邀请</string>
+    <string name="guide_talk">有人来了，按住按钮说话。松开收听。</string>
+    <string name="guide_title">房间里现在只有你</string>
     <string name="ios_ads_removed_active">广告已关闭</string>
     <string name="ios_ads_removed_remaining">剩余 %1$d 分钟</string>
     <string name="ios_ads_section_title">广告与隐私</string>
@@ -334,7 +341,6 @@
     <string name="ios_room_footer">房间只有你和拥有代码的人能听到，即使相隔很远：需要联网。开房间属于 Talky Pro，凭邀请进入免费。</string>
     <string name="ios_room_header">私人房间</string>
     <string name="ios_room_invite">邀请</string>
-    <string name="ios_room_invite_text">来 Talky 聊天吧！用代码 %1$s 进入我的房间：%2$s 。如果你还没有 Talky：%3$s</string>
     <string name="ios_room_join">进入</string>
     <string name="ios_room_leave">离开房间</string>
     <string name="ios_room_rejoin">回到 %1$s</string>

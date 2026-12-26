@@ -150,3 +150,11 @@
 "family_watch" = "New: you can also talk from your Apple Watch. Hold the button on your wrist, speak, and hear the reply right there. Keep your iPhone nearby.";
 "family_free" = "Creating a room is part of Talky Pro. Everyone you invite joins for free.";
 "family_open" = "Open private rooms";
+"guide_title" = "You're alone in the room for now";
+"guide_invite" = "Send the invite to the people you want to talk to.";
+"guide_join" = "They open the link: it helps them install Talky and enter. They don't pay.";
+"guide_talk" = "When someone is here, hold the button and talk. Let go to listen.";
+"guide_watch" = "On your Apple Watch: open Talky and hold the button. Keep the iPhone nearby.";
+"guide_send" = "Send the invite";
+"guide_invite_text" = "Let's talk on Talky! Open this link and enter my room: %@ . The code is %@.";
+"guide_news" = "Private rooms now guide you step by step: send the invite, the others open the link and come in, then hold the button and talk.";
