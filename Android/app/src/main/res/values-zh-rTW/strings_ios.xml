@@ -1,5 +1,9 @@
 <resources>
     <!-- Generato da scripts/importa_testi.py: non si modifica a mano. -->
+    <string name="family_body">建立私人房間並傳送邀請，就算相隔很遠也能通話。需要網路連線。</string>
+    <string name="family_free">建立房間是 Talky Pro 的功能。你邀請的人都能免費加入。</string>
+    <string name="family_open">開啟私人房間</string>
+    <string name="family_title">家人專屬的私人頻道</string>
     <string name="ios_ads_removed_active">廣告已停用</string>
     <string name="ios_ads_removed_remaining">剩餘：%1$d 分鐘</string>
     <string name="ios_ads_section_title">廣告與隱私</string>
@@ -415,11 +419,7 @@
     <string name="ios_watch_ad_remove_ads_subtitle">1 小時無廣告</string>
     <string name="ios_website">網站</string>
     <string name="ios_whats_new_pairing">連線協助：如果找不到另一支手機，Talky 會告訴你要檢查什麼以及如何邀請對方。</string>
-    <string name="ios_whats_new_poc">現在在 POC 頻道裡不只能聽，還能說話。</string>
-    <string name="ios_whats_new_rooms">憑邀請進入的私人房間，遠方的朋友也能一起說話。需要網際網路。</string>
     <string name="ios_whats_new_title">Talky %1$s 新功能</string>
-    <string name="ios_whats_new_try">試試在 POC 上說話</string>
-    <string name="ios_whats_new_widgets">適用於主畫面的新小工具和新控制項目。</string>
     <string name="resta_why_broken">有功能不正常</string>
     <string name="resta_why_nobody">沒有可以通話的人</string>
     <string name="resta_why_note">你的郵件會開啟，回答已經寫好，直接傳送即可。底部可以看到 App 版本、裝置和語言。</string>

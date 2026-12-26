@@ -50,10 +50,12 @@ struct Schermate {
 
         Task { @MainActor in
             let prima = apri(OnboardingView {})
+            let famiglia = apri(OnboardingView(onFinish: {}, page: 2))
             let pro = [PaywallFocus.onboarding, .scan, .privateChannel].map { ($0.rawValue, apri(PaywallView(focus: $0))) }
             let walkie = apri(WalkieView(paywall: .constant(nil), listenLive: {}).frame(width: 880, height: 640).background(Talky.coal))
             try? await Task.sleep(for: .seconds(2))
             scatta("1-ascolta", prima)
+            scatta("1-famiglia", famiglia)
             scatta("5-walkie", walkie)
             for (quale, finestra) in pro { scatta("4-pro-\(quale)", finestra) }
 

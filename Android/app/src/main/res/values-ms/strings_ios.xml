@@ -1,5 +1,9 @@
 <resources>
     <!-- Generato da scripts/importa_testi.py: non si modifica a mano. -->
+    <string name="family_body">Buat bilik peribadi dan hantar jemputan: boleh berbual walaupun berjauhan. Perlukan internet.</string>
+    <string name="family_free">Buat bilik ialah sebahagian daripada Talky Pro. Semua yang dijemput boleh sertai secara percuma.</string>
+    <string name="family_open">Buka bilik peribadi</string>
+    <string name="family_title">Saluran peribadi untuk keluarga</string>
     <string name="ios_ads_removed_active">Iklan dinyahaktifkan</string>
     <string name="ios_ads_removed_remaining">Baki: %1$d minit</string>
     <string name="ios_ads_section_title">Iklan &amp; Privasi</string>
@@ -415,11 +419,7 @@
     <string name="ios_watch_ad_remove_ads_subtitle">Tiada iklan selama 1 jam</string>
     <string name="ios_website">Laman Web</string>
     <string name="ios_whats_new_pairing">Bantuan sambungan: jika telefon lain tidak muncul, Talky memberitahu apa yang perlu disemak dan cara menjemputnya.</string>
-    <string name="ios_whats_new_poc">Di saluran POC kini anda boleh bercakap, bukan sekadar mendengar.</string>
-    <string name="ios_whats_new_rooms">Bilik peribadi dengan jemputan, untuk bercakap dengan kawan yang jauh juga. Perlukan internet.</string>
     <string name="ios_whats_new_title">Apa yang baharu dalam Talky %1$s</string>
-    <string name="ios_whats_new_try">Cuba bercakap di POC</string>
-    <string name="ios_whats_new_widgets">Widget baharu untuk Skrin Utama dan kawalan baharu.</string>
     <string name="resta_why_broken">Ada yang tidak berfungsi</string>
     <string name="resta_why_nobody">Tiada orang untuk berbual</string>
     <string name="resta_why_note">E-mel anda dibuka dengan jawapan yang sudah ditulis: hantar sahaja. Di bahagian bawah anda akan lihat versi aplikasi, peranti dan bahasa.</string>

@@ -40,6 +40,9 @@ is on TestFlight: **[join the Talky beta](https://testflight.apple.com/join/qkJr
 - **Push-to-talk key**: hold the key on the Watch and the iPhone transmits
   with its microphone, on the same channel and to the same devices. Handy with
   the phone on the dashboard or in a backpack.
+- **Private rooms** (4.5): with a room open on the iPhone, talk into the Watch and
+  hear the others from its speaker. Voice crosses to the iPhone as 16 kHz mu-law
+  ([`WristVoice.swift`](Shared/WidgetLink/WristVoice.swift)), which speaks to the room.
 - **Bands and a complication**: Kp, solar flux and which bands are open now,
   from NOAA data, on a page and on the watch face (Talky Pro).
 

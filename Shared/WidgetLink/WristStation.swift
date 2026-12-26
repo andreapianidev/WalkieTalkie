@@ -32,4 +32,10 @@ nonisolated enum WristKey {
     static let channel = "channel"
     /// Messaggio dal Watch: true quando si preme il tasto, false quando si lascia.
     static let ptt = "ptt"
+    /// La stanza privata aperta sull'iPhone, com'e' scritta li' ("K7P2-QX9A"); vuota se non c'e'.
+    static let room = "room"
+    /// Quante altre persone ci sono nella stanza.
+    static let roomPeers = "roomPeers"
+    /// Messaggio dall'iPhone: chi parla nella stanza, vuoto quando ha finito.
+    static let talker = "talker"
 }

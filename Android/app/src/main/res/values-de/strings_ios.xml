@@ -1,5 +1,9 @@
 <resources>
     <!-- Generato da scripts/importa_testi.py: non si modifica a mano. -->
+    <string name="family_body">Erstell einen privaten Raum und schick die Einladung: So sprecht ihr auch aus der Ferne. Braucht Internet.</string>
+    <string name="family_free">Räume erstellen gehört zu Talky Pro. Wer eingeladen ist, macht gratis mit.</string>
+    <string name="family_open">Private Räume öffnen</string>
+    <string name="family_title">Ein privater Kanal für die Familie</string>
     <string name="ios_ads_removed_active">Werbung deaktiviert</string>
     <string name="ios_ads_removed_remaining">Verbleibend: %1$d Min.</string>
     <string name="ios_ads_section_title">Werbung &amp; Datenschutz</string>
@@ -415,11 +419,7 @@
     <string name="ios_watch_ad_remove_ads_subtitle">1 Stunde ohne Werbung</string>
     <string name="ios_website">Website</string>
     <string name="ios_whats_new_pairing">Hilfe beim Verbinden: Wenn das andere Handy nicht erscheint, sagt dir Talky, was du prüfen sollst und wie du es einlädst.</string>
-    <string name="ios_whats_new_poc">Auf POC-Kanälen kannst du jetzt sprechen, nicht nur zuhören.</string>
-    <string name="ios_whats_new_rooms">Private Räume mit Einladung, um auch mit Freunden in der Ferne zu sprechen. Braucht Internet.</string>
     <string name="ios_whats_new_title">Neu in Talky %1$s</string>
-    <string name="ios_whats_new_try">Auf POC sprechen</string>
-    <string name="ios_whats_new_widgets">Neue Widgets für den Home-Bildschirm und neue Steuerelemente.</string>
     <string name="resta_why_broken">Etwas funktioniert nicht</string>
     <string name="resta_why_nobody">Mir fehlt jemand zum Reden</string>
     <string name="resta_why_note">Deine Mail-App öffnet sich mit der fertig geschriebenen Antwort: einfach senden. Unten siehst du App-Version, Gerät und Sprache.</string>

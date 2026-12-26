@@ -17,3 +17,8 @@
 "wr_pro_bands" = "Bant koşulları Talky Pro'nun parçasıdır.";
 "wr_best" = "Şu an en iyi";
 "wr_noaa" = "NOAA verisi yok.";
+"wr_hold_on" = "Konuş, sonra bırak.";
+"wr_room_empty" = "Şu an odada başka kimse yok.";
+"wr_room_wait" = "Odaya bağlanılıyor, birazdan tekrar dene.";
+"wr_open_phone" = "Önce iPhone'da Talky'yi aç.";
+"wr_mic_denied" = "Talky mikrofonu kullanamıyor. Watch ayarlarından aç.";

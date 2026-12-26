@@ -145,3 +145,8 @@
 "guide_finish" = "시작하기";
 "resta.body" = "1년 더 함께하면 할인가: %2$@ 대신 %1$@.";
 "resta.title.winback" = "할인가로 다시 오세요";
+"family_title" = "우리 가족 전용 채널";
+"family_body" = "비공개 방을 만들고 초대를 보내요. 멀리 있어도 서로 대화할 수 있어요. 인터넷이 필요해요.";
+"family_watch" = "새 기능: Apple Watch로도 대화해요. 손목의 버튼을 길게 누르고 말하면 답도 바로 거기서 들려요. iPhone은 가까이 두세요.";
+"family_free" = "방 만들기는 Talky Pro 기능이에요. 초대받은 사람은 무료로 참여해요.";
+"family_open" = "비공개 방 열기";

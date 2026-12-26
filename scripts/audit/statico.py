@@ -395,7 +395,7 @@ def _senza_ripiego(testo):
 def stazioni():
     ios = ST_SWIFT.findall(_senza_ripiego((ROOT / "WalkieTalkie/RadioManager.swift").read_text()))
     mac = ST_SWIFT.findall(_senza_ripiego((ROOT / "macTalky/Core/RadioManager.swift").read_text()))
-    andr = ST_KT.findall((ROOT / "Android/app/src/main/java/com/immaginet/talky/radio/RadioManager.kt").read_text())
+    andr = ST_KT.findall((ROOT / "Android/app/src/main/java/com/immaginet/talky/radio/RadioCatalog.kt").read_text())
     return ios, mac, andr
 
 

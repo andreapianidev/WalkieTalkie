@@ -84,7 +84,7 @@ private class Page(
     val spectrum: Boolean = false
 )
 
-// Le otto pagine di iOS, nello stesso ordine: la radio dal vivo prima del walkie,
+// Le pagine di iOS: la radio dal vivo prima del walkie,
 // e subito la verita' sul walkie, che parla solo con chi ha Talky.
 private val pages = listOf(
     Page(R.drawable.ic_ui_antenna, R.string.ui_ob_p1_title, R.string.ios_onboarding_p1_subtitle),
@@ -92,6 +92,7 @@ private val pages = listOf(
         R.drawable.ic_ui_phone, R.string.ios_onboarding_two_talky_title, R.string.ios_onboarding_two_talky_body,
         listOf(Note(R.string.ui_ob_two_talky_wifi), Note(R.string.ios_onboarding_p2_range_caveat))
     ),
+    Page(R.drawable.ic_ui_talk, R.string.family_title, R.string.family_body, listOf(Note(R.string.family_free))),
     Page(
         R.drawable.ic_ui_antenna, R.string.ios_onboarding_live_title, R.string.ios_onboarding_live_subtitle,
         listOf(

@@ -24,6 +24,12 @@ releases and from the git history, so they are less detailed than what follows.
 
 ## Talky Android
 
+### [1.6] (29) · not published yet
+
+- The welcome tour and the what's new sheet explain private rooms for the family:
+  create one with Pro, send the invite, everyone joins for free and talks from
+  anywhere, also with people on iPhone, Mac and Apple Watch.
+
 ### [1.5] (28) · not published yet
 
 - With another phone or Mac connected, the walkie says "Connected (1)" instead of
@@ -150,6 +156,11 @@ Analytics and Crashlytics. No Pro tier, no Live Activities, one base theme.
 ---
 
 ## macTalky (macOS)
+
+### [4.5] (194), with Talky iOS 4.5 · unreleased
+
+- A new page in the welcome tour explains private rooms for the family, where
+  people can now also talk from an Apple Watch.
 
 ### (193), with Talky iOS (193) · unreleased
 
@@ -408,6 +419,16 @@ Sandboxed, no ads, no tracking.
 ---
 
 ## Talky iOS
+
+### [4.5] (194) · unreleased
+
+- Private rooms on Apple Watch: hold the button on your wrist to talk into the
+  Watch, and hear the others from its speaker. The iPhone stays connected nearby.
+  With the Watch app closed the voice comes from the iPhone, as before.
+- The Watch shows the room code, how many people are in and who is talking.
+- The talk button on the Watch no longer stays pressed when you change page or
+  lower your wrist.
+- The welcome tour and the what's new sheet explain the family channel.
 
 ### (193), with macTalky (193) · unreleased
 

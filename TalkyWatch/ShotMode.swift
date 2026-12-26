@@ -13,6 +13,8 @@ import Foundation
 
 enum ShotMode {
     static var on: Bool { UserDefaults.standard.bool(forKey: "wristShots") }
+    /// -wristRoom 1: la pagina del walkie dentro una stanza privata.
+    static var room: Bool { UserDefaults.standard.bool(forKey: "wristRoom") }
     static var page: Int { UserDefaults.standard.integer(forKey: "wristPage") }
     /// Id della stazione da far suonare all'avvio, 0 per nessuna.
     static var play: Int { UserDefaults.standard.integer(forKey: "wristPlay") }

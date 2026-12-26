@@ -18,7 +18,7 @@ struct TalkyWatchApp: App {
         WindowGroup {
             TabView(selection: $page) {
                 RadioPage().tag(0)
-                WalkiePage().tag(1)
+                WalkiePage(isFront: page == 1).tag(1)
                 BandsPage().tag(2)
             }
             .tabViewStyle(.verticalPage)
@@ -26,6 +26,7 @@ struct TalkyWatchApp: App {
             .environmentObject(phone)
             .environmentObject(radio)
             .task {
+                phone.onRoomAudio = { [radio] in if radio.station != nil { radio.stop() } }
                 phone.start()
                 #if DEBUG
                 if let station = phone.stations.first(where: { $0.id == ShotMode.play }) { await radio.play(station) }

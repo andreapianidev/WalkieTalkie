@@ -145,3 +145,8 @@
 "guide_finish" = "始めよう";
 "resta.body" = "1年間お得な価格で継続：%2$@のところ%1$@。";
 "resta.title.winback" = "お得な価格で再開";
+"family_title" = "家族専用のプライベートチャンネル";
+"family_body" = "プライベートルームを作って招待を送ろう。離れていても話せるよ。インターネットが必要。";
+"family_watch" = "新機能：Apple Watchからも話せるよ。手首でボタンを長押しして話せば、返事もそこで聞ける。iPhoneは近くに置いてね。";
+"family_free" = "ルーム作成はTalky Proの機能。招待された人は無料で参加できるよ。";
+"family_open" = "プライベートルームを開く";

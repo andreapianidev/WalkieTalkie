@@ -1,5 +1,9 @@
 <resources>
     <!-- Generato da scripts/importa_testi.py: non si modifica a mano. -->
+    <string name="family_body">Buat ruang pribadi dan kirim undangannya: kalian bisa ngobrol walau berjauhan. Perlu internet.</string>
+    <string name="family_free">Membuat ruang adalah bagian dari Talky Pro. Semua yang kamu undang gabung gratis.</string>
+    <string name="family_open">Buka ruang pribadi</string>
+    <string name="family_title">Kanal pribadi untuk keluarga</string>
     <string name="ios_ads_removed_active">Iklan dinonaktifkan</string>
     <string name="ios_ads_removed_remaining">Sisa: %1$d mnt</string>
     <string name="ios_ads_section_title">Iklan &amp; Privasi</string>
@@ -415,11 +419,7 @@
     <string name="ios_watch_ad_remove_ads_subtitle">Tanpa iklan selama 1 jam</string>
     <string name="ios_website">Situs web</string>
     <string name="ios_whats_new_pairing">Bantuan koneksi: kalau ponsel satunya tidak muncul, Talky memberi tahu apa yang perlu diperiksa dan cara mengundangnya.</string>
-    <string name="ios_whats_new_poc">Di saluran POC sekarang kamu bisa bicara, bukan cuma mendengar.</string>
-    <string name="ios_whats_new_rooms">Ruang privat dengan undangan, untuk bicara dengan teman yang jauh juga. Butuh internet.</string>
     <string name="ios_whats_new_title">Yang baru di Talky %1$s</string>
-    <string name="ios_whats_new_try">Coba bicara di POC</string>
-    <string name="ios_whats_new_widgets">Widget baru untuk Layar Utama dan kontrol baru.</string>
     <string name="resta_why_broken">Ada yang tidak berfungsi</string>
     <string name="resta_why_nobody">Tidak ada teman bicara</string>
     <string name="resta_why_note">Emailmu akan terbuka dengan jawaban yang sudah tertulis: tinggal kirim. Di bagian bawah ada versi aplikasi, perangkat, dan bahasa.</string>

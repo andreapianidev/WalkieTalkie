@@ -1,5 +1,9 @@
 <resources>
     <!-- Generato da scripts/importa_testi.py: non si modifica a mano. -->
+    <string name="family_body">Tạo phòng riêng rồi gửi lời mời: ở xa vẫn nói chuyện được. Cần có internet.</string>
+    <string name="family_free">Tạo phòng thuộc Talky Pro. Ai được bạn mời thì vào miễn phí.</string>
+    <string name="family_open">Mở phòng riêng</string>
+    <string name="family_title">Kênh riêng cho gia đình</string>
     <string name="ios_ads_removed_active">Đã tắt quảng cáo</string>
     <string name="ios_ads_removed_remaining">Còn lại: %1$d phút</string>
     <string name="ios_ads_section_title">Quảng cáo và quyền riêng tư</string>
@@ -415,11 +419,7 @@
     <string name="ios_watch_ad_remove_ads_subtitle">Không quảng cáo trong 1 giờ</string>
     <string name="ios_website">Trang web</string>
     <string name="ios_whats_new_pairing">Trợ giúp kết nối: nếu điện thoại kia không hiện ra, Talky cho bạn biết cần kiểm tra gì và cách mời họ.</string>
-    <string name="ios_whats_new_poc">Trên các kênh POC giờ bạn có thể nói, không chỉ nghe.</string>
-    <string name="ios_whats_new_rooms">Phòng riêng có lời mời, để nói chuyện cả với bạn bè ở xa. Cần internet.</string>
     <string name="ios_whats_new_title">Có gì mới trong Talky %1$s</string>
-    <string name="ios_whats_new_try">Thử nói trên POC</string>
-    <string name="ios_whats_new_widgets">Tiện ích mới cho Màn hình chính và điều khiển mới.</string>
     <string name="resta_why_broken">Có gì đó không hoạt động</string>
     <string name="resta_why_nobody">Tôi không có ai để nói chuyện</string>
     <string name="resta_why_note">Ứng dụng email của bạn sẽ mở với câu trả lời đã viết sẵn: chỉ cần gửi. Ở cuối, bạn sẽ thấy phiên bản ứng dụng, thiết bị và ngôn ngữ.</string>

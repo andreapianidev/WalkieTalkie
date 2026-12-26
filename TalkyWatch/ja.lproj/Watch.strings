@@ -17,3 +17,8 @@
 "wr_pro_bands" = "バンド状況はTalky Proの機能です。";
 "wr_best" = "今のベスト";
 "wr_noaa" = "NOAAのデータがありません。";
+"wr_hold_on" = "話したら指を離してね。";
+"wr_room_empty" = "今ルームには他に誰もいないよ。";
+"wr_room_wait" = "ルームに接続中。少ししてからもう一度試してね。";
+"wr_open_phone" = "先にiPhoneでTalkyを開いてね。";
+"wr_mic_denied" = "Talkyがマイクを使えないよ。Watchの設定でオンにしてね。";

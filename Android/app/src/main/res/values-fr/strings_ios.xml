@@ -1,5 +1,9 @@
 <resources>
     <!-- Generato da scripts/importa_testi.py: non si modifica a mano. -->
+    <string name="family_body">Crée un salon privé et envoie l\'invitation : vous vous parlez même de loin. Internet requis.</string>
+    <string name="family_free">Créer un salon fait partie de Talky Pro. Tes invités entrent gratis.</string>
+    <string name="family_open">Ouvrir les salons privés</string>
+    <string name="family_title">Un canal privé pour ta famille</string>
     <string name="ios_ads_removed_active">Publicités désactivées</string>
     <string name="ios_ads_removed_remaining">Restant : %1$d min</string>
     <string name="ios_ads_section_title">Publicité et confidentialité</string>
@@ -415,11 +419,7 @@
     <string name="ios_watch_ad_remove_ads_subtitle">Sans publicité pendant 1 heure</string>
     <string name="ios_website">Site web</string>
     <string name="ios_whats_new_pairing">Aide à la connexion : si l\'autre téléphone n\'apparaît pas, Talky vous dit quoi vérifier et comment l\'inviter.</string>
-    <string name="ios_whats_new_poc">Sur les canaux POC, on peut maintenant parler, pas seulement écouter.</string>
-    <string name="ios_whats_new_rooms">Des salons privés sur invitation, pour parler aussi avec des amis éloignés. Internet nécessaire.</string>
     <string name="ios_whats_new_title">Nouveautés de Talky %1$s</string>
-    <string name="ios_whats_new_try">Essayer de parler sur POC</string>
-    <string name="ios_whats_new_widgets">De nouveaux widgets pour l\'écran d\'accueil et de nouvelles commandes.</string>
     <string name="resta_why_broken">Quelque chose ne marche pas</string>
     <string name="resta_why_nobody">Je n\'ai personne à qui parler</string>
     <string name="resta_why_note">Votre messagerie s\'ouvre avec la réponse déjà rédigée : il suffit de l\'envoyer. En bas, vous voyez la version de l\'app, l\'appareil et la langue.</string>

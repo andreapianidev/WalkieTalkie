@@ -10,6 +10,7 @@ res/values*/strings_ios.xml, con questi nomi:
 
     scripts/importa_testi.py              tutte le chiavi (mentre si scrive)
     scripts/importa_testi.py --solo-usati solo quelle citate nel codice (prima del commit)
+                                          (quelli che iOS ha tolto e Android usa ancora restano)
     scripts/importa_testi.py --cerca "Sleep"   trova la chiave dal testo inglese
 """
 import json, re, subprocess, sys
@@ -25,6 +26,9 @@ LOCALES = {"en": "values", "ar": "values-ar", "de": "values-de", "es": "values-e
            "id": "values-in", "it": "values-it", "ja": "values-ja", "ko": "values-ko", "ms": "values-ms",
            "pl": "values-pl", "pt-BR": "values-pt-rBR", "ru": "values-ru", "th": "values-th",
            "tr": "values-tr", "vi": "values-vi", "zh-Hans": "values-zh-rCN", "zh-Hant": "values-zh-rTW"}
+# Testi veri solo su iOS: li' l'ascolto gratis e' di 10 minuti al giorno, su
+# Android di 5 (FreeMinutes.kt). Resta la riga che c'e'.
+KEPT = {"tour_perk_live_detail"}
 SPEC = re.compile(r"%(?:(\d+)\$)?([-+ 0#]*\d*(?:\.\d+)?)(@|l{0,2}[dui]|l{0,2}[fg]|[cs])")
 
 
@@ -71,6 +75,13 @@ def used():
     return set(re.findall(r"(?:R\.string\.|@string/)(\w+)", "\n".join(code)))
 
 
+def imported(path):
+    """Le righe gia' importate, per nome."""
+    if not path.is_file():
+        return {}
+    return {m[1]: m[0] for m in re.finditer(r'^    <string name="(\w+)">.*</string>$', path.read_text(), re.M)}
+
+
 def main():
     english = load("en")
     if "--cerca" in sys.argv:
@@ -79,12 +90,17 @@ def main():
             if needle in text.lower() or needle in name:
                 print(f"R.string.{name}\t{text!r}")
         return
-    wanted = set(english) & used() if "--solo-usati" in sys.argv else set(english)
+    in_code = used()
+    wanted = set(english) & in_code if "--solo-usati" in sys.argv else set(english)
     for lang, folder in LOCALES.items():
         texts = load(lang)
+        only_here = {name: line for name, line in imported(RES / folder / "strings_ios.xml").items()
+                     if name in in_code and (name not in english or name in KEPT)}
         lines = ["<resources>", "    <!-- Generato da scripts/importa_testi.py: non si modifica a mano. -->"]
-        for name in sorted(wanted):
-            if name in texts:
+        for name in sorted(wanted | set(only_here)):
+            if name in only_here:
+                lines.append(only_here[name])
+            elif name in texts:
                 lines.append(f'    <string name="{name}">{convert(texts[name])}</string>')
         (RES / folder).mkdir(exist_ok=True)
         (RES / folder / "strings_ios.xml").write_text("\n".join(lines + ["</resources>", ""]))

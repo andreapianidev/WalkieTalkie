@@ -1,5 +1,9 @@
 <resources>
     <!-- Generato da scripts/importa_testi.py: non si modifica a mano. -->
+    <string name="family_body">비공개 방을 만들고 초대를 보내요. 멀리 있어도 서로 대화할 수 있어요. 인터넷이 필요해요.</string>
+    <string name="family_free">방 만들기는 Talky Pro 기능이에요. 초대받은 사람은 무료로 참여해요.</string>
+    <string name="family_open">비공개 방 열기</string>
+    <string name="family_title">우리 가족 전용 채널</string>
     <string name="ios_ads_removed_active">광고가 꺼졌습니다</string>
     <string name="ios_ads_removed_remaining">남은 시간: %1$d분</string>
     <string name="ios_ads_section_title">광고 및 개인정보</string>
@@ -415,11 +419,7 @@
     <string name="ios_watch_ad_remove_ads_subtitle">1시간 동안 광고 없음</string>
     <string name="ios_website">웹사이트</string>
     <string name="ios_whats_new_pairing">연결 도움말: 상대 휴대폰이 보이지 않으면 Talky가 확인할 것과 초대하는 방법을 알려줍니다.</string>
-    <string name="ios_whats_new_poc">이제 POC 채널에서 듣기만 하는 게 아니라 말할 수 있습니다.</string>
-    <string name="ios_whats_new_rooms">초대 전용 비공개 방으로 멀리 있는 친구와도 대화하세요. 인터넷이 필요합니다.</string>
     <string name="ios_whats_new_title">Talky %1$s의 새로운 기능</string>
-    <string name="ios_whats_new_try">POC에서 말해보기</string>
-    <string name="ios_whats_new_widgets">홈 화면용 새 위젯과 새 제어 항목.</string>
     <string name="resta_why_broken">작동하지 않는 게 있어요</string>
     <string name="resta_why_nobody">대화할 사람이 없어요</string>
     <string name="resta_why_note">답변이 이미 작성된 메일이 열려요. 보내기만 하면 돼요. 맨 아래에서 앱 버전, 기기, 언어를 확인할 수 있어요.</string>

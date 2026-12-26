@@ -25,7 +25,7 @@ struct OnboardingView: View {
     /// Vero dal primo "Ascolta adesso": da li' il tasto pieno e' "Continua".
     @State private var hasListened = false
 
-    private let choicePage = 3
+    private let choicePage = 4
 
     /// Solo Debug sul simulatore: `-screenshotOnboardingPage N` apre la pagina
     /// N, per controllare ogni pagina in ogni lingua senza sfogliarle a mano.
@@ -43,6 +43,17 @@ struct OnboardingView: View {
         return 1
     }
 
+    /// Le stanze private vogliono iOS 16, come l'ascolto dal vivo.
+    private var pages: [Int] {
+        if #available(iOS 16.0, *) { return [0, 1, 2, 3, choicePage] }
+        return [1, 2, choicePage]
+    }
+
+    private func turnPage(_ step: Int) {
+        guard let here = pages.firstIndex(of: currentPage), pages.indices.contains(here + step) else { return }
+        withAnimation { currentPage = pages[here + step] }
+    }
+
     var body: some View {
         ZStack {
             Color("BackgroundColor")
@@ -50,7 +61,7 @@ struct OnboardingView: View {
 
             VStack(spacing: 0) {
                 HStack(spacing: 8) {
-                    ForEach(Self.firstPage...choicePage, id: \.self) { index in
+                    ForEach(pages, id: \.self) { index in
                         Capsule()
                             .fill(Color("PrimaryTextColor").opacity(index <= currentPage ? 1 : 0.25))
                             .frame(width: index == currentPage ? 24 : 8, height: 8)
@@ -68,6 +79,9 @@ struct OnboardingView: View {
                     }
                     ScrollableOnboardingPage { TwoTalkyPage(isCurrent: currentPage == 1) }.tag(1)
                     ScrollableOnboardingPage { BridgePage(isCurrent: currentPage == 2) }.tag(2)
+                    if #available(iOS 16.0, *) {
+                        ScrollableOnboardingPage { FamilyPage(isCurrent: currentPage == 3) }.tag(3)
+                    }
                     ScrollableOnboardingPage { StartChoicePage(choose: choose) }.tag(choicePage)
                 }
                 .tabViewStyle(PageTabViewStyle(indexDisplayMode: .never))
@@ -111,7 +125,7 @@ struct OnboardingView: View {
         HStack {
             if currentPage > Self.firstPage {
                 quietButton(OnboardingStrings.backButton) {
-                    withAnimation { currentPage -= 1 }
+                    turnPage(-1)
                 }
             } else {
                 quietButton(OnboardingStrings.skipButton) {
@@ -126,11 +140,11 @@ struct OnboardingView: View {
             // due inviti pieni sulla stessa pagina se la contenderebbero.
             if currentPage == 0 && !hasListened {
                 quietButton(OnboardingStrings.continueButton) {
-                    withAnimation { currentPage += 1 }
+                    turnPage(1)
                 }
             } else {
                 Button {
-                    withAnimation { currentPage += 1 }
+                    turnPage(1)
                 } label: {
                     Text(OnboardingStrings.continueButton)
                         .fontWeight(.semibold)
@@ -195,7 +209,7 @@ struct OnboardingView: View {
         guard index != lastTrackedPage else { return }
         lastTrackedPage = index
         // `pages` distingue questi numeri da quelli dell'onboarding a otto pagine.
-        Analytics.logEvent("onboarding_page_view", parameters: ["page_index": index, "pages": choicePage + 1])
+        Analytics.logEvent("onboarding_page_view", parameters: ["page_index": index, "pages": pages.count])
     }
 }
 
@@ -228,6 +242,38 @@ private struct BridgePage: View {
                 // Mac e Android parlano solo via TALKY1 su Bonjour/TCP: serve la
                 // stessa rete Wi-Fi, a differenza del link Apple-to-Apple.
                 PageNote(symbol: "wifi", text: OnboardingStrings.p2SameWiFi).arrives(1, when: isCurrent)
+            }
+            .padding(.horizontal, 28)
+        }
+        .padding(.vertical)
+    }
+}
+
+/// Le stanze private, anche dal polso: quello che cercava chi usava
+/// l'app Walkie-Talkie dell'Apple Watch con la famiglia.
+private struct FamilyPage: View {
+    let isCurrent: Bool
+
+    var body: some View {
+        VStack(spacing: 24) {
+            FamilyStage(ink: Color("PrimaryTextColor"), isRunning: isCurrent)
+                .frame(height: 130)
+                .padding(.horizontal, 28)
+
+            VStack(spacing: 12) {
+                Text(Tour.text("family_title"))
+                    .font(.title.bold())
+                Text(Tour.text("family_body"))
+                    .font(.body)
+                    .opacity(0.8)
+            }
+            .foregroundColor(Color("PrimaryTextColor"))
+            .multilineTextAlignment(.center)
+            .padding(.horizontal, 24)
+
+            VStack(alignment: .leading, spacing: 12) {
+                PageNote(symbol: "applewatch", text: Tour.text("family_watch")).arrives(0, when: isCurrent)
+                PageNote(symbol: "star", text: Tour.text("family_free")).arrives(1, when: isCurrent)
             }
             .padding(.horizontal, 28)
         }

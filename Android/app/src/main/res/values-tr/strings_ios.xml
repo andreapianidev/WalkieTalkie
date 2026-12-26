@@ -1,5 +1,9 @@
 <resources>
     <!-- Generato da scripts/importa_testi.py: non si modifica a mano. -->
+    <string name="family_body">Özel bir oda oluştur ve davet gönder: uzakta olsanız bile konuşun. İnternet gerekir.</string>
+    <string name="family_free">Oda oluşturmak Talky Pro\'ya dahil. Davet ettiğin herkes ücretsiz katılır.</string>
+    <string name="family_open">Özel odaları aç</string>
+    <string name="family_title">Ailen için özel bir kanal</string>
     <string name="ios_ads_removed_active">Reklamlar kapatıldı</string>
     <string name="ios_ads_removed_remaining">Kalan: %1$d dk</string>
     <string name="ios_ads_section_title">Reklam ve gizlilik</string>
@@ -415,11 +419,7 @@
     <string name="ios_watch_ad_remove_ads_subtitle">1 saat boyunca reklamsız</string>
     <string name="ios_website">Web sitesi</string>
     <string name="ios_whats_new_pairing">Bağlantı yardımı: diğer telefon görünmüyorsa Talky neyi kontrol edeceğini ve onu nasıl davet edeceğini söyler.</string>
-    <string name="ios_whats_new_poc">POC kanallarında artık sadece dinlemiyor, konuşuyorsun da.</string>
-    <string name="ios_whats_new_rooms">Davetle girilen özel odalar, uzaktaki arkadaşlarla da konuşmak için. İnternet gerekir.</string>
     <string name="ios_whats_new_title">Talky %1$s yenilikleri</string>
-    <string name="ios_whats_new_try">POC\'de konuşmayı dene</string>
-    <string name="ios_whats_new_widgets">Ana Ekran için yeni widget\'lar ve yeni denetimler.</string>
     <string name="resta_why_broken">Bir şey çalışmıyor</string>
     <string name="resta_why_nobody">Konuşacak kimsem yok</string>
     <string name="resta_why_note">E-posta uygulaman, cevap yazılmış halde açılır: göndermen yeterli. En altta uygulama sürümünü, cihazı ve dili görürsün.</string>

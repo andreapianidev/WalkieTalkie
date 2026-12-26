@@ -145,3 +145,8 @@
 "guide_finish" = "开始吧";
 "resta.body" = "续订一年享优惠价：%1$@，原价 %2$@。";
 "resta.title.winback" = "优惠价，欢迎回来";
+"family_title" = "给家人的私密频道";
+"family_body" = "建一个私密房间，发送邀请：离得再远也能对讲。需要联网。";
+"family_watch" = "新功能：Apple Watch 也能对讲了。按住手腕上的按钮说话，回复直接在手表上听。iPhone 要放在附近。";
+"family_free" = "创建房间是 Talky Pro 的功能。受邀的人免费加入。";
+"family_open" = "打开私密房间";

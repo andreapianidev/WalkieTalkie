@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Traduce con Sonnet le chiavi che mancano nei .strings di Talky: quelli dell'iPhone e la tabella Tour, comune al Mac.
+"""Traduce con Sonnet le chiavi che mancano nei .strings di Talky: quelli dell'iPhone, la tabella Tour comune al Mac e l'Apple Watch.
 
     python3 scripts/traduci.py            traduce cio' che manca rispetto all'inglese e all'italiano
     python3 scripts/traduci.py --mancano  elenca soltanto
@@ -11,14 +11,16 @@ import json, re, subprocess, sys
 from pathlib import Path
 
 RADICE = Path(__file__).resolve().parent.parent
-TABELLE = (("WalkieTalkie", "Localizable.strings"), ("Shared/Tour", "Tour.strings"))
+TABELLE = (("WalkieTalkie", "Localizable.strings"), ("Shared/Tour", "Tour.strings"),
+           ("TalkyWatch", "Watch.strings"), ("TalkyWatch", "InfoPlist.strings"))
 TETTO = 200_000
 VOCE = re.compile(r'^"((?:[^"\\]|\\.)+)"\s*=\s*"((?:[^"\\]|\\.)*)"\s*;', re.M)
 SEGNO = re.compile(r"%(?:\d+\$)?(?:lld|@|d|f)|%%")
 ALFABETO = {"ar": "\u0600-\u06ff", "ja": "\u3040-\u30ff\u4e00-\u9fff", "ko": "\uac00-\ud7af", "ru": "\u0400-\u04ff",
             "th": "\u0e00-\u0e7f", "zh-Hans": "\u4e00-\u9fff", "zh-Hant": "\u4e00-\u9fff"}
 CONTESTO = ("Talky is an iPhone app: internet radio stations, live CB/shortwave/POC listening from real receivers, and a "
-            "walkie-talkie between nearby phones that both have Talky. Its paid version is called Talky Pro.")
+            "walkie-talkie between nearby phones that both have Talky. Private rooms let invited people talk over the internet, "
+            "also from an Apple Watch. Its paid version is called Talky Pro.")
 
 
 def voci(lingua, cartella, tabella):
@@ -41,7 +43,7 @@ def difetto(lingua, inglese, testo):
 
 def sonnet(lingua, blocco, esempi):
     richiesta = (f"{CONTESTO}\n\nTranslate these interface texts into the language with code {lingua}. Informal, natural, "
-                 "short: buttons and titles have little room. Keep Talky, Talky Pro, SCAN, CB, HF, POC, Wi-Fi, Bluetooth and "
+                 "short: buttons and titles have little room. Keep Talky, Talky Pro, Apple Watch, iPhone, SCAN, CB, HF, POC, Wi-Fi, Bluetooth and "
                  "every placeholder (%d, %@, %%) as they are. Never use the characters U+2014 or U+2013. The app already "
                  f"speaks like this, keep the same words and form of address:\n{json.dumps(esempi, ensure_ascii=False)}\n\n"
                  "Each text comes in English and Italian. Answer with a JSON object only, same keys, translated strings as "

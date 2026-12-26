@@ -2,7 +2,7 @@
 //  macTalky
 //
 //  Onboarding al primo avvio, replicato dallo spirito di quello iOS ma in
-//  forma di sheet desktop: 5 pagine, e la prima fa ascoltare una radio vera.
+//  forma di sheet desktop: 6 pagine, e la prima fa ascoltare una radio vera.
 //  Localizzato in-code in 18 lingue, le stesse di iOS (dalla 4.3.1 anche russo e arabo).
 
 import SwiftUI
@@ -311,7 +311,7 @@ struct OnboardingView: View {
 
     @ObservedObject private var live = LiveRadio.shared
     @State private var page = 0
-    private let pageCount = 5
+    private let pageCount = 6
 
     var body: some View {
         VStack(spacing: 0) {
@@ -323,15 +323,16 @@ struct OnboardingView: View {
             // tagliato contro il bordo inferiore.
             ScrollView(.vertical, showsIndicators: false) {
                 Group {
-                    // Prima una persona che parla, poi il ponte, il walkie e il
-                    // microfono.
+                    // Prima una persona che parla, poi il ponte, le stanze private,
+                    // il walkie e il microfono.
                     switch page {
                     case 0: VoicePage(ink: Talky.amber, paper: Talky.coal,
                                       words: PanoramaWords(overNoise: MacString.overNoise.text, noiseOnly: MacString.noiseOnly.text,
                                                            waiting: Tour.text("voice_waiting")),
                                       titleFont: .talkyTitle(21), bodyFont: .system(size: 13, design: .rounded), scopeHeight: 110)
                     case 1: bridgePage
-                    case 2: walkiePage
+                    case 2: familyPage
+                    case 3: walkiePage
                     case micPage: networkPage
                     default: widgetsPage
                     }
@@ -394,7 +395,7 @@ struct OnboardingView: View {
     }
 
     /// Indice della pagina che spiega a cosa serve il microfono.
-    private var micPage: Int { 3 }
+    private var micPage: Int { 4 }
 
     /// Avanza di una pagina. Uscendo da `micPage` con il permesso ancora da
     /// decidere si presenta prima il prompt di sistema e si aspetta la risposta,
@@ -495,6 +496,22 @@ struct OnboardingView: View {
                 .font(.talkyTitle(21))
                 .foregroundStyle(Talky.text)
             Text(Tour.text("bridge_body") + "\n\n" + Tour.text("bridge_auto"))
+                .font(.system(size: 13, design: .rounded))
+                .foregroundStyle(Talky.dim)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .multilineTextAlignment(.center)
+        .padding(.horizontal, 40)
+    }
+
+    private var familyPage: some View {
+        VStack(spacing: 18) {
+            FamilyStage(ink: Talky.amber, isRunning: true)
+                .frame(width: 380, height: 130)
+            Text(Tour.text("family_title"))
+                .font(.talkyTitle(21))
+                .foregroundStyle(Talky.text)
+            Text([Tour.text("family_body"), Tour.text("family_watch"), Tour.text("family_free")].joined(separator: "\n\n"))
                 .font(.system(size: 13, design: .rounded))
                 .foregroundStyle(Talky.dim)
                 .fixedSize(horizontal: false, vertical: true)

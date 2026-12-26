@@ -9,8 +9,8 @@ import SwiftUI
 
 enum WhatsNew {
     /// La versione di cui parla il foglio. Quando cambiano le novita' cambiano
-    /// anche questo numero e i testi `whats_new_*`.
-    static let notesVersion = "4.0"
+    /// anche questo numero e le righe qui sotto.
+    static let notesVersion = "4.5"
 
     private static let seenKey = "talky_whats_new_seen"
 
@@ -18,7 +18,7 @@ enum WhatsNew {
         Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
     }
 
-    /// Vero sulla 4.0 (e sulle 4.0.x) finche' il foglio non e' stato visto. Chi
+    /// Vero sulla 4.5 (e sulle 4.5.x) finche' il foglio non e' stato visto. Chi
     /// installa adesso lo segna come visto alla fine dell'onboarding.
     static var isPending: Bool {
         appVersion.hasPrefix(notesVersion)
@@ -31,7 +31,7 @@ enum WhatsNew {
 }
 
 struct WhatsNewSheet: View {
-    /// Porta alla novita' principale, il POC su cui si parla.
+    /// Porta alla novita' principale, le stanze private.
     let onTry: () -> Void
 
     @Environment(\.dismiss) private var dismiss
@@ -45,15 +45,11 @@ struct WhatsNewSheet: View {
                         .foregroundColor(Color("PrimaryTextColor"))
                         .padding(.top, 28)
 
-                    // Solo quello che c'e' su questo iPhone: POC e stanze
-                    // vogliono iOS 16, i widget nuovi iOS 17. L'aiuto al
-                    // collegamento c'e' ovunque.
+                    // Le stanze vogliono iOS 16, l'aiuto al collegamento c'e' ovunque.
                     if #available(iOS 16.0, *) {
-                        row("dot.radiowaves.up.forward", "whats_new_poc".localized)
-                        row("key.fill", "whats_new_rooms".localized)
-                    }
-                    if #available(iOS 17.0, *) {
-                        row("square.grid.2x2", "whats_new_widgets".localized)
+                        row("applewatch.radiowaves.left.and.right", Tour.text("family_watch"))
+                        row("lock.fill", Tour.text("family_body"))
+                        row("star.fill", Tour.text("family_free"))
                     }
                     row("questionmark.circle", "whats_new_pairing".localized)
                 }
@@ -71,7 +67,7 @@ struct WhatsNewSheet: View {
                         // schermata del walkie, non sotto un foglio che scende.
                         DispatchQueue.main.asyncAfter(deadline: .now() + 0.4, execute: onTry)
                     } label: {
-                        Text("whats_new_try".localized)
+                        Text(Tour.text("family_open"))
                             .font(.body.weight(.semibold))
                             .foregroundColor(Color("BackgroundColor"))
                             .frame(maxWidth: .infinity)

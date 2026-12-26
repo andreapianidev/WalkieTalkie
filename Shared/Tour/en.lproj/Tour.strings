@@ -145,3 +145,8 @@
 "guide_done_title" = "It works, you can hear each other!";
 "guide_done_body" = "Next time just open Talky on both, hold and talk.";
 "guide_finish" = "Let's start";
+"family_title" = "A private channel for your family";
+"family_body" = "Create a private room and send the invite: you talk to each other even when you're far apart. It needs internet.";
+"family_watch" = "New: you can also talk from your Apple Watch. Hold the button on your wrist, speak, and hear the reply right there. Keep your iPhone nearby.";
+"family_free" = "Creating a room is part of Talky Pro. Everyone you invite joins for free.";
+"family_open" = "Open private rooms";

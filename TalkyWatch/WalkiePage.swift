@@ -1,21 +1,31 @@
 //creato da Andrea Piani - 12/11/26 - https://www.andreapiani.com - WalkiePage.swift
 //  TalkyWatch
 //
-//  Il PTT sul polso: finche' il dito resta sul tasto l'iPhone trasmette con
-//  il suo microfono, sullo stesso canale e agli stessi dispositivi del
-//  walkie. Utile con il telefono sul cruscotto o nello zaino.
+//  Il PTT sul polso. Con una stanza privata aperta sull'iPhone si parla e si
+//  sente dal Watch. Senza stanza il tasto fa trasmettere l'iPhone con il suo
+//  microfono, sullo stesso canale e agli stessi dispositivi del walkie: utile
+//  con il telefono sul cruscotto o nello zaino.
 
 import SwiftUI
 import WatchKit
 
 struct WalkiePage: View {
+    let isFront: Bool
     @EnvironmentObject private var phone: PhoneLink
+    @Environment(\.scenePhase) private var scenePhase
+    @GestureState private var held = false
     @State private var pressed = false
-    @State private var away = false
+    /// Il passaggio in corso e' in una stanza: il rilascio va dove e' andata la pressione.
+    @State private var pressedInRoom = false
+    /// Perche' l'ultima pressione non e' passata.
+    @State private var problem: String?
+
+    private var inRoom: Bool { !phone.room.isEmpty }
 
     var body: some View {
         VStack(spacing: 8) {
-            Text(phone.channel.isEmpty ? "WALKIE" : phone.channel.uppercased())
+            Label(title, systemImage: "lock.fill")
+                .labelStyle(RoomLabel(locked: inRoom))
                 .font(.system(.caption, design: .monospaced).weight(.heavy))
                 .foregroundStyle(TalkyDial.amber)
                 .lineLimit(1)
@@ -26,48 +36,108 @@ struct WalkiePage: View {
                 .overlay(Circle().stroke(TalkyDial.amber, lineWidth: 3))
                 .overlay {
                     VStack(spacing: 2) {
-                        Image(systemName: "mic.fill").font(.title2)
+                        Image(systemName: !pressed && !phone.talker.isEmpty ? "speaker.wave.2.fill" : "mic.fill").font(.title2)
                         Text(pressed ? "wr_talking".wrist : "PTT")
                             .font(.system(.caption2, design: .monospaced).weight(.bold))
                     }
                     .foregroundStyle(pressed ? .black : .white)
                 }
                 .frame(maxWidth: 110, maxHeight: 110)
-                .gesture(
-                    DragGesture(minimumDistance: 0)
-                        .onChanged { _ in if !pressed { press(true) } }
-                        .onEnded { _ in press(false) }
-                )
+                .contentShape(Circle())
+                // GestureState torna falso anche quando il gesto viene annullato
+                // (cambio pagina, polso abbassato): il tasto non resta premuto.
+                .highPriorityGesture(DragGesture(minimumDistance: 0).updating($held) { _, state, _ in state = true })
+                .onChange(of: held) { _, down in down ? press() : release() }
                 .accessibilityLabel("wr_hold".wrist)
                 .accessibilityAddTraits(.isButton)
 
             Text(status)
                 .font(.footnote)
                 .multilineTextAlignment(.center)
-                .foregroundStyle(away || phone.peers == 0 ? TalkyDial.color(.closed) : .secondary)
+                .foregroundStyle(problem != nil || (!inRoom && phone.peers == 0) ? TalkyDial.color(.closed) : .secondary)
                 .lineLimit(3)
                 .minimumScaleFactor(0.7)
         }
         .padding(.horizontal, 4)
+        .onChange(of: isFront && scenePhase == .active, initial: true) { _, open in
+            if !open { release() }
+            phone.listen(open)
+        }
+    }
+
+    private var title: String {
+        if inRoom { return phone.room }
+        return phone.channel.isEmpty ? "WALKIE" : phone.channel.uppercased()
     }
 
     private var status: String {
-        if away { return "wr_phone_away".wrist }
+        if let problem { return problem.wrist }
+        if inRoom {
+            if pressed { return "wr_hold_on".wrist }
+            if !phone.talker.isEmpty { return phone.talker }
+            return phone.roomPeers == 0 ? "wr_room_empty".wrist : String(format: "wr_peers".wrist, phone.roomPeers)
+        }
         if phone.peers == 0 { return "wr_nobody".wrist }
         if pressed { return "wr_phone_mic".wrist }
         return String(format: "wr_peers".wrist, phone.peers)
     }
 
-    private func press(_ down: Bool) {
-        pressed = down
-        WKInterfaceDevice.current().play(down ? .start : .stop)
+    private func press() {
+        guard !pressed else { return }
+        pressed = true
+        pressedInRoom = inRoom
+        problem = nil
+        WKInterfaceDevice.current().play(.start)
         Task {
-            let result = await phone.ptt(down)
-            away = result == .phoneAway
-            // Nessuno dall'altra parte: lo si sente subito, senza guardare.
-            if down, result == .phoneAway || result == .sent(peers: 0) {
-                WKInterfaceDevice.current().play(.failure)
+            if pressedInRoom {
+                let result = await phone.pressRoom()
+                switch result {
+                case .onAir: break
+                case .askedMic: pressed = false
+                case .connecting: fail("wr_room_wait")
+                case .openPhone: fail("wr_open_phone")
+                case .micDenied: fail("wr_mic_denied")
+                case .phoneAway: fail("wr_phone_away")
+                }
+                // Lasciato mentre l'iPhone rispondeva: il microfono non resta acceso.
+                if result == .onAir, !pressed { phone.releaseRoom() }
+            } else {
+                switch await phone.ptt(true) {
+                case .phoneAway: fail("wr_phone_away")
+                // Nessuno dall'altra parte: lo si sente subito, senza guardare.
+                case .sent(peers: 0): WKInterfaceDevice.current().play(.failure)
+                case .sent: break
+                }
             }
+        }
+    }
+
+    private func release() {
+        guard pressed else { return }
+        pressed = false
+        WKInterfaceDevice.current().play(.stop)
+        if pressedInRoom {
+            phone.releaseRoom()
+        } else {
+            Task { _ = await phone.ptt(false) }
+        }
+    }
+
+    private func fail(_ why: String) {
+        problem = why
+        pressed = false
+        WKInterfaceDevice.current().play(.failure)
+    }
+}
+
+/// Il lucchetto c'e' solo nelle stanze private.
+private struct RoomLabel: LabelStyle {
+    let locked: Bool
+
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(spacing: 4) {
+            if locked { configuration.icon }
+            configuration.title
         }
     }
 }

@@ -1,5 +1,9 @@
 <resources>
     <!-- Generato da scripts/importa_testi.py: non si modifica a mano. -->
+    <string name="family_body">プライベートルームを作って招待を送ろう。離れていても話せるよ。インターネットが必要。</string>
+    <string name="family_free">ルーム作成はTalky Proの機能。招待された人は無料で参加できるよ。</string>
+    <string name="family_open">プライベートルームを開く</string>
+    <string name="family_title">家族専用のプライベートチャンネル</string>
     <string name="ios_ads_removed_active">広告はオフです</string>
     <string name="ios_ads_removed_remaining">残り%1$d分</string>
     <string name="ios_ads_section_title">広告とプライバシー</string>
@@ -415,11 +419,7 @@
     <string name="ios_watch_ad_remove_ads_subtitle">1時間広告なし</string>
     <string name="ios_website">ウェブサイト</string>
     <string name="ios_whats_new_pairing">接続のサポート：相手の端末が見つからないとき、確認することと招待の方法をTalkyが案内します。</string>
-    <string name="ios_whats_new_poc">POCチャンネルで、聴くだけでなく話せるようになりました。</string>
-    <string name="ios_whats_new_rooms">招待制のプライベートルームで、離れた友だちとも話せます。インターネットが必要です。</string>
     <string name="ios_whats_new_title">Talky %1$s の新機能</string>
-    <string name="ios_whats_new_try">POCで話してみる</string>
-    <string name="ios_whats_new_widgets">ホーム画面用の新しいウィジェットと新しいコントロール。</string>
     <string name="resta_why_broken">うまく動かない機能がある</string>
     <string name="resta_why_nobody">話す相手がいない</string>
     <string name="resta_why_note">回答が入力された状態でメールが開くので、送信するだけです。末尾でアプリのバージョン、デバイス、言語を確認できます。</string>

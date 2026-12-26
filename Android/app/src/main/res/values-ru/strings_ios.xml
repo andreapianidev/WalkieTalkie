@@ -1,5 +1,9 @@
 <resources>
     <!-- Generato da scripts/importa_testi.py: non si modifica a mano. -->
+    <string name="family_body">Создай приватную комнату и отправь приглашение: общайтесь, даже когда вы далеко. Нужен интернет.</string>
+    <string name="family_free">Создание комнаты входит в Talky Pro. Приглашённые заходят бесплатно.</string>
+    <string name="family_open">Открыть приватные комнаты</string>
+    <string name="family_title">Личный канал для семьи</string>
     <string name="ios_ads_removed_active">Реклама отключена</string>
     <string name="ios_ads_removed_remaining">Осталось: %1$d мин</string>
     <string name="ios_ads_section_title">Реклама и конфиденциальность</string>
@@ -415,11 +419,7 @@
     <string name="ios_watch_ad_remove_ads_subtitle">Без рекламы на 1 час</string>
     <string name="ios_website">Сайт</string>
     <string name="ios_whats_new_pairing">Помощь с подключением: если другой телефон не появляется, Talky подскажет, что проверить и как его пригласить.</string>
-    <string name="ios_whats_new_poc">В каналах POC теперь можно говорить, а не только слушать.</string>
-    <string name="ios_whats_new_rooms">Приватные комнаты по приглашению, чтобы говорить и с далёкими друзьями. Нужен интернет.</string>
     <string name="ios_whats_new_title">Что нового в Talky %1$s</string>
-    <string name="ios_whats_new_try">Попробуйте поговорить в POC</string>
-    <string name="ios_whats_new_widgets">Новые виджеты для экрана «Домой» и новые элементы управления.</string>
     <string name="resta_why_broken">Что-то не работает</string>
     <string name="resta_why_nobody">Мне не с кем общаться</string>
     <string name="resta_why_note">Откроется ваша почта с уже написанным ответом: останется только отправить. Внизу вы увидите версию приложения, устройство и язык.</string>

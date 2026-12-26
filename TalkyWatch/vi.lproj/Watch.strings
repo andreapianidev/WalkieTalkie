@@ -17,3 +17,8 @@
 "wr_pro_bands" = "Tình trạng băng tần thuộc Talky Pro.";
 "wr_best" = "Tốt nhất lúc này";
 "wr_noaa" = "Không có dữ liệu NOAA.";
+"wr_hold_on" = "Nói xong rồi thả tay.";
+"wr_room_empty" = "Giờ trong phòng không có ai khác.";
+"wr_room_wait" = "Đang kết nối vào phòng, chờ chút rồi thử lại.";
+"wr_open_phone" = "Mở Talky trên iPhone trước đã.";
+"wr_mic_denied" = "Talky không dùng được micro. Hãy bật trong phần cài đặt của Watch.";

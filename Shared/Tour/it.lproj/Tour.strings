@@ -145,3 +145,8 @@
 "guide_done_title" = "Funziona, vi sentite!";
 "guide_done_body" = "La prossima volta basta aprire Talky su tutti e due, tenere premuto e parlare.";
 "guide_finish" = "Cominciamo";
+"family_title" = "Un canale privato per la famiglia";
+"family_body" = "Crea una stanza privata e manda l'invito: vi parlate anche da lontano. Serve internet.";
+"family_watch" = "Novità: si parla anche dall'Apple Watch. Tieni premuto il tasto sul polso, parla e senti lì la risposta. Tieni l'iPhone vicino.";
+"family_free" = "Creare una stanza fa parte di Talky Pro. Chi inviti entra gratis.";
+"family_open" = "Apri le stanze private";

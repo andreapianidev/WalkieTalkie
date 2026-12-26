@@ -17,3 +17,8 @@
 "wr_pro_bands" = "Bandbedingungen gehören zu Talky Pro.";
 "wr_best" = "Jetzt am besten";
 "wr_noaa" = "NOAA-Daten nicht verfügbar.";
+"wr_hold_on" = "Sprich und lass dann los.";
+"wr_room_empty" = "Gerade ist sonst niemand im Raum.";
+"wr_room_wait" = "Verbinde mit dem Raum, versuch es gleich nochmal.";
+"wr_open_phone" = "Öffne zuerst Talky auf dem iPhone.";
+"wr_mic_denied" = "Talky kann das Mikrofon nicht nutzen. Aktiviere es in den Watch-Einstellungen.";

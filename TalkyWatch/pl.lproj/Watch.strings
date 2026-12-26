@@ -17,3 +17,8 @@
 "wr_pro_bands" = "Warunki pasm są częścią Talky Pro.";
 "wr_best" = "Najlepsze teraz";
 "wr_noaa" = "Dane NOAA niedostępne.";
+"wr_hold_on" = "Powiedz, a potem puść.";
+"wr_room_empty" = "Teraz nikogo więcej nie ma w pokoju.";
+"wr_room_wait" = "Łączę z pokojem, spróbuj za chwilę.";
+"wr_open_phone" = "Najpierw otwórz Talky na iPhonie.";
+"wr_mic_denied" = "Talky nie ma dostępu do mikrofonu. Włącz go w ustawieniach Apple Watch.";

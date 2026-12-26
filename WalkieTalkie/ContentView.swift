@@ -396,13 +396,14 @@ struct ContentView: View {
         }
     }
 
-    /// Il tasto del foglio delle novita': si parla sul POC.
+    /// Il tasto del foglio delle novita': la lista del POC, con le stanze private in cima.
     private func tryWhatsNew() {
         guard #available(iOS 16.0, *) else { return }
         selectedTab = 0
         if isRadioMode { switchMode(toRadio: false) }
         if !isPoweredOn { togglePower() }
         selectBand(.poc)
+        showLiveChannels = true
     }
 
     /// Shows the WT/FM toggle discovery hint once, only after onboarding is done.

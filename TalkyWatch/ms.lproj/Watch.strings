@@ -17,3 +17,8 @@
 "wr_pro_bands" = "Keadaan jalur adalah sebahagian Talky Pro.";
 "wr_best" = "Terbaik sekarang";
 "wr_noaa" = "Data NOAA tidak tersedia.";
+"wr_hold_on" = "Cakap, lepas tu lepaskan.";
+"wr_room_empty" = "Takde orang lain dalam bilik sekarang.";
+"wr_room_wait" = "Tengah sambung ke bilik, cuba lagi kejap.";
+"wr_open_phone" = "Buka Talky kat iPhone dulu.";
+"wr_mic_denied" = "Talky tak boleh guna mikrofon. Hidupkan dalam tetapan Watch.";

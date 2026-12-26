@@ -145,3 +145,8 @@
 "guide_finish" = "Başlayalım";
 "resta.body" = "Bir yıl boyunca indirimli fiyatla kal: %2$@ yerine %1$@.";
 "resta.title.winback" = "İndirimle geri dön";
+"family_title" = "Ailen için özel bir kanal";
+"family_body" = "Özel bir oda oluştur ve davet gönder: uzakta olsanız bile konuşun. İnternet gerekir.";
+"family_watch" = "Yeni: Apple Watch'tan da konuşabilirsin. Bileğindeki düğmeyi basılı tut, konuş ve yanıtı hemen oradan duy. iPhone yakınında olsun.";
+"family_free" = "Oda oluşturmak Talky Pro'ya dahil. Davet ettiğin herkes ücretsiz katılır.";
+"family_open" = "Özel odaları aç";

@@ -23,7 +23,7 @@ adatta() { sed -E -e "$corpi" -e 's/Color\("/tinta("/g; s/^private (struct|exten
 adatta < WalkieTalkie/IAP/PaywallView.swift > "$d/Paywall.swift"
 xcrun swiftc -suppress-warnings -parse-as-library -o "$app/MacOS/Prova" "$d/Pagine.swift" "$d/Paywall.swift" \
   scripts/prove/onboarding_schermate.swift WalkieTalkie/OnboardingStrings.swift \
-  WalkieTalkie/IAP/{IAPProducts,PianiPaywall}.swift Shared/Tour/{PaywallFocus,TuningStage,BridgeStage,ProPerks,Spaziatura,LegalPage}.swift \
+  WalkieTalkie/IAP/{IAPProducts,PianiPaywall}.swift Shared/Tour/{PaywallFocus,TuningStage,BridgeStage,FamilyStage,ProPerks,Spaziatura,LegalPage}.swift \
   Shared/RealRadio/{VoicePage,PanoramaView,Panorama,LiveTypes,KiwiSDR,LiveLinks,CitizensBand,MumbleWire,MumbleListener,MumbleTalk,MicTap}.swift
 for l in WalkieTalkie/*.lproj; do
   mkdir -p "$app/Resources/$(basename "$l")"

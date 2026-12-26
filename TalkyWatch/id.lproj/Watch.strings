@@ -17,3 +17,8 @@
 "wr_pro_bands" = "Kondisi band termasuk Talky Pro.";
 "wr_best" = "Terbaik sekarang";
 "wr_noaa" = "Data NOAA tidak tersedia.";
+"wr_hold_on" = "Bicara, lalu lepas.";
+"wr_room_empty" = "Belum ada orang lain di ruang ini.";
+"wr_room_wait" = "Menghubungkan ke ruang, coba lagi sebentar.";
+"wr_open_phone" = "Buka Talky di iPhone dulu.";
+"wr_mic_denied" = "Talky tidak bisa pakai mikrofon. Aktifkan di pengaturan Watch.";

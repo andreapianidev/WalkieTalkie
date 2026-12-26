@@ -158,8 +158,15 @@ final class LiveRadio: ObservableObject {
     /// Ascolto fermato perche' l'app e' andata in background senza Pro.
     @Published private(set) var isSuspended = false
     @Published var volume: Float = 0.9 {
-        didSet { player.setVolume(volume) }
+        didSet { applyVolume() }
     }
+    /// La voce della stanza la sta suonando l'Apple Watch: qui si resta muti,
+    /// ma collegati.
+    var isHeardOnWrist = false {
+        didSet { if isHeardOnWrist != oldValue { applyVolume() } }
+    }
+    /// Copia della voce delle stanze per l'Apple Watch.
+    var roomVoice: (@Sendable (PCMChunk) -> Void)?
 
     var hfChannels: [HFChannel] { HFChannel.all }
     /// Il nome da mostrare in HF: la stazione scelta, o la frequenza della voce trovata.
@@ -202,6 +209,9 @@ final class LiveRadio: ObservableObject {
     /// Il nome scelto da chi usa Talky, lo stesso a ogni collegamento.
     private var username: String { MumbleManners.nickname }
     private let mic = MumbleMic()
+    private let wristMic = RelayedMic()
+    /// Il passaggio in corso viene dall'Apple Watch.
+    private var overFromWrist = false
     private var micPump: Task<Void, Never>?
     private var micFeed: AsyncStream<Data>.Continuation?
     /// Ogni pressione ha il suo numero: dopo ogni attesa in startTalking si
@@ -600,7 +610,7 @@ final class LiveRadio: ObservableObject {
                 return
             }
             let show: @Sendable (KiwiReceiver, SpectrumSweep, Tuning) -> Void = { [weak self] receiver, sweep, tuning in
-                Task { @MainActor in self?.watchHunt(gen, receiver, sweep, tuning) }
+                Task { @MainActor [weak self] in self?.watchHunt(gen, receiver, sweep, tuning) }
             }
             let found = await VoiceHunt.find(among: self.huntWaves(), skipping: self.heardVoices, watch: show)
             guard self.generation == gen, !Task.isCancelled else {
@@ -860,7 +870,8 @@ final class LiveRadio: ObservableObject {
     /// Premuto il tasto: microfono acceso, voce nel canale finche' non si rilascia.
     /// `bySystem`: il passaggio l'ha aperto Push to Talk di Apple, e il
     /// microfono aspetta che iOS attivi la sessione audio.
-    func startTalking(bySystem: Bool = false) {
+    /// `fromWrist`: la voce la manda l'Apple Watch, il microfono qui resta spento.
+    func startTalking(bySystem: Bool = false, fromWrist: Bool = false) {
         guard band == .poc, canTalk, !isTalking, let listener = mumble else {
             // Push to Talk ha gia' aperto il passaggio: si richiude, altrimenti
             // iOS resta "in trasmissione" senza voce.
@@ -869,10 +880,12 @@ final class LiveRadio: ObservableObject {
         }
         isTalking = true
         overBySystem = bySystem
+        overFromWrist = fromWrist
+        if fromWrist { wristMic.begin() }
         press += 1
         let mine = press
         Task { [weak self] in
-            let granted = await MumbleMic.requestAccess()
+            let granted = fromWrist ? true : await MumbleMic.requestAccess()
             guard let self, self.press == mine, self.isTalking else { return }
             guard granted else {
                 self.micDenied = true
@@ -894,7 +907,7 @@ final class LiveRadio: ObservableObject {
                 await listener.endTalking(over: over)
                 return
             }
-            let (feed, sink) = AsyncStream.makeStream(of: Data.self, bufferingPolicy: .bufferingNewest(50))
+            let (feed, sink) = AsyncStream.makeStream(of: Data.self, bufferingPolicy: .bufferingNewest(fromWrist ? 250 : 50))
             self.micFeed = sink
             // Un solo consumatore, cosi' i pacchetti partono nell'ordine in cui arrivano.
             self.micPump = Task.detached(priority: .userInitiated) {
@@ -907,7 +920,9 @@ final class LiveRadio: ObservableObject {
                 Task { await listener.keeperTalk() }
             }
             self.micBitRate = bitRate
-            if bySystem, !self.systemSessionActive {
+            if fromWrist {
+                if !self.wristMic.open(bitRate: bitRate, { sink.yield($0) }) { self.stopTalking() }
+            } else if bySystem, !self.systemSessionActive {
                 self.micWaiting = true
             } else {
                 self.openMic(systemSession: bySystem)
@@ -940,15 +955,46 @@ final class LiveRadio: ObservableObject {
         isTalking = false
         press += 1
         micWaiting = false
-        mic.stop()
+        if overFromWrist {
+            overFromWrist = false
+            wristMic.close()
+        } else {
+            mic.stop()
+        }
         micFeed?.finish()
         micFeed = nil
         micPump = nil
-        player.setVolume(volume)
+        applyVolume()
         if overBySystem {
             overBySystem = false
             endSystemTransmission()
         }
+    }
+
+    private func applyVolume() {
+        player.setVolume(isTalking || isHeardOnWrist ? 0 : volume)
+    }
+
+    // MARK: Apple Watch nelle stanze
+
+    /// Tasto premuto sul Watch. Le regole si accettano sull'iPhone, e senza
+    /// Pro in background la stanza e' ferma: in quei casi serve il telefono.
+    func pressFromWrist() -> WristPress {
+        guard room != nil, !isSuspended, MumbleManners.rulesAccepted else { return .needsPhone }
+        guard state == .online, inRoom, canTalk, !isTalking else { return .notReady }
+        startTalking(fromWrist: true)
+        return .talking
+    }
+
+    enum WristPress { case talking, notReady, needsPhone }
+
+    func wristVoice(_ samples: [Float]) {
+        guard overFromWrist else { return }
+        wristMic.feed(samples)
+    }
+
+    func releaseFromWrist() {
+        if overFromWrist { stopTalking() }
     }
 
     /// Il gettone Push to Talk di questo telefono al custode della stanza.
@@ -1173,6 +1219,7 @@ final class LiveRadio: ObservableObject {
         let gen = generation
         let player = player
         let bands = soundBands
+        let toWrist = room == nil ? nil : roomVoice
         bands.reset()
         state = .connecting
         talker = nil
@@ -1182,6 +1229,7 @@ final class LiveRadio: ObservableObject {
             var watch = SilenceWatch()
             for await chunk in audio {
                 player.play(chunk)
+                toWrist?(chunk)
                 bands.ingest(chunk.samples, rate: chunk.sampleRate)
                 if watch.isOver(after: chunk) { await self?.voiceEnded(gen) }
             }

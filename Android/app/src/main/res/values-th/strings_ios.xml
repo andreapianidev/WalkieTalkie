@@ -1,5 +1,9 @@
 <resources>
     <!-- Generato da scripts/importa_testi.py: non si modifica a mano. -->
+    <string name="family_body">สร้างห้องส่วนตัวแล้วส่งคำเชิญ คุยกันได้แม้อยู่ไกล ต้องใช้อินเทอร์เน็ต</string>
+    <string name="family_free">การสร้างห้องเป็นส่วนหนึ่งของ Talky Pro คนที่คุณชวนเข้าร่วมฟรี</string>
+    <string name="family_open">เปิดห้องส่วนตัว</string>
+    <string name="family_title">ช่องส่วนตัวสำหรับครอบครัว</string>
     <string name="ios_ads_removed_active">ปิดโฆษณาแล้ว</string>
     <string name="ios_ads_removed_remaining">เหลืออีก %1$d นาที</string>
     <string name="ios_ads_section_title">โฆษณาและความเป็นส่วนตัว</string>
@@ -415,11 +419,7 @@
     <string name="ios_watch_ad_remove_ads_subtitle">ไม่มีโฆษณา 1 ชั่วโมง</string>
     <string name="ios_website">เว็บไซต์</string>
     <string name="ios_whats_new_pairing">ช่วยเชื่อมต่อ: ถ้าไม่เห็นโทรศัพท์อีกเครื่อง Talky จะบอกว่าต้องตรวจอะไรและเชิญอย่างไร</string>
-    <string name="ios_whats_new_poc">ในช่อง POC ตอนนี้พูดได้แล้ว ไม่ใช่แค่ฟัง</string>
-    <string name="ios_whats_new_rooms">ห้องส่วนตัวแบบเชิญ เพื่อคุยกับเพื่อนที่อยู่ไกลได้ด้วย ต้องใช้อินเทอร์เน็ต</string>
     <string name="ios_whats_new_title">มีอะไรใหม่ใน Talky %1$s</string>
-    <string name="ios_whats_new_try">ลองพูดใน POC</string>
-    <string name="ios_whats_new_widgets">วิดเจ็ตใหม่สำหรับหน้าจอโฮมและตัวควบคุมใหม่</string>
     <string name="resta_why_broken">มีบางอย่างใช้งานไม่ได้</string>
     <string name="resta_why_nobody">ไม่มีใครให้คุยด้วย</string>
     <string name="resta_why_note">อีเมลของคุณจะเปิดขึ้นพร้อมคำตอบที่เขียนไว้แล้ว แค่กดส่ง ด้านล่างจะเห็นเวอร์ชันแอป อุปกรณ์ และภาษา</string>

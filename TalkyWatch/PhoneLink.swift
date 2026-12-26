@@ -6,6 +6,7 @@
 //  ricevuto lo conserva watchOS, quindi al riavvio le stazioni ci sono gia'
 //  anche con l'iPhone lontano.
 
+import AVFAudio
 import Foundation
 import OSLog
 import WatchConnectivity
@@ -19,10 +20,27 @@ final class PhoneLink: NSObject, ObservableObject {
     @Published private(set) var phonePro = false
     @Published private(set) var peers = 0
     @Published private(set) var channel = ""
+    /// La stanza privata aperta sull'iPhone, vuota se non c'e'.
+    @Published private(set) var room = ""
+    @Published private(set) var roomPeers = 0
+    @Published private(set) var talker = ""
+
+    private let talk = WristTalk()
+    private var turn: UInt8 = 0
+    /// La pagina del walkie e' davanti: la voce della stanza si vuole qui.
+    private var isListening = false
+    /// La radio del Watch lascia l'audio alla stanza.
+    var onRoomAudio: () -> Void = {}
 
     enum Push: Equatable {
         case sent(peers: Int)
         case phoneAway
+    }
+
+    enum RoomPush {
+        case onAir, connecting, openPhone, phoneAway, micDenied
+        /// Il permesso e' appena stato chiesto: il tasto va premuto di nuovo.
+        case askedMic
     }
 
     func start() {
@@ -32,6 +50,10 @@ final class PhoneLink: NSObject, ObservableObject {
             favorites = Array(stations.prefix(3))
             phonePro = true
             peers = 2
+            if ShotMode.room {
+                room = "K7P2-QX9A"
+                roomPeers = 3
+            }
             return
         }
         #endif
@@ -55,6 +77,69 @@ final class PhoneLink: NSObject, ObservableObject {
         return result
     }
 
+    // MARK: stanza privata
+
+    /// Il microfono parte subito, prima della risposta: la prima sillaba non si perde.
+    func pressRoom() async -> RoomPush {
+        switch AVAudioApplication.shared.recordPermission {
+        case .undetermined:
+            return await AVAudioApplication.requestRecordPermission() ? .askedMic : .micDenied
+        case .denied: return .micDenied
+        default: break
+        }
+        let session = WCSession.default
+        guard session.activationState == .activated, session.isReachable else { return .phoneAway }
+        onRoomAudio()
+        turn &+= 1
+        let mine = turn
+        async let answer = ask(WristPacket(.press, turn: mine))
+        let started = talk.startMic { voice in
+            WCSession.default.sendMessageData(WristPacket(.voice, turn: mine, voice: voice).data, replyHandler: nil, errorHandler: nil)
+        }
+        let reply = await answer
+        guard started else {
+            _ = await ask(WristPacket(.release, turn: mine))
+            return .micDenied
+        }
+        guard reply == .onAir else {
+            if turn == mine { talk.stopMic() }
+            log.notice("stanza: passaggio rifiutato, \(String(describing: reply))")
+            return switch reply {
+            case .connecting: .connecting
+            case .openPhone: .openPhone
+            default: .phoneAway
+            }
+        }
+        return .onAir
+    }
+
+    func releaseRoom() {
+        talk.stopMic()
+        send(WristPacket(.release, turn: turn))
+    }
+
+    func listen(_ on: Bool) {
+        isListening = on
+        if !on {
+            talk.stop()
+            talker = ""
+        }
+        send(WristPacket(on ? .listening : .notListening))
+    }
+
+    private func send(_ packet: WristPacket) {
+        let session = WCSession.default
+        guard session.activationState == .activated, session.isReachable else { return }
+        session.sendMessageData(packet.data, replyHandler: nil, errorHandler: nil)
+    }
+
+    private func ask(_ packet: WristPacket) async -> WristAnswer? {
+        await withCheckedContinuation { cont in
+            WCSession.default.sendMessageData(packet.data, replyHandler: { cont.resume(returning: WristAnswer($0)) },
+                                              errorHandler: { _ in cont.resume(returning: nil) })
+        }
+    }
+
     private func apply(_ context: [String: Any]) {
         if let data = context[WristKey.catalog] as? Data,
            let list = try? JSONDecoder().decode([WristStation].self, from: data) {
@@ -65,6 +150,12 @@ final class PhoneLink: NSObject, ObservableObject {
         phonePro = context[WristKey.pro] as? Bool ?? false
         peers = context[WristKey.peers] as? Int ?? 0
         channel = context[WristKey.channel] as? String ?? ""
+        let before = room
+        room = context[WristKey.room] as? String ?? ""
+        roomPeers = context[WristKey.roomPeers] as? Int ?? 0
+        // Stanza aperta con la pagina gia' davanti: l'iPhone non sa ancora
+        // che la voce si vuole qui.
+        if room != before, !room.isEmpty, isListening { listen(true) }
         log.notice("dall'iPhone \(self.stations.count) stazioni, \(self.favorites.count) preferite, \(self.peers) collegati")
     }
 }
@@ -77,5 +168,26 @@ extension PhoneLink: WCSessionDelegate {
 
     nonisolated func session(_ session: WCSession, didReceiveApplicationContext context: [String: Any]) {
         Task { @MainActor in self.apply(context) }
+    }
+
+    nonisolated func sessionReachabilityDidChange(_ session: WCSession) {
+        guard session.isReachable else { return }
+        Task { @MainActor in if self.isListening { self.listen(true) } }
+    }
+
+    nonisolated func session(_ session: WCSession, didReceiveMessage message: [String: Any]) {
+        guard let name = message[WristKey.talker] as? String else { return }
+        Task { @MainActor in self.talker = name }
+    }
+
+    nonisolated func session(_ session: WCSession, didReceiveMessageData data: Data) {
+        guard let packet = WristPacket(data), packet.kind == .voice else { return }
+        DispatchQueue.main.async {
+            MainActor.assumeIsolated {
+                guard self.isListening else { return }
+                self.onRoomAudio()
+                self.talk.play(packet.voice)
+            }
+        }
     }
 }

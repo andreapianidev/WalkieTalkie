@@ -1,5 +1,9 @@
 <resources>
     <!-- Generato da scripts/importa_testi.py: non si modifica a mano. -->
+    <string name="family_body">Create a private room and send the invite: you talk to each other even when you\'re far apart. It needs internet.</string>
+    <string name="family_free">Creating a room is part of Talky Pro. Everyone you invite joins for free.</string>
+    <string name="family_open">Open private rooms</string>
+    <string name="family_title">A private channel for your family</string>
     <string name="ios_ads_removed_active">Ads disabled</string>
     <string name="ios_ads_removed_remaining">Remaining: %1$d min</string>
     <string name="ios_ads_section_title">Ads &amp; Privacy</string>
@@ -415,11 +419,7 @@
     <string name="ios_watch_ad_remove_ads_subtitle">No ads for 1 hour</string>
     <string name="ios_website">Website</string>
     <string name="ios_whats_new_pairing">Help connecting: if the other phone doesn\'t show up, Talky tells you what to check and how to invite it.</string>
-    <string name="ios_whats_new_poc">On POC channels you can now talk, not just listen.</string>
-    <string name="ios_whats_new_rooms">Private rooms with an invite, to talk with friends far away too. They need internet.</string>
     <string name="ios_whats_new_title">What\'s new in Talky %1$s</string>
-    <string name="ios_whats_new_try">Try talking on POC</string>
-    <string name="ios_whats_new_widgets">New widgets for the Home Screen and new controls.</string>
     <string name="resta_why_broken">Something doesn\'t work</string>
     <string name="resta_why_nobody">I have nobody to talk to</string>
     <string name="resta_why_note">Your email opens with the answer already written: just send it. At the bottom you\'ll see the app version, device and language.</string>

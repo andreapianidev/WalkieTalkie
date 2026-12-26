@@ -17,3 +17,8 @@
 "wr_pro_bands" = "波段状况属于 Talky Pro。";
 "wr_best" = "当前最佳";
 "wr_noaa" = "没有 NOAA 数据。";
+"wr_hold_on" = "说完就松手。";
+"wr_room_empty" = "房间里现在没有别人。";
+"wr_room_wait" = "正在连接房间，稍后再试。";
+"wr_open_phone" = "先在 iPhone 上打开 Talky。";
+"wr_mic_denied" = "Talky 无法使用麦克风。请在手表设置中开启。";

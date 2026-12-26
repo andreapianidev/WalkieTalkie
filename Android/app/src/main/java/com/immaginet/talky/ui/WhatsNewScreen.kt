@@ -38,9 +38,8 @@ fun WhatsNewScreen(onTry: () -> Unit, onClose: () -> Unit) {
     val version = mapOf("version" to WhatsNew.NOTES_VERSION)
     LaunchedEffect(Unit) { FirebaseManager.trackEvent("whats_new_shown", version) }
     val rows = listOf(
-        R.drawable.ic_ui_antenna to R.string.ios_whats_new_poc,
-        R.drawable.ic_ui_mic to R.string.ios_whats_new_rooms,
-        R.drawable.ic_ui_widgets to R.string.ios_whats_new_widgets,
+        R.drawable.ic_ui_talk to R.string.family_body,
+        R.drawable.ic_ui_check to R.string.family_free,
         R.drawable.ic_ui_search to R.string.ios_whats_new_pairing
     )
     Column(Modifier.fillMaxSize().padding(24.dp)) {
@@ -70,7 +69,7 @@ fun WhatsNewScreen(onTry: () -> Unit, onClose: () -> Unit) {
                 onTry()
             },
             modifier = Modifier.fillMaxWidth()
-        ) { Text(stringResource(R.string.ios_whats_new_try), fontWeight = FontWeight.SemiBold) }
+        ) { Text(stringResource(R.string.family_open), fontWeight = FontWeight.SemiBold) }
         TextButton(onClick = onClose, modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.ios_got_it))
         }

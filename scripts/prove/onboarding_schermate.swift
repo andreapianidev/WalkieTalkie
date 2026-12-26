@@ -136,6 +136,7 @@ struct Schermate {
             ("1-ascolta", pagina, AnyView(voce)),
             ("3-due-talky", pagina, AnyView(TwoTalkyPage(isCurrent: true))),
             ("4-ponte", pagina, AnyView(BridgePage(isCurrent: true))),
+            ("5-famiglia", pagina, AnyView(FamilyPage(isCurrent: true))),
             ("6-scelta", pagina, AnyView(StartChoicePage(choose: { _ in })))
         ] + ["onboarding", "radio_pro_station", "live_feature_attempt", "second_session"].map {
             ("7-paywall-\($0)", CGSize(width: schermo.width, height: schermo.height - 59 - 34), AnyView(PaywallView(trigger: $0, feature: "scan")))

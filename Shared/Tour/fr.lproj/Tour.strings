@@ -145,3 +145,8 @@
 "guide_finish" = "C'est parti";
 "resta.body" = "Restez un an à prix réduit : %1$@ au lieu de %2$@.";
 "resta.title.winback" = "Revenez à prix réduit";
+"family_title" = "Un canal privé pour ta famille";
+"family_body" = "Crée un salon privé et envoie l'invitation : vous vous parlez même de loin. Internet requis.";
+"family_watch" = "Nouveau : parle aussi depuis ton Apple Watch. Maintiens le bouton au poignet, parle et écoute la réponse là. Garde ton iPhone à côté.";
+"family_free" = "Créer un salon fait partie de Talky Pro. Tes invités entrent gratis.";
+"family_open" = "Ouvrir les salons privés";

@@ -17,3 +17,8 @@
 "wr_pro_bands" = "波段狀況屬於 Talky Pro。";
 "wr_best" = "目前最佳";
 "wr_noaa" = "沒有 NOAA 資料。";
+"wr_hold_on" = "說完就放開。";
+"wr_room_empty" = "房間裡現在沒有其他人。";
+"wr_room_wait" = "正在連到房間，等一下再試。";
+"wr_open_phone" = "先在 iPhone 上打開 Talky。";
+"wr_mic_denied" = "Talky 無法使用麥克風。到 Watch 的設定裡開啟。";

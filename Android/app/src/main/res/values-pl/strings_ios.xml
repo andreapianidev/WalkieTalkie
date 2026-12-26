@@ -1,5 +1,9 @@
 <resources>
     <!-- Generato da scripts/importa_testi.py: non si modifica a mano. -->
+    <string name="family_body">Stwórz prywatny pokój i wyślij zaproszenie: gadacie nawet z daleka. Potrzebny internet.</string>
+    <string name="family_free">Tworzenie pokoju to część Talky Pro. Zaproszeni wchodzą za darmo.</string>
+    <string name="family_open">Otwórz prywatne pokoje</string>
+    <string name="family_title">Prywatny kanał dla rodziny</string>
     <string name="ios_ads_removed_active">Reklamy wyłączone</string>
     <string name="ios_ads_removed_remaining">Pozostało: %1$d min</string>
     <string name="ios_ads_section_title">Reklamy i prywatność</string>
@@ -415,11 +419,7 @@
     <string name="ios_watch_ad_remove_ads_subtitle">Bez reklam przez 1 godzinę</string>
     <string name="ios_website">Strona internetowa</string>
     <string name="ios_whats_new_pairing">Pomoc w łączeniu: jeśli drugi telefon się nie pojawia, Talky powie Ci, co sprawdzić i jak go zaprosić.</string>
-    <string name="ios_whats_new_poc">Na kanałach POC możesz teraz mówić, a nie tylko słuchać.</string>
-    <string name="ios_whats_new_rooms">Pokoje prywatne z zaproszeniem, by rozmawiać też ze znajomymi z daleka. Wymagają internetu.</string>
     <string name="ios_whats_new_title">Nowości w Talky %1$s</string>
-    <string name="ios_whats_new_try">Spróbuj mówić na POC</string>
-    <string name="ios_whats_new_widgets">Nowe widżety na ekran początkowy i nowe przyciski sterowania.</string>
     <string name="resta_why_broken">Coś nie działa</string>
     <string name="resta_why_nobody">Nie mam z kim rozmawiać</string>
     <string name="resta_why_note">Otworzy się Twoja poczta z gotową odpowiedzią: wystarczy ją wysłać. Na dole zobaczysz wersję aplikacji, urządzenie i język.</string>
