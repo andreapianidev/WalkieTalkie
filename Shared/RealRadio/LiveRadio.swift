@@ -184,6 +184,7 @@ final class LiveRadio: ObservableObject {
     private var generation = 0
     private var wasOnline = false
     private var retried = false
+    private var onlineSince: Date?
 
     private var receivers: [KiwiReceiver] = []
     private var candidates: [KiwiReceiver] = []
@@ -652,6 +653,7 @@ final class LiveRadio: ObservableObject {
         state = .online
         hasWaterfall = true
         wasOnline = true
+        onlineSince = Date()
         startListeningClock()
     }
 
@@ -685,11 +687,11 @@ final class LiveRadio: ObservableObject {
         listenTask = Task { [weak self] in
             var heard = 0
             while !Task.isCancelled {
-                try? await Task.sleep(for: .seconds(5))
+                try? await Task.sleep(for: .seconds(1))
                 guard let self, !Task.isCancelled else { continue }
                 guard self.state == .online else { heard = 0; continue }
-                self.spendFreeTime(5)
-                heard += 5
+                self.spendFreeTime(1)
+                heard += 1
                 // Solo se l'ascolto e' ancora aperto: chi e' appena stato
                 // fermato dai minuti gratuiti non ha avuto un ascolto riuscito.
                 if heard == Self.solidListenSeconds, !self.isOutOfFreeTime, self.proPrompt == nil {
@@ -786,6 +788,7 @@ final class LiveRadio: ObservableObject {
         let here = ApproximatePlace.current
         receiverKm = Int(receiver.distance(toLatitude: here.latitude, longitude: here.longitude).rounded())
         wasOnline = false
+        onlineSince = nil
         retried = fresh ? false : retried
         squelch.reset(for: tuning)
         squelchOpen = false
@@ -825,6 +828,9 @@ final class LiveRadio: ObservableObject {
             findVoice()
             return
         }
+        // Un collegamento che ha retto si e' guadagnato un'altra ripresa: conta
+        // solo per chi cade subito, che altrimenti riproverebbe all'infinito.
+        if let onlineSince, Date().timeIntervalSince(onlineSince) > 30 { retried = false }
         // Caduto dopo aver funzionato: un secondo tentativo sullo stesso.
         if !refused, wasOnline, !retried {
             retried = true
@@ -1082,7 +1088,9 @@ final class LiveRadio: ObservableObject {
     /// Il server scelto resta scelto anche se il ping non lo ritrova.
     private func publishScouted(_ found: [MumbleLiveChannel]) {
         let current = currentPOC
-        var list = found.filter { !badServers.contains($0.server.id) }.sorted { $0.users > $1.users }
+        // Riletto a ogni giro: un server segnalato mentre si cerca non deve tornare.
+        let gone = badServers.union(MumbleManners.hiddenServers)
+        var list = found.filter { !gone.contains($0.server.id) }.sorted { $0.users > $1.users }
         if let current, !list.contains(where: { $0.server == current.server }) { list.append(current) }
         pocChannels = list
         pocIndex = current.flatMap { c in list.firstIndex { $0.server == c.server } }
@@ -1108,6 +1116,7 @@ final class LiveRadio: ObservableObject {
         // Quante persone ci sono nel canale lo dice il server, una volta dentro.
         audience = nil
         wasOnline = false
+        onlineSince = nil
         let listener = MumbleListener(target: target, username: username, room: room)
         mumble = listener
         attach(audio: listener.audio, events: listener.events)
@@ -1115,6 +1124,9 @@ final class LiveRadio: ObservableObject {
     }
 
     private func pocFailed(_ problem: LiveProblem, refused: Bool) {
+        // Un collegamento che ha retto si e' guadagnato un'altra ripresa: conta
+        // solo per chi cade subito, che altrimenti riproverebbe all'infinito.
+        if let onlineSince, Date().timeIntervalSince(onlineSince) > 30 { retried = false }
         if room != nil {
             // La stanza non si sostituisce con un canale pubblico: si riprova
             // una volta, poi si dice che il server non risponde.
@@ -1188,6 +1200,7 @@ final class LiveRadio: ObservableObject {
             switch s {
             case .online:
                 wasOnline = true
+                onlineSince = Date()
                 state = .online
                 startListeningClock()
             case .refused(let p):

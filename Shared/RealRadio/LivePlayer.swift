@@ -20,6 +20,7 @@ nonisolated final class LivePlayer: @unchecked Sendable {
     private var converterRate = 0.0
     private var holding: [AVAudioPCMBuffer] = []
     private var holdingFrames: AVAudioFramePosition = 0
+    private var arrivals = 0
     private let backlog = Backlog()
     private var live = false
 
@@ -91,16 +92,28 @@ nonisolated final class LivePlayer: @unchecked Sendable {
             if queued == 0 {
                 holding.append(buf)
                 holdingFrames += AVAudioFramePosition(buf.frameLength)
-                guard holdingFrames >= preroll else { return }
-                let batch = holding
-                holding = []
-                holdingFrames = 0
-                batch.forEach(schedule)
-                if !player.isPlaying { player.play() }
+                arrivals += 1
+                if holdingFrames >= preroll { return release() }
+                // Un passaggio piu' corto del cuscino finisce qui: senza altro
+                // audio in arrivo si suona lo stesso, invece di tenerlo per il prossimo.
+                let mine = arrivals
+                queue.asyncAfter(deadline: .now() + 0.25) { [weak self] in
+                    guard let self, live, arrivals == mine else { return }
+                    release()
+                }
                 return
             }
             schedule(buf)
         }
+    }
+
+    private func release() {
+        guard !holding.isEmpty else { return }
+        let batch = holding
+        holding = []
+        holdingFrames = 0
+        batch.forEach(schedule)
+        if !player.isPlaying { player.play() }
     }
 
     private func resume() {

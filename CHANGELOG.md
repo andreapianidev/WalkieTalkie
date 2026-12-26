@@ -151,6 +151,17 @@ Analytics and Crashlytics. No Pro tier, no Live Activities, one base theme.
 
 ## macTalky (macOS)
 
+### (193), with Talky iOS (193) · unreleased
+
+#### Fixed
+- A very short message on a live channel or in a private room is heard at once.
+  It used to stay silent and come out glued to the next one.
+- A live channel that drops after working for a while reconnects by itself every
+  time, not only the first.
+- A server you reported while Talky was still looking for channels no longer
+  comes back in the list.
+- Free listening time is counted second by second instead of five at a time.
+
 ### [4.4] (192), with Talky iOS 4.4 · unreleased
 
 #### Added
@@ -397,6 +408,17 @@ Sandboxed, no ads, no tracking.
 ---
 
 ## Talky iOS
+
+### (193), with macTalky (193) · unreleased
+
+#### Fixed
+- A very short message on a live channel or in a private room is heard at once.
+  It used to stay silent and come out glued to the next one.
+- A live channel that drops after working for a while reconnects by itself every
+  time, not only the first.
+- A server you reported while Talky was still looking for channels no longer
+  comes back in the list.
+- Free listening time is counted second by second instead of five at a time.
 
 ### [4.4] (192, App Store build 294) · sent for review on 2026-12-25
 
