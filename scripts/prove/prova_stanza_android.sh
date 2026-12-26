@@ -39,6 +39,10 @@ esito=0
 # Chi aggiorna e arriva da un invito: subito le regole, niente davanti.
 salva talky_prefs '<boolean name="has_seen_onboarding" value="true" />'
 apri; vedi regole "$(testo WalkieTalkie/en.lproj/Localizable.strings mumble_rules_accept)"
+# Android ricrea la schermata (tema scuro) mentre l'app si avvia: l'invito non deve perdersi.
+salva talky_prefs '<boolean name="has_seen_onboarding" value="true" />'
+apri & "$adb" shell cmd uimode night yes >/dev/null; sleep 1; "$adb" shell cmd uimode night no >/dev/null; wait $!
+vedi ricreata "$(testo WalkieTalkie/en.lproj/Localizable.strings mumble_rules_accept)"
 salva talky_rooms '<boolean name="mumble_rules_accepted" value="true" />'
 for l in ${LINGUE:-it ar}; do
   "$adb" logcat -c || true

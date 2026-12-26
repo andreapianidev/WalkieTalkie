@@ -81,6 +81,7 @@ import com.immaginet.talky.mayNotify
 import com.immaginet.talky.net.TransmissionStartResult
 import com.immaginet.talky.pro.LeavingProPrompt
 import com.immaginet.talky.pro.PaywallGate
+import com.immaginet.talky.pro.PaywallRules
 import com.immaginet.talky.pro.ProStore
 import com.immaginet.talky.radio.RadioDial
 import com.immaginet.talky.radio.RadioStation
@@ -289,8 +290,10 @@ fun TalkyHome(
         if (settings.startPath == StartPath.SOLO) switchMode(AppMode.RADIO)
         settings.startPath = null
         // Chi arriva da un invito vuole la stanza: le novita' al prossimo avvio.
-        if (link == null && WhatsNew.isPending(BuildConfig.VERSION_NAME, settings.seenNotesVersion)) show(Screen.WhatsNew)
-        PaywallGate.requests.collect { show(Screen.Paywall(it)) }
+        // L'invito puo' essere gia' stato aperto, se Android ha ricreato la schermata.
+        if (link == null && service.rooms.state.value.room == null && WhatsNew.isPending(BuildConfig.VERSION_NAME, settings.seenNotesVersion)) show(Screen.WhatsNew)
+        // Una proposta dell'app non copre quello che si sta leggendo: resta per un'altra volta.
+        PaywallGate.requests.collect { if (open.isEmpty() || it !in PaywallRules.proactive) show(Screen.Paywall(it)) }
     }
     // La stanza ripartita da sola, perche' qualcuno parlava, si deve vedere riaprendo l'app.
     LaunchedEffect(service) {
