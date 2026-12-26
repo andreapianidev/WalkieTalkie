@@ -7,7 +7,7 @@
 [![Website](https://img.shields.io/badge/Website-walkie--talky.vercel.app-7cf9de.svg?style=flat&logo=vercel&logoColor=white)](https://walkie-talky.vercel.app)
 [![App Store](https://img.shields.io/badge/App%20Store-Free%20Download-0a84ff.svg?style=flat&logo=appstore&logoColor=white)](https://apps.apple.com/app/id6748584483)
 [![iOS](https://img.shields.io/badge/iOS-15.6+-blue.svg)](https://developer.apple.com/ios/)
-[![Android APK](https://img.shields.io/badge/Android-Download%20APK-3ddc84.svg?logo=android&logoColor=white)](https://github.com/andreapianidev/WalkieTalkie/releases/latest/download/Talky-android.apk)
+[![Google Play](https://img.shields.io/badge/Google%20Play-in%20review-3ddc84.svg?logo=googleplay&logoColor=white)](#-android)
 [![macOS](https://img.shields.io/badge/macOS-26+%20(macTalky)-9aa0a6.svg?logo=apple&logoColor=white)](#-mactalky-macos)
 [![watchOS](https://img.shields.io/badge/watchOS-Talky%204.1%20beta-9aa0a6.svg?logo=apple&logoColor=white)](#-new-in-talky-41-beta-talky-on-the-apple-watch)
 [![Swift](https://img.shields.io/badge/Swift-5.9+-orange.svg)](https://swift.org/)
@@ -161,7 +161,7 @@ If you run a KiwiSDR or a Mumble server and would rather Talky did not use it, o
 ## Table of Contents
 
 - [Highlights](#-highlights)
-- [Android (Beta)](#-android-beta)
+- [Android](#-android)
 - [Feature Matrix (Free vs Pro)](#-feature-matrix-free-vs-pro)
 - [Walkie-Talkie Engine](#-walkie-talkie-engine)
 - [Live Radio: HF, CB 27 MHz, POC](#-live-radio-hf-cb-27-mhz-poc)
@@ -204,33 +204,34 @@ If you run a KiwiSDR or a Mumble server and would rather Talky did not use it, o
 
 ---
 
-## 🤖 Android (Beta)
+## 🤖 Android
 
-Talky now ships an **Android port** too. It lives in [`Android/`](Android/) inside this same repo and is distributed under the **same [PolyForm Noncommercial License](LICENSE)** as the iOS app.
+Talky for Android lives in [`Android/`](Android/) inside this same repo, under the **same [PolyForm Noncommercial License](LICENSE)** as the iOS app.
 
-> ⬇️ **[Download the latest Talky for Android (signed APK)](https://github.com/andreapianidev/WalkieTalkie/releases/latest/download/Talky-android.apk)**: Android 13/API 33 or newer. Android may ask you to authorize installation from your browser or file manager.
+> 🟢 **Coming to Google Play.** Talky 1.6 is in Google's review now. The link
+> will be here as soon as it is published, and **Google Play will be the only
+> place to download the Android app**: automatic updates, and Talky Pro bought
+> through the store. New versions are no longer published here as APK files.
 >
-> Every Android release carries a copy of the APK named `Talky-android.apk`, so
-> this link always downloads the newest one and cannot go stale the way the old
-> hard-coded v1.1 link did. Devices still on Android 11 or 12 can install
-> `android-v1.2` from the [releases page](https://github.com/andreapianidev/WalkieTalkie/releases).
-> What changed in each version is in [`CHANGELOG.md`](CHANGELOG.md).
+> The code stays public: you can read it, build it and change it for
+> noncommercial use. What changed in each version is in [`CHANGELOG.md`](CHANGELOG.md).
 
-> ⚠️ **Status: Beta.** The Android app is a younger, leaner port of the iOS original. The core experience (push-to-talk + radio) is functional and builds a **signed release APK**, but it does **not yet** have feature parity on the Pro tier (no IAP/paywall, no Live Activities, single base theme).
-
-### What works today
-- 🎙️ **Push-to-talk** over the local network (`CrossPlatformWalkieManager`, Network Service Discovery / NSD) with an `AudioManager` PTT pipeline
-- 📻 **330+ radio stations**: the **same catalogue as iOS**, kept in sync from [`RadioManager.swift`](WalkieTalkie/RadioManager.swift) into [`Android/.../radio/RadioManager.kt`](Android/app/src/main/java/com/immaginet/talky/radio/RadioManager.kt)
-- 📣 **AdMob** stack (banner / interstitial / rewarded / app-open) with **UMP consent**: uses Google **test ad units** by default (see note below)
-- 🔥 **Firebase** Analytics + Crashlytics. The `google-services.json` in this repo is a placeholder: an APK you build from source sends nothing. Only the released APK (from 1.4) is built with the real configuration.
-- 🎨 **Jetpack Compose** UI (Material 3), dark "hardware radio" aesthetic
+### What it does
+- 🎙️ **Push-to-talk** on the same Wi-Fi with Android, iPhone and Mac, over the [TALKY1 protocol](docs/TALKY1.md)
+- 🔐 **Private rooms** over the internet: opening one is part of Talky Pro, joining with a code is free
+- 📡 **Live CB, HF and POC** from public receivers and voice channels
+- 📻 **335 radio stations**, the same catalogue as iOS, generated from [`RadioManager.swift`](WalkieTalkie/RadioManager.swift)
+- ⭐ **Talky Pro** through Google Play Billing
+- 📣 **AdMob** in the free version, with **UMP consent**
+- 🔥 **Firebase** Analytics + Crashlytics. The `google-services.json` in this repo is a placeholder: an app you build from source sends nothing.
+- 🎨 **Jetpack Compose** UI (Material 3), in 18 languages
 
 ### Tech stack
 | | |
 |---|---|
 | Language | **Kotlin** |
 | UI | **Jetpack Compose** + Material 3 |
-| Min / Target SDK | **33 (Android 13)** / **36** |
+| Min / Target SDK | **29 (Android 10)** / **36** |
 | P2P | Network Service Discovery (NSD) |
 | Ads | Google Mobile Ads + User Messaging Platform |
 | Backend | Firebase (Analytics + Crashlytics) |
@@ -248,9 +249,7 @@ cp keystore.properties.sample keystore.properties   # then edit values, or remov
 - Requires the Android SDK and a `local.properties` with `sdk.dir` (Android Studio generates it automatically).
 - `google-services.json` is included for Firebase; replace it with yours or remove the Firebase plugins.
 
-> 📣 **Ad units note**: for the sideload APK built from this source, [`AdConfig.kt`](Android/app/src/main/java/com/immaginet/talky/ads/AdConfig.kt) intentionally uses Google's **test** ad units (and a test AdMob App ID in the manifest). This is the policy-compliant choice for an APK that is **not** distributed via the Play Store. Replace the `LIVE_*` IDs and the manifest App ID with your own real AdMob IDs before any Play Store release, the config switches to live IDs automatically once real (non-placeholder) values are present in a release build.
-
-> 🚫 **Not on Google Play (yet).** This repo ships the Android **source + a [signed APK](https://github.com/andreapianidev/WalkieTalkie/releases/latest/download/Talky-android.apk) via [GitHub Releases](https://github.com/andreapianidev/WalkieTalkie/releases)** for sideloading. A Play Store listing would additionally require real AdMob IDs and a Play Console upload.
+> 📣 **If you build your own copy**, put your own AdMob IDs in [`AdConfig.kt`](Android/app/src/main/java/com/immaginet/talky/ads/AdConfig.kt) and in the manifest, or remove the ads.
 
 ---
 
@@ -887,10 +886,7 @@ Contributions are welcome! Please:
    development, because debug builds are not minified and R8 was stripping a
    class Room looks up by name. A bug that only exists in the artifact you ship
    is the expensive kind.
-8. **Every Android release ships an asset named `Talky-android.apk`**, next to
-   the versioned file. The download links here and on the website point at
-   `releases/latest/download/Talky-android.apk`: without that asset they break.
-9. **Open a PR** with a clear description, screenshots for UI changes, and reference any related issue
+8. **Open a PR** with a clear description, screenshots for UI changes, and reference any related issue
 
 Conventional-commit prefixes are appreciated: `feat:`, `fix:`, `chore:`, `refactor:`, `docs:`, `style:`.
 
