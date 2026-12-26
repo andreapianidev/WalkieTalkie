@@ -20,4 +20,6 @@ prova com.Andrea-Piani.Ancora-Sicura securanchorannual anchoralarm_resta_50
 prova Andrea-Piani.peakgps peakannuale peak_resta_50
 prova andreapiani.dtector dTector_Pro_Yearly dtector_resta_50
 prova com.andreapiani.etere com.andreapiani.etere.plan.yearly etere_resta_50
+prova com.Andrea-Piani.Fontanelle fountainsannuale refill_resta_50
+prova andreapiani.sosrescue andreapiani.sosrescue.pro.yearly sosrescue_resta_50
 echo "firma-offerta-app: tutto a posto"
