@@ -24,7 +24,7 @@ releases and from the git history, so they are less detailed than what follows.
 
 ## Talky Android
 
-### [1.6] (29) · not published yet
+### [1.6] (29) · sent to Google Play review on 2026-12-26, replaces 1.5
 
 - The welcome tour and the what's new sheet explain private rooms for the family:
   create one with Pro, send the invite, everyone joins for free and talks from
@@ -157,7 +157,7 @@ Analytics and Crashlytics. No Pro tier, no Live Activities, one base theme.
 
 ## macTalky (macOS)
 
-### [4.5] (194), with Talky iOS 4.5 · unreleased
+### [4.5] (194, App Store build 297) · sent for review on 2026-12-26, replaces 4.3.3
 
 - A new page in the welcome tour explains private rooms for the family, where
   people can now also talk from an Apple Watch.
@@ -420,7 +420,7 @@ Sandboxed, no ads, no tracking.
 
 ## Talky iOS
 
-### [4.5] (194) · unreleased
+### [4.5] (194, App Store build 296) · sent for review on 2026-12-26, replaces 4.4
 
 - Private rooms on Apple Watch: hold the button on your wrist to talk into the
   Watch, and hear the others from its speaker. The iPhone stays connected nearby.
