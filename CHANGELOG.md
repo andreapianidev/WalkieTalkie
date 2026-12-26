@@ -24,7 +24,7 @@ releases and from the git history, so they are less detailed than what follows.
 
 ## Talky Android
 
-### [1.8] (31)
+### [1.8] (32)
 
 - Write in private rooms too, for when you can't talk. A message instantly reaches
   everyone who is in the room, on iPhone, iPad, Mac and Android, and the button
@@ -175,7 +175,7 @@ Analytics and Crashlytics. No Pro tier, no Live Activities, one base theme.
 
 ## macTalky (macOS)
 
-### [4.7] (196), with Talky iOS 4.7
+### [4.7] (197), with Talky iOS 4.7
 
 - Write in private rooms too, for when you can't talk. A message instantly reaches
   everyone who is in the room, on iPhone, iPad, Mac and Android, and the button
@@ -456,7 +456,7 @@ Sandboxed, no ads, no tracking.
 
 ## Talky iOS
 
-### [4.7] (196)
+### [4.7] (197)
 
 - Write in private rooms too, for when you can't talk. A message instantly reaches
   everyone who is in the room, on iPhone, iPad, Mac and Android, and the button

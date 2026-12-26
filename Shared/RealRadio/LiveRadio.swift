@@ -1042,6 +1042,9 @@ final class LiveRadio: ObservableObject {
 
     // MARK: stanze private
 
+    /// Da soli, e senza niente da rileggere, i messaggi non servono: prima viene l'invito.
+    var showsNotes: Bool { room != nil && inRoom && !(isAloneInRoom && roomNotes.isEmpty) }
+
     /// Scrive a chi e' nella stanza. Falso se non e' partito, e il testo resta a chi scrive.
     func writeNote(_ raw: String) async -> Bool {
         let text = RoomNote.tidy(raw)

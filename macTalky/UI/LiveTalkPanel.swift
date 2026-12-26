@@ -36,7 +36,7 @@ struct LiveTalkPanel: View {
                 }
             }
             Spacer()
-            if live.room != nil, live.inRoom {
+            if live.showsNotes {
                 RoomChatButton(ink: .white, accent: Talky.amber, onAccent: .black, needsRules: { showRules = true })
             }
         }

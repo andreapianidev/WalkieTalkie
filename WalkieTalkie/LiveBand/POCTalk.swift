@@ -34,7 +34,7 @@ struct POCTalkControls: View {
                     }
                     .foregroundColor(.orange)
                 }
-                if live.room != nil, live.inRoom {
+                if live.showsNotes {
                     RoomChatButton(ink: Color("PrimaryTextColor"), accent: Color("PrimaryTextColor"),
                                    onAccent: Color("BackgroundColor"), needsRules: { showRules = true })
                 }

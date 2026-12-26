@@ -40,6 +40,8 @@ final class Telefono: @unchecked Sendable {
 @main
 struct Amico {
     static func main() async {
+        // Su file print scriverebbe solo alla fine: chi aspetta una riga non la vedrebbe.
+        setvbuf(stdout, nil, _IOLBF, 0)
         let argomenti = CommandLine.arguments
         guard argomenti.count > 1 else { return print(TalkyRoom.make().code) }
         guard let stanza = TalkyRoom(code: argomenti[1]) else { return print("codice non valido") }

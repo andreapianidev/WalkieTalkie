@@ -140,7 +140,8 @@ internal fun TalkControls(rooms: Rooms, state: RoomsState, compact: Boolean) {
                     Text(stringResource(R.string.ios_mumble_mic_denied), color = Lamp.orange, fontSize = 12.sp)
                 }
             }
-            if (state.room != null && state.inRoom) {
+            // Da soli, e senza niente da rileggere, i messaggi non servono: prima viene l'invito.
+            if (state.room != null && state.inRoom && (state.audience != 0 || state.notes.isNotEmpty())) {
                 RoomChatButton(rooms, state, onNeedsRules = { showRules = true })
             }
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
