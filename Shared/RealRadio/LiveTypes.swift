@@ -65,6 +65,42 @@ nonisolated enum LiveEvent: Sendable {
     case mayTalk(Bool)
     /// Siamo dentro il canale della stanza privata (dopo la risposta del custode).
     case inRoom(Bool)
+    /// Un messaggio scritto da un altro nella stanza privata.
+    case note(sender: String, text: String)
+}
+
+/// Un messaggio scritto in una stanza privata. Il server lo passa a chi c'e'
+/// in quel momento e non lo conserva: vive finche' si resta nella stanza.
+nonisolated struct RoomNote: Identifiable, Sendable, Equatable {
+    static let maxLength = 500
+    /// Quanti se ne tengono in memoria, i piu' recenti.
+    static let kept = 200
+
+    let id = UUID()
+    let sender: String
+    let text: String
+    let mine: Bool
+    let date = Date()
+
+    /// Quello che si manda: una riga sola, che il server altrimenti
+    /// accorcerebbe da se', e non piu' di `maxLength` caratteri.
+    static func tidy(_ raw: String) -> String {
+        String(raw.split(whereSeparator: \.isWhitespace).joined(separator: " ").prefix(maxLength))
+    }
+
+    /// Per Mumble il testo e' HTML: < > & viaggiano come entita'.
+    static func toWire(_ text: String) -> String {
+        text.replacingOccurrences(of: "&", with: "&amp;")
+            .replacingOccurrences(of: "<", with: "&lt;")
+            .replacingOccurrences(of: ">", with: "&gt;")
+    }
+
+    static func fromWire(_ text: String) -> String {
+        tidy(text.replacingOccurrences(of: "&lt;", with: "<")
+            .replacingOccurrences(of: "&gt;", with: ">")
+            .replacingOccurrences(of: "&quot;", with: "\"")
+            .replacingOccurrences(of: "&amp;", with: "&"))
+    }
 }
 
 /// Una riga della cascata di un KiwiSDR: potenza per fetta di frequenza,

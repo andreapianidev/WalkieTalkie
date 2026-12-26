@@ -107,6 +107,60 @@ class MumbleSessionTest {
         assertTrue(h.sent.none { it.type == MumbleType.USER_STATE && ProtoFields.parse(it.body)!!.has(5) })
     }
 
+    /** Dentro la stanza, con Alice. */
+    private fun inside() = Harness(room).also {
+        it.login()
+        it.server(MumbleType.TEXT_MESSAGE, ProtoWriter().varint(1, KEEPER.toLong()).string(5, "ok $ROOM_NAME"))
+        it.channel(3, ROOM_NAME)
+        it.moved(ME, 3)
+        it.user(ALICE, "Alice", 3)
+        it.sent.clear()
+    }
+
+    private fun Harness.note(from: Int, text: String, channel: Int = 3) = server(
+        MumbleType.TEXT_MESSAGE, ProtoWriter().varint(1, from.toLong()).varint(3, channel.toLong()).string(5, text)
+    )
+
+    @Test
+    fun writtenNotesGoToTheRoomAndComeBackAsTyped() {
+        val h = inside()
+        assertTrue(h.session.write("3 < 5 & 7 > 2"))
+        val sent = ProtoFields.parse(h.sent.single { it.type == MumbleType.TEXT_MESSAGE }.body)!!
+        assertEquals(3, sent.int(3))
+        assertNull(sent.int(2))
+        assertEquals("3 &lt; 5 &amp; 7 &gt; 2", sent.string(5))
+        h.note(ALICE, sent.string(5)!!)
+        assertEquals(MumbleEvent.Note("Alice", "3 < 5 & 7 > 2"), h.last<MumbleEvent.Note>())
+    }
+
+    @Test
+    fun notesFromOutsideBlockedOrPrivateAreNotShown() {
+        val h = inside()
+        h.user(8, "Bob", 0)
+        h.note(8, "da fuori")
+        h.note(ALICE, "altro canale", channel = 0)
+        h.server(MumbleType.TEXT_MESSAGE, ProtoWriter().varint(1, ALICE.toLong()).varint(2, ME.toLong()).string(5, "privato"))
+        h.note(ALICE, "   ")
+        h.blocked += "Alice"
+        h.note(ALICE, "silenziata")
+        assertNull(h.last<MumbleEvent.Note>())
+    }
+
+    @Test
+    fun nothingIsWrittenToAnEmptyRoom() {
+        val h = inside()
+        h.server(MumbleType.USER_REMOVE, ProtoWriter().varint(1, ALICE.toLong()))
+        assertEquals(false, h.session.write("ciao"))
+        assertTrue(h.sent.none { it.type == MumbleType.TEXT_MESSAGE })
+    }
+
+    @Test
+    fun longNotesAreCutWithoutBreakingAnEmoji() {
+        assertEquals("a b", RoomNote.tidy("  a \n b "))
+        val cut = RoomNote.tidy("x".repeat(RoomNote.MAX_LENGTH - 1) + "\uD83D\uDE00")
+        assertEquals("x".repeat(RoomNote.MAX_LENGTH - 1), cut)
+    }
+
     @Test
     fun givesUpWhenTheRoomNeverOpensOrIsRefused() {
         val silent = Harness(room)

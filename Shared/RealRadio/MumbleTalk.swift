@@ -288,14 +288,15 @@ nonisolated enum MumbleManners {
 
     /// La segnalazione a chi gestisce Talky: una mail gia' scritta, con il
     /// server e il motivo, che l'utente manda o no. Nessun nome di persone.
-    static func reportMail(server: String, reason: String) -> URL? {
+    /// `quote`: il messaggio scritto di cui ci si lamenta, che chi segnala vede nella mail.
+    static func reportMail(server: String, reason: String, quote: String = "") -> URL? {
         var c = URLComponents()
         c.scheme = "mailto"
         c.path = "andreapiani.dev@gmail.com"
         let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
         c.queryItems = [
             URLQueryItem(name: "subject", value: "Talky POC report: \(reason)"),
-            URLQueryItem(name: "body", value: "server: \(server)\nreason: \(reason)\napp: \(version)\n\n")
+            URLQueryItem(name: "body", value: "server: \(server)\nreason: \(reason)\napp: \(version)\n\(quote.isEmpty ? "" : "\n\(quote)\n")\n")
         ]
         return c.url
     }
@@ -406,6 +407,14 @@ nonisolated extension MumbleControl {
     static func text(to session: UInt32, _ message: String) -> Data {
         var w = ProtoWriter()
         w.varint(2, UInt64(session))
+        w.string(5, message)
+        return MumbleFramer.frame(.textMessage, w.data)
+    }
+
+    /// Messaggio a tutto un canale (campo channel_id 3). A chi scrive non torna.
+    static func text(toChannel channel: UInt32, _ message: String) -> Data {
+        var w = ProtoWriter()
+        w.varint(3, UInt64(channel))
         w.string(5, message)
         return MumbleFramer.frame(.textMessage, w.data)
     }

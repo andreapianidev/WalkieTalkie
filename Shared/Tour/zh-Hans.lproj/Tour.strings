@@ -158,3 +158,12 @@
 "guide_send" = "发送邀请";
 "guide_invite_text" = "来 Talky 聊聊！打开这个链接进我的房间：%@ 。代码是 %@。";
 "guide_news" = "私人房间现在会一步步引导你：发出邀请，其他人打开链接进来，然后按住按钮说话。";
+"chat_title" = "消息";
+"chat_close" = "关闭";
+"chat_empty" = "不方便说话？打字吧。消息会发给此刻在房间里的所有人，你离开后就消失。";
+"chat_write" = "写消息";
+"chat_send" = "发送";
+"chat_failed" = "没发出去，再试一次。";
+"chat_mute" = "屏蔽 %@";
+"chat_report" = "举报这条消息";
+"chat_news" = "私密房间里现在也能打字了：消息立刻发给房间里的所有人，iPhone、Mac 和 Android 都行。";

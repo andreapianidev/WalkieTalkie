@@ -12,6 +12,9 @@ sealed interface MumbleEvent {
     data class MayTalk(val allowed: Boolean) : MumbleEvent
     data class InRoom(val inside: Boolean) : MumbleEvent
 
+    /** Un messaggio scritto da un altro nella stanza. */
+    data class Note(val sender: String, val text: String) : MumbleEvent
+
     /** Un pacchetto Opus di chi ha la parola. */
     class Voice(val opus: ByteArray) : MumbleEvent
 }
@@ -143,7 +146,10 @@ class MumbleSession(
                 reportMayTalk()
             }
             MumbleType.PERMISSION_DENIED -> denied(f)
-            MumbleType.TEXT_MESSAGE -> keeperSaid(f)
+            MumbleType.TEXT_MESSAGE -> {
+                keeperSaid(f)
+                noteArrived(f)
+            }
             MumbleType.CHANNEL_STATE -> {
                 val id = f.int(1) ?: return
                 val c = channels.getOrPut(id) { ChannelInfo(id) }
@@ -307,6 +313,28 @@ class MumbleSession(
                 emit(MumbleEvent.Refused(LiveProblem.REFUSED))
             }
         }
+    }
+
+    /**
+     * Un messaggio scritto a tutta la stanza da chi c'e' dentro. Quelli privati e quelli di chi si
+     * e' silenziato non si mostrano.
+     */
+    private fun noteArrived(f: ProtoFields) {
+        val here = users[session]?.channel ?: return
+        if (!inRoom || f.int(3) != here) return
+        val actor = f.int(1)?.takeIf { it != session } ?: return
+        val from = users[actor]?.takeIf { it.channel == here } ?: return
+        if (isBlocked(from.name)) return
+        val text = f.string(5)?.let(RoomNote::fromWire).orEmpty()
+        if (text.isNotEmpty()) emit(MumbleEvent.Note(from.name, text))
+    }
+
+    /** Falso se non si e' dentro o non c'e' nessuno a leggere: il server non conserva niente. */
+    fun write(text: String): Boolean {
+        val here = users[session]?.channel ?: return false
+        if (!inRoom || !linked || users.none { it.key != session && it.value.channel == here }) return false
+        send(MumbleControl.textToChannel(here, RoomNote.toWire(text)))
+        return true
     }
 
     /**

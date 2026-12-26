@@ -158,3 +158,12 @@
 "guide_send" = "傳送邀請";
 "guide_invite_text" = "來 Talky 聊聊！打開這個連結，進入我的房間：%@ 。代碼是 %@。";
 "guide_news" = "私人房間現在會一步步引導你：傳出邀請，其他人打開連結就能加入，接著按住按鈕開口說話。";
+"chat_title" = "訊息";
+"chat_close" = "關閉";
+"chat_empty" = "不方便說話？打字吧。訊息會傳給此刻在房間裡的所有人，你離開後就會消失。";
+"chat_write" = "輸入訊息";
+"chat_send" = "傳送";
+"chat_failed" = "沒傳出去，再試一次。";
+"chat_mute" = "將 %@ 靜音";
+"chat_report" = "檢舉這則訊息";
+"chat_news" = "私人房間現在也能打字了：訊息會立刻傳給房間裡的人，iPhone、Mac 和 Android 都行。";

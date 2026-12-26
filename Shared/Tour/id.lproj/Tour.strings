@@ -158,3 +158,12 @@
 "guide_send" = "Kirim undangan";
 "guide_invite_text" = "Yuk ngobrol di Talky! Buka tautan ini dan masuk ke ruangku: %@ . Kodenya %@.";
 "guide_news" = "Ruang privat kini memandumu langkah demi langkah: kirim undangannya, yang lain membuka tautan dan masuk, lalu tahan tombol dan bicara.";
+"chat_title" = "Pesan";
+"chat_close" = "Tutup";
+"chat_empty" = "Tak bisa bicara? Tulis saja. Pesanmu sampai ke semua yang sedang ada di ruang ini dan hilang saat kamu keluar.";
+"chat_write" = "Tulis pesan";
+"chat_send" = "Kirim";
+"chat_failed" = "Tidak terkirim. Coba lagi.";
+"chat_mute" = "Bisukan %@";
+"chat_report" = "Laporkan pesan ini";
+"chat_news" = "Kini kamu juga bisa menulis di ruang privat: pesan langsung sampai ke semua yang ada di ruang, di iPhone, Mac, dan Android.";

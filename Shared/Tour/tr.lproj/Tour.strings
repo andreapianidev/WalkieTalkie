@@ -158,3 +158,12 @@
 "guide_send" = "Daveti gönder";
 "guide_invite_text" = "Talky'de konuşalım! Bu linki aç ve odama gir: %@ . Kod: %@.";
 "guide_news" = "Özel odalar artık seni adım adım yönlendiriyor: daveti gönder, diğerleri bağlantıyı açıp girsin, sonra tuşu basılı tut ve konuş.";
+"chat_title" = "Mesajlar";
+"chat_close" = "Kapat";
+"chat_empty" = "Konuşamıyor musun? Yaz. Mesajın şu anda odada olan herkese ulaşır ve sen çıkınca kaybolur.";
+"chat_write" = "Mesaj yaz";
+"chat_send" = "Gönder";
+"chat_failed" = "Gönderilemedi. Tekrar dene.";
+"chat_mute" = "%@ sesini kapat";
+"chat_report" = "Bu mesajı bildir";
+"chat_news" = "Artık özel odalarda yazabilirsin de: mesajlar iPhone, Mac ve Android'de odadaki herkese anında ulaşır.";

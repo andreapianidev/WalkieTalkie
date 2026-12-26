@@ -158,3 +158,12 @@
 "guide_send" = "Einladung senden";
 "guide_invite_text" = "Lass uns auf Talky reden! Öffne diesen Link und komm in meinen Raum: %@ . Der Code ist %@.";
 "guide_news" = "Private Räume führen dich jetzt Schritt für Schritt: Einladung senden, die anderen öffnen den Link und kommen rein, dann Taste halten und sprechen.";
+"chat_title" = "Nachrichten";
+"chat_close" = "Schließen";
+"chat_empty" = "Kannst du nicht sprechen? Schreib. Deine Nachricht erreicht alle, die gerade im Raum sind, und verschwindet, wenn du gehst.";
+"chat_write" = "Nachricht schreiben";
+"chat_send" = "Senden";
+"chat_failed" = "Nicht gesendet. Versuch’s noch mal.";
+"chat_mute" = "%@ stummschalten";
+"chat_report" = "Nachricht melden";
+"chat_news" = "In privaten Räumen kannst du jetzt auch schreiben: Nachrichten erreichen sofort alle im Raum, auf iPhone, Mac und Android.";

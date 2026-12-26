@@ -140,6 +140,9 @@ internal fun TalkControls(rooms: Rooms, state: RoomsState, compact: Boolean) {
                     Text(stringResource(R.string.ios_mumble_mic_denied), color = Lamp.orange, fontSize = 12.sp)
                 }
             }
+            if (state.room != null && state.inRoom) {
+                RoomChatButton(rooms, state, onNeedsRules = { showRules = true })
+            }
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                 state.room?.let { room ->
                     Text(room.display, color = palette.textSecondary, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
@@ -309,11 +312,11 @@ private fun openAppSettings(context: Context) = context.startActivity(
     Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null))
 )
 
-/** La segnalazione a chi gestisce Talky: una mail gia' scritta, senza nomi di persone. */
-private fun mailReport(context: Context, server: String, reason: String) {
+/** La segnalazione a chi gestisce Talky: una mail gia' scritta. [quote] e' il messaggio di cui ci si lamenta. */
+internal fun mailReport(context: Context, server: String, reason: String, quote: String = "") {
     val version = context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty()
     val query = "subject=" + Uri.encode("Talky POC report: $reason") +
-        "&body=" + Uri.encode("server: $server\nreason: $reason\napp: $version\n\n")
+        "&body=" + Uri.encode("server: $server\nreason: $reason\napp: $version\n\n" + if (quote.isEmpty()) "" else "$quote\n\n")
     val mail = Intent(Intent.ACTION_SENDTO, "mailto:${MumbleManners.REPORT_ADDRESS}?$query".toUri())
     try {
         context.startActivity(mail)

@@ -158,3 +158,12 @@
 "guide_send" = "Wyślij zaproszenie";
 "guide_invite_text" = "Pogadajmy na Talky! Otwórz ten link i wejdź do mojego pokoju: %@ . Kod to %@.";
 "guide_news" = "Prywatne pokoje prowadzą teraz krok po kroku: wysyłasz zaproszenie, inni otwierają link i wchodzą, potem przytrzymujesz przycisk i mówisz.";
+"chat_title" = "Wiadomości";
+"chat_close" = "Zamknij";
+"chat_empty" = "Nie możesz mówić? Napisz. Wiadomość trafia do wszystkich, którzy są teraz w pokoju, i znika, gdy wyjdziesz.";
+"chat_write" = "Napisz wiadomość";
+"chat_send" = "Wyślij";
+"chat_failed" = "Nie wysłano. Spróbuj ponownie.";
+"chat_mute" = "Wycisz %@";
+"chat_report" = "Zgłoś tę wiadomość";
+"chat_news" = "W prywatnych pokojach możesz teraz też pisać: wiadomości od razu trafiają do osób w pokoju, na iPhone, Mac i Android.";

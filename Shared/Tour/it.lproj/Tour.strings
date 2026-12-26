@@ -158,3 +158,12 @@
 "guide_send" = "Manda l'invito";
 "guide_invite_text" = "Parliamo su Talky! Apri questo link ed entra nella mia stanza: %@ . Il codice è %@.";
 "guide_news" = "Le stanze private ora ti guidano passo passo: mandi l'invito, gli altri aprono il link ed entrano, poi tieni premuto il tasto e parli.";
+"chat_title" = "Messaggi";
+"chat_close" = "Chiudi";
+"chat_empty" = "Non puoi parlare? Scrivi. Il messaggio arriva a chi è nella stanza in questo momento e sparisce quando esci.";
+"chat_write" = "Scrivi un messaggio";
+"chat_send" = "Invia";
+"chat_failed" = "Non è partito. Riprova.";
+"chat_mute" = "Silenzia %@";
+"chat_report" = "Segnala questo messaggio";
+"chat_news" = "Nelle stanze private ora puoi anche scrivere: i messaggi arrivano subito a chi è nella stanza, su iPhone, Mac e Android.";

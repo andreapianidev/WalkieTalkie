@@ -34,6 +34,10 @@ struct POCTalkControls: View {
                     }
                     .foregroundColor(.orange)
                 }
+                if live.room != nil, live.inRoom {
+                    RoomChatButton(ink: Color("PrimaryTextColor"), accent: Color("PrimaryTextColor"),
+                                   onAccent: Color("BackgroundColor"), needsRules: { showRules = true })
+                }
                 HStack(spacing: 14) {
                     if let room = live.room { POCRoomBadge(room: room) }
                     moderationMenu

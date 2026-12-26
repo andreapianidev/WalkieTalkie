@@ -1,5 +1,14 @@
 <resources>
     <!-- Generato da scripts/importa_testi.py: non si modifica a mano. -->
+    <string name="chat_close">إغلاق</string>
+    <string name="chat_empty">لا يمكنك التحدث؟ اكتب. تصل رسالتك إلى كل من في الغرفة الآن وتختفي عند خروجك.</string>
+    <string name="chat_failed">لم تُرسل. حاول مرة أخرى.</string>
+    <string name="chat_mute">كتم %1$s</string>
+    <string name="chat_news">يمكنك الآن الكتابة أيضًا في الغرف الخاصة: تصل الرسائل فورًا إلى من في الغرفة، على iPhone وMac وAndroid.</string>
+    <string name="chat_report">الإبلاغ عن هذه الرسالة</string>
+    <string name="chat_send">إرسال</string>
+    <string name="chat_title">الرسائل</string>
+    <string name="chat_write">اكتب رسالة</string>
     <string name="family_body">أنشئ غرفة خاصة وأرسل الدعوة: تتكلمون معًا حتى لو كنتم بعيدين. تحتاج إلى الإنترنت.</string>
     <string name="family_free">إنشاء غرفة جزء من Talky Pro. كل من تدعوه ينضم مجانًا.</string>
     <string name="family_open">افتح الغرف الخاصة</string>

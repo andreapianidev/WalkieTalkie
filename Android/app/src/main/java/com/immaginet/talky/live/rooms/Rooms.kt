@@ -37,6 +37,9 @@ data class RoomsState(
     val room: TalkyRoom? = null,
     val lastRoom: TalkyRoom? = null,
     val inRoom: Boolean = false,
+    /** I messaggi scritti nella stanza da quando ci si e' entrati. */
+    val notes: List<RoomNote> = emptyList(),
+    val unreadNotes: Int = 0,
     val link: LinkState = LinkState.IDLE,
     val problem: LiveProblem? = null,
     val servers: List<PocServer> = emptyList(),
@@ -102,7 +105,48 @@ class Rooms(
 
     private val value get() = current.value
 
-    private fun change(edit: RoomsState.() -> RoomsState) = current.update { it.edit() }
+    /** I messaggi sono di una stanza sola: cambiando stanza, o uscendo, spariscono. */
+    private fun change(edit: RoomsState.() -> RoomsState) = current.update { old ->
+        val new = old.edit()
+        if (new.room == old.room) new else new.copy(notes = emptyList(), unreadNotes = 0)
+    }
+
+    private var noteIds = 0L
+    /** La finestra dei messaggi e' davanti: quelli che arrivano sono gia' letti. */
+    var readingNotes = false
+        set(value) {
+            field = value
+            if (value) change { copy(unreadNotes = 0) }
+        }
+
+    /** Scrive a chi e' nella stanza. Falso se non e' partito, e il testo resta a chi scrive. */
+    fun writeNote(raw: String): Boolean {
+        val text = RoomNote.tidy(raw)
+        if (text.isEmpty() || value.room == null || !manners.rulesAccepted || client?.write(text) != true) return false
+        keep(manners.nickname, text, mine = true)
+        return true
+    }
+
+    private fun keep(sender: String, text: String, mine: Boolean) {
+        val note = RoomNote(noteIds++, sender, text, mine, System.currentTimeMillis())
+        change {
+            copy(
+                notes = (notes + note).takeLast(RoomNote.KEPT),
+                unreadNotes = if (mine || readingNotes) unreadNotes else unreadNotes + 1
+            )
+        }
+    }
+
+    /** Chi ha scritto quel messaggio non si legge e non si sente piu'. */
+    fun muteSender(note: RoomNote) {
+        if (value.room == null || note.mine) return
+        manners.block(note.sender, TalkyRoom.SERVER.id)
+        if (value.talker == note.sender) muteTalker()
+        change {
+            val rest = notes.filterNot { !it.mine && it.sender == note.sender }
+            copy(notes = rest, unreadNotes = minOf(unreadNotes, rest.count { !it.mine }))
+        }
+    }
 
     /** Si entra nella schermata POC: si torna sul server scelto, o si legge la lista senza entrare. */
     val soundBands = SoundBands()
@@ -380,6 +424,7 @@ class Rooms(
                 change { copy(inRoom = event.inside) }
                 hangBell()
             }
+            is MumbleEvent.Note -> keep(event.sender, event.text, mine = false)
             is MumbleEvent.Voice -> Unit
         }
     }

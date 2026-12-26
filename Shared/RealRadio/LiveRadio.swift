@@ -108,9 +108,22 @@ final class LiveRadio: ObservableObject {
     /// Nel canale POC si puo' parlare: il server lo permette a chi entra senza registrarsi.
     @Published private(set) var canTalk = false
     /// Stanza privata in cui si e' entrati, nil sui canali pubblici.
-    @Published private(set) var room: TalkyRoom?
+    @Published private(set) var room: TalkyRoom? {
+        didSet {
+            guard room != oldValue else { return }
+            roomNotes = []
+            unreadNotes = 0
+        }
+    }
     /// Si e' davvero dentro il canale della stanza, non solo collegati al server.
     @Published private(set) var inRoom = false
+    /// I messaggi scritti nella stanza da quando ci si e' entrati.
+    @Published private(set) var roomNotes: [RoomNote] = []
+    @Published private(set) var unreadNotes = 0
+    /// La finestra dei messaggi e' davanti: quelli che arrivano sono gia' letti.
+    var isReadingNotes = false {
+        didSet { if isReadingNotes { unreadNotes = 0 } }
+    }
     @Published private(set) var isTalking = false
     /// Il microfono e' negato nelle impostazioni del sistema.
     @Published private(set) var micDenied = false
@@ -1029,6 +1042,29 @@ final class LiveRadio: ObservableObject {
 
     // MARK: stanze private
 
+    /// Scrive a chi e' nella stanza. Falso se non e' partito, e il testo resta a chi scrive.
+    func writeNote(_ raw: String) async -> Bool {
+        let text = RoomNote.tidy(raw)
+        guard !text.isEmpty, let mine = room, MumbleManners.rulesAccepted, let listener = mumble,
+              await listener.write(text) else { return false }
+        if room == mine { keep(RoomNote(sender: username, text: text, mine: true)) }
+        return true
+    }
+
+    private func keep(_ note: RoomNote) {
+        roomNotes = (roomNotes + [note]).suffix(RoomNote.kept)
+        if !note.mine, !isReadingNotes { unreadNotes += 1 }
+    }
+
+    /// Chi ha scritto quel messaggio non si legge e non si sente piu'.
+    func muteSender(of note: RoomNote) {
+        guard room != nil, !note.mine else { return }
+        MumbleManners.block(note.sender, on: TalkyRoom.server.id)
+        roomNotes.removeAll { !$0.mine && $0.sender == note.sender }
+        unreadNotes = min(unreadNotes, roomNotes.filter { !$0.mine }.count)
+        if talker == note.sender { muteTalker() }
+    }
+
     private static let lastRoomKey = "mumble_last_room"
 
     /// L'ultima stanza aperta o in cui si e' entrati, per rientrarci.
@@ -1290,6 +1326,8 @@ final class LiveRadio: ObservableObject {
             if !ok, isTalking { stopTalking() }
         case .inRoom(let ok):
             inRoom = ok
+        case .note(let sender, let text):
+            keep(RoomNote(sender: sender, text: text, mine: false))
         }
     }
 

@@ -9,11 +9,11 @@ import org.junit.Test
 class SchermateTest {
     @Test
     fun `le novita' escono solo sulla loro versione e una volta`() {
-        assertTrue(WhatsNew.isPending("1.7", seen = null))
-        assertTrue(WhatsNew.isPending("1.7.2", seen = "1.6"))
-        assertFalse(WhatsNew.isPending("1.7", seen = WhatsNew.NOTES_VERSION))
+        assertTrue(WhatsNew.isPending("1.8", seen = null))
+        assertTrue(WhatsNew.isPending("1.8.2", seen = "1.7"))
+        assertFalse(WhatsNew.isPending("1.8", seen = WhatsNew.NOTES_VERSION))
         assertFalse(WhatsNew.isPending("1.4", seen = null))
-        assertFalse(WhatsNew.isPending("1.70", seen = null))
+        assertFalse(WhatsNew.isPending("1.80", seen = null))
     }
 
     @Test

@@ -296,6 +296,7 @@ actor MumbleListener {
             denied(f)
         case .textMessage:
             keeperSaid(f)
+            noteArrived(f)
         case .channelState:
             guard let id = f.uint32(1) else { return }
             var c = channels[id] ?? MumbleChannel(id: id, parent: nil, name: "")
@@ -419,6 +420,25 @@ actor MumbleListener {
         default:
             break
         }
+    }
+
+    /// Un messaggio scritto a tutta la stanza da chi c'e' dentro. Quelli
+    /// privati e quelli di chi si e' silenziato non si mostrano.
+    private func noteArrived(_ f: ProtoFields) {
+        guard inRoom, let session, let here = users[session]?.channel, f.uint32(3) == here,
+              let actor = f.uint32(1), actor != session, let from = users[actor], from.channel == here,
+              !MumbleManners.isBlocked(from.name, on: target.server.id),
+              let text = f.string(5).map(RoomNote.fromWire), !text.isEmpty else { return }
+        eventSink.yield(.note(sender: from.name, text: text))
+    }
+
+    /// Scrive a chi e' nella stanza adesso. Falso se non si e' dentro o non
+    /// c'e' nessuno a leggere: il server non conserva niente.
+    func write(_ text: String) -> Bool {
+        guard inRoom, let link, let session, let here = users[session]?.channel,
+              users.values.contains(where: { $0.channel == here && $0.session != session }) else { return false }
+        link.send(MumbleControl.text(toChannel: here, RoomNote.toWire(text)))
+        return true
     }
 
     /// Un no del server. Sui canali pubblici si resta dove si e', come

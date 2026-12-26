@@ -101,6 +101,8 @@ class RoomsLiveTest {
             await("un passaggio dall'altro", 90) {
                 phone.voices().isNotEmpty() && phone.events.filterIsInstance<MumbleEvent.Talker>().last().name == null
             }
+            await("un messaggio scritto dall'altro") { phone.events.any { it is MumbleEvent.Note } }
+            phone.events.filterIsInstance<MumbleEvent.Note>().forEach { assertTrue(phone.client.write("letto: ${it.text}")) }
             Thread.sleep(500)
             val heard = phone.voices()
             val lengths = heard.mapNotNull { OpusToc.samples(it) }.toSet()

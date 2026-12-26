@@ -3,7 +3,7 @@
 # date, piu' la radio vera a volume zero: prima stazione, "un'altra", prova delle
 # stazioni Pro fino alla fine dei minuti. Nessuna finestra visibile.
 #   scripts/prove/prova_mac.sh <cartella> [lingue...]      (predefinite: it)
-# SOLO=stanza disegna solo una stanza privata appena aperta.
+# SOLO=stanza disegna solo una stanza privata appena aperta, SOLO=messaggi quelli scritti fra due persone.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 export USCITA="$(mkdir -p "$1" && cd "$1" && pwd)"

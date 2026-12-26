@@ -1,5 +1,14 @@
 <resources>
     <!-- Generato da scripts/importa_testi.py: non si modifica a mano. -->
+    <string name="chat_close">ปิด</string>
+    <string name="chat_empty">พูดไม่สะดวก? พิมพ์เลย ข้อความจะถึงทุกคนที่อยู่ในห้องตอนนี้ และจะหายไปเมื่อคุณออก</string>
+    <string name="chat_failed">ส่งไม่ได้ ลองอีกครั้ง</string>
+    <string name="chat_mute">ปิดเสียง %1$s</string>
+    <string name="chat_news">ตอนนี้พิมพ์ในห้องส่วนตัวได้แล้ว ข้อความถึงทุกคนในห้องทันที ทั้งบน iPhone, Mac และ Android</string>
+    <string name="chat_report">รายงานข้อความนี้</string>
+    <string name="chat_send">ส่ง</string>
+    <string name="chat_title">ข้อความ</string>
+    <string name="chat_write">พิมพ์ข้อความ</string>
     <string name="family_body">สร้างห้องส่วนตัวแล้วส่งคำเชิญ คุยกันได้แม้อยู่ไกล ต้องใช้อินเทอร์เน็ต</string>
     <string name="family_free">การสร้างห้องเป็นส่วนหนึ่งของ Talky Pro คนที่คุณชวนเข้าร่วมฟรี</string>
     <string name="family_open">เปิดห้องส่วนตัว</string>

@@ -36,6 +36,9 @@ struct LiveTalkPanel: View {
                 }
             }
             Spacer()
+            if live.room != nil, live.inRoom {
+                RoomChatButton(ink: .white, accent: Talky.amber, onAccent: .black, needsRules: { showRules = true })
+            }
         }
         .opacity(live.state == .online ? 1 : 0.4)
         .disabled(live.state != .online)

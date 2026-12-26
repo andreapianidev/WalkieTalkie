@@ -158,3 +158,12 @@
 "guide_send" = "Send the invite";
 "guide_invite_text" = "Let's talk on Talky! Open this link and enter my room: %@ . The code is %@.";
 "guide_news" = "Private rooms now guide you step by step: send the invite, the others open the link and come in, then hold the button and talk.";
+"chat_title" = "Messages";
+"chat_close" = "Close";
+"chat_empty" = "Can't talk? Write. Your message reaches everyone who is in the room right now and disappears when you leave.";
+"chat_write" = "Write a message";
+"chat_send" = "Send";
+"chat_failed" = "It wasn't sent. Try again.";
+"chat_mute" = "Mute %@";
+"chat_report" = "Report this message";
+"chat_news" = "You can now write in private rooms too: messages instantly reach everyone in the room, on iPhone, Mac and Android.";

@@ -38,6 +38,7 @@ fun WhatsNewScreen(onTry: () -> Unit, onClose: () -> Unit) {
     val version = mapOf("version" to WhatsNew.NOTES_VERSION)
     LaunchedEffect(Unit) { FirebaseManager.trackEvent("whats_new_shown", version) }
     val rows = listOf(
+        R.drawable.ic_ui_chat to R.string.chat_news,
         R.drawable.ic_ui_list to R.string.guide_news,
         R.drawable.ic_ui_talk to R.string.family_body,
         R.drawable.ic_ui_check to R.string.family_free,

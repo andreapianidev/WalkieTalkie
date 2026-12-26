@@ -158,3 +158,12 @@
 "guide_send" = "Hantar jemputan";
 "guide_invite_text" = "Jom borak di Talky! Buka pautan ni dan masuk bilik saya: %@ . Kodnya %@.";
 "guide_news" = "Bilik peribadi kini bimbing anda langkah demi langkah: hantar jemputan, yang lain buka pautan dan masuk, kemudian tahan butang dan bercakap.";
+"chat_title" = "Mesej";
+"chat_close" = "Tutup";
+"chat_empty" = "Tak boleh bercakap? Tulis saja. Mesej sampai kepada semua yang ada dalam bilik sekarang dan hilang bila anda keluar.";
+"chat_write" = "Tulis mesej";
+"chat_send" = "Hantar";
+"chat_failed" = "Tak dihantar. Cuba lagi.";
+"chat_mute" = "Senyapkan %@";
+"chat_report" = "Laporkan mesej ini";
+"chat_news" = "Kini anda boleh menulis dalam bilik peribadi juga: mesej terus sampai kepada semua dalam bilik, di iPhone, Mac dan Android.";

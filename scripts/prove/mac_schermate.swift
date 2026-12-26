@@ -66,6 +66,44 @@ struct Schermate {
             app.run()
         }
 
+        // SOLO=messaggi: un amico entra e scrive, gli si risponde, poi lo si silenzia.
+        if ambiente["SOLO"] == "messaggi" {
+            Task { @MainActor in
+                let live = LiveRadio.shared, codice = TalkyRoom.make()
+                func aspetta(_ fatto: () -> Bool) async { for _ in 0..<60 where !fatto() { try? await Task.sleep(for: .milliseconds(250)) } }
+                func dico(_ cosa: String, _ ok: Bool) { print(ok ? "OK  " : "NO  ", nome, cosa) }
+                MumbleManners.rulesAccepted = true
+                live.joinRoom(codice)
+                await aspetta { live.isAloneInRoom }
+                let vuota = await live.writeNote("c'e' nessuno?")
+                dico("da soli il messaggio non parte", !vuota && live.roomNotes.isEmpty)
+                let amico = MumbleListener(target: codice.target, username: "Marta-\(Int.random(in: 100...999))", room: codice)
+                await amico.connect()
+                await aspetta { live.audience == 1 }
+                for testo in ["Sono in riunione, non posso parlare", "Ci vediamo alle 18 < 19? 👋"] { _ = await amico.write(testo) }
+                await aspetta { live.unreadNotes == 2 }
+                dico("due da leggere", live.unreadNotes == 2)
+                let stanza = apri(LiveView(paywall: .constant(nil)).frame(width: 880, height: 640).background(Talky.coal))
+                try? await Task.sleep(for: .seconds(1))
+                scatta("7-da-leggere", stanza)
+                let risposto = await live.writeNote("  Va bene,\n a dopo & buon lavoro ")
+                dico("risposta su una riga", risposto && live.roomNotes.last?.text == "Va bene, a dopo & buon lavoro")
+                let finestra = apri(RoomChat(accent: Talky.amber, onAccent: .black).background(Talky.coal))
+                try? await Task.sleep(for: .seconds(1))
+                dico("aperta la finestra sono letti", live.unreadNotes == 0)
+                scatta("8-messaggi", finestra)
+                if let suo = live.roomNotes.first(where: { !$0.mine }) { live.muteSender(of: suo) }
+                _ = await amico.write("mi leggi ancora?")
+                try? await Task.sleep(for: .seconds(1))
+                dico("silenziato, i suoi spariscono", live.roomNotes.count == 1 && live.roomNotes[0].mine)
+                live.leaveRoom()
+                dico("usciti dalla stanza non resta niente", live.roomNotes.isEmpty)
+                await amico.disconnect()
+                exit(0)
+            }
+            app.run()
+        }
+
         Task { @MainActor in
             let prima = apri(OnboardingView {})
             let famiglia = apri(OnboardingView(onFinish: {}, page: 2))

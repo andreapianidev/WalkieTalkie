@@ -10,7 +10,7 @@ import SwiftUI
 enum WhatsNew {
     /// La versione di cui parla il foglio. Quando cambiano le novita' cambiano
     /// anche questo numero e le righe qui sotto.
-    static let notesVersion = "4.6"
+    static let notesVersion = "4.7"
 
     private static let seenKey = "talky_whats_new_seen"
 
@@ -18,7 +18,7 @@ enum WhatsNew {
         Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
     }
 
-    /// Vero sulla 4.6 (e sulle 4.6.x) finche' il foglio non e' stato visto. Chi
+    /// Vero sulla 4.7 (e sulle 4.7.x) finche' il foglio non e' stato visto. Chi
     /// installa adesso lo segna come visto alla fine dell'onboarding.
     static var isPending: Bool {
         appVersion.hasPrefix(notesVersion)
@@ -47,6 +47,7 @@ struct WhatsNewSheet: View {
 
                     // Le stanze vogliono iOS 16, l'aiuto al collegamento c'e' ovunque.
                     if #available(iOS 16.0, *) {
+                        row("text.bubble", Tour.text("chat_news"))
                         row("list.number", Tour.text("guide_news"))
                         row("applewatch.radiowaves.left.and.right", Tour.text("family_watch"))
                         row("lock.fill", Tour.text("family_body"))

@@ -24,6 +24,15 @@ releases and from the git history, so they are less detailed than what follows.
 
 ## Talky Android
 
+### [1.8] (31)
+
+- Write in private rooms too, for when you can't talk. A message instantly reaches
+  everyone who is in the room, on iPhone, iPad, Mac and Android, and the button
+  under the microphone shows the last one and how many you have not read.
+- Messages are not stored: they reach who is there at that moment and disappear
+  when you leave the room. Whoever bothers you can be muted or reported from
+  their message.
+
 ### [1.7] (30)
 
 - When you are the only one in a private room, Talky now tells you what to do, in
@@ -165,6 +174,15 @@ Analytics and Crashlytics. No Pro tier, no Live Activities, one base theme.
 ---
 
 ## macTalky (macOS)
+
+### [4.7] (196), with Talky iOS 4.7
+
+- Write in private rooms too, for when you can't talk. A message instantly reaches
+  everyone who is in the room, on iPhone, iPad, Mac and Android, and the button
+  under the microphone shows the last one and how many you have not read.
+- Messages are not stored: they reach who is there at that moment and disappear
+  when you leave the room. Whoever bothers you can be muted or reported from
+  their message.
 
 ### [4.6] (195), with Talky iOS 4.6
 
@@ -437,6 +455,15 @@ Sandboxed, no ads, no tracking.
 ---
 
 ## Talky iOS
+
+### [4.7] (196)
+
+- Write in private rooms too, for when you can't talk. A message instantly reaches
+  everyone who is in the room, on iPhone, iPad, Mac and Android, and the button
+  under the microphone shows the last one and how many you have not read.
+- Messages are not stored: they reach who is there at that moment and disappear
+  when you leave the room. Whoever bothers you can be muted or reported from
+  their message.
 
 ### [4.6] (195), replaces 4.5 before it was reviewed
 

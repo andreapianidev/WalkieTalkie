@@ -2,7 +2,7 @@
 //  Un amico finto in una stanza vera, per provare da un telefono o un emulatore
 //  la voce e la sveglia ad app chiusa. Si lancia con amico_in_stanza.sh:
 //  senza argomenti crea una stanza e ne stampa il codice; col codice entra,
-//  aspetta i secondi detti, parla e dice quanta voce ha sentito.
+//  aspetta i secondi detti, scrive un messaggio, parla e dice quanta voce ha sentito.
 
 import Foundation
 
@@ -19,6 +19,7 @@ final class Telefono: @unchecked Sendable {
                 case .mayTalk(let si): puoParlare = si
                 case .inRoom(let si): dentro = si
                 case .audience(let n): altri = n
+                case .note(let chi, let testo): print("messaggio di \(chi): \(testo)")
                 default: break
                 }
             }
@@ -51,6 +52,7 @@ struct Amico {
         func dico(_ cosa: String) { print(Date().formatted(date: .omitted, time: .standard), cosa, "altri: \(amico.altri), sentiti: \(amico.sentiti)") }
         dico(amico.dentro ? "dentro" : "NON dentro")
         try? await Task.sleep(for: .seconds(attesa))
+        dico(await amico.voce.write("3 < 5 & ciao 👋") ? "scritto" : "NON scritto")
         dico("parlo")
         await amico.voce.keeperTalk()
         await amico.parla(secondi * 50)

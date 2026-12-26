@@ -164,6 +164,7 @@ class MumbleClient(
     fun voiceBitRate(): Int = synchronized(lock) { session.voiceBitRate() }
     fun keeperTalk() = synchronized(lock) { session.keeperTalk() }
     fun keeperRing(pushToken: String): Boolean = synchronized(lock) { session.keeperRing(pushToken) }
+    fun write(text: String): Boolean = synchronized(lock) { session.write(text) }
     fun cutTalker(): String? = synchronized(lock) { session.cutTalker() }
 
     private fun drop() {

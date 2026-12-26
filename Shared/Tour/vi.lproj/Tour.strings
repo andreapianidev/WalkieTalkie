@@ -158,3 +158,12 @@
 "guide_send" = "Gửi lời mời";
 "guide_invite_text" = "Nói chuyện trên Talky nhé! Mở link này để vào phòng của mình: %@ . Mã là %@.";
 "guide_news" = "Phòng riêng giờ hướng dẫn bạn từng bước: gửi lời mời, mọi người mở liên kết để vào, rồi giữ nút và nói.";
+"chat_title" = "Tin nhắn";
+"chat_close" = "Đóng";
+"chat_empty" = "Không tiện nói? Viết đi. Tin nhắn đến những ai đang ở trong phòng lúc này và biến mất khi bạn rời đi.";
+"chat_write" = "Viết tin nhắn";
+"chat_send" = "Gửi";
+"chat_failed" = "Chưa gửi được. Thử lại nhé.";
+"chat_mute" = "Tắt tiếng %@";
+"chat_report" = "Báo cáo tin nhắn này";
+"chat_news" = "Giờ bạn có thể nhắn tin trong phòng riêng: tin nhắn đến ngay với mọi người trong phòng, trên iPhone, Mac và Android.";

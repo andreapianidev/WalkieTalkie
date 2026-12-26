@@ -1,5 +1,14 @@
 <resources>
     <!-- Generato da scripts/importa_testi.py: non si modifica a mano. -->
+    <string name="chat_close">Закрыть</string>
+    <string name="chat_empty">Не можешь говорить? Напиши. Сообщение получат все, кто сейчас в комнате, а когда ты выйдешь, оно исчезнет.</string>
+    <string name="chat_failed">Не отправилось. Попробуй ещё раз.</string>
+    <string name="chat_mute">Заглушить %1$s</string>
+    <string name="chat_news">Теперь в приватных комнатах можно и писать: сообщения сразу приходят всем, кто в комнате, на iPhone, Mac и Android.</string>
+    <string name="chat_report">Пожаловаться на сообщение</string>
+    <string name="chat_send">Отправить</string>
+    <string name="chat_title">Сообщения</string>
+    <string name="chat_write">Напиши сообщение</string>
     <string name="family_body">Создай приватную комнату и отправь приглашение: общайтесь, даже когда вы далеко. Нужен интернет.</string>
     <string name="family_free">Создание комнаты входит в Talky Pro. Приглашённые заходят бесплатно.</string>
     <string name="family_open">Открыть приватные комнаты</string>

@@ -73,7 +73,7 @@ One version for iPhone and Mac. The walkie still works with no internet and no
 servers between phones that are close; 4.0 adds a way to talk when they are not.
 
 - **Private rooms**: open a room, share its 8-character code (`K7P2-QX9A`) or the
-  invite link, and talk with friends anywhere, over the internet. Only people
+  invite link, and talk or write with friends anywhere, over the internet. Only people
   with the code can enter. Opening a room is Talky Pro, joining is free, and
   minutes in a room never count against the free ones. Rooms run on our own
   Mumble server, kept by a small custodian ([`scripts/server/talky_rooms.py`](scripts/server/talky_rooms.py)):
@@ -264,7 +264,7 @@ cp keystore.properties.sample keystore.properties   # then edit values, or remov
 | Push-to-talk over Multipeer (up to 8 peers) | ✅ | ✅ |
 | Live HF, CB 27 MHz and POC listening (real receivers) | 10 min a day | ✅ unlimited |
 | Talk on POC channels (where the server allows it) | ✅ | ✅ |
-| Private rooms: join with a code | ✅ | ✅ |
+| Private rooms: join with a code, talk and write | ✅ | ✅ |
 | Private rooms: open one, Apple Push to Talk | ❌ | ✅ |
 | Spectrum and waterfall of the receiver | ✅ | ✅ |
 | Widgets: Channel | ✅ | ✅ |

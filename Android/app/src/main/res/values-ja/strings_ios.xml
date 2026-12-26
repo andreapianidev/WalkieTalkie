@@ -1,5 +1,14 @@
 <resources>
     <!-- Generato da scripts/importa_testi.py: non si modifica a mano. -->
+    <string name="chat_close">閉じる</string>
+    <string name="chat_empty">話せないときは文字で。メッセージは今ルームにいる全員に届き、退出すると消えます。</string>
+    <string name="chat_failed">送信できませんでした。もう一度お試しください。</string>
+    <string name="chat_mute">%1$sをミュート</string>
+    <string name="chat_news">プライベートルームで文字も送れるようになりました。メッセージはiPhone、Mac、Androidで、ルームにいる人にすぐ届きます。</string>
+    <string name="chat_report">このメッセージを報告</string>
+    <string name="chat_send">送信</string>
+    <string name="chat_title">メッセージ</string>
+    <string name="chat_write">メッセージを入力</string>
     <string name="family_body">プライベートルームを作って招待を送ろう。離れていても話せるよ。インターネットが必要。</string>
     <string name="family_free">ルーム作成はTalky Proの機能。招待された人は無料で参加できるよ。</string>
     <string name="family_open">プライベートルームを開く</string>

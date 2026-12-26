@@ -1,15 +1,18 @@
 //creato da Andrea Piani - 22/12/26 - https://www.andreapiani.com - voce_stanze.swift
 //  Due telefoni finti nella stessa stanza del server vero: uno parla e l'altro
-//  sente, poi al contrario. Si lancia con prova_voce_stanze.sh.
+//  sente, poi al contrario, e si scrivono. Si lancia con prova_voce_stanze.sh.
 
 import Foundation
 
 final class Telefono: @unchecked Sendable {
     let voce: MumbleListener
+    let nome: String
     var dentro = false, puoParlare = false, altri = 0, sentiti = 0
+    var letti: [String] = []
 
     init(_ nome: String, _ stanza: TalkyRoom) {
-        voce = MumbleListener(target: stanza.target, username: "\(nome)-\(Int.random(in: 100...999))", room: stanza)
+        self.nome = "\(nome)-\(Int.random(in: 100...999))"
+        voce = MumbleListener(target: stanza.target, username: self.nome, room: stanza)
         Task { for await _ in voce.audio { sentiti += 1 } }
         Task {
             for await evento in voce.events {
@@ -17,6 +20,7 @@ final class Telefono: @unchecked Sendable {
                 case .mayTalk(let si): puoParlare = si
                 case .inRoom(let si): dentro = si
                 case .audience(let n): altri = n
+                case .note(_, let testo): letti.append(testo)
                 default: break
                 }
             }
@@ -56,11 +60,26 @@ struct Prova {
         _ = await aspetta(5) { b.sentiti >= 100 }
         await b.parla(100)
         _ = await aspetta(5) { a.sentiti >= 100 }
+        let scritto = "Perché no? 3 < 5 & <b>ciao</b> 👋"
+        let partito = await a.voce.write(scritto)
+        let letto = await aspetta(5) { b.letti == [scritto] }
+        MumbleManners.block(a.nome, on: TalkyRoom.server.id)
+        _ = await a.voce.write("da un silenziato")
+        let risposta = await b.voce.write("ricevuto")
+        let risposto = await aspetta(5) { a.letti == ["ricevuto"] }
+        try? await Task.sleep(for: .seconds(1))
+        let zitto = b.letti.count == 1
         await a.voce.disconnect()
+        let solo = await aspetta(5) { b.altri == 0 }
+        let aNessuno = await b.voce.write("c'è qualcuno?")
         await b.voce.disconnect()
+        let scrive = partito && letto && risposta && risposto
+        print(scrive ? "OK  " : "NO  ", "i messaggi scritti arrivano uguali: \(b.letti) \(a.letti)")
+        print(zitto ? "OK  " : "NO  ", "chi e' silenziato non si legge")
+        print(solo && !aNessuno ? "OK  " : "NO  ", "da soli non si finge di aver scritto")
         print(entrato && insieme ? "OK  " : "NO  ", "tutti e due nella stanza")
         print(b.sentiti == 100 ? "OK  " : "NO  ", "da A a B: \(b.sentiti) pacchetti su 100")
         print(a.sentiti == 100 ? "OK  " : "NO  ", "da B a A: \(a.sentiti) pacchetti su 100")
-        exit(entrato && insieme && a.sentiti == 100 && b.sentiti == 100 ? 0 : 1)
+        exit(scrive && zitto && solo && !aNessuno && entrato && insieme && a.sentiti == 100 && b.sentiti == 100 ? 0 : 1)
     }
 }

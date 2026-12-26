@@ -203,6 +203,10 @@ object MumbleControl {
     fun text(session: Int, message: String) =
         frame(MumbleType.TEXT_MESSAGE, ProtoWriter().varint(2, session.toLong()).string(5, message))
 
+    /** Messaggio a tutto un canale (campo channel_id 3). A chi scrive non torna. */
+    fun textToChannel(channel: Int, message: String) =
+        frame(MumbleType.TEXT_MESSAGE, ProtoWriter().varint(3, channel.toLong()).string(5, message))
+
     private fun frame(type: Int, body: ProtoWriter) = MumbleFramer.frame(type, body.toByteArray())
 }
 
