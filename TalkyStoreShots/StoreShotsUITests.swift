@@ -81,6 +81,39 @@ final class StoreShotsUITests: XCTestCase {
         }
     }
 
+    /// I messaggi scritti della stanza: arriva quello dell'amico, si apre la
+    /// finestra e gli si risponde. Si lancia con prova_messaggi_iphone.sh.
+    func testMessaggi() throws {
+        guard let stanza = ProcessInfo.processInfo.environment["STANZA"] else { throw XCTSkip("serve prova_messaggi_iphone.sh") }
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-screenshotMode", "YES", "-isOnboardingComplete", "YES",
+                               "-talky_seen_mode_switch_hint", "YES", "-hasSeenFirstRunCoach", "<true/>",
+                               "-mumble_rules_accepted", "YES", "-AppleLanguages", "(it)", "-AppleLocale", "it_IT",
+                               "-screenshotOpen", "talky://room/\(stanza)"]
+        app.launch()
+        concedi()
+        let tasto = app.buttons["Messaggi"]
+        XCTAssertTrue(tasto.waitForExistence(timeout: 60), "l'amico non e' nella stanza")
+        let arrivato = app.staticTexts["3 < 5 & ciao 👋"]
+        let daLeggere = NSPredicate(format: "value == %@", "1")
+        XCTAssertEqual(XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: daLeggere, object: tasto)], timeout: 60), .completed)
+        foto("messaggi-1-da-leggere")
+        tasto.tap()
+        XCTAssertTrue(arrivato.waitForExistence(timeout: 10), "il messaggio non si legge")
+        let campo = app.textFields["Scrivi un messaggio"]
+        XCTAssertTrue(campo.waitForExistence(timeout: 5))
+        campo.tap()
+        campo.typeText("ti sento bene")
+        foto("messaggi-2-scritto")
+        app.buttons["Invia"].firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["ti sento bene"].waitForExistence(timeout: 10), "la risposta non e' partita")
+        foto("messaggi-3-risposto")
+        app.buttons["Chiudi"].firstMatch.tap()
+        XCTAssertTrue(tasto.waitForExistence(timeout: 5))
+        foto("messaggi-4-chiusi")
+    }
+
     private func foto(_ nome: String) {
         let f = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         f.name = "\(UIDevice.current.userInterfaceIdiom == .pad ? "ipad" : "iphone")-\(nome)"
