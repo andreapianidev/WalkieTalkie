@@ -24,7 +24,7 @@ releases and from the git history, so they are less detailed than what follows.
 
 ## Talky Android
 
-### [1.8] (34)
+### [1.8] (34) · sent to Google Play review on 2026-12-27, replaces 1.7
 
 - Write in private rooms too, for when you can't talk. A message instantly reaches
   everyone who is in the room, on iPhone, iPad, Mac and Android, and the button
@@ -185,7 +185,7 @@ Analytics and Crashlytics. No Pro tier, no Live Activities, one base theme.
 
 ## macTalky (macOS)
 
-### [4.7] (198), with Talky iOS 4.7
+### [4.7] (198, App Store build 303) · sent for review on 2026-12-27, replaces 4.6
 
 - Write in private rooms too, for when you can't talk. A message instantly reaches
   everyone who is in the room, on iPhone, iPad, Mac and Android, and the button
@@ -472,7 +472,7 @@ Sandboxed, no ads, no tracking.
 
 ## Talky iOS
 
-### [4.7] (198)
+### [4.7] (198, App Store build 302) · sent for review on 2026-12-27, replaces 4.6
 
 - Write in private rooms too, for when you can't talk. A message instantly reaches
   everyone who is in the room, on iPhone, iPad, Mac and Android, and the button
