@@ -34,6 +34,8 @@ releases and from the git history, so they are less detailed than what follows.
   their message.
 - The message window stays open, with what you were writing, if the connection
   drops for a moment or the other person leaves.
+- If the connection drops, Talky keeps trying to bring you back into the room for
+  about two minutes. Before, ten seconds without a network left you out.
 - The last messages stay in view above the keyboard, and a message over 500
   characters shows the count instead of being cut when sent.
 - The sound display redraws only when the sound changes: a silent room no longer
@@ -193,6 +195,8 @@ Analytics and Crashlytics. No Pro tier, no Live Activities, one base theme.
   their message.
 - The message window stays open, with what you were writing, if the connection
   drops for a moment or the other person leaves.
+- If the connection drops, Talky keeps trying to bring you back into the room for
+  about two minutes. Before, ten seconds without a network left you out.
 - The last messages stay in view above the keyboard, and a message over 500
   characters shows the count instead of being cut when sent.
 
@@ -478,6 +482,8 @@ Sandboxed, no ads, no tracking.
   their message.
 - The message window stays open, with what you were writing, if the connection
   drops for a moment or the other person leaves.
+- If the connection drops, Talky keeps trying to bring you back into the room for
+  about two minutes. Before, ten seconds without a network left you out.
 - The last messages stay in view above the keyboard, and a message over 500
   characters shows the count instead of being cut when sent.
 

@@ -3,12 +3,13 @@
 # date, piu' la radio vera a volume zero: prima stazione, "un'altra", prova delle
 # stazioni Pro fino alla fine dei minuti. Nessuna finestra visibile.
 #   scripts/prove/prova_mac.sh <cartella> [lingue...]      (predefinite: it)
-# SOLO=stanza disegna solo una stanza privata appena aperta, SOLO=messaggi quelli scritti fra due persone.
+# SOLO=stanza disegna solo una stanza privata appena aperta, SOLO=messaggi quelli scritti fra due persone,
+# SOLO=ripresa toglie la rete per 15 secondi e guarda che si rientri nella stanza da soli.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 export USCITA="$(mkdir -p "$1" && cd "$1" && pwd)"
 shift
-d=$(mktemp -d); trap 'rm -rf "$d"' EXIT
+d=$(mktemp -d); trap 'kill $(jobs -p) 2>/dev/null || true; rm -rf "$d"' EXIT
 app="$d/ProvaMac.app/Contents"
 mkdir -p "$app/MacOS" "$app/Resources" "$d/src"
 # Lo scaffale dei widget dell'app vera non si tocca; i prodotti sono finti.
@@ -16,6 +17,12 @@ for f in $(find macTalky Shared/RealRadio Shared/Place Shared/Tour Shared/Widget
   sed -E -e 's/^@main$//' -e 's/@State private var page = 0$/@State var page = 0/' -e 's/"group\.com\.Andrea-Piani\.WalkieTalkie"/"prova.talky.mac"/' "$f" > "$d/src/$(basename "$f")"
 done
 sed -E -i '' -e 's/: Product\?/: FakeProduct?/; s/_ product: Product/_ product: FakeProduct/; s/var iap: IAPManager/var iap: FakeIAP/' "$d/src/PaywallView.swift"
+if [ "${SOLO:-}" = ripresa ]; then
+  export SPENTO="$d/spento"
+  read -r host porta < <(sed -nE 's/.*static let server = MumbleServer.*host: "([^"]+)", port: ([0-9]+).*/\1 \2/p' Shared/RealRadio/MumbleTalk.swift)
+  python3 scripts/prove/rete_che_cade.py 64799 "$host" "$porta" "$SPENTO" &
+  sed -E -i '' "/static let server = MumbleServer/s/host: \"[^\"]+\", port: [0-9]+/host: \"127.0.0.1\", port: 64799/" "$d/src/MumbleTalk.swift"
+fi
 xcrun swiftc -suppress-warnings -parse-as-library -swift-version 5 -default-isolation MainActor -D DEBUG \
   -enable-bare-slash-regex -enable-upcoming-feature NonisolatedNonsendingByDefault -enable-upcoming-feature InferIsolatedConformances \
   -target arm64-apple-macos26.0 -module-name macTalky -o "$app/MacOS/Prova" "$d"/src/*.swift scripts/prove/mac_schermate.swift

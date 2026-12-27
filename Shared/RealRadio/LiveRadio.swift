@@ -113,6 +113,7 @@ final class LiveRadio: ObservableObject {
             guard room != oldValue else { return }
             roomNotes = []
             unreadNotes = 0
+            wasInRoom = false
         }
     }
     /// Si e' davvero dentro il canale della stanza, non solo collegati al server.
@@ -205,6 +206,9 @@ final class LiveRadio: ObservableObject {
     private var wasOnline = false
     private var retried = false
     private var onlineSince: Date?
+    /// Nella stanza ci si era gia' entrati: se cade la rete si insiste per rientrarci.
+    private var wasInRoom = false
+    private var roomRetries = 0
 
     private var receivers: [KiwiReceiver] = []
     private var candidates: [KiwiReceiver] = []
@@ -1088,6 +1092,7 @@ final class LiveRadio: ObservableObject {
         scoutTask = nil
         isScouting = false
         room = r
+        roomRetries = 0
         defaults.set(r.code, forKey: Self.lastRoomKey)
         isSuspended = false
         if band == .poc {
@@ -1214,21 +1219,27 @@ final class LiveRadio: ObservableObject {
     private func pocFailed(_ problem: LiveProblem, refused: Bool) {
         // Un collegamento che ha retto si e' guadagnato un'altra ripresa: conta
         // solo per chi cade subito, che altrimenti riproverebbe all'infinito.
-        if let onlineSince, Date().timeIntervalSince(onlineSince) > 30 { retried = false }
+        if let onlineSince, Date().timeIntervalSince(onlineSince) > 30 {
+            retried = false
+            roomRetries = 0
+        }
         if room != nil {
-            // La stanza non si sostituisce con un canale pubblico: si riprova
-            // una volta, poi si dice che il server non risponde.
-            if !refused, !retried {
-                retried = true
+            // La stanza non si sostituisce con un canale pubblico: si riprova,
+            // poi si dice che il server non risponde.
+            let insist = wasInRoom && problem != .refused
+            if !refused, let pause = RoomRetry.pause(after: roomRetries, insist: insist) {
+                roomRetries += 1
+                disconnect()
+                state = .connecting
                 let gen = generation
                 Task { [weak self] in
-                    try? await Task.sleep(for: .seconds(2))
+                    try? await Task.sleep(for: .seconds(pause))
                     guard let self, self.generation == gen else { return }
                     self.connectPOC()
                 }
                 return
             }
-            retried = false
+            roomRetries = 0
             disconnect()
             state = .refused(.down)
             return
@@ -1329,6 +1340,7 @@ final class LiveRadio: ObservableObject {
             if !ok, isTalking { stopTalking() }
         case .inRoom(let ok):
             inRoom = ok
+            if ok { wasInRoom = true }
         case .note(let sender, let text):
             keep(RoomNote(sender: sender, text: text, mine: false))
         }

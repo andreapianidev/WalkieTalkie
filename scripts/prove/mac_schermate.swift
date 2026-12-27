@@ -67,6 +67,31 @@ struct Schermate {
         }
 
         // SOLO=messaggi: un amico entra e scrive, gli si risponde, poi lo si silenzia.
+        if ambiente["SOLO"] == "ripresa" {
+            Task { @MainActor in
+                let live = LiveRadio.shared, spento = ambiente["SPENTO"]!
+                func aspetta(_ secondi: Int, _ fatto: () -> Bool) async { for _ in 0..<secondi * 4 where !fatto() { try? await Task.sleep(for: .milliseconds(250)) } }
+                func dico(_ cosa: String, _ ok: Bool) { print(ok ? "OK  " : "NO  ", nome, cosa) }
+                MumbleManners.rulesAccepted = true
+                live.joinRoom(TalkyRoom.make())
+                await aspetta(20) { live.isAloneInRoom }
+                dico("dentro la stanza", live.isAloneInRoom)
+                for giro in 1...2 {
+                    FileManager.default.createFile(atPath: spento, contents: nil)
+                    await aspetta(5) { !live.inRoom }
+                    dico("giro \(giro), senza rete si e' fuori", !live.inRoom)
+                    try? await Task.sleep(for: .seconds(15))
+                    dico("giro \(giro), dopo 15 secondi si riprova ancora", live.state == .connecting)
+                    try? FileManager.default.removeItem(atPath: spento)
+                    await aspetta(30) { live.isAloneInRoom }
+                    dico("giro \(giro), tornata la rete si rientra da soli", live.isAloneInRoom)
+                }
+                live.leaveRoom()
+                exit(0)
+            }
+            app.run()
+        }
+
         if ambiente["SOLO"] == "messaggi" {
             Task { @MainActor in
                 let live = LiveRadio.shared, codice = TalkyRoom.make()

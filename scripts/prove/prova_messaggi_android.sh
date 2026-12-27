@@ -45,7 +45,7 @@ vedi() { # nome, testo atteso: aspetta che ci sia, lo fotografa e tiene il punto
 "$adb" shell am start -W -n $app/com.immaginet.talky.MainActivity -a android.intent.action.VIEW -d "talky://room/$codice" >/dev/null
 vedi 1-da-soli "$(testo guide_title)"
 # Parla poco: con la voce lo schermo si muove sempre e uiautomator non lo legge.
-RIGHE=12 "$out/amico" "$codice" 5 1 150 > "$out/amico.log" 2>&1 &
+RIGHE=12 "$out/amico" "$codice" 5 1 220 > "$out/amico.log" 2>&1 &
 vedi 2-da-leggere "3 < 5 & ciao"
 "$adb" shell input tap $punto
 vedi 3-aperti "$(testo chat_write)"
@@ -72,4 +72,10 @@ vedi 6-bozza iuto
 vedi 7-senza-rete iuto
 "$adb" shell "svc wifi enable; svc data enable"; sleep 12
 vedi 8-rete-tornata iuto
+for _ in $(seq 20); do
+  "$adb" shell input tap $(centro "$(testo chat_send)"); sleep 2
+  [ "$(grep -c "^messaggio di" "$out/amico.log")" -ge 2 ] && break
+done
+"$adb" exec-out screencap -p > "$out/9-inviata-dopo.png"
+if [ "$(grep -c "^messaggio di" "$out/amico.log")" -ge 2 ]; then echo "OK   tornata la rete, la bozza parte"; else echo "NO   la bozza non e' partita"; esito=1; fi
 exit $esito

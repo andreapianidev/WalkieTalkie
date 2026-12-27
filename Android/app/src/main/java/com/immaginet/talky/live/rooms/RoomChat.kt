@@ -199,10 +199,11 @@ private fun Composer(state: RoomsState, onWrite: (String) -> Boolean) {
     val palette = LocalPalette.current
     var draft by rememberSaveable { mutableStateOf("") }
     var failed by remember { mutableStateOf(false) }
-    val alone = (state.audience ?: 0) == 0
+    // Mentre ci si ricollega non si sa chi c'e': non si dice "sei solo", e non si invia.
+    val alone = state.inRoom && state.audience == 0
     val length = remember(draft) { RoomNote.oneLine(draft).length }
     val tooLong = length > RoomNote.MAX_LENGTH
-    val canSend = state.inRoom && !alone && length > 0 && !tooLong
+    val canSend = state.inRoom && (state.audience ?: 0) > 0 && length > 0 && !tooLong
     fun send() {
         if (!canSend) return
         failed = !onWrite(draft)

@@ -107,6 +107,17 @@ nonisolated struct RoomNote: Identifiable, Sendable, Equatable {
     }
 }
 
+/// Quanto si aspetta prima di riprovare a entrare in una stanza. Chi c'era gia'
+/// ha un paio di minuti di tentativi: un ascensore, una galleria, il cambio di
+/// rete. Chi non e' mai entrato ne ha uno solo, e sa subito che non risponde.
+nonisolated enum RoomRetry {
+    static let pauses = [2, 3, 5, 10, 15, 15, 15, 15, 15, 15]
+
+    static func pause(after tries: Int, insist: Bool) -> Int? {
+        tries < (insist ? pauses.count : 1) ? pauses[tries] : nil
+    }
+}
+
 /// Una riga della cascata di un KiwiSDR: potenza per fetta di frequenza,
 /// dal bordo sinistro in su.
 nonisolated struct SpectrumSweep: Sendable {

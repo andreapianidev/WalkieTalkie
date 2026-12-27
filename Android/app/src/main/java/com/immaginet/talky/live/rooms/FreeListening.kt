@@ -15,12 +15,19 @@ data class ListeningDay(val day: String = "", val used: Int = 0) {
 
 /** Cosa fare quando il collegamento cade o viene rifiutato (hfFailed/pocFailed di iOS). */
 object Reconnect {
-    const val DELAY_MS = 2_000L
+    private val PAUSES = listOf(2, 3, 5, 10, 15, 15, 15, 15, 15, 15)
+    /** Un collegamento che ha retto tanto si e' guadagnato altri tentativi. */
+    const val HELD_MS = 30_000L
 
     /**
-     * Un secondo tentativo, uno solo. Nella stanza basta che non sia un rifiuto; su un server
-     * pubblico il collegamento doveva anche aver funzionato.
+     * I secondi da aspettare prima di riprovare, null se non si riprova piu'. Chi era gia' nella
+     * stanza ha un paio di minuti di tentativi: un ascensore, una galleria, il cambio di rete.
+     * Chi non e' mai entrato ne ha uno solo, e su un server pubblico il collegamento doveva anche
+     * aver funzionato.
      */
-    fun retry(inRoom: Boolean, refused: Boolean, wasOnline: Boolean, retried: Boolean) =
-        !refused && !retried && (inRoom || wasOnline)
+    fun pause(tries: Int, inRoom: Boolean, wasInRoom: Boolean, refused: Boolean, wasOnline: Boolean): Int? = when {
+        refused || !(inRoom || wasOnline) -> null
+        tries < (if (inRoom && wasInRoom) PAUSES.size else 1) -> PAUSES[tries]
+        else -> null
+    }
 }

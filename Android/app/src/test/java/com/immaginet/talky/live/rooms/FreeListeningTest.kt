@@ -18,10 +18,16 @@ class FreeListeningTest {
 
     @Test
     fun reconnectsOnceAndNeverAfterARefusal() {
-        assertTrue(Reconnect.retry(inRoom = true, refused = false, wasOnline = false, retried = false))
-        assertTrue(Reconnect.retry(inRoom = false, refused = false, wasOnline = true, retried = false))
-        assertFalse(Reconnect.retry(inRoom = false, refused = false, wasOnline = false, retried = false))
-        assertFalse(Reconnect.retry(inRoom = true, refused = true, wasOnline = true, retried = false))
-        assertFalse(Reconnect.retry(inRoom = true, refused = false, wasOnline = true, retried = true))
+        fun pause(tries: Int, inRoom: Boolean = true, wasInRoom: Boolean = false, refused: Boolean = false, wasOnline: Boolean = false) =
+            Reconnect.pause(tries, inRoom, wasInRoom, refused, wasOnline)
+        assertEquals(2, pause(0))
+        assertEquals(null, pause(1))
+        assertEquals(2, pause(0, inRoom = false, wasOnline = true))
+        assertEquals(null, pause(0, inRoom = false))
+        assertEquals(null, pause(1, inRoom = false, wasInRoom = true, wasOnline = true))
+        assertEquals(null, pause(0, wasInRoom = true, refused = true, wasOnline = true))
+        // Chi era nella stanza rientra anche dopo un paio di minuti senza rete.
+        val waits = generateSequence(0) { it + 1 }.map { pause(it, wasInRoom = true) }.takeWhile { it != null }.toList()
+        assertEquals(110, waits.sumOf { it!! })
     }
 }

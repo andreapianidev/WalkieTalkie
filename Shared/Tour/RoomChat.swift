@@ -72,10 +72,11 @@ struct RoomChat: View {
     @State private var failed = false
     @FocusState private var writing: Bool
 
-    private var alone: Bool { (live.audience ?? 0) == 0 }
+    /// Mentre ci si ricollega non si sa chi c'e': non si dice "sei solo", e non si invia.
+    private var alone: Bool { live.inRoom && live.audience == 0 }
     private var length: Int { RoomNote.oneLine(draft).count }
     private var tooLong: Bool { length > RoomNote.maxLength }
-    private var canSend: Bool { live.inRoom && !alone && !sending && length > 0 && !tooLong }
+    private var canSend: Bool { live.inRoom && (live.audience ?? 0) > 0 && !sending && length > 0 && !tooLong }
 
     var body: some View {
         VStack(spacing: 0) {

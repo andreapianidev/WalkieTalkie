@@ -4,6 +4,7 @@ import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
+import android.os.SystemClock
 import androidx.core.content.edit
 import com.immaginet.talky.pro.ProStore
 import com.immaginet.talky.radio.SoundBands
@@ -93,7 +94,10 @@ class Rooms(
     /** Cambia a ogni collegamento: gli eventi di quello vecchio si ignorano. */
     @Volatile private var generation = 0
     private var wasOnline = false
-    private var retried = false
+    private var tries = 0
+    private var onlineAt = 0L
+    /** Nella stanza ci si era gia' entrati: se cade la rete si insiste per rientrarci. */
+    private var wasInRoom = false
     private var listening: Job? = null
     private var scout: Job? = null
     private var scoutedAt = 0L
@@ -226,7 +230,7 @@ class Rooms(
             return
         }
         change { copy(active = true, suspended = false) }
-        retried = false
+        tries = 0
         connect()
     }
 
@@ -262,7 +266,8 @@ class Rooms(
         manners.lastRoom = room
         change { copy(active = true, room = room, lastRoom = room, suspended = false, scouting = false) }
         refreshFreeTime()
-        retried = false
+        tries = 0
+        wasInRoom = false
         connect()
     }
 
@@ -385,6 +390,7 @@ class Rooms(
         if (!value.active || value.suspended) return
         val gen = generation
         wasOnline = false
+        onlineAt = 0
         change {
             copy(link = LinkState.CONNECTING, problem = null, audience = null, channelName = room?.display.orEmpty())
         }
@@ -406,6 +412,7 @@ class Rooms(
         when (event) {
             MumbleEvent.Online -> {
                 wasOnline = true
+                onlineAt = SystemClock.elapsedRealtime()
                 change { copy(link = LinkState.ONLINE, problem = null) }
                 countListening()
             }
@@ -420,6 +427,7 @@ class Rooms(
             }
             is MumbleEvent.InRoom -> {
                 change { copy(inRoom = event.inside) }
+                if (event.inside) wasInRoom = true
                 hangBell()
             }
             is MumbleEvent.Note -> keep(event.sender, event.text, mine = false)
@@ -429,18 +437,22 @@ class Rooms(
 
     private fun failed(problem: LiveProblem, refused: Boolean) {
         val inRoom = value.room != null
-        if (Reconnect.retry(inRoom, refused, wasOnline, retried)) {
-            retried = true
+        if (onlineAt > 0 && SystemClock.elapsedRealtime() - onlineAt > Reconnect.HELD_MS) tries = 0
+        // Messi fuori dal server si riprova una volta, senza insistere.
+        val insist = wasInRoom && problem != LiveProblem.REFUSED
+        val pause = Reconnect.pause(tries, inRoom, insist, refused, wasOnline)
+        if (pause != null) {
+            tries++
             disconnect()
             change { copy(link = LinkState.CONNECTING) }
             val gen = generation
             scope.launch {
-                delay(Reconnect.DELAY_MS)
+                delay(pause * 1000L)
                 if (gen == generation) connect()
             }
             return
         }
-        retried = false
+        tries = 0
         disconnect()
         if (inRoom) {
             // La stanza non si sostituisce con un canale pubblico.
