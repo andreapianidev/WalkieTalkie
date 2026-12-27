@@ -276,6 +276,7 @@ final class WalkieEngine: NSObject, ObservableObject {
             return
         }
 
+        LastVoice.shared.stop()
         captureAccumulator.reset()
 
         let engine = AVAudioEngine()
@@ -435,7 +436,9 @@ final class WalkieEngine: NSObject, ObservableObject {
     /// tratte da fare, lo ritrasmette a chi non l'ha gia' avuto. Su `queue`.
     private func concludi(_ connection: NWConnection) {
         guard let finito = inArrivo.removeValue(forKey: ObjectIdentifier(connection)),
-              let trasmissione = finito.trasmissione, !finito.doppione else { return }
+              !finito.doppione else { return }
+        ricorda(finito)
+        guard let trasmissione = finito.trasmissione else { return }
         // Da qui le altre copie sono doppioni; prima no, se questa si fosse
         // interrotta una copia intera da un altro ponte doveva ancora passare.
         ponte.completa(trasmissione.id)
@@ -454,8 +457,19 @@ final class WalkieEngine: NSObject, ObservableObject {
     /// cosi' una copia intera da un altro ponte si suona. Su `queue`.
     private func abbandonaInArrivo(_ connection: NWConnection) {
         guard let rimasto = inArrivo.removeValue(forKey: ObjectIdentifier(connection)),
-              let trasmissione = rimasto.trasmissione, !rimasto.doppione else { return }
+              !rimasto.doppione else { return }
+        ricorda(rimasto)
+        guard let trasmissione = rimasto.trasmissione else { return }
         ponte.abbandona(trasmissione.id)
+    }
+
+    /// Il messaggio resta da riascoltare, col nome di chi l'ha detto davvero.
+    private func ricorda(_ messaggio: InArrivo) {
+        DispatchQueue.main.async {
+            let origine = messaggio.trasmissione?.nomeOrigine ?? ""
+            let nome = origine.isEmpty ? self.peers.first { $0.id == messaggio.peerUID }?.name ?? "Talky" : origine
+            LastVoice.shared.keep(messaggio.pcm16, float: false, from: nome)
+        }
     }
 
     // MARK: - Listener / Bonjour
@@ -689,7 +703,7 @@ final class WalkieEngine: NSObject, ObservableObject {
             self?.playReceivedAudio(floatPCM)
         }
 
-        guard var corrente = inArrivo[chiave], corrente.trasmissione != nil else { return }
+        guard var corrente = inArrivo[chiave] else { return }
         let spazio = Self.maxFrameBytes - corrente.pcm16.count
         if spazio > 0 { corrente.pcm16.append(payload.prefix(spazio)) }
         inArrivo[chiave] = corrente
@@ -771,6 +785,7 @@ final class WalkieEngine: NSObject, ObservableObject {
 
         guard let node = preparePlaybackNode(format: format) else { return }
 
+        LastVoice.shared.stop()
         lastAudioArrival = Date()
         if !isReceiving { beginReceiving() }
 

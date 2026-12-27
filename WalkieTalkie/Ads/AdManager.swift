@@ -126,8 +126,8 @@ final class AdManager: ObservableObject {
     var appOpenBlockedThisSession = !UserDefaults.standard.bool(forKey: "isOnboardingComplete")
 
     func bootstrap() async {
-        #if DEBUG && targetEnvironment(simulator)
-        // Schermate per lo Store: niente consenso, ATT ne' annunci di prova.
+        #if DEBUG
+        // Schermate per lo Store e prove sull'iPhone: niente consenso, ATT ne' annunci di prova.
         if UserDefaults.standard.bool(forKey: "screenshotMode") { return }
         #endif
         if let bootstrapTask {

@@ -26,6 +26,7 @@ import androidx.compose.runtime.setValue
 import androidx.core.content.ContextCompat
 import com.immaginet.talky.R
 import com.immaginet.talky.audio.AudioManager
+import com.immaginet.talky.audio.LastVoice
 import com.immaginet.talky.audio.RemoteAudioPolicy
 import com.immaginet.talky.channels.PrivateChannels
 import com.immaginet.talky.history.TransmissionLog
@@ -112,8 +113,11 @@ class CrossPlatformWalkieManager(
     var talker by mutableStateOf<String?>(null)
         private set
 
+    val lastVoice = LastVoice(appContext)
+
     private val audioManager = AudioManager(appContext) { active ->
         main.post {
+            if (active) lastVoice.stop()
             if (!active) talker = null
             remoteAudioActive = active
         }
@@ -214,6 +218,7 @@ class CrossPlatformWalkieManager(
 
     fun suspendNetwork() {
         stopTransmitting()
+        lastVoice.stop()
         stopSearch()
         main.removeCallbacks(searchWatch)
         if (networkCallbackRegistered) {
@@ -247,6 +252,7 @@ class CrossPlatformWalkieManager(
             return TransmissionStartResult.Receiving
         }
 
+        lastVoice.stop()
         val key = AtomicBoolean(true)
         talkKey = key
         onTransmissionStateChanged?.invoke(true)
@@ -300,8 +306,9 @@ class CrossPlatformWalkieManager(
             audioManager.play(pcm)
         }
 
-        override fun heard(talker: String, pcmBytes: Int) {
-            history.add(talker, pcmBytes)
+        override fun heard(talker: String, pcm: ByteArray) {
+            history.add(talker, pcm.size)
+            main.post { lastVoice.keep(pcm, talker) }
         }
 
         override fun failed(peer: CrossPlatformPeer?, motivo: Motivo?) {

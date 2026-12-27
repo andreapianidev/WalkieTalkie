@@ -23,4 +23,5 @@
     <string name="ui_ob_nearby">Perangkat di sekitar</string>
     <string name="ui_ob_nearby_why">Agar Talky bisa menemukan ponsel lain di jaringan Wi-Fi kamu.</string>
     <string name="ui_explore_found">Perangkat ditemukan: %1$d</string>
+    <string name="ui_hear_again">Dengar lagi</string>
 </resources>

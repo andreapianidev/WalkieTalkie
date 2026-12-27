@@ -23,4 +23,5 @@
     <string name="ui_ob_nearby">Geräte in der Nähe</string>
     <string name="ui_ob_nearby_why">Damit findet Talky die anderen Handys in deinem WLAN.</string>
     <string name="ui_explore_found">Gefundene Geräte: %1$d</string>
+    <string name="ui_hear_again">Nochmal hören</string>
 </resources>

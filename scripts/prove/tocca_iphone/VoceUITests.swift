@@ -37,6 +37,27 @@ final class VoceUITests: XCTestCase {
         scrivi("dopo")
     }
 
+    /// Con amico_vicino.py acceso: arriva una voce, il tasto dice di chi e', si riascolta e si ferma da solo.
+    func testRiascolta() {
+        app.launchArguments = ["-screenshotMode", "YES", "-talky_is_radio_mode", "NO"]
+        app.launch()
+        let tasto = app.buttons["hear_again"]
+        let diLuca = NSPredicate(format: "label ENDSWITH 'Luca'")
+        let arrivato = expectation(for: diLuca, evaluatedWith: tasto)
+        guard XCTWaiter.wait(for: [arrivato], timeout: 45) == .completed else {
+            scrivi("manca")
+            return XCTFail("il messaggio di Luca non si puo' riascoltare")
+        }
+        sleep(1)
+        scrivi("pronto")
+        tasto.tap()
+        scrivi("suona")
+        sleep(3)
+        scrivi("finito")
+        XCTAssertTrue(tasto.isHittable)
+        app.terminate()
+    }
+
     private func scrivi(_ nome: String) {
         let foto = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         foto.name = nome

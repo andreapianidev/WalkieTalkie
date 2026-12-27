@@ -23,4 +23,5 @@
     <string name="ui_ob_nearby">付近のデバイス</string>
     <string name="ui_ob_nearby_why">Wi-Fi上のほかのスマホをTalkyが見つけるために使います。</string>
     <string name="ui_explore_found">見つかったデバイス: %1$d</string>
+    <string name="ui_hear_again">もう一度聞く</string>
 </resources>

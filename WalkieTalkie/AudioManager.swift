@@ -23,7 +23,9 @@ class AudioManager: ObservableObject {
     private var playbackAudioEngine: AVAudioEngine?
     private var playbackPlayerNode: AVAudioPlayerNode?
     private var playbackSampleRate: Double = 0
-    private var framesInCoda = 0
+    private var framesInCoda = 0 {
+        didSet { if isSounding != (framesInCoda > 0) { isSounding = framesInCoda > 0 } }
+    }
     private var avvioRitardato: DispatchWorkItem?
     private var spegnimento: DispatchWorkItem?
 
@@ -42,6 +44,8 @@ class AudioManager: ObservableObject {
     private let logger = Logger.shared
     
     @Published var hasAudioPermission = false
+    /// Una voce ricevuta sta ancora suonando: dura piu' dell'indicatore di ricezione.
+    @Published private(set) var isSounding = false
     
     private init() {
         setupAudioSession()
@@ -125,6 +129,7 @@ class AudioManager: ObservableObject {
             dst.update(from: src, count: frameCount)
         }
 
+        LastVoice.shared.stop()
         spegnimento?.cancel()
         framesInCoda += frameCount
         player.scheduleBuffer(buffer, completionCallbackType: .dataPlayedBack) { [weak self] _ in

@@ -23,4 +23,5 @@
     <string name="ui_ob_nearby">Thiết bị ở gần</string>
     <string name="ui_ob_nearby_why">Cho phép Talky tìm các điện thoại khác trong mạng Wi-Fi của bạn.</string>
     <string name="ui_explore_found">Thiết bị tìm thấy: %1$d</string>
+    <string name="ui_hear_again">Nghe lại</string>
 </resources>

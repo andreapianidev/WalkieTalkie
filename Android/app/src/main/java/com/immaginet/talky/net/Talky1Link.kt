@@ -57,7 +57,7 @@ class Talky1Link(
         /** Un pezzo di voce PCM16 da suonare, e chi la manda. */
         fun voice(pcm: ByteArray, talker: String)
         /** Un messaggio e' arrivato per intero. */
-        fun heard(talker: String, pcmBytes: Int)
+        fun heard(talker: String, pcm: ByteArray)
         fun failed(peer: CrossPlatformPeer?, motivo: Motivo?)
         fun log(line: String)
     }
@@ -390,13 +390,14 @@ class Talky1Link(
             if (!done.doppione) done.trasmissione?.let { memoria.abbandona(it.id) }
             return
         }
-        listener.heard(talker(link, done), done.pcm.size())
+        val pcm = done.pcm.toByteArray()
+        listener.heard(talker(link, done), pcm)
         val trasmissione = done.trasmissione ?: return
         // Da qui le altre copie sono doppioni; prima no, perche' se questa si
         // fosse interrotta una copia intera da un altro ponte doveva passare.
         memoria.completa(trasmissione.id)
         if (trasmissione.ttl <= 1) return
-        val relay = Relay(trasmissione, done.pcm.toByteArray(), link.peer.uid, System.nanoTime())
+        val relay = Relay(trasmissione, pcm, link.peer.uid, System.nanoTime())
         // Mai dentro il nostro flusso: si aspetta che il tasto venga lasciato.
         if (talking == null) relay(relay) else waitingRelays.add(relay)
     }

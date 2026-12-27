@@ -66,6 +66,31 @@ struct Schermate {
             app.run()
         }
 
+        // SOLO=riascolta: con amico_vicino.py acceso, dal messaggio in rete al tasto.
+        if ambiente["SOLO"] == "riascolta" {
+            Task { @MainActor in
+                let engine = WalkieEngine.shared, voce = LastVoice.shared
+                func aspetta(_ secondi: Int, _ fatto: () -> Bool) async { for _ in 0..<secondi * 4 where !fatto() { try? await Task.sleep(for: .milliseconds(250)) } }
+                func dico(_ cosa: String, _ ok: Bool) { print(ok ? "OK  " : "NO  ", nome, cosa) }
+                let walkie = apri(WalkieView(paywall: .constant(nil), listenLive: {}).frame(width: 880, height: 640).background(Talky.coal))
+                engine.start()
+                await aspetta(30) { voce.talker == "Marta" }
+                dico("messaggio intero, di Marta", voce.talker == "Marta")
+                await aspetta(12) { voce.talker == "Luca" && !engine.isReceiving }
+                try? await Task.sleep(for: .seconds(1))
+                dico("messaggio a pezzi, di Luca, e il tocco breve non lo cancella", voce.talker == "Luca")
+                scatta("9-riascolta", walkie)
+                voce.toggle()
+                dico("si riascolta senza occupare il canale", voce.isPlaying && !engine.isReceiving)
+                scatta("9-suona", walkie)
+                await aspetta(5) { !voce.isPlaying }
+                dico("finisce da solo", !voce.isPlaying)
+                engine.stop()
+                exit(0)
+            }
+            app.run()
+        }
+
         // SOLO=messaggi: un amico entra e scrive, gli si risponde, poi lo si silenzia.
         if ambiente["SOLO"] == "ripresa" {
             Task { @MainActor in

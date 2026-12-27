@@ -23,4 +23,5 @@
     <string name="ui_ob_nearby">鄰近裝置</string>
     <string name="ui_ob_nearby_why">讓 Talky 找到 Wi-Fi 網路上的其他手機。</string>
     <string name="ui_explore_found">找到的裝置：%1$d</string>
+    <string name="ui_hear_again">再聽一次</string>
 </resources>

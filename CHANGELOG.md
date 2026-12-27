@@ -24,6 +24,12 @@ releases and from the git history, so they are less detailed than what follows.
 
 ## Talky Android
 
+### [1.8.1] (35) · not released yet
+
+- Hear the last message again: when a nearby Talky has spoken to you, a button under
+  the talk button plays the message once more and says who it was. Free for everyone. The
+  message stays in memory only and is gone when you close the app.
+
 ### [1.8] (34) · sent to Google Play review on 2026-12-27, replaces 1.7
 
 - Write in private rooms too, for when you can't talk. A message instantly reaches
@@ -184,6 +190,12 @@ Analytics and Crashlytics. No Pro tier, no Live Activities, one base theme.
 ---
 
 ## macTalky (macOS)
+
+### [4.7.1] (199) · not released yet
+
+- Hear the last message again: when a nearby Talky has spoken to you, a button under the talk button
+  plays the message once more and says who it was. Free for everyone. The message stays
+  in memory only and is gone when you close the app.
 
 ### [4.7] (198, App Store build 303) · sent for review on 2026-12-27, replaces 4.6
 
@@ -471,6 +483,12 @@ Sandboxed, no ads, no tracking.
 ---
 
 ## Talky iOS
+
+### [4.7.1] (199) · not released yet
+
+- Hear the last message again: when a nearby Talky has spoken to you, a button under the talk button
+  plays the message once more and says who it was. Free for everyone. The message stays
+  in memory only and is gone when you close the app.
 
 ### [4.7] (198, App Store build 302) · sent for review on 2026-12-27, replaces 4.6
 

@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
@@ -51,6 +52,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -90,7 +92,10 @@ data class WalkieState(
     val status: String,
     val error: String?,
     val peers: List<CrossPlatformPeer>,
-    val talker: String?
+    val talker: String?,
+    /** Di chi e' il messaggio che si puo' riascoltare, null se non ne e' arrivato nessuno. */
+    val lastTalker: String?,
+    val replaying: Boolean
 )
 
 class WalkieActions(
@@ -100,7 +105,8 @@ class WalkieActions(
     val power: () -> Unit,
     val press: () -> Unit,
     val release: () -> Unit,
-    val privateChannels: () -> Unit
+    val privateChannels: () -> Unit,
+    val hearAgain: () -> Unit
 )
 
 /** Le bande dal vivo, montate da chi conosce ricevitori e stanze. */
@@ -139,7 +145,9 @@ fun WalkieScreen(
         deck = { room ->
             if (local) {
                 // Sugli schermi minuscoli, o col primo passo aperto, prima di tutto si vede il tasto per parlare.
-                if (!room.tiny && !crowded) SpeakerDots(state, rows = if (room.compact) 3 else 11)
+                // Il tasto per riascoltare prende il posto di tre file: se no finiva sotto la barra in fondo.
+                val rows = (if (room.compact) 3 else 11) - if (state.lastTalker != null) 3 else 0
+                if (!room.tiny && !crowded && rows > 0) SpeakerDots(state, rows)
                 PttArea(state, room, actions)
             } else {
                 Column(
@@ -338,8 +346,38 @@ private fun PttArea(state: WalkieState, room: Room, actions: WalkieActions) {
                         ?: stringResource(R.string.ios_reception_in_progress),
                     Lamp.blue, R.drawable.ic_ui_volume_up, bold = true
                 )
-                else -> StatusLine(stringResource(R.string.ios_no_transmission), Color.Gray)
+                state.lastTalker == null || !state.poweredOn ->
+                    StatusLine(stringResource(R.string.ios_no_transmission), Color.Gray)
             }
         }
+        if (state.lastTalker != null && state.poweredOn && !state.transmitting && !state.receiving) {
+            HearAgain(state.lastTalker, state.replaying, actions.hearAgain)
+        }
+    }
+}
+
+@Composable
+private fun HearAgain(talker: String, playing: Boolean, onClick: () -> Unit) {
+    val palette = LocalPalette.current
+    val shape = RoundedCornerShape(50)
+    Row(
+        Modifier
+            .widthIn(max = 340.dp)
+            .heightIn(min = 40.dp)
+            .clip(shape)
+            .border(1.dp, palette.text.copy(alpha = 0.3f), shape)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = 14.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            painterResource(if (playing) R.drawable.ic_ui_stop else R.drawable.ic_ui_replay),
+            null, Modifier.size(16.dp), palette.text
+        )
+        Text(
+            "${stringResource(R.string.ui_hear_again)} · $talker", color = palette.text, fontSize = 13.sp,
+            fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis
+        )
     }
 }

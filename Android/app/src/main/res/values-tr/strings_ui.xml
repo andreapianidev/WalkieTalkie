@@ -23,4 +23,5 @@
     <string name="ui_ob_nearby">Yakındaki cihazlar</string>
     <string name="ui_ob_nearby_why">Talky\'nin Wi-Fi ağındaki diğer telefonları bulmasını sağlar.</string>
     <string name="ui_explore_found">Bulunan cihaz: %1$d</string>
+    <string name="ui_hear_again">Tekrar dinle</string>
 </resources>

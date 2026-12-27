@@ -13,6 +13,7 @@ import Combine
 struct ContentView: View {
     @StateObject private var multipeerManager = MultipeerManager()
     @StateObject private var audioManager = AudioManager.shared
+    @ObservedObject private var lastVoice = LastVoice.shared
     @StateObject private var radioManager = RadioManager.shared
     @StateObject private var notificationManager = NotificationManager.shared
     @StateObject private var hapticManager = HapticManager.shared
@@ -1037,11 +1038,18 @@ struct ContentView: View {
         }
     }
 
+    /// Con un messaggio da riascoltare tre file in meno, o il suo tasto
+    /// finirebbe contro la barra in fondo.
+    private var speakerDots: Int {
+        let rows = isCompactHeight ? 3 : 11
+        return 8 * (lastVoice.talker == nil ? rows : max(1, rows - 3))
+    }
+
     /// Il walkie locale: griglia dell'altoparlante e tasto per parlare.
     private var pushToTalkArea: some View {
         VStack(spacing: isCompactHeight ? 10 : 30) {
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 8), spacing: 6) {
-                ForEach(0..<(isCompactHeight ? 24 : 88), id: \.self) { _ in
+                ForEach(0..<speakerDots, id: \.self) { _ in
                     Circle()
                         .fill(Color.black)
                         .frame(width: 5, height: 5)
@@ -1158,6 +1166,19 @@ struct ContentView: View {
                                 .fontWeight(.bold)
                                 .foregroundColor(.blue)
                         }
+                    } else if let talker = lastVoice.talker, !audioManager.isSounding {
+                        Button { lastVoice.toggle() } label: {
+                            LastVoiceLabel(talker: talker, isPlaying: lastVoice.isPlaying)
+                                .font(.footnote.weight(.semibold))
+                                .foregroundColor(Color("PrimaryTextColor").opacity(0.8))
+                                .padding(.horizontal, 14)
+                                .padding(.vertical, 8)
+                                .overlay(Capsule().stroke(Color("PrimaryTextColor").opacity(0.3), lineWidth: 1))
+                                .contentShape(Capsule())
+                        }
+                        .buttonStyle(.plain)
+                        .padding(.horizontal, 20)
+                        .accessibilityIdentifier("hear_again")
                     } else if hasWalkieConnection {
                         Text("no_transmission".localized)
                             .font(.caption2)

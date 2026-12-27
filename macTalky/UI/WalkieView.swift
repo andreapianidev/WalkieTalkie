@@ -17,6 +17,7 @@ struct WalkieView: View {
     /// Porta alla radio chi non ha nessuno vicino.
     let listenLive: () -> Void
 
+    @ObservedObject private var lastVoice = LastVoice.shared
     @State private var pttPressed = false
     @State private var showChannelSheet = false
     @State private var keyMonitor: Any?
@@ -25,22 +26,33 @@ struct WalkieView: View {
         HStack(spacing: 20) {
             // Colonna centrale: PTT
             VStack(spacing: 22) {
-                Spacer(minLength: 20)
+                Spacer(minLength: 8)
 
                 channelDisplay
 
                 pttButton
 
                 VStack(spacing: 8) {
-                    SegmentedMeter(level: engine.inputLevel)
-                        .frame(width: 260)
+                    // Da fermi il livello del microfono non dice niente: li' sta il
+                    // tasto, che a 640 punti di altezza in piu' non ci starebbe.
+                    if let talker = lastVoice.talker, !engine.isTransmitting {
+                        Button { lastVoice.toggle() } label: {
+                            LastVoiceLabel(talker: talker, isPlaying: lastVoice.isPlaying)
+                        }
+                        .buttonStyle(ChipButtonStyle(accent: Talky.amber))
+                        .disabled(engine.isReceiving)
+                        .frame(maxWidth: 320)
+                    } else {
+                        SegmentedMeter(level: engine.inputLevel)
+                            .frame(width: 260)
+                    }
                     Text(pttHint)
                         .font(.vfd(10))
                         .spaziata(1.2)
                         .foregroundStyle(Talky.dim)
                 }
 
-                Spacer(minLength: 20)
+                Spacer(minLength: 8)
 
                 statusStrip
             }

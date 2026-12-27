@@ -23,4 +23,5 @@
     <string name="ui_ob_nearby">Dispositivi vicini</string>
     <string name="ui_ob_nearby_why">Permette a Talky di trovare gli altri telefoni sulla tua rete Wi-Fi.</string>
     <string name="ui_explore_found">Dispositivi trovati: %1$d</string>
+    <string name="ui_hear_again">Riascolta</string>
 </resources>

@@ -29,4 +29,5 @@
     <string name="ui_ob_nearby">Nearby devices</string>
     <string name="ui_ob_nearby_why">Lets Talky find the other phones on your Wi-Fi network.</string>
     <string name="ui_explore_found">Devices found: %1$d</string>
+    <string name="ui_hear_again">Hear it again</string>
 </resources>

@@ -280,7 +280,8 @@ fun TalkyHome(
                 PaywallGate.registerTransmission(walkie.connectedCount)
             }
         },
-        privateChannels = { show(Screen.PrivateChannels) }
+        privateChannels = { show(Screen.PrivateChannels) },
+        hearAgain = walkie.lastVoice::toggle
     )
 
     // Spento dall'utente: un servizio ripartito da capo non deve riaccendere la rete.
@@ -433,7 +434,9 @@ fun TalkyHome(
                                 },
                                 error = if (walkie.onLocalNetwork) null else stringResource(R.string.walkie_pairing_no_wifi_title),
                                 peers = peers,
-                                talker = walkie.talker
+                                talker = walkie.talker,
+                                lastTalker = walkie.lastVoice.talker,
+                                replaying = walkie.lastVoice.playing
                             ),
                             actions = actions,
                             crowded = coach,

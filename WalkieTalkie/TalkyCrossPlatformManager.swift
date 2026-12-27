@@ -451,7 +451,7 @@ final class TalkyCrossPlatformManager: NSObject, ObservableObject {
         guard var corrente = inArrivo[chiave] else { return }
         corrente.ricevuti += payload.count
         let spazio = Self.maxFrameBytes - corrente.pcm16.count
-        if corrente.trasmissione != nil, spazio > 0 { corrente.pcm16.append(payload.prefix(spazio)) }
+        if spazio > 0 { corrente.pcm16.append(payload.prefix(spazio)) }
         inArrivo[chiave] = corrente
         if !corrente.flusso, corrente.ricevuti >= corrente.attesi {
             concludi(connection)
@@ -495,7 +495,9 @@ final class TalkyCrossPlatformManager: NSObject, ObservableObject {
         DispatchQueue.main.async { [weak self] in
             guard let self else { return }
             // Da PCM16 a Float32 i byte raddoppiano.
-            self.finisce?(self.nome(di: messaggio), messaggio.ricevuti * 2)
+            let nome = self.nome(di: messaggio)
+            self.finisce?(nome, messaggio.ricevuti * 2)
+            LastVoice.shared.keep(messaggio.pcm16, float: false, from: nome)
         }
     }
 

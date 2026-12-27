@@ -54,7 +54,11 @@ def sonnet(lingua, blocco, esempi):
     risposta = json.loads(esito.stdout)
     uso = risposta["usage"]
     corpo = risposta["result"]
-    return json.JSONDecoder().raw_decode(corpo, corpo.index("{"))[0], uso["input_tokens"] + uso["output_tokens"]
+    testi = json.JSONDecoder().raw_decode(corpo, corpo.index("{"))[0]
+    # Con un testo solo Sonnet a volte mette come chiave la lingua.
+    if len(blocco) == 1 and len(testi) == 1:
+        testi = dict(zip(blocco, testi.values()))
+    return testi, uso["input_tokens"] + uso["output_tokens"]
 
 
 def completa(posto, tabella, spesi):

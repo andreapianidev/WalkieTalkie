@@ -23,4 +23,5 @@
     <string name="ui_ob_nearby">الأجهزة القريبة</string>
     <string name="ui_ob_nearby_why">يتيح لتطبيق Talky العثور على الهواتف الأخرى على شبكة Wi-Fi.</string>
     <string name="ui_explore_found">الأجهزة المكتشفة: %1$d</string>
+    <string name="ui_hear_again">استمع ثانية</string>
 </resources>

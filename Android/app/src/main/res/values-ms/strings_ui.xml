@@ -23,4 +23,5 @@
     <string name="ui_ob_nearby">Peranti berdekatan</string>
     <string name="ui_ob_nearby_why">Membolehkan Talky mencari telefon lain pada rangkaian Wi-Fi anda.</string>
     <string name="ui_explore_found">Peranti ditemui: %1$d</string>
+    <string name="ui_hear_again">Dengar lagi</string>
 </resources>

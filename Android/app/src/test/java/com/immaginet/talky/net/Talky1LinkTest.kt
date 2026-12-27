@@ -19,8 +19,8 @@ class Talky1LinkTest {
                 voice.add(pcm.size)
             }
 
-            override fun heard(talker: String, pcmBytes: Int) {
-                heard.add(talker to pcmBytes)
+            override fun heard(talker: String, pcm: ByteArray) {
+                heard.add(talker to pcm.size)
             }
 
             override fun failed(peer: CrossPlatformPeer?, motivo: Motivo?) = Unit

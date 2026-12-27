@@ -678,7 +678,7 @@ class MultipeerManager: NSObject, ObservableObject {
     
     func startTransmitting() {
         logger.logAudioInfo("Avvio trasmissione audio...")
-
+        LastVoice.shared.stop()
 
         guard !connectedPeers.isEmpty || TalkyCrossPlatformManager.shared.connectedPeerCount > 0 else {
             lastError = WalkieTalkieError.noConnectedPeers
@@ -868,6 +868,7 @@ class MultipeerManager: NSObject, ObservableObject {
     private func riproduci(_ audio: Data, talker: String) {
         mostraRicezione(da: talker)
         audioManager.playReceivedAudio(audio)
+        LastVoice.shared.keep(audio, float: true, from: talker)
         ricezioneFinita(da: talker, byte: audio.count)
     }
 
@@ -884,6 +885,7 @@ class MultipeerManager: NSObject, ObservableObject {
     /// Mette il messaggio in cronologia e spegne l'indicatore poco dopo. Sul main.
     private func ricezioneFinita(da talker: String, byte: Int) {
         // Privacy: NON salviamo l'audio ricevuto da altri peer (GDPR + App Store review).
+        // L'ultimo messaggio resta solo in memoria, in LastVoice.
         // Solo metadata (peer, timestamp, durata stimata) finiscono nella cronologia.
         if byte > 0 {
             TransmissionHistoryManager.shared.recordReception(peerName: talker, dataSize: byte)

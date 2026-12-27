@@ -23,4 +23,5 @@
     <string name="ui_ob_nearby">Urządzenia w pobliżu</string>
     <string name="ui_ob_nearby_why">Pozwala aplikacji Talky znaleźć inne telefony w Twojej sieci Wi-Fi.</string>
     <string name="ui_explore_found">Znalezione urządzenia: %1$d</string>
+    <string name="ui_hear_again">Posłuchaj znowu</string>
 </resources>
