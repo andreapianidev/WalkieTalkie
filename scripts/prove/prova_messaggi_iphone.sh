@@ -18,7 +18,7 @@ swiftc -suppress-warnings -parse-as-library -o "$out/amico" scripts/prove/amico_
 codice=$("$out/amico")
 xcrun simctl boot "$iphone"; xcrun simctl bootstatus "$iphone" >/dev/null
 # L'amico scrive una volta sola: aspetta che Talky sia nella stanza.
-INSIEME=1 "$out/amico" "$codice" 0 1 90 > "$out/amico.log" 2>&1 &
+INSIEME=1 RIGHE=12 "$out/amico" "$codice" 0 1 90 > "$out/amico.log" 2>&1 &
 esito=0
 TEST_RUNNER_STANZA="$codice" xcodebuild test-without-building -xctestrun "$(ls -t $p/TalkyStoreShots*.xctestrun | head -1)" \
   -destination "id=$iphone" -parallel-testing-enabled NO -only-testing:TalkyStoreShots/StoreShotsUITests/testMessaggi \

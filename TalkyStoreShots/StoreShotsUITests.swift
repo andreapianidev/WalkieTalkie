@@ -96,7 +96,7 @@ final class StoreShotsUITests: XCTestCase {
         let tasto = app.buttons["Messaggi"]
         XCTAssertTrue(tasto.waitForExistence(timeout: 60), "l'amico non e' nella stanza")
         let arrivato = app.staticTexts["3 < 5 & ciao 👋"]
-        let daLeggere = NSPredicate(format: "value == %@", "1")
+        let daLeggere = NSPredicate(format: "value == %@", "13")
         XCTAssertEqual(XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: daLeggere, object: tasto)], timeout: 60), .completed)
         foto("messaggi-1-da-leggere")
         tasto.tap()
@@ -105,6 +105,8 @@ final class StoreShotsUITests: XCTestCase {
         XCTAssertTrue(campo.waitForExistence(timeout: 5))
         campo.tap()
         campo.typeText("ti sento bene")
+        XCTAssertLessThanOrEqual(arrivato.frame.maxY, campo.frame.minY, "la tastiera copre l'ultimo messaggio")
+        XCTAssertTrue(arrivato.isHittable, "l'ultimo messaggio non si vede")
         foto("messaggi-2-scritto")
         app.buttons["Invia"].firstMatch.tap()
         XCTAssertTrue(app.staticTexts["ti sento bene"].waitForExistence(timeout: 10), "la risposta non e' partita")

@@ -62,6 +62,11 @@ struct Amico {
             while amico.altri == 0, Date() < fine { try? await Task.sleep(for: .milliseconds(200)) }
             try? await Task.sleep(for: .seconds(3))
         }
+        // RIGHE=12: prima ne scrive altri, uno al secondo, che e' il passo ammesso dal server.
+        for n in 0..<(Int(ProcessInfo.processInfo.environment["RIGHE"] ?? "") ?? 0) {
+            _ = await amico.voce.write("riga \(n + 1)")
+            try? await Task.sleep(for: .milliseconds(1100))
+        }
         dico(await amico.voce.write("3 < 5 & ciao 👋") ? "scritto" : "NON scritto")
         dico("parlo")
         await amico.voce.keeperTalk()

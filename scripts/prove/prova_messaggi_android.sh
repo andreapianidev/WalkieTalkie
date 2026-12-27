@@ -45,7 +45,7 @@ vedi() { # nome, testo atteso: aspetta che ci sia, lo fotografa e tiene il punto
 "$adb" shell am start -W -n $app/com.immaginet.talky.MainActivity -a android.intent.action.VIEW -d "talky://room/$codice" >/dev/null
 vedi 1-da-soli "$(testo guide_title)"
 # Parla poco: con la voce lo schermo si muove sempre e uiautomator non lo legge.
-"$out/amico" "$codice" 5 1 90 > "$out/amico.log" 2>&1 &
+RIGHE=12 "$out/amico" "$codice" 5 1 150 > "$out/amico.log" 2>&1 &
 vedi 2-da-leggere "3 < 5 & ciao"
 "$adb" shell input tap $punto
 vedi 3-aperti "$(testo chat_write)"
@@ -54,6 +54,8 @@ vedi 3-aperti "$(testo chat_write)"
 # Al primo giro la tastiera ci mette qualche secondo: i tocchi dati prima vanno persi.
 for _ in $(seq 20); do "$adb" shell dumpsys input_method | grep -q "mInputShown=true" && break; sleep 1; done
 sleep 3
+# Con la tastiera su, l'ultimo di tredici messaggi si vede ancora.
+vedi 3b-ultimo-sopra-la-tastiera "3 < 5 & ciao"
 for tasto in "111 1864" "815 1710" "704 1710" "486 1710" "923 1710"; do "$adb" shell input tap $tasto; sleep 0.4; done
 vedi 4-scritto iuto
 punto=$(centro "$(testo chat_send)")
@@ -62,4 +64,12 @@ for _ in $(seq 15); do grep -q "^messaggio di" "$out/amico.log" && break; sleep 
 "$adb" exec-out screencap -p > "$out/5-risposto.png"
 arrivato=$(sed -n 's/^messaggio di [^:]*: //p' "$out/amico.log")
 if [ "$(tr A-Z a-z <<< "$arrivato")" = aiuto ]; then echo "OK   la risposta e' arrivata all'amico: $arrivato"; else echo "NO   atteso aiuto, arrivato: $arrivato"; esito=1; fi
+# Cade la rete mentre si scrive: la finestra e la bozza restano, anche dopo la ripresa.
+"$adb" shell input tap $(centro "$(testo chat_write)"); sleep 2
+for tasto in "111 1864" "815 1710" "704 1710" "486 1710" "923 1710"; do "$adb" shell input tap $tasto; sleep 0.4; done
+vedi 6-bozza iuto
+"$adb" shell "svc wifi disable; svc data disable"; sleep 6
+vedi 7-senza-rete iuto
+"$adb" shell "svc wifi enable; svc data enable"; sleep 12
+vedi 8-rete-tornata iuto
 exit $esito
