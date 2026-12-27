@@ -52,6 +52,18 @@ class RadioSoundTest {
     }
 
     @Test
+    fun `in silence there is nothing to redraw`() {
+        assertTrue(bands.display().looksLike(bands.display()))
+        bands.ingest(tone(1_000), 44_100)
+        val before = bands.display()
+        now = 5_000_000_000
+        assertFalse(bands.display().looksLike(before))
+        // Un quinto di secondo per volta, le barre scendono fino in fondo e poi restano li'.
+        repeat(5) { now += 200_000_000; bands.display() }
+        assertTrue(bands.display().looksLike(bands.display()))
+    }
+
+    @Test
     fun `without fresh audio the screen is not on air`() {
         bands.ingest(tone(1_000), 44_100)
         now = 2_000_000_000

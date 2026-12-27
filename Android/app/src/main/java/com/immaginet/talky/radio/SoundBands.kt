@@ -27,7 +27,11 @@ class SoundBands(private val clock: () -> Long = System::nanoTime) {
         /** Livello degli ultimi sei secondi, dal piu' vecchio al piu' nuovo. */
         val history: FloatArray,
         val flowing: Boolean
-    )
+    ) {
+        /** Nel silenzio due letture di fila sono uguali: non c'e' niente da ridisegnare. */
+        fun looksLike(other: Display) =
+            flowing == other.flowing && bands.contentEquals(other.bands) && history.contentEquals(other.history)
+    }
 
     /** La FFT gira solo mentre qualcuno guarda il quadrante. */
     @Volatile

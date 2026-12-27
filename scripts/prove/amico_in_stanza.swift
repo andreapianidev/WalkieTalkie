@@ -2,7 +2,8 @@
 //  Un amico finto in una stanza vera, per provare da un telefono o un emulatore
 //  la voce e la sveglia ad app chiusa. Si lancia con amico_in_stanza.sh:
 //  senza argomenti crea una stanza e ne stampa il codice; col codice entra,
-//  aspetta i secondi detti, scrive un messaggio, parla e dice quanta voce ha sentito.
+//  aspetta i secondi detti, scrive un messaggio, parla, resta ad ascoltare e dice
+//  quanta voce ha sentito: codice, attesa, secondi di voce, secondi di ascolto.
 
 import Foundation
 
@@ -47,6 +48,7 @@ struct Amico {
         guard let stanza = TalkyRoom(code: argomenti[1]) else { return print("codice non valido") }
         let attesa = argomenti.count > 2 ? Double(argomenti[2]) ?? 0 : 0
         let secondi = argomenti.count > 3 ? Int(argomenti[3]) ?? 4 : 4
+        let ascolto = argomenti.count > 4 ? Int(argomenti[4]) ?? 10 : 10
         let amico = Telefono("Amico", stanza)
         await amico.voce.connect()
         let limite = Date().addingTimeInterval(20)
@@ -58,7 +60,7 @@ struct Amico {
         dico("parlo")
         await amico.voce.keeperTalk()
         await amico.parla(secondi * 50)
-        for _ in 0..<5 { try? await Task.sleep(for: .seconds(2)); dico("dopo") }
+        for _ in 0..<ascolto / 2 { try? await Task.sleep(for: .seconds(2)); dico("dopo") }
         await amico.voce.disconnect()
         exit(amico.dentro ? 0 : 1)
     }

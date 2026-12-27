@@ -24,7 +24,7 @@ releases and from the git history, so they are less detailed than what follows.
 
 ## Talky Android
 
-### [1.8] (32)
+### [1.8] (33)
 
 - Write in private rooms too, for when you can't talk. A message instantly reaches
   everyone who is in the room, on iPhone, iPad, Mac and Android, and the button
@@ -32,8 +32,10 @@ releases and from the git history, so they are less detailed than what follows.
 - Messages are not stored: they reach who is there at that moment and disappear
   when you leave the room. Whoever bothers you can be muted or reported from
   their message.
+- The sound display redraws only when the sound changes: a silent room no longer
+  keeps the screen working for nothing.
 
-### [1.7] (30)
+### [1.7] (30) · sent to Google Play review on 2026-12-26, replaces 1.6
 
 - When you are the only one in a private room, Talky now tells you what to do, in
   three steps with the invite button right there, instead of a silent screen.
@@ -41,6 +43,8 @@ releases and from the git history, so they are less detailed than what follows.
   where to install Talky, and enters the room with one more tap.
 - The rules and your name come up as soon as you enter a room, so the first press
   of the button already talks.
+- An invite always opens its room, even if Android redraws the screen while Talky
+  starts, and Talky Pro no longer comes up by itself over a room.
 
 ### [1.6] (29) · sent to Google Play review on 2026-12-26, replaces 1.5
 
@@ -184,7 +188,7 @@ Analytics and Crashlytics. No Pro tier, no Live Activities, one base theme.
   when you leave the room. Whoever bothers you can be muted or reported from
   their message.
 
-### [4.6] (195), with Talky iOS 4.6
+### [4.6] (195, App Store build 299) · sent for review on 2026-12-26, replaces 4.5
 
 - When you are the only one in a private room, Talky now tells you what to do, in
   three steps with the invite button right there, instead of a silent screen.
@@ -465,7 +469,7 @@ Sandboxed, no ads, no tracking.
   when you leave the room. Whoever bothers you can be muted or reported from
   their message.
 
-### [4.6] (195), replaces 4.5 before it was reviewed
+### [4.6] (195, App Store build 298) · sent for review on 2026-12-26, replaces 4.5
 
 - When you are the only one in a private room, Talky now tells you what to do, in
   three steps with the invite button right there, instead of a silent screen.
@@ -477,6 +481,7 @@ Sandboxed, no ads, no tracking.
   how to talk from far away, after the microphone question it says to hold the
   button again, and with a room open the watch goes straight to the button.
 - Apple Watch: the list of stations is sent once, not again at every message.
+- Talky Pro no longer comes up by itself over a room.
 
 ### [4.5] (194, App Store build 296) · sent for review on 2026-12-26, replaces 4.4
 

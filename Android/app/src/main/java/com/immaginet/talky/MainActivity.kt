@@ -51,6 +51,8 @@ import com.immaginet.talky.ui.theme.TalkyTheme
 import com.immaginet.talky.ui.theme.ThemeBackground
 import com.immaginet.talky.ui.theme.WalkieTalkieAndroidTheme
 
+private const val PENDING_LINK = "pending_link"
+
 class MainActivity : ComponentActivity() {
     private var talkyService by mutableStateOf<TalkyForegroundService?>(null)
     private var bindingActive = false
@@ -79,11 +81,18 @@ class MainActivity : ComponentActivity() {
         LiveRadio.offerPass = { activity, granted -> AdManager.watchForLive(activity, "live", granted) }
         // Riaperta dalle app recenti porta ancora il vecchio invito: non si rientra nella stanza.
         val fromRecents = intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0
-        if (savedInstanceState == null && !fromRecents) link = intent.dataString
+        link = if (savedInstanceState != null) savedInstanceState.getString(PENDING_LINK)
+        else intent.dataString.takeUnless { fromRecents }
         ContextCompat.startForegroundService(this, TalkyForegroundService.intent(applicationContext))
         enableEdgeToEdge()
         val settings = TalkySettings(this)
         setContent { TalkyRoot(talkyService, settings) }
+    }
+
+    /** Ricreata prima che il servizio risponda, la schermata perdeva l'invito e la stanza non si apriva. */
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString(PENDING_LINK, link)
     }
 
     override fun onNewIntent(intent: Intent) {

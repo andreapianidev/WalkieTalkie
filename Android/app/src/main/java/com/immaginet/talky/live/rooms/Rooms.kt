@@ -40,6 +40,8 @@ data class RoomsState(
     /** I messaggi scritti nella stanza da quando ci si e' entrati. */
     val notes: List<RoomNote> = emptyList(),
     val unreadNotes: Int = 0,
+    /** La finestra dei messaggi e' davanti: quelli che arrivano sono gia' letti. */
+    val readingNotes: Boolean = false,
     val link: LinkState = LinkState.IDLE,
     val problem: LiveProblem? = null,
     val servers: List<PocServer> = emptyList(),
@@ -112,12 +114,8 @@ class Rooms(
     }
 
     private var noteIds = 0L
-    /** La finestra dei messaggi e' davanti: quelli che arrivano sono gia' letti. */
-    var readingNotes = false
-        set(value) {
-            field = value
-            if (value) change { copy(unreadNotes = 0) }
-        }
+
+    fun readNotes(reading: Boolean) = change { copy(readingNotes = reading, unreadNotes = if (reading) 0 else unreadNotes) }
 
     /** Scrive a chi e' nella stanza. Falso se non e' partito, e il testo resta a chi scrive. */
     fun writeNote(raw: String): Boolean {

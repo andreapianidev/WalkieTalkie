@@ -140,7 +140,9 @@ fun PocDeck(rooms: Rooms, scopeHeight: Dp, compact: Boolean) {
         return
     }
     SoundScope(
-        rooms.soundBands, state.link == LinkState.ONLINE, Modifier.height(if (state.canTalk) minOf(scopeHeight, 132.dp) else scopeHeight),
+        // Coperto dai messaggi non si ridisegna: non lo vede nessuno.
+        rooms.soundBands, state.link == LinkState.ONLINE && !state.readingNotes,
+        Modifier.height(if (state.canTalk) minOf(scopeHeight, 132.dp) else scopeHeight),
         tag = state.talker ?: state.room?.display ?: state.channelName,
         lamp = if (state.talker != null) Lamp.red else Lamp.off
     )

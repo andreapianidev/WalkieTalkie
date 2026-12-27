@@ -100,8 +100,8 @@ internal fun RoomChatButton(rooms: Rooms, state: RoomsState, onNeedsRules: () ->
 private fun RoomChatSheet(rooms: Rooms, state: RoomsState, onClose: () -> Unit) {
     val palette = LocalPalette.current
     DisposableEffect(rooms) {
-        rooms.readingNotes = true
-        onDispose { rooms.readingNotes = false }
+        rooms.readNotes(true)
+        onDispose { rooms.readNotes(false) }
     }
     ModalBottomSheet(
         onDismissRequest = onClose, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),

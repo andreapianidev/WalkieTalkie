@@ -15,6 +15,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -37,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.immaginet.talky.radio.SoundBands
 import com.immaginet.talky.ui.theme.LocalPalette
+import kotlinx.coroutines.delay
 import kotlin.math.max
 import kotlin.math.roundToInt
 
@@ -58,10 +60,15 @@ fun SoundScope(
     var display by remember(bands) { mutableStateOf(bands.display()) }
     LaunchedEffect(bands, running) {
         // Da fermi le barre finiscono di scendere e poi non si ridisegna piu'.
-        var settling = 60
-        while (running || settling-- > 0) withFrameNanos { display = bands.display() }
+        var settling = 30
+        while (running || settling-- > 0) {
+            // 30 al secondo come su iPhone, e solo se qualcosa si e' mosso.
+            delay(33)
+            withFrameNanos { bands.display().let { if (!it.looksLike(display)) display = it } }
+        }
     }
-    val flowing = running && display.flowing
+    // Il resto del quadrante si rifa' solo quando il suono comincia o finisce, le barre si leggono disegnando.
+    val flowing by remember(bands, running) { derivedStateOf { running && display.flowing } }
     val shape = RoundedCornerShape(10.dp)
     Box(
         modifier
