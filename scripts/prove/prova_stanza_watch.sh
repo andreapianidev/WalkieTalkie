@@ -6,7 +6,10 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 # Fra i due simulatori WatchConnectivity non si collega in modo affidabile: i messaggi passano da SimulatedLink.
-iphone=${IPHONE:-13EFFA6F-056D-4C82-8B53-4CAB63D99CEA}; watch=${WATCH:-D959DB50-A1EA-453C-9F18-B053EF47E9D8}
+# Per nome: il codice cambia ogni volta che il simulatore viene ricreato.
+sim() { xcrun simctl list devices available | sed -nE "s/^ +$1 \\(([0-9A-F-]{36})\\).*/\\1/p" | head -1; }
+iphone=${IPHONE:-$(sim "Talky prove")}; watch=${WATCH:-$(sim "Talky Watch prove")}
+[ -n "$iphone" ] && [ -n "$watch" ] || { echo "mancano i simulatori 'Talky prove' e 'Talky Watch prove'"; exit 1; }
 p=build.noindex/Build/Products; app=com.Andrea-Piani.WalkieTalkie; out=${OUT:-$(mktemp -d)}; mkdir -p "$out"
 if [ "${COMPILA:-}" = 1 ]; then
   x() { xcodebuild build-for-testing -project WalkieTalkie.xcodeproj -scheme "$1" -destination "generic/platform=$2" \
