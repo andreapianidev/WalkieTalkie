@@ -462,7 +462,10 @@ private fun CbKeys(radio: LiveRadio, state: LiveState) {
 }
 
 @Composable
-private fun MainKeys(radio: LiveRadio, state: LiveState, band: LiveBand, isPro: Boolean, onChannels: () -> Unit, onGuide: () -> Unit) = KeyRow {
+private fun MainKeys(radio: LiveRadio, state: LiveState, band: LiveBand, isPro: Boolean, onChannels: () -> Unit, onGuide: () -> Unit) = KeyRow(
+    // In CB i tasti sono cinque: su un telefono stretto col rientro si toccano.
+    inset = if (band == LiveBand.CB) 0.dp else 10.dp
+) {
     RoundKey(R.drawable.ic_ui_list, stringResource(R.string.ios_live_channels), onChannels, size = 44.dp)
     if (band == LiveBand.HF) {
         PillKey(stringResource(R.string.live_khz_down), stringResource(R.string.ios_live_tune_down), Modifier.width(80.dp)) { radio.nudge(-1) }

@@ -22,7 +22,12 @@ for _ in $(seq 90); do [ "$("$adb" shell getprop sys.boot_completed 2>/dev/null 
 "$adb" shell cmd alarm set-timezone Atlantic/Canary
 "$adb" shell wm density $((1080 * 160 / ${LARGO:-411}))
 "$adb" logcat -c
-"$adb" shell am instrument -w -e class com.immaginet.talky.live.YamnetTest $app.test/androidx.test.runner.AndroidJUnitRunner | tee "$out/yamnet.txt" | grep -E 'OK|FAIL|Error' || true
+# Emulatore appena acceso e Mac carico: Android chiude il processo che non parte in tempo. Un secondo giro, dichiarato.
+for giro in 1 2; do
+  "$adb" shell am instrument -w -e class com.immaginet.talky.live.YamnetTest $app.test/androidx.test.runner.AndroidJUnitRunner | tee "$out/yamnet.txt" | grep -E 'OK|FAIL|Error' || true
+  grep -q '^OK' "$out/yamnet.txt" && break
+  echo "riconoscimento della voce, giro $giro: $(grep -m1 -oE 'shortMsg=.*' "$out/yamnet.txt")"; sleep 10
+done
 "$adb" logcat -d | grep -o 'yamnet: .*' || true
 prefs() { "$adb" shell "run-as $app sh -c 'mkdir -p shared_prefs; cat > shared_prefs/$1.xml'" <<< "<?xml version='1.0' encoding='utf-8' standalone='yes' ?><map>$2</map>"; }
 prefs talky_prefs '<boolean name="has_seen_onboarding" value="true" />'

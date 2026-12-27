@@ -24,7 +24,7 @@ releases and from the git history, so they are less detailed than what follows.
 
 ## Talky Android
 
-### [1.8.1] (37) · not released yet
+### [1.8.1] (38) · not released yet
 
 - Hear who's talking now: on HF and on CB one button looks through many receivers at once
   and stops where it recognises a human voice, in any language. When nobody is talking on
