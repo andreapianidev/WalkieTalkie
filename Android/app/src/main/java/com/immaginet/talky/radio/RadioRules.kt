@@ -1,5 +1,6 @@
 package com.immaginet.talky.radio
 
+import java.text.Collator
 import java.util.Locale
 
 /** Stazione Pro senza Talky Pro e senza un pass ancora valido. */
@@ -32,11 +33,17 @@ fun List<RadioStation>.search(query: String, locale: Locale = Locale.getDefault(
     }
 }
 
-/** Il paese di chi ascolta per primo, poi gli altri in ordine alfabetico. */
-fun List<RadioStation>.byCountry(local: String): List<Pair<String, List<RadioStation>>> =
+/** Le gratuite in cima: chi non ha Pro vede subito che cosa puo' ascoltare, non una fila di lucchetti. */
+fun List<RadioStation>.freeFirst(): List<RadioStation> = sortedWith(compareBy({ it.isPro }, { it.name }))
+
+/** Il paese di chi ascolta per primo, poi gli altri in ordine alfabetico nella lingua dell'app. */
+fun List<RadioStation>.byCountry(local: String, locale: Locale = Locale.getDefault()): List<Pair<String, List<RadioStation>>> =
     groupBy { it.country }
-        .map { (country, stations) -> country to stations.sortedBy { it.name } }
-        .sortedWith(compareBy({ it.first != local }, { it.first }))
+        .map { (country, stations) -> country to stations.freeFirst() }
+        .sortedWith(
+            compareBy<Pair<String, List<RadioStation>>> { it.first != local }
+                .thenBy(Collator.getInstance(locale)) { RadioStation.countryName(it.first, locale) }
+        )
 
 fun List<RadioStation>.byGenre(): List<Pair<String, List<RadioStation>>> =
     groupBy { it.genre }

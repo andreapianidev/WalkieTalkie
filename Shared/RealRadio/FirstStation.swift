@@ -9,8 +9,8 @@ nonisolated enum FirstStation {
     /// SomaFM Groove Salad, Heart 70s, 181.fm Oldies.
     static let anywhere = [332, 330, 213]
 
-    /// Paesi senza una radio gratuita loro, ma con una nella loro lingua o di
-    /// casa loro: Los 40 e il reggaeton per l'America Latina, il samba in Brasile.
+    /// Altre nella lingua di chi ascolta, se le prime due del Paese non rispondono:
+    /// Los 40 e il reggaeton per l'America Latina, il samba in Brasile.
     private static let kindred: [String: [Int]] = {
         var map = ["Brasile": [226]]
         for country in ["Messico", "Colombia", "Cile", "Perù", "Uruguay", "Cuba", "Venezuela"] {

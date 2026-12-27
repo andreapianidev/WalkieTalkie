@@ -18,13 +18,15 @@ class RadioCatalogTest {
 
     @Test
     fun `catalogue is the iPhone one, station by station`() {
-        assertEquals(335, radioCatalog.size)
+        assertEquals(535, radioCatalog.size)
         assertEquals(ios, radioCatalog)
     }
 
     @Test
     fun `free stations are the first thirty plus the ones marked free`() {
-        assertEquals(103, radioCatalog.count { !it.isPro })
+        assertEquals(251, radioCatalog.count { !it.isPro })
+        val withFree = radioCatalog.filter { !it.isPro }.map { it.country }.toSet()
+        assertEquals(emptySet<String>(), radioCatalog.map { it.country }.toSet() - withFree)
         assertEquals(false, radioCatalog.first { it.id == 137 }.isPro)
         assertEquals(true, radioCatalog.first { it.id == 31 }.isPro)
     }

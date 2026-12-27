@@ -224,7 +224,7 @@ Talky for Android lives in [`Android/`](Android/) inside this same repo, under t
 - 🎙️ **Push-to-talk** on the same Wi-Fi with Android, iPhone and Mac, over the [TALKY1 protocol](docs/TALKY1.md)
 - 🔐 **Private rooms** over the internet: opening one is part of Talky Pro, joining with a code is free
 - 📡 **Live CB, HF and POC** from public receivers and voice channels
-- 📻 **335 radio stations**, the same catalogue as iOS, generated from [`RadioManager.swift`](WalkieTalkie/RadioManager.swift)
+- 📻 **535 radio stations**, the same catalogue as iOS, generated from [`RadioManager.swift`](WalkieTalkie/RadioManager.swift)
 - ⭐ **Talky Pro** through Google Play Billing
 - 📣 **AdMob** in the free version, with **UMP consent**
 - 🔥 **Firebase** Analytics + Crashlytics. The `google-services.json` in this repo is a placeholder: an app you build from source sends nothing.
@@ -658,7 +658,7 @@ WalkieTalkie/                            ← Repo root (Xcode project + Android 
 │   ├── app/src/main/java/com/immaginet/talky/
 │   │   ├── MainActivity.kt              ← Compose UI (radio + walkie)
 │   │   ├── net/CrossPlatformWalkieManager.kt  ← P2P PTT over NSD
-│   │   ├── radio/RadioManager.kt        ← 335 stations (synced from iOS)
+│   │   ├── radio/RadioManager.kt        ← 535 stations (synced from iOS)
 │   │   ├── audio/ · ads/ · firebase/ · protocol/
 │   ├── keystore.properties.sample       ← signing config template
 │   └── build.gradle.kts                 ← R8 minify + signing

@@ -5,7 +5,7 @@ object FirstStation {
     /** Musica senza confini, su server che rispondono da tutto il mondo. */
     private val anywhere = listOf(332, 330, 213)
 
-    /** Paesi senza una radio gratuita loro, ma con una nella loro lingua o di casa loro. */
+    /** Altre nella lingua di chi ascolta, se le prime due del Paese non rispondono. */
     private val kindred = mapOf("Brasile" to listOf(226)) +
         listOf("Messico", "Colombia", "Cile", "Perù", "Uruguay", "Cuba", "Venezuela")
             .associateWith { listOf(27, 225) }

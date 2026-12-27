@@ -24,8 +24,15 @@ releases and from the git history, so they are less detailed than what follows.
 
 ## Talky Android
 
-### [1.8.1] (35) · not released yet
+### [1.8.1] (36) · not released yet
 
+- 200 more radio stations, 535 in all, from 139 countries. Every country now has at least
+  one station you can hear for free: before, 49 countries had only Talky Pro ones, Mexico
+  among them. Mexico alone goes from 5 to 20, eight of them free.
+- The list of countries follows the alphabet of your language, and in each country the
+  free stations come first.
+- The first radio you hear comes from your own country.
+- Two stations that had gone silent, in India and Canada, play again.
 - Hear the last message again: when a nearby Talky has spoken to you, a button under
   the talk button plays the message once more and says who it was. Free for everyone. The
   message stays in memory only and is gone when you close the app.
@@ -191,8 +198,15 @@ Analytics and Crashlytics. No Pro tier, no Live Activities, one base theme.
 
 ## macTalky (macOS)
 
-### [4.7.1] (199) · not released yet
+### [4.7.1] (200) · not released yet
 
+- 200 more radio stations, 535 in all, from 139 countries. Every country now has at least
+  one station you can hear for free: before, 49 countries had only Talky Pro ones, Mexico
+  among them. Mexico alone goes from 5 to 20, eight of them free.
+- The list of countries follows the alphabet of your language, and in each country the
+  free stations come first.
+- The first radio you hear comes from your own country.
+- Two stations that had gone silent, in India and Canada, play again.
 - Hear the last message again: when a nearby Talky has spoken to you, a button under the talk button
   plays the message once more and says who it was. Free for everyone. The message stays
   in memory only and is gone when you close the app.
@@ -484,8 +498,15 @@ Sandboxed, no ads, no tracking.
 
 ## Talky iOS
 
-### [4.7.1] (199) · not released yet
+### [4.7.1] (200) · not released yet
 
+- 200 more radio stations, 535 in all, from 139 countries. Every country now has at least
+  one station you can hear for free: before, 49 countries had only Talky Pro ones, Mexico
+  among them. Mexico alone goes from 5 to 20, eight of them free.
+- The list of countries follows the alphabet of your language, and in each country the
+  free stations come first.
+- The first radio you hear comes from your own country.
+- Two stations that had gone silent, in India and Canada, play again.
 - Hear the last message again: when a nearby Talky has spoken to you, a button under the talk button
   plays the message once more and says who it was. Free for everyone. The message stays
   in memory only and is gone when you close the app.

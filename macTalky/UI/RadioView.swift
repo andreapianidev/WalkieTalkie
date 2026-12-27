@@ -108,11 +108,12 @@ struct RadioView: View {
         let local = radio.deviceCountry
         let grouped = Dictionary(grouping: filteredStations) { $0.country }
         return grouped
-            .map { (country: $0.key, stations: $0.value.sorted { $0.name < $1.name }) }
+            .map { (country: $0.key, stations: RadioStation.freeFirst($0.value)) }
             .sorted { a, b in
                 if a.country == local { return true }
                 if b.country == local { return false }
-                return a.country < b.country
+                return RadioStation.countryName(for: a.country)
+                    .localizedCaseInsensitiveCompare(RadioStation.countryName(for: b.country)) == .orderedAscending
             }
     }
 

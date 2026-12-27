@@ -85,7 +85,7 @@ fun StationBrowser(
     val local = RadioStation.countryOfRegion(locale.country)
     val favorites = remember(shelf) { radio.library.favorites() }
     val recents = remember(shelf) { radio.library.recents() }
-    val nearby = remember(stations, local) { stations.filter { it.country == local } }
+    val nearby = remember(stations, local) { stations.filter { it.country == local }.freeFirst() }
     val byCountry = remember(stations, local) { stations.byCountry(local) }
     val byGenre = remember(stations) { stations.byGenre() }
 

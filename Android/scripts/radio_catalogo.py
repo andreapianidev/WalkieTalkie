@@ -19,7 +19,7 @@ SECURITY = ANDROID / "app/src/main/res/xml/network_security_config.xml"
 REDIRECT_DOMAINS = [
     "streamtheworld.com", "srg-ssr.ch", "rndfnk.com", "radiojar.com", "ice.infomaniak.ch",
     "vrtcdn.be", "streamabc.net", "rockantenne.de", "surfernetwork.com", "dancewave.online",
-    "cdn.eurozet.pl", "bcast.infomaniak.ch",
+    "cdn.eurozet.pl", "bcast.infomaniak.ch", "datacenter.by", "revma.com",
 ]
 
 ROW = re.compile(
@@ -48,7 +48,7 @@ def write(catalog):
     for ident, (name, country, dial, url, genre, pro) in catalog.items():
         flag = "" if pro == (ident > 30) else f", {str(pro).lower()}"
         lines.append(f'    RadioStation({ident}, "{name}", "{country}", "{dial}", "{url}", "{genre}"{flag})')
-    # In blocchi: un solo listOf di 335 righe supera il limite di 64 KB di un metodo JVM.
+    # In blocchi: un solo listOf di 535 righe supera il limite di 64 KB di un metodo JVM.
     chunks = [lines[i:i + 100] for i in range(0, len(lines), 100)]
     out = ["package com.immaginet.talky.radio", "",
            "// Generato da scripts/radio_catalogo.py a partire da RadioManager.swift: non si modifica a mano.",

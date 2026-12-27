@@ -57,7 +57,22 @@ data class RadioStation(
             "Groenlandia" to "GL", "Bermuda" to "BM", "Giamaica" to "JM", "Bahamas" to "BS",
             "Trinidad" to "TT", "Senegal" to "SN", "Canada" to "CA", "Cina" to "CN", "Taiwan" to "TW",
             "Arabia Saudita" to "SA", "Emirati Arabi Uniti" to "AE", "Venezuela" to "VE",
-            "Algeria" to "DZ", "Tunisia" to "TN"
+            "Algeria" to "DZ", "Tunisia" to "TN",
+            "Honduras" to "HN", "El Salvador" to "SV", "Nicaragua" to "NI", "Bolivia" to "BO",
+            "Paraguay" to "PY", "Porto Rico" to "PR", "Haiti" to "HT", "Barbados" to "BB",
+            "Bangladesh" to "BD", "Sri Lanka" to "LK", "Nepal" to "NP",
+            "Iran" to "IR", "Iraq" to "IQ", "Siria" to "SY", "Giordania" to "JO",
+            "Kuwait" to "KW", "Qatar" to "QA", "Bahrein" to "BH", "Oman" to "OM",
+            "Kazakistan" to "KZ", "Uzbekistan" to "UZ", "Georgia" to "GE", "Armenia" to "AM",
+            "Azerbaigian" to "AZ", "Mongolia" to "MN", "Cambogia" to "KH", "Afghanistan" to "AF",
+            "Albania" to "AL", "Bosnia ed Erzegovina" to "BA", "Macedonia del Nord" to "MK", "Montenegro" to "ME",
+            "Kosovo" to "XK", "Moldavia" to "MD", "Malta" to "MT", "Cipro" to "CY",
+            "Lussemburgo" to "LU", "Bielorussia" to "BY", "Andorra" to "AD", "Monaco" to "MC",
+            "Ghana" to "GH", "Etiopia" to "ET", "Costa d'Avorio" to "CI", "Camerun" to "CM",
+            "Tanzania" to "TZ", "Uganda" to "UG", "Congo" to "CD", "Angola" to "AO",
+            "Mozambico" to "MZ", "Zimbabwe" to "ZW", "Madagascar" to "MG", "Mauritius" to "MU",
+            "Libia" to "LY", "Sudan" to "SD", "Mali" to "ML", "Burkina Faso" to "BF",
+            "Ruanda" to "RW", "Riunione" to "RE", "Fiji" to "FJ"
         )
 
         fun flagOf(country: String): String {

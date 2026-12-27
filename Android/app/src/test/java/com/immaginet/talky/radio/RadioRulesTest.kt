@@ -52,9 +52,24 @@ class RadioRulesTest {
 
     @Test
     fun `listener's country comes first, the others alphabetically`() {
-        val grouped = (all + station(3, "BBC", "UK")).byCountry("UK")
+        val grouped = (all + station(3, "BBC", "UK")).byCountry("UK", Locale.ITALIAN)
         assertEquals(listOf("UK", "Francia", "Italia"), grouped.map { it.first })
-        assertEquals(listOf("Europe 1", "NRJ"), grouped[1].second.map { it.name })
+        // Europe 1 e' Pro: viene dopo la gratuita.
+        assertEquals(listOf("NRJ", "Europe 1"), grouped[1].second.map { it.name })
+    }
+
+    @Test
+    fun `countries are sorted by the name people read, free stations first`() {
+        val list = listOf(
+            RadioStation(1, "NPO", "Olanda", "—", "https://a", "Pop"),
+            RadioStation(2, "Zeta", "Messico", "—", "https://b", "Pop"),
+            RadioStation(99, "Alfa", "Messico", "—", "https://c", "Pop"),
+            RadioStation(3, "Rai", "Italia", "—", "https://d", "Pop")
+        ).byCountry("", Locale.ENGLISH)
+        assertEquals(listOf("Italia", "Messico", "Olanda"), list.map { it.first })
+        assertEquals(listOf("Zeta", "Alfa"), list[1].second.map { it.name })
+        val german = listOf("Germania", "Italia", "Austria").mapIndexed { i, c -> RadioStation(i + 1, c, c, "—", "https://x$i", "Pop") }
+        assertEquals(listOf("Germania", "Italia", "Austria"), german.byCountry("", Locale.GERMAN).map { it.first })
     }
 
     @Test

@@ -27,7 +27,7 @@ extension String {
 
 final class RadioManager: ObservableObject {
     static let shared = RadioManager()
-    let radioStations = Array(repeating: 0, count: 335)
+    let radioStations = Array(repeating: 0, count: 535)
 }
 
 /// Il ricevitore dal vivo, fermo sullo stato chiesto da `FASE`.
