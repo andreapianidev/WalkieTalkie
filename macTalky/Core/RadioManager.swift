@@ -684,7 +684,7 @@ class RadioManager: NSObject, ObservableObject {
         RadioStation(id: 394, name: "BH Radio 1", country: "Bosnia ed Erzegovina", frequency: "—", streamURL: "https://webtvstream.bhtelecom.ba/bh_radio1.m3u8", genre: "News", isPro: true),
         RadioStation(id: 395, name: "Antena 1", country: "Brasile", frequency: "94.7", streamURL: "https://antenaone.crossradio.com.br/stream/1/", genre: "Easy", isPro: false),
         RadioStation(id: 396, name: "CBN São Paulo", country: "Brasile", frequency: "—", streamURL: "https://playerservices.streamtheworld.com/api/livestream-redirect/CBN_SPAAC.aac", genre: "News", isPro: false),
-        RadioStation(id: 397, name: "Alpha FM", country: "Brasile", frequency: "101.7", streamURL: "https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_ALPHAFM_ADP.aac", genre: "Pop", isPro: true),
+        RadioStation(id: 397, name: "89 A Rádio Rock", country: "Brasile", frequency: "89.1", streamURL: "https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_89FM_ADP.aac", genre: "Rock", isPro: true),
         RadioStation(id: 398, name: "BandNews FM São Paulo", country: "Brasile", frequency: "—", streamURL: "https://playerservices.streamtheworld.com/api/livestream-redirect/BANDNEWSFM_SPAAC.m3u8", genre: "News", isPro: true),
         RadioStation(id: 399, name: "Radio Vanilla", country: "Bulgaria", frequency: "—", streamURL: "https://play.global.audio/vanillahi.aac", genre: "Easy", isPro: false),
         RadioStation(id: 400, name: "Radio Veselina", country: "Bulgaria", frequency: "—", streamURL: "https://bss1.neterra.tv/veselina/veselina.m3u8", genre: "World", isPro: false),

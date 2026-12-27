@@ -18,14 +18,19 @@ class ReceiverQueue(private val memory: SpectrumMemory, private val clock: () ->
 
     /** I ricevitori con posti liberi, dal piu' vicino a [target]. */
     fun rank(all: List<KiwiReceiver>, target: Place) {
+        candidates = around(all, target)
+        index = 0
+        spectrumHops = 0
+    }
+
+    /** Come [rank], senza toccare la fila. */
+    fun around(all: List<KiwiReceiver>, target: Place): List<KiwiReceiver> {
         val now = clock()
-        candidates = all
+        return all
             .filter { r -> r.freeSlots > 0 && benched[r.id].let { it == null || it < now } }
             // Chi di recente non ha mandato lo spettro scivola in fondo, come se fosse 5000 km piu' lontano.
             .sortedBy { it.distanceKm(target) + if (memory.lacksSpectrum(it.id)) 5000 else 0 }
             .take(10)
-        index = 0
-        spectrumHops = 0
     }
 
     /** Ricevitore scelto a mano: si parte da quello, gli altri restano di riserva. */
@@ -35,6 +40,17 @@ class ReceiverQueue(private val memory: SpectrumMemory, private val clock: () ->
         index = at
         spectrumHops = 0
         return true
+    }
+
+    /** Il ricevitore di una voce trovata passa in testa: se cade o si cambia canale si continua da qui. */
+    fun adopt(receiver: KiwiReceiver) {
+        candidates = listOf(receiver) + candidates.filter { it.id != receiver.id }
+        index = 0
+    }
+
+    /** Durante una ricerca non ha risposto: per un po' si provano altri. */
+    fun bench(receiver: KiwiReceiver) {
+        benched[receiver.id] = clock() + 150_000
     }
 
     /** Il ricevitore corrente non va: in panchina (di piu' se ha rifiutato), si passa al successivo. */

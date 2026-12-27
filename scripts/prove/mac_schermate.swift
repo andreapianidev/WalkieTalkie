@@ -66,6 +66,25 @@ struct Schermate {
             app.run()
         }
 
+        // SOLO=cb: la ricerca di una voce sulla CB, dai ricevitori veri e a volume zero.
+        if ambiente["SOLO"] == "cb" {
+            Task { @MainActor in
+                let live = LiveRadio.shared
+                let cb = apri(LiveView(paywall: .constant(nil)).frame(width: 880, height: 640).background(Talky.coal))
+                live.selectCBChannel(19)
+                live.findVoice(on: .citizens)
+                try? await Task.sleep(for: .seconds(4))
+                scatta("7-cb-cerca", cb)
+                for _ in 0..<180 where live.hunt == .searching { try? await Task.sleep(for: .milliseconds(500)) }
+                try? await Task.sleep(for: .seconds(1))
+                scatta("8-cb-esito", cb)
+                print("\(nome) esito: \(live.hunt.map { "\($0)" } ?? "interrotta")")
+                live.stop()
+                exit(live.hunt == .searching ? 1 : 0)
+            }
+            app.run()
+        }
+
         // SOLO=riascolta: con amico_vicino.py acceso, dal messaggio in rete al tasto.
         if ambiente["SOLO"] == "riascolta" {
             Task { @MainActor in

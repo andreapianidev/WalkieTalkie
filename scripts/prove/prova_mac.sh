@@ -4,6 +4,7 @@
 # stazioni Pro fino alla fine dei minuti. Nessuna finestra visibile.
 #   scripts/prove/prova_mac.sh <cartella> [lingue...]      (predefinite: it)
 # SOLO=stanza disegna solo una stanza privata appena aperta, SOLO=messaggi quelli scritti fra due persone,
+# SOLO=cb cerca una voce sulla CB dai ricevitori veri,
 # SOLO=ripresa toglie la rete per 15 secondi e guarda che si rientri nella stanza da soli.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
@@ -30,6 +31,7 @@ for l in Shared/Tour/*.lproj; do
   mkdir -p "$app/Resources/$(basename "$l")"
   cp "$l/Tour.strings" "$app/Resources/$(basename "$l")/"
 done
+cp Shared/Place/TimeZoneSpots.txt "$app/Resources/"
 plutil -create xml1 "$app/Info.plist"
 for v in "CFBundleIdentifier com.andreapiani.talky.provamac" "CFBundleExecutable Prova" "CFBundlePackageType APPL" "CFBundleDevelopmentRegion en"; do
   plutil -insert ${v% *} -string "${v#* }" "$app/Info.plist"

@@ -9,8 +9,10 @@ import SwiftUI
 
 /// Dove punta il walkie: il canale locale fra telefoni vicini, oppure
 /// l'ascolto dal vivo delle onde corte, della CB o dei canali POC.
-enum WalkieBand: String, CaseIterable {
+enum WalkieBand: String, CaseIterable, Identifiable {
     case local, hf, cb, poc
+
+    var id: Self { self }
 
     var title: String {
         switch self {
@@ -366,11 +368,18 @@ struct LiveStatusCard: View {
 struct LiveSecondaryRow: View {
     @ObservedObject var live = LiveRadio.shared
     let onList: () -> Void
+    let onGuide: () -> Void
 
     var body: some View {
         VStack(spacing: 10) {
             if live.band == .cb { cbRow }
-            if live.band == .hf { voiceButton }
+            if live.band?.isKiwi == true {
+                HStack(spacing: 10) {
+                    voiceButton
+                    guideButton
+                }
+                .padding(.horizontal, 30)
+            }
             mainRow
         }
         .confirmationDialog("live_pro_title".localized,
@@ -405,11 +414,26 @@ struct LiveSecondaryRow: View {
         }
     }
 
-    /// Chi apre l'HF per la prima volta non sa dove si parla: ci pensa Talky.
+    private var guideButton: some View {
+        Button {
+            HapticManager.shared.lightTap()
+            onGuide()
+        } label: {
+            Image(systemName: "questionmark")
+                .font(.subheadline.weight(.heavy))
+                .foregroundColor(.white)
+                .frame(width: 44, height: 44)
+                .background(Circle().fill(Color.black))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Tour.text("band_guide_open"))
+    }
+
+    /// Chi apre HF o CB per la prima volta non sa dove si parla: ci pensa Talky.
     private var voiceButton: some View {
         Button {
             HapticManager.shared.lightTap()
-            live.findVoice()
+            live.findVoice(on: live.band == .cb ? .citizens : .amateur)
         } label: {
             Label(Tour.text(live.hunt == .searching ? "voice_searching_title" : live.hunt == .voice ? "voice_another" : "voice_someone"),
                   systemImage: "waveform")
@@ -417,12 +441,13 @@ struct LiveSecondaryRow: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
                 .foregroundColor(.black)
-                .frame(maxWidth: .infinity, minHeight: 40)
+                .frame(maxWidth: .infinity, minHeight: 44)
                 .background(Capsule().fill(Color.yellow))
+                // Il tema e' giallo come il tasto acceso: senza bordo non si vede che e' un tasto.
+                .overlay(Capsule().strokeBorder(Color.black, lineWidth: 2.5))
         }
         .buttonStyle(.plain)
         .disabled(live.hunt == .searching)
-        .padding(.horizontal, 30)
     }
 
     /// CB: parte (canali o DX), modo, squelch e sintonia fine.
@@ -473,12 +498,30 @@ struct LiveSecondaryRow: View {
                         .frame(minWidth: 64, minHeight: 44)
                         .padding(.horizontal, 6)
                         .background(Capsule().fill(live.isScanning ? Color.yellow : Color.black))
+                        .overlay(Capsule().strokeBorder(Color.black, lineWidth: 2.5))
                     }
                     .accessibilityLabel("live_scan".localized)
                     .accessibilityAddTraits(live.isScanning ? [.isSelected, .isButton] : .isButton)
                     Spacer()
                     textButton("CH +", label: "live_cb_next".localized, width: 60) { live.step(1) }
                 } else {
+                    // Sul POC il canale lo sceglie la persona: al posto della
+                    // ricerca c'e' la guida che spiega come.
+                    Button {
+                        HapticManager.shared.lightTap()
+                        onGuide()
+                    } label: {
+                        Label(Tour.text("band_guide_open"), systemImage: "questionmark.circle.fill")
+                            .font(.subheadline.weight(.bold))
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.7)
+                            .foregroundColor(.white)
+                            .padding(.horizontal, 16)
+                            .frame(minHeight: 44)
+                            .background(Capsule().fill(Color.black))
+                    }
+                    .buttonStyle(.plain)
+                    Spacer()
                     circleButton("arrow.clockwise", label: "live_refresh".localized) { live.rescanPOC() }
                         .disabled(live.isScouting)
                         .opacity(live.isScouting ? 0.4 : 1)
@@ -500,6 +543,7 @@ struct LiveSecondaryRow: View {
                 .foregroundColor(lit ? .black : .white)
                 .frame(maxWidth: .infinity, minHeight: 36)
                 .background(Capsule().fill(lit ? Color.yellow : Color.black))
+                .overlay(Capsule().strokeBorder(Color.black, lineWidth: 2.5))
         }
         .buttonStyle(.plain)
         .accessibilityLabel(label)
@@ -664,6 +708,9 @@ struct LiveListeningDeck: View {
                           accent: Color("PrimaryTextColor"), onAccent: Color("BackgroundColor"))
                     .padding(.horizontal, 12)
             } else {
+                if band != .poc, live.hunt != nil, !live.isOutOfFreeTime {
+                    HuntCard().padding(.horizontal, 12)
+                }
                 if band == .poc {
                     LiveSoundScreen(compact: compact)
                 } else {

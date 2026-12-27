@@ -136,7 +136,8 @@ struct PanoramaView: View {
         }
         let span = panorama.highHz - panorama.lowHz
         guard span > 0 else { return }
-        let stepHz = span > 40_000 ? 10_000.0 : 5_000.0
+        // La ricerca guarda 200 kHz alla volta: a passo fisso i numeri finiscono uno sull'altro.
+        let stepHz = [5_000.0, 10_000, 20_000, 50_000, 100_000].first { $0 / span * width >= 48 } ?? 200_000
         var hz = (panorama.lowHz / stepHz).rounded(.up) * stepHz
         while hz < panorama.highHz {
             let px = x(hz, width)

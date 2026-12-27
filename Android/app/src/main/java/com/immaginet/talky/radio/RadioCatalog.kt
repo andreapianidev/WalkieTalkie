@@ -397,7 +397,7 @@ private fun block3() = listOf(
     RadioStation(394, "BH Radio 1", "Bosnia ed Erzegovina", "—", "https://webtvstream.bhtelecom.ba/bh_radio1.m3u8", "News"),
     RadioStation(395, "Antena 1", "Brasile", "94.7", "https://antenaone.crossradio.com.br/stream/1/", "Easy", false),
     RadioStation(396, "CBN São Paulo", "Brasile", "—", "https://playerservices.streamtheworld.com/api/livestream-redirect/CBN_SPAAC.aac", "News", false),
-    RadioStation(397, "Alpha FM", "Brasile", "101.7", "https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_ALPHAFM_ADP.aac", "Pop"),
+    RadioStation(397, "89 A Rádio Rock", "Brasile", "89.1", "https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_89FM_ADP.aac", "Rock"),
     RadioStation(398, "BandNews FM São Paulo", "Brasile", "—", "https://playerservices.streamtheworld.com/api/livestream-redirect/BANDNEWSFM_SPAAC.m3u8", "News"),
     RadioStation(399, "Radio Vanilla", "Bulgaria", "—", "https://play.global.audio/vanillahi.aac", "Easy", false),
     RadioStation(400, "Radio Veselina", "Bulgaria", "—", "https://bss1.neterra.tv/veselina/veselina.m3u8", "World", false),

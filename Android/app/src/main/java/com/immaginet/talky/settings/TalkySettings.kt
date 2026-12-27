@@ -72,6 +72,14 @@ class TalkySettings(context: Context) {
         prefs.edit { putBoolean("seen_mode_switch_hint", true) }
     }
 
+    /** Vero una volta sola per banda: la guida si apre da se' la prima volta. */
+    fun bandGuideDue(band: String): Boolean {
+        val seen = "band_guide_$band"
+        if (prefs.getBoolean(seen, false)) return false
+        prefs.edit { putBoolean(seen, true) }
+        return true
+    }
+
     fun reset() {
         changeDarkMode(false)
         changeHaptics(true)

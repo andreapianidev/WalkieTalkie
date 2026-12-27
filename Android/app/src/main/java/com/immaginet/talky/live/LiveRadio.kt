@@ -30,6 +30,18 @@ enum class ProPrompt(val source: String) {
     FREE_TIME("live_freeTime")
 }
 
+/** La ricerca di qualcuno che parla in questo momento ([LiveRadio.findVoice]). */
+enum class Hunt {
+    SEARCHING,
+
+    /** Si sta ascoltando una persona trovata. */
+    VOICE,
+
+    /** In HF non parla nessuno: si ascolta il meteo per i piloti, che c'e' sempre. */
+    WEATHER,
+    NOTHING
+}
+
 data class LiveState(
     val band: LiveBand? = null,
     val hfIndex: Int = 0,
@@ -52,9 +64,18 @@ data class LiveState(
     val spectrumMissing: Boolean = false,
     val hasWaterfall: Boolean = false,
     /** Ascolto fermato perche' l'app e' in secondo piano senza Pro. */
-    val suspended: Boolean = false
+    val suspended: Boolean = false,
+    /** Null quando si ascolta quello che si e' scelto a mano. */
+    val hunt: Hunt? = null,
+    val huntGround: HuntGround = HuntGround.AMATEUR
 ) {
     val hfChannel: HFChannel get() = HFChannel.ALL[hfIndex]
+
+    /** La sintonia l'ha scelta la ricerca, non l'elenco dei canali. */
+    val hunting: Boolean get() = hunt == Hunt.SEARCHING || hunt == Hunt.VOICE
+
+    /** In HF la stazione scelta, o la frequenza della voce trovata. */
+    val hfTitle: String get() = if (hunting) "${tuning.megahertzText} MHz ${tuning.emission.name}" else hfChannel.name
     val cbChannel: Int? get() = CitizensBand.channelAt(tuning.hz)
 }
 
@@ -92,7 +113,7 @@ class LiveRadio private constructor(context: Context) {
     val panorama = Panorama()
     val soundBands = SoundBands()
     private val player = LivePlayer(app) { scope.launch { stop() } }
-    private val squelch = Squelch(prefs.getBoolean("cb_squelch", true))
+    private var squelch = Squelch(prefs.getBoolean("cb_squelch", true))
     private val directory = KiwiDirectory(File(app.cacheDir, "kiwisdr.js"))
     private var receivers: List<KiwiReceiver> = emptyList()
     private var directoryJob: Job? = null
@@ -105,6 +126,15 @@ class LiveRadio private constructor(context: Context) {
     private var scan = CbScan(now())
     private var signalShown = 0.0
     private var levelShown = 0.0
+
+    private val yamnet by lazy { Yamnet(app) }
+    private val ear = SpeechEar { yamnet.speech(it) }
+    private var huntJob: Job? = null
+    private var huntShown = 0.0
+    private var lastVoice = 0.0
+
+    /** Le voci gia' sentite: "Un'altra voce" non riporta sulla stessa. */
+    private val heardVoices = ArrayList<Int>()
 
     /** Ultima sintonia CB, per riaccendere dove si era rimasti. */
     private var cbTuning = savedCbTuning()
@@ -129,7 +159,7 @@ class LiveRadio private constructor(context: Context) {
         stopScan()
         disconnect()
         panorama.clear()
-        set { copy(band = band, suspended = false, receiver = null, distanceKm = null) }
+        set { copy(band = band, hunt = null, suspended = false, receiver = null, distanceKm = null) }
         refreshFreeTime()
         if (current.outOfFreeTime) {
             set { copy(link = LinkState.Idle, prompt = ProPrompt.FREE_TIME) }
@@ -143,7 +173,7 @@ class LiveRadio private constructor(context: Context) {
         stopScan()
         silence()
         panorama.clear()
-        set { copy(band = null, link = LinkState.Idle, suspended = false, outOfFreeTime = false, prompt = null) }
+        set { copy(band = null, hunt = null, link = LinkState.Idle, suspended = false, outOfFreeTime = false, prompt = null) }
     }
 
     /** Canale successivo (1) o precedente (-1). */
@@ -160,12 +190,13 @@ class LiveRadio private constructor(context: Context) {
     fun selectHF(index: Int) {
         val channel = HFChannel.ALL.getOrNull(index) ?: return
         val old = current.hfChannel
-        set { copy(hfIndex = index) }
+        val hunting = current.hunt != null
+        set { copy(hfIndex = index, hunt = null) }
         if (current.band != LiveBand.HF) return
         set { copy(tuning = channel.tuning) }
         // Stesso ricevitore se il nuovo canale si ascolta dalla stessa zona.
         val kiwi = listener
-        if (old.latitude == channel.latitude && old.longitude == channel.longitude && kiwi != null &&
+        if (old.latitude == channel.latitude && old.longitude == channel.longitude && !hunting && kiwi != null &&
             current.link == LinkState.Online
         ) {
             player.flush()
@@ -180,7 +211,7 @@ class LiveRadio private constructor(context: Context) {
     fun nudge(kHz: Int) {
         val t = current.tuning
         when (current.band) {
-            LiveBand.HF -> {
+            LiveBand.HF -> if (current.hunt != Hunt.SEARCHING) {
                 val tuned = t.copy(hz = (t.hz + kHz * 1000).coerceIn(Tuning.HF_RANGE))
                 set { copy(tuning = tuned) }
                 listener?.tune(tuned)
@@ -222,7 +253,9 @@ class LiveRadio private constructor(context: Context) {
     }
 
     fun chooseReceiver(id: String) {
-        if (queue.choose(id)) connect(fresh = false)
+        if (!queue.choose(id)) return
+        set { copy(hunt = null) }
+        connect(fresh = false)
     }
 
     fun toggleScan() {
@@ -235,7 +268,11 @@ class LiveRadio private constructor(context: Context) {
             set { copy(prompt = ProPrompt.SCAN) }
             return
         }
-        set { copy(scanning = true, scanHolding = false) }
+        if (current.hunt == Hunt.SEARCHING) {
+            set { copy(hunt = null, tuning = cbTuning) }
+            connect(fresh = true)
+        }
+        set { copy(hunt = null, scanning = true, scanHolding = false) }
         scan = CbScan(now())
         scanJob = scope.launch {
             while (true) {
@@ -307,14 +344,21 @@ class LiveRadio private constructor(context: Context) {
         return CitizensBand.tuning(hz, emission ?: CitizensBand.usualEmission(hz))
     }
 
-    private fun retuneCB(t: Tuning) {
+    private fun keepCB(t: Tuning) {
         cbTuning = t
         prefs.edit {
             putInt("cb_hz", t.hz)
             putString("cb_emission", t.emission.name)
         }
+    }
+
+    private fun retuneCB(t: Tuning) {
+        keepCB(t)
         if (current.band != LiveBand.CB) return
-        set { copy(tuning = t, squelchOpen = false) }
+        // Una scelta fatta a mano ferma la ricerca.
+        val searching = current.hunt == Hunt.SEARCHING
+        set { copy(tuning = t, hunt = null, squelchOpen = false) }
+        if (searching) return connect(fresh = true)
         squelch.retuned(t)
         if (current.scanning) scan.settle(now())
         val kiwi = listener ?: return
@@ -322,7 +366,135 @@ class LiveRadio private constructor(context: Context) {
         kiwi.tune(t)
     }
 
+    /**
+     * Trova una persona che sta parlando adesso e ci si sintonizza. Mentre se ne ascolta una, ne cerca
+     * un'altra. Solo HF e CB: sui canali POC vorrebbe dire entrare in un server pubblico dopo l'altro.
+     */
+    fun findVoice(ground: HuntGround) {
+        stopScan()
+        if (current.hunt == Hunt.VOICE) heardVoices += current.tuning.hz else heardVoices.clear()
+        disconnect()
+        panorama.clear()
+        set {
+            copy(
+                band = ground.band, hunt = null, huntGround = ground, suspended = false, receiver = null, distanceKm = null,
+                candidates = emptyList(), spectrumSearching = false, spectrumMissing = false, hasWaterfall = false
+            )
+        }
+        refreshFreeTime()
+        if (current.outOfFreeTime) {
+            set { copy(link = LinkState.Idle, prompt = ProPrompt.FREE_TIME) }
+            return
+        }
+        if (!player.start()) {
+            set { copy(link = LinkState.Failed(LiveProblem.CLOSED, refused = false)) }
+            return
+        }
+        // Da subito la banda dove si cerca, non la stazione ascoltata prima.
+        val here = ApproximatePlace.current()
+        set { copy(hunt = Hunt.SEARCHING, link = LinkState.Connecting, tuning = ground.bands(here)[0].middle) }
+        // La ricerca piu' lunga, senza cascata e senza nessuno che parla, sta sotto i due minuti.
+        holdAwake(120_000)
+        val gen = generation
+        huntJob = scope.launch {
+            // L'elenco dice chi ha posto adesso: quello di ieri manda a vuoto.
+            val fresh = withContext(Dispatchers.IO) { directory.fetch().ifEmpty { directory.cached() } }
+            if (fresh.isNotEmpty()) receivers = fresh
+            if (receivers.isEmpty()) {
+                set { copy(hunt = Hunt.NOTHING, link = LinkState.Failed(LiveProblem.DOWN, refused = true)) }
+                return@launch
+            }
+            val waves = VoiceHunt.waves(ground, queue.around(receivers, here), around = { queue.around(receivers, it) })
+            val found = VoiceHunt.find(
+                ground, waves, heardVoices.toList(), ear,
+                view = { receiver, tuning, sweep ->
+                    scope.launch { if (generation == gen) watchHunt(receiver, tuning, sweep) }
+                },
+                unreachable = { scope.launch { queue.bench(it) } },
+                adopt = ::adopt
+            )
+            if (!found) nobodyTalking(ground)
+        }
+    }
+
+    /** Durante la ricerca lo schermo segue un ricevitore solo: ogni riga chiara e' qualcuno che trasmette. */
+    private fun watchHunt(receiver: KiwiReceiver, tuning: Tuning, sweep: SpectrumSweep?) {
+        if (current.hunt != Hunt.SEARCHING) return
+        if (current.receiver?.id != receiver.id) {
+            // Si passa a un altro se quello di prima ha finito o tace, o se non manda la cascata e questo si'.
+            val better = sweep != null && !current.hasWaterfall
+            if (current.receiver != null && !better && now() - huntShown < 3) return
+            panorama.clear()
+            set { copy(receiver = receiver, distanceKm = receiver.distanceKm(ApproximatePlace.current()), hasWaterfall = false) }
+        }
+        huntShown = now()
+        set { copy(tuning = tuning, hasWaterfall = hasWaterfall || sweep != null) }
+        if (sweep != null) panorama.add(sweep, tuning.hz, KiwiFrame.passband(tuning))
+    }
+
+    private fun adopt(line: HuntLine) {
+        val here = ApproximatePlace.current()
+        val tuning = line.tuning
+        listener = line.listener
+        queue.rank(receivers, here)
+        queue.adopt(line.receiver)
+        line.squelch?.let {
+            it.adopted(tuning, current.squelchOn)
+            squelch = it
+            keepCB(tuning)
+        }
+        panorama.clear()
+        soundBands.reset()
+        wasOnline = true
+        retried = false
+        lastVoice = now()
+        set {
+            copy(
+                hunt = Hunt.VOICE, link = LinkState.Online, tuning = tuning,
+                receiver = line.receiver, distanceKm = line.receiver.distanceKm(here), candidates = queue.candidates,
+                hasWaterfall = !line.isBlind, spectrumMissing = line.isBlind, squelchOpen = line.squelch != null
+            )
+        }
+        val gen = generation
+        val silence = SilenceWatch(ear)
+        line.adopt(
+            zoomFor(current.huntGround.band),
+            onAudio = { samples, rate ->
+                player.play(samples, rate)
+                soundBands.ingest(samples, rate)
+                if (current.hunt == Hunt.VOICE && silence.isOver(samples, rate)) {
+                    scope.launch { if (generation == gen) voiceEnded() }
+                }
+            },
+            onEvent = { event -> scope.launch { if (generation == gen) handle(event) } }
+        )
+        startClock()
+    }
+
+    /** La persona trovata ha finito di parlare: se ne cerca un'altra da soli. */
+    private fun voiceEnded() {
+        if (current.hunt == Hunt.VOICE) findVoice(current.huntGround)
+    }
+
+    /**
+     * In CB si torna sul canale di prima. In HF c'e' il VOLMET piu' vicino: una voce che legge il meteo ai
+     * piloti, giorno e notte.
+     */
+    private fun nobodyTalking(ground: HuntGround) {
+        if (ground == HuntGround.CITIZENS) {
+            set { copy(hunt = Hunt.NOTHING, tuning = cbTuning) }
+        } else {
+            val longitude = ApproximatePlace.current().longitude
+            val id = if (longitude < -40 && longitude > -170) "newyork-volmet" else "shannon-volmet"
+            val index = HFChannel.ALL.indexOfFirst { it.id == id }
+            set { copy(hunt = Hunt.WEATHER, hfIndex = index, tuning = HFChannel.ALL[index].tuning) }
+        }
+        connect(fresh = true)
+    }
+
     private fun resume() {
+        // Chi ascoltava una voce trovata ne cerca un'altra: quella di prima avra' finito.
+        if (current.hunting) return findVoice(current.huntGround)
         if (!player.start()) {
             set { copy(link = LinkState.Failed(LiveProblem.CLOSED, refused = false)) }
             return
@@ -338,7 +510,7 @@ class LiveRadio private constructor(context: Context) {
             val fresh = withContext(Dispatchers.IO) { directory.fetch() }
             val hadNone = receivers.isEmpty()
             if (fresh.isNotEmpty()) receivers = fresh
-            if (!hadNone || current.band == null || current.suspended || current.outOfFreeTime) return@launch
+            if (!hadNone || current.hunting || current.band == null || current.suspended || current.outOfFreeTime) return@launch
             if (fresh.isEmpty()) set { copy(link = LinkState.Failed(LiveProblem.DOWN, refused = true)) }
             else connect(fresh = true)
         }
@@ -384,11 +556,10 @@ class LiveRadio private constructor(context: Context) {
         holdAwake()
         val gen = generation
         soundBands.reset()
-        // CB: sei canali in vista (58 kHz); HF: 29 kHz, una manciata di stazioni SSB.
         val kiwi = KiwiListener(
             receiver, tuning,
             squelch = squelch.takeIf { band == LiveBand.CB },
-            spectrumZoom = if (band == LiveBand.CB) 9 else 10,
+            spectrumZoom = zoomFor(band),
             onAudio = { samples, rate ->
                 player.play(samples, rate)
                 soundBands.ingest(samples, rate)
@@ -399,7 +570,12 @@ class LiveRadio private constructor(context: Context) {
         kiwi.connect()
     }
 
+    /** CB: sei canali in vista (58 kHz); HF: 29 kHz, una manciata di stazioni SSB. */
+    private fun zoomFor(band: LiveBand) = if (band == LiveBand.CB) 9 else 10
+
     private fun disconnect() {
+        huntJob?.cancel()
+        huntJob = null
         clockJob?.cancel()
         clockJob = null
         generation++
@@ -432,7 +608,10 @@ class LiveRadio private constructor(context: Context) {
                 set { copy(signalDbm = event.dBm) }
             }
             is LiveEvent.Level -> {
-                if (event.level > 0.02f) scan.voice(now())
+                if (event.level > 0.02f) {
+                    lastVoice = now()
+                    scan.voice(lastVoice)
+                }
                 if (now() - levelShown > 0.1 || event.level == 0f) {
                     levelShown = now()
                     set { copy(level = event.level) }
@@ -446,6 +625,8 @@ class LiveRadio private constructor(context: Context) {
     }
 
     private fun failed(link: LinkState.Failed) {
+        // La voce trovata e' caduta con il suo ricevitore: se ne cerca un'altra.
+        if (current.hunt == Hunt.VOICE) return voiceEnded()
         // Caduto dopo aver funzionato: un secondo tentativo sullo stesso.
         if (!link.refused && wasOnline && !retried) {
             retried = true
@@ -468,7 +649,8 @@ class LiveRadio private constructor(context: Context) {
     }
 
     private fun spectrumArrived(available: Boolean) {
-        val moved = queue.spectrum(available)
+        // Con una voce trovata non si cambia ricevitore per la cascata.
+        val moved = current.hunt != Hunt.VOICE && queue.spectrum(available)
         set {
             copy(
                 hasWaterfall = available,
@@ -493,6 +675,8 @@ class LiveRadio private constructor(context: Context) {
                 }
                 holdAwake()
                 spendFreeTime(5)
+                // Con lo squelch chiuso non arriva audio da ascoltare: il silenzio in CB si conta qui.
+                if (current.band == LiveBand.CB && current.squelchOn && now() - lastVoice > SilenceWatch.LIMIT) voiceEnded()
                 heard += 5
                 // Chi e' appena stato fermato dai minuti gratis non ha avuto un ascolto riuscito.
                 if (heard == SOLID_LISTEN_SECONDS && !current.outOfFreeTime && current.prompt == null) onSolidListen()
@@ -501,7 +685,7 @@ class LiveRadio private constructor(context: Context) {
     }
 
     /** A schermo spento senza, la CPU si ferma e l'ascolto Pro si inceppa. */
-    private fun holdAwake() = wakeLock.acquire(60_000)
+    private fun holdAwake(millis: Long = 60_000) = wakeLock.acquire(millis)
 
     private fun spendFreeTime(seconds: Int) {
         if (hasExtras()) {

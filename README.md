@@ -108,7 +108,7 @@ Full list in the [Changelog](CHANGELOG.md). Screenshots of 4.0 will replace the
 |---|---|---|---|
 | ![Talky CB 27 MHz channel 21 with live spectrum and waterfall from a KiwiSDR in Fuerteventura](docs/screenshots/ios/cb_waterfall.jpg) | ![Talky HF 5.505 MHz USB, Shannon VOLMET aviation weather from a receiver in Cobh, Ireland, with spectrum and waterfall](docs/screenshots/ios/hf_waterfall.jpg) | ![Talky world radio, Antenne Bayern with ON AIR level bars](docs/screenshots/ios/radio_bars.jpg) | ![Talky walkie-talkie screen with LOCAL, HF, CB and POC bands](docs/screenshots/ios/walkie_local.jpg) |
 
-- **CB 27 MHz**: all 40 channels plus the DX area (calling on 27.555 USB), AM, FM, LSB and USB, SCAN that stops when someone transmits, automatic squelch. The display shows the receiver, its distance from you, the S-meter and how many dB the signal sits above the noise.
+- **CB 27 MHz**: all 40 channels plus the DX area (calling on 27.555 USB), AM, FM, LSB and USB, SCAN that stops when someone transmits, automatic squelch. **Hear who's talking now** tries the channels on several receivers at once and stops on a human voice, in any language (it was already there on HF, on CB since 4.7.1). The display shows the receiver, its distance from you, the S-meter and how many dB the signal sits above the noise.
 - **HF shortwave**: aviation weather (VOLMET), time signals, broadcasters and radio amateurs, tuned in 1 kHz steps or typed in.
 - **POC**: public Mumble servers with people on them right now, with live level bars of what you hear. Talky connects only to the server you choose.
 - **World radio**: 330+ stations from 80+ countries, now with their own screen and level bars that follow the audio, HLS streams included.

@@ -27,8 +27,8 @@ class KiwiListener(
     tuning: Tuning,
     /** Solo per la CB: decide pacchetto per pacchetto se l'audio passa. */
     private val squelch: Squelch?,
-    /** Zoom della cascata (30 MHz / 2^zoom in vista), null senza spettro. */
-    private val spectrumZoom: Int?,
+    /** Zoom della cascata (30 MHz / 2^zoom in vista). */
+    spectrumZoom: Int,
     private val onAudio: (samples: ShortArray, rate: Int) -> Unit,
     private val onEvent: (LiveEvent) -> Unit
 ) {
@@ -39,6 +39,7 @@ class KiwiListener(
 
     @Volatile private var closed = false
     @Volatile private var tuning = tuning
+    @Volatile private var spectrumZoom = spectrumZoom
     @Volatile private var snd: KiwiSocket? = null
     @Volatile private var wf: KiwiSocket? = null
     @Volatile private var ready = false
@@ -72,8 +73,9 @@ class KiwiListener(
         writer.shutdown()
     }
 
-    fun tune(t: Tuning) {
+    fun tune(t: Tuning, zoom: Int = spectrumZoom) {
         tuning = t
+        spectrumZoom = zoom
         // Raggruppa i giri veloci della manopola in ~25 comandi al secondo.
         synchronized(this) {
             if (tunePending) return
@@ -212,7 +214,7 @@ class KiwiListener(
 
     /** Si apre dopo l'audio: chi accende vuole sentire subito. */
     private fun openWaterfall() {
-        if (spectrumZoom == null || closed) return
+        if (closed) return
         val host = snd?.host ?: return
         val port = snd?.port ?: return
         // Molti Kiwi danno l'audio a otto persone e la cascata solo a tre, e non sempre lo dicono.
@@ -286,9 +288,8 @@ class KiwiListener(
     }
 
     private fun sendZoom() {
-        val zoom = spectrumZoom ?: return
         if (!wfReady) return
-        runCatching { wf?.send(String.format(Locale.US, "SET zoom=%d cf=%.3f", zoom, tuning.hz / 1000.0)) }
+        runCatching { wf?.send(String.format(Locale.US, "SET zoom=%d cf=%.3f", spectrumZoom, tuning.hz / 1000.0)) }
     }
 
     private fun sendTune() {

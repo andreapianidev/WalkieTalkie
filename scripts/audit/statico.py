@@ -92,7 +92,23 @@ def controlla_tabella(cartella, nome_file):
     return en
 
 
+# Testi che nominano un tasto: il nome deve essere quello scritto sul tasto,
+# altrimenti chi legge cerca un tasto che non c'e'.
+NOMINA_TASTO = {"band_hf_hunt_body": "voice_someone", "band_cb_hunt_body": "voice_someone",
+                "hunt_news": "voice_someone", "hear_news": "hear_again",
+                "band_fact_another": "voice_another"}
+
+
+def controlla_nomi_dei_tasti():
+    for f in sorted((ROOT / "Shared" / "Tour").glob("*.lproj/Tour.strings")):
+        tab = leggi_strings(f)[0]
+        for testo, tasto in NOMINA_TASTO.items():
+            if tab.get(tasto, "").lower() not in tab.get(testo, "").lower():
+                err(f"{f.relative_to(ROOT)}: {testo!r} non nomina il tasto {tab.get(tasto)!r}")
+
+
 def controlla_traduzioni():
+    controlla_nomi_dei_tasti()
     en_app = controlla_tabella(ROOT / "WalkieTalkie", "Localizable.strings")
     controlla_tabella(ROOT / "WalkieTalkie", "InfoPlist.strings")
     controlla_tabella(ROOT / "TalkyWidgets", "Localizable.strings")

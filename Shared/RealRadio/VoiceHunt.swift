@@ -78,6 +78,9 @@ actor HuntLine {
     nonisolated let listener: KiwiListener
     nonisolated let audio: AsyncStream<PCMChunk>
     nonisolated let events: AsyncStream<LiveEvent>
+    /// Solo in CB. Durante la ricerca lascia passare tutto e intanto impara il
+    /// rumore di fondo: chi adotta il ricevitore lo trova gia' tarato.
+    nonisolated let squelch: Squelch?
     private let audioSink: AsyncStream<PCMChunk>.Continuation
     private let eventSink: AsyncStream<LiveEvent>.Continuation
 
@@ -86,13 +89,20 @@ actor HuntLine {
     private var rate = 12_000.0
     private var online = false
     private var gone = false
+    /// Il ricevitore da' l'audio ma non la cascata: i posti per lo spettro sono
+    /// meno di quelli per ascoltare.
+    private(set) var isBlind = false
+    private var meter: Double?
     private var adopted = false
     private var onSweep: (@Sendable (SpectrumSweep, Tuning) -> Void)?
     private var tuned: Tuning
+    private let hasChannels: Bool
 
     init(receiver: KiwiReceiver, bands: [PhoneBand]) {
         tuned = bands[0].middle
-        listener = KiwiListener(receiver: receiver, tuning: bands[0].middle, spectrumZoom: PhoneBand.zoom)
+        hasChannels = bands.contains { !$0.channels.isEmpty }
+        squelch = hasChannels ? Squelch(enabled: false) : nil
+        listener = KiwiListener(receiver: receiver, tuning: bands[0].middle, squelch: squelch, spectrumZoom: PhoneBand.zoom)
         (audio, audioSink) = AsyncStream.makeStream(of: PCMChunk.self, bufferingPolicy: .bufferingNewest(32))
         (events, eventSink) = AsyncStream.makeStream(of: LiveEvent.self, bufferingPolicy: .bufferingNewest(128))
     }
@@ -107,11 +117,45 @@ actor HuntLine {
             finder = VoiceFinder(band: band)
             tuned = band.middle
             await listener.tune(band.middle, zoom: PhoneBand.zoom)
-            guard await wait(7, until: { self.finder.map { $0.rowCount >= PhoneBand.rows } ?? false }) else { return nil }
+            // Il rifiuto della cascata puo' arrivare prima che si apra l'audio: senza audio non si sa ancora niente.
+            let seen = await wait(7, until: { self.isBlind && self.online || self.finder.map { $0.rowCount >= PhoneBand.rows } ?? false })
+            if hasChannels, online, !gone, !seen || isBlind {
+                isBlind = true
+                return await searchByMeter(bands, skipping: skipping)
+            }
+            guard seen else { return nil }
             let voices = (finder?.voices() ?? []).filter { v in !skipping.contains { abs($0 - v.tuning.hz) < 2000 } }
-            for voice in voices.prefix(5) {
+            for voice in voices.prefix(band.channels.isEmpty ? 5 : 6) {
                 guard !Task.isCancelled, !gone else { return nil }
                 if let good = await confirm(voice.tuning) { return good }
+            }
+        }
+        return nil
+    }
+
+    /// Senza cascata, come lo SCAN di un baracchino: un attimo su ogni canale CB
+    /// a leggere l'S-meter, poi si ascoltano i piu' forti. Sulle altre bande i
+    /// punti da provare sarebbero troppi.
+    private func searchByMeter(_ bands: [PhoneBand], skipping: [Int]) async -> Tuning? {
+        let channels = bands.flatMap(\.channels).filter { !skipping.contains($0) }
+        var levels: [(hz: Int, dBm: Double)] = []
+        for hz in channels {
+            guard !Task.isCancelled, !gone else { return nil }
+            tuned = CitizensBand.tuning(hz: hz, emission: .am)
+            await listener.tune(tuned)
+            // La prima lettura dopo il cambio e' ancora del canale di prima.
+            try? await Task.sleep(for: .milliseconds(320))
+            meter = nil
+            guard await wait(2, until: { self.meter != nil }), let meter else { return nil }
+            levels.append((hz, meter))
+        }
+        guard !levels.isEmpty else { return nil }
+        let floor = levels.map(\.dBm).sorted()[levels.count / 3]
+        for busy in levels.filter({ $0.dBm > floor + 6 }).sorted(by: { $0.dBm > $1.dBm }).prefix(4) {
+            let last: Emission = (CitizensBand.channel(at: busy.hz) ?? 0) >= 36 ? .lsb : .fm
+            for mode in [Emission.am, last] {
+                guard !Task.isCancelled, !gone else { return nil }
+                if let good = await confirm(CitizensBand.tuning(hz: busy.hz, emission: mode)) { return good }
             }
         }
         return nil
@@ -163,7 +207,9 @@ actor HuntLine {
     private func take(_ event: LiveEvent) {
         switch event {
         case .link(.online): online = true
-        case .link(.refused), .link(.dropped), .spectrum(false): gone = true
+        case .link(.refused), .link(.dropped): gone = true
+        case .spectrum(false): if hasChannels { isBlind = true } else { gone = true }
+        case .signal(let dBm): meter = max(meter ?? -200, dBm)
         case .sweep(let sweep):
             finder?.add(sweep)
             onSweep?(sweep, tuned)
@@ -176,10 +222,13 @@ actor HuntLine {
 @available(iOS 16.0, macOS 13.0, *)
 nonisolated enum VoiceHunt {
     static let together = 3
+    /// In CB si parla meno e molti ricevitori non rispondono: se ne provano di piu'.
+    static let togetherCB = 5
 
     struct Found: Sendable {
         let line: HuntLine
         let tuning: Tuning
+        let hasSpectrum: Bool
     }
 
     /// Quando parte ogni gruppo di ricevitori, in secondi. Chi apre Talky vuole
@@ -189,17 +238,17 @@ nonisolated enum VoiceHunt {
     /// Prima i ricevitori vicini, poi quelli dove a quest'ora si parla di piu':
     /// di notte in Asia e' giorno in Europa. Un gruppo parte anche se quello
     /// prima sta ancora cercando. Nil se non parla nessuno.
-    static func find(among waves: [[KiwiReceiver]], skipping: [Int],
+    static func find(on ground: HuntGround = .amateur, among waves: [[KiwiReceiver]], skipping: [Int],
                      watch: @escaping @Sendable (KiwiReceiver, SpectrumSweep, Tuning) -> Void) async -> Found? {
         let (results, sink) = AsyncStream.makeStream(of: Found?.self)
         // Fuori da un gruppo: quello aspetterebbe anche i ricevitori che non
         // rispondono, dieci secondi di silenzio con la voce gia' trovata.
         var searches: [Task<Void, Never>] = []
         for (turn, wave) in waves.enumerated() {
-            for receiver in wave {
+            for (place, receiver) in wave.enumerated() {
                 searches.append(Task {
                     if turn > 0 { try? await Task.sleep(for: .seconds(starts[min(turn, starts.count - 1)])) }
-                    let found = Task.isCancelled ? nil : await search(receiver, skipping: skipping, watch: watch)
+                    let found = Task.isCancelled ? nil : await search(receiver, on: ground, startingAt: place, skipping: skipping, watch: watch)
                     if let found, case .terminated = sink.yield(found) {
                         // Arrivata seconda: il ricevitore si libera subito.
                         await found.line.listener.disconnect()
@@ -231,12 +280,17 @@ nonisolated enum VoiceHunt {
         }
     }
 
-    private static func search(_ receiver: KiwiReceiver, skipping: [Int],
+    private static func search(_ receiver: KiwiReceiver, on ground: HuntGround, startingAt place: Int, skipping: [Int],
                                watch: @escaping @Sendable (KiwiReceiver, SpectrumSweep, Tuning) -> Void) async -> Found? {
-        let bands = PhoneBand.toTry(latitude: receiver.latitude, longitude: receiver.longitude)
+        var bands = ground.bands(latitude: receiver.latitude, longitude: receiver.longitude)
+        if ground == .citizens {
+            // Ognuno comincia da un pezzo diverso: insieme coprono subito tutta la CB.
+            let first = place % bands.count
+            bands = Array(bands[first...] + bands[..<first])
+        }
         let line = HuntLine(receiver: receiver, bands: bands)
         if let tuning = await line.search(bands, skipping: skipping, watch: { watch(receiver, $0, $1) }), !Task.isCancelled {
-            return Found(line: line, tuning: tuning)
+            return Found(line: line, tuning: tuning, hasSpectrum: await !line.isBlind)
         }
         await line.listener.disconnect()
         return nil

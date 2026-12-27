@@ -8,6 +8,7 @@ Italiano e inglese si scrivono a mano. Per le altre lingue ogni risposta passa i
 segnaposto, lineette, alfabeto, inglese rimasto) prima di finire nel file, e si salva lingua per
 lingua: se si ferma, al giro dopo riparte da quelle che mancano. Si ferma oltre TETTO token."""
 import json, re, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 RADICE = Path(__file__).resolve().parent.parent
@@ -66,7 +67,7 @@ def completa(posto, tabella, spesi):
     en, it = voci("en", posto, tabella), voci("it", posto, tabella)
     if set(en) ^ set(it):
         print("solo in inglese o solo in italiano:", sorted(set(en) ^ set(it)))
-    falliti = 0
+    lavori = []
     for cartella in sorted((RADICE / posto).glob("*.lproj")):
         lingua = cartella.stem
         if lingua in ("en", "it", "Base"):
@@ -78,7 +79,12 @@ def completa(posto, tabella, spesi):
                 print(tabella, lingua, len(mancano), mancano)
             continue
         esempi = {en[k]: sue[k] for k in ("onboarding_two_talky_body", "paywall.plan.lifetime_detail",
-                                          "invite_button_short", "live_pro_free_message", "onboarding_two_talky_range", "paywall.focus.live.subtitle") if k in sue and k in en}
+                                          "invite_button_short", "voice_someone", "voice_another", "hear_again", "live_pro_free_message", "onboarding_two_talky_range", "paywall.focus.live.subtitle") if k in sue and k in en}
+        lavori.append((lingua, cartella, mancano, esempi))
+
+    def lingua_intera(lavoro):
+        lingua, cartella, mancano, esempi = lavoro
+        nonlocal spesi
         for giro in range(3):
             if not mancano or spesi > TETTO:
                 break
@@ -94,8 +100,12 @@ def completa(posto, tabella, spesi):
             with open(cartella / tabella, "a") as f:
                 f.writelines(f'"{k}" = "{v}";\n' for k, v in buone.items())
             mancano = [k for k in mancano if k not in buone]
-        falliti += len(mancano)
         print(f"{lingua}: ne mancano {len(mancano)}, token spesi finora {spesi}")
+        return len(mancano)
+
+    # Ogni lingua scrive solo il suo file: quattro insieme.
+    with ThreadPoolExecutor(4) as gruppo:
+        falliti = sum(gruppo.map(lingua_intera, lavori))
     return falliti, spesi
 
 
@@ -107,4 +117,5 @@ def main():
     sys.exit(1 if falliti else 0)
 
 
-main()
+if __name__ == "__main__":
+    main()

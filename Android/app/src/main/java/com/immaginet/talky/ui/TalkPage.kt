@@ -32,7 +32,7 @@ class Room(val compact: Boolean, val wide: Boolean, private val tall: Boolean, v
      */
     fun liveScope(band: LiveBand): Dp {
         if (wide || tall) return scope
-        val page = if (band == LiveBand.CB) 826.dp else 768.dp
+        val page = if (band == LiveBand.CB) 882.dp else 824.dp
         return (scope - (page - height).coerceAtLeast(0.dp)).coerceAtLeast(104.dp)
     }
 }

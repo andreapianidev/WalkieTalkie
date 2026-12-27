@@ -1,7 +1,7 @@
 //creato da Andrea Piani - 25/12/26 - https://www.andreapiani.com - trova_voci.swift
 //  Sull'aria vera, col codice dell'app: da ogni zona cerca qualcuno che parla,
 //  dice in quanti secondi arriva la voce e registra dodici secondi di ascolto.
-//    trova_voci <cartella> [zona ...]
+//    [ONDE=cb] trova_voci <cartella> [zona ...]
 import Foundation
 
 @main struct Prova {
@@ -10,6 +10,7 @@ import Foundation
         ("california", 37.4, -122), ("brasile", -23.5, -46.6), ("giappone", 35.7, 139.7), ("sydney", -33.9, 151.2), ("india", 19, 72.8)]
 
     static func main() async {
+        setvbuf(stdout, nil, _IOLBF, 0)
         let dir = CommandLine.arguments[1], wanted = CommandLine.arguments.dropFirst(2)
         let list = ((try? await KiwiDirectory.fetch()) ?? []).filter { $0.freeSlots > 0 }
         print("ricevitori liberi", list.count)
@@ -22,15 +23,19 @@ import Foundation
                 list.sorted { $0.distance(toLatitude: a, longitude: b) < $1.distance(toLatitude: a, longitude: b) }
             }
             let here = Array(near(lat, lon).prefix(6))
-            let waves = [Array(here.prefix(3)), Array(here.suffix(3)), Array(near(48, 9).prefix(2)) + Array(near(40, -76).prefix(1))]
+            let cb = ProcessInfo.processInfo.environment["ONDE"] == "cb"
+            let far = [(51.0, 9.0), (38, -5), (36, -82)].flatMap { near($0.0, $0.1).prefix(2) }
+            let close = Array(near(lat, lon).prefix(10))
+            let waves = cb ? [Array(close.prefix(5)), Array(close.suffix(5)), far.filter { !close.contains($0) }]
+                : [Array(here.prefix(3)), Array(here.suffix(3)), Array(near(48, 9).prefix(2)) + Array(near(40, -76).prefix(1))]
             let t0 = Date()
-            guard let found = await VoiceHunt.find(among: waves, skipping: [], watch: { _, _, _ in }) else {
+            guard let found = await VoiceHunt.find(on: cb ? .citizens : .amateur, among: waves, skipping: [], watch: { _, _, _ in }) else {
                 print(name, "NESSUNA VOCE dopo", Int(Date().timeIntervalSince(t0)), "s")
                 continue
             }
             ok += 1
             let r = found.line.listener.receiver
-            print(name, String(format: "%.1f s", Date().timeIntervalSince(t0)), found.tuning.megahertzText, found.tuning.emission.rawValue,
+            print(name, String(format: "%.1f s", Date().timeIntervalSince(t0)), found.tuning.megahertzText, found.tuning.emission.rawValue, CitizensBand.channel(at: found.tuning.hz).map { "CH \($0)" } ?? "",
                   Int(r.distance(toLatitude: lat, longitude: lon)), "km", r.location)
             let tape = Task { () -> ([Float], Double) in
                 var pcm: [Float] = [], rate = 12_000.0

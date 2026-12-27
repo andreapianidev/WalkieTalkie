@@ -14,7 +14,7 @@ for path in sorted(TEXTS.glob("*.json")):
     for sign in ("\n\n", "•"):
         if full.count(sign) != english["full"].count(sign):
             faults.append(f"{sign!r} {full.count(sign)} invece di {english['full'].count(sign)}")
-    faults += [f"manca {needle}" for needle in re.findall(r"https://\S+|\S+@gmail\.com", english["full"]) + ["27.555", "335", "Google Play"]
+    faults += [f"manca {needle}" for needle in re.findall(r"https://\S+|\S+@gmail\.com", english["full"]) + ["27.555", "535", "Google Play"]
                if needle not in full and needle.replace(".", ",") not in full]
     if re.search("[\u2013\u2014]", json.dumps(texts, ensure_ascii=False)):
         faults.append("lineetta lunga o media")

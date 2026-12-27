@@ -63,6 +63,22 @@ class Squelch(
         muted = mutes[next]
     }
 
+    /**
+     * Il ricevitore arriva da una ricerca che qui ha appena sentito parlare: si parte aperti, anche se il
+     * fondo imparato saltando fra i canali e' alto.
+     */
+    @Synchronized
+    fun adopted(tuning: Tuning, enabled: Boolean) {
+        spot = Spot(tuning.hz, tuning.emission)
+        smoothed?.let { floor = min(floor ?: it, it - OPEN_MARGIN) }
+        isOpen = true
+        closedOnNoise = false
+        muted = null
+        recent.clear()
+        lastAbove = clock()
+        isEnabled = enabled
+    }
+
     /** Ricevitore nuovo: anche il rumore di fondo e' da reimparare. */
     @Synchronized
     fun reset(tuning: Tuning) {

@@ -3,6 +3,7 @@ package com.immaginet.talky.ui
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -146,6 +147,8 @@ fun PillKey(
             .height(height)
             .clip(RoundedCornerShape(50))
             .background(if (lit) palette.lcd else palette.instrument)
+            // Il tema e' giallo come il tasto acceso: senza bordo non si vede che e' un tasto.
+            .border(2.5.dp, palette.instrument, RoundedCornerShape(50))
             .clickable(role = Role.Button, onClick = onClick)
             .semantics {
                 contentDescription = label

@@ -134,7 +134,7 @@ class TalkyForegroundService : Service() {
     private val liveWork = object : BackgroundWork {
         override val title get() = live.state.value.run {
             when {
-                band == LiveBand.HF -> hfChannel.name
+                band == LiveBand.HF -> hfTitle
                 cbChannel != null -> "CB ${getString(R.string.live_ch, cbChannel)}"
                 else -> "CB"
             }

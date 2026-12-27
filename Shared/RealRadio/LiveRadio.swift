@@ -57,8 +57,10 @@ nonisolated struct HFChannel: Identifiable, Hashable, Sendable {
 final class LiveRadio: ObservableObject {
     static let shared = LiveRadio()
 
-    enum Band: String, Sendable {
+    enum Band: String, Sendable, Identifiable {
         case hf, cb, poc
+
+        var id: Self { self }
 
         /// HF e CB arrivano dagli stessi ricevitori KiwiSDR.
         var isKiwi: Bool { self != .poc }
@@ -166,6 +168,8 @@ final class LiveRadio: ObservableObject {
         case nothing
     }
     @Published private(set) var hunt: Hunt?
+    /// Dove si cerca: le bande dei radioamatori o la CB.
+    @Published private(set) var huntGround = HuntGround.amateur
     private var huntTask: Task<Void, Never>?
     /// Le voci gia' sentite: "Un'altra voce" non riporta sulla stessa.
     private var heardVoices: [Int] = []
@@ -196,7 +200,7 @@ final class LiveRadio: ObservableObject {
     var isOn: Bool { band != nil }
 
     private let player = LivePlayer()
-    private let squelch: Squelch
+    private var squelch: Squelch
     /// Ultima sintonia CB, per riaccendere dove si era rimasti.
     private var cbTuning: Tuning
     private var kiwi: KiwiListener?
@@ -460,6 +464,7 @@ final class LiveRadio: ObservableObject {
     }
 
     private func retuneCB(_ t: Tuning) {
+        endHunt()
         cbTuning = t
         defaults.set(t.hz, forKey: Self.cbHzKey)
         defaults.set(t.emission.rawValue, forKey: Self.cbEmissionKey)
@@ -507,6 +512,7 @@ final class LiveRadio: ObservableObject {
             proPrompt = .scan
             return
         }
+        endHunt()
         isScanning = true
         scanHolding = false
         scanSince = Date()
@@ -584,8 +590,9 @@ final class LiveRadio: ObservableObject {
     // MARK: qualcuno che parla
 
     /// Trova una persona che sta parlando adesso e ci si sintonizza. Toccato di
-    /// nuovo ne cerca un'altra.
-    func findVoice() {
+    /// nuovo ne cerca un'altra. Sul POC non c'e': vorrebbe dire entrare in un
+    /// server pubblico dopo l'altro (issue #12).
+    func findVoice(on ground: HuntGround = .amateur) {
         stopScan()
         scoutTask?.cancel()
         scoutTask = nil
@@ -594,7 +601,8 @@ final class LiveRadio: ObservableObject {
         disconnect()
         isSuspended = false
         room = nil
-        band = .hf
+        band = ground == .citizens ? .cb : .hf
+        huntGround = ground
         panorama.clear()
         refreshFreeTime()
         guard !isOutOfFreeTime else {
@@ -606,7 +614,7 @@ final class LiveRadio: ObservableObject {
         hunt = .searching
         // Da subito la banda dove si cerca, non la stazione ascoltata prima.
         let here = ApproximatePlace.current
-        if let band = PhoneBand.toTry(latitude: here.latitude, longitude: here.longitude).first { tuning = band.middle }
+        if let band = ground.bands(latitude: here.latitude, longitude: here.longitude).first { tuning = band.middle }
         state = .connecting
         sourceName = ""
         sourcePlace = ""
@@ -629,24 +637,61 @@ final class LiveRadio: ObservableObject {
             let show: @Sendable (KiwiReceiver, SpectrumSweep, Tuning) -> Void = { [weak self] receiver, sweep, tuning in
                 Task { @MainActor [weak self] in self?.watchHunt(gen, receiver, sweep, tuning) }
             }
-            let found = await VoiceHunt.find(among: self.huntWaves(), skipping: self.heardVoices, watch: show)
+            let found = await VoiceHunt.find(on: ground, among: self.huntWaves(ground), skipping: self.heardVoices, watch: show)
             guard self.generation == gen, !Task.isCancelled else {
                 if let found { await found.line.listener.disconnect() }
                 return
             }
-            if let found { self.adopt(found) } else { self.listenToWeather() }
+            if let found {
+                self.adopt(found)
+            } else if ground == .citizens {
+                self.tuning = self.cbTuning
+                self.player.start()
+                self.connectHF(fresh: true)
+                self.hunt = .nothing
+            } else {
+                self.listenToWeather()
+            }
         }
     }
 
     /// Tre vicini, altri tre vicini, poi l'Europa e la costa est americana,
     /// dove si parla a quasi tutte le ore.
-    private func huntWaves() -> [[KiwiReceiver]] {
+    private func huntWaves(_ ground: HuntGround) -> [[KiwiReceiver]] {
         let near = rankReceivers(latitude: nil, longitude: nil)
+        if ground == .citizens {
+            let known = Set(near.map(\.id)), size = VoiceHunt.togetherCB
+            let far = Self.cbCountries(at: .now).flatMap { rankReceivers(latitude: $0.latitude, longitude: $0.longitude).prefix(2) }
+            return [Array(near.prefix(size)), Array(near.dropFirst(size)), far.filter { !known.contains($0.id) }].filter { !$0.isEmpty }
+        }
         var waves = [near.prefix(VoiceHunt.together), near.dropFirst(VoiceHunt.together).prefix(VoiceHunt.together)].map(Array.init)
         let known = Set(near.map(\.id))
         let europe = rankReceivers(latitude: 48, longitude: 9), america = rankReceivers(latitude: 40, longitude: -76)
         waves.append((europe.prefix(2) + america.prefix(1)).filter { !known.contains($0.id) })
         return waves.filter { !$0.isEmpty }
+    }
+
+    /// Dove la CB si usa davvero e adesso e' giorno: di notte i 27 MHz si
+    /// chiudono e restano solo i vicini. I tre posti col sole piu' alto.
+    private static func cbCountries(at date: Date) -> [(latitude: Double, longitude: Double)] {
+        let hours = date.timeIntervalSince1970 / 3600
+        func fromNoon(_ longitude: Double) -> Double {
+            let local = (hours + longitude / 15).truncatingRemainder(dividingBy: 24)
+            return abs(local - 12.5)
+        }
+        return [(51, 9), (52, 20), (38, -5), (36, -82), (34, -112), (-23, -47), (-34, 151), (36, 139), (28, 77)]
+            .sorted { fromNoon($0.1) < fromNoon($1.1) }.prefix(3).map { (latitude: $0.0, longitude: $0.1) }
+    }
+
+    /// Una scelta fatta a mano in CB ferma la ricerca. Se non c'e' ancora un
+    /// ricevitore si torna a quello vicino.
+    private func endHunt() {
+        guard band == .cb, hunt != nil else { return }
+        let searching = hunt == .searching
+        hunt = nil
+        guard searching else { return }
+        tuning = cbTuning
+        connectHF(fresh: true)
     }
 
     /// Durante la ricerca lo schermo mostra la banda del primo ricevitore che
@@ -675,10 +720,21 @@ final class LiveRadio: ObservableObject {
         panorama.clear()
         player.start()
         attach(audio: line.audio, events: line.events)
-        Task { await line.adopt(zoom: 10) }
+        Task { await line.adopt(zoom: huntGround == .citizens ? 9 : 10) }
+        if huntGround == .citizens, let tuned = line.squelch {
+            tuned.adopted(on: found.tuning, enabled: squelchOn)
+            squelch = tuned
+            squelchOpen = true
+            lastVoice = Date()
+            cbTuning = found.tuning
+            // Se cade o si cambia canale si continua da qui.
+            let receiver = line.listener.receiver
+            candidates = [receiver] + rankReceivers(latitude: nil, longitude: nil).filter { $0.id != receiver.id }
+            candidateIndex = 0
+        }
         hunt = .voice
         state = .online
-        hasWaterfall = true
+        hasWaterfall = found.hasSpectrum
         wasOnline = true
         onlineSince = Date()
         startListeningClock()
@@ -687,7 +743,7 @@ final class LiveRadio: ObservableObject {
     /// La persona trovata ha finito di parlare: se ne cerca un'altra da soli.
     private func voiceEnded(_ gen: Int) {
         guard generation == gen, hunt == .voice else { return }
-        findVoice()
+        findVoice(on: huntGround)
     }
 
     /// Il VOLMET piu' vicino: una voce che legge il meteo ai piloti, giorno e notte.
@@ -703,7 +759,7 @@ final class LiveRadio: ObservableObject {
     /// Riprende HF o CB da dove si era: chi ascoltava una voce trovata ne
     /// cerca un'altra, perche' quella di prima avra' finito.
     private func resumeKiwi() {
-        if hunt == .voice || hunt == .searching { findVoice() } else { connectHF(fresh: true) }
+        if hunt == .voice || hunt == .searching { findVoice(on: huntGround) } else { connectHF(fresh: true) }
     }
 
     // MARK: tempo d'ascolto
@@ -718,6 +774,13 @@ final class LiveRadio: ObservableObject {
                 guard let self, !Task.isCancelled else { continue }
                 guard self.state == .online else { heard = 0; continue }
                 self.spendFreeTime(1)
+                // Con lo squelch chiuso non arriva audio da ascoltare: il
+                // silenzio in CB si conta qui.
+                if self.hunt == .voice, self.band == .cb, self.squelchOn,
+                   Date().timeIntervalSince(self.lastVoice) > SilenceWatch.limit {
+                    self.findVoice(on: .citizens)
+                    return
+                }
                 heard += 1
                 // Solo se l'ascolto e' ancora aperto: chi e' appena stato
                 // fermato dai minuti gratuiti non ha avuto un ascolto riuscito.
@@ -852,7 +915,7 @@ final class LiveRadio: ObservableObject {
     private func hfFailed(_ problem: LiveProblem, refused: Bool) {
         // La voce trovata e' caduta con il suo ricevitore: se ne cerca un'altra.
         if hunt == .voice {
-            findVoice()
+            findVoice(on: huntGround)
             return
         }
         // Un collegamento che ha retto si e' guadagnato un'altra ripresa: conta

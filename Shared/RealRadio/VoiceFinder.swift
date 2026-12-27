@@ -7,11 +7,23 @@
 
 import Foundation
 
-/// Il pezzo di una banda radioamatoriale dove si parla in SSB.
+/// Su che onde si cerca qualcuno che parla.
+nonisolated enum HuntGround: Sendable {
+    case amateur, citizens
+
+    func bands(latitude: Double, longitude: Double) -> [PhoneBand] {
+        self == .citizens ? PhoneBand.citizens : PhoneBand.toTry(latitude: latitude, longitude: longitude)
+    }
+}
+
+/// Il pezzo di una banda dove si parla: in SSB dove capita sulle bande dei
+/// radioamatori e in DX, sui canali in CB.
 nonisolated struct PhoneBand: Sendable, Equatable {
     let id: String
     let range: ClosedRange<Int>
     let emission: Emission
+    /// I canali CB del pezzo, vuoto dove chi parla si mette dove trova posto.
+    var channels: [Int] = []
 
     /// 30 MHz / 2^7: 234 kHz in vista, la banda intera in una riga sola.
     static let zoom = 7
@@ -21,6 +33,15 @@ nonisolated struct PhoneBand: Sendable, Equatable {
     /// Dove non si sente un radioamatore: sulla 14.140 una stazione russa legge
     /// notizie di guerra tutto il giorno.
     static let avoided = [14_140_000]
+
+    /// La CB in tre finestre: i canali dal 19 in su, quelli sotto, la zona DX
+    /// intorno alla chiamata.
+    static let citizens: [PhoneBand] = [
+        27_180_000 ... 27_410_000, 26_960_000 ... 27_180_000
+    ].map { range in
+        PhoneBand(id: "cb\(range.lowerBound / 1_000_000)", range: range, emission: .am,
+                  channels: CitizensBand.channels.filter(range.contains))
+    } + [PhoneBand(id: "cbdx", range: 27_450_000 ... 27_670_000, emission: .usb)]
 
     var middle: Tuning { tuning(hz: (range.lowerBound + range.upperBound) / 2) }
 
@@ -87,6 +108,7 @@ nonisolated struct VoiceFinder: Sendable {
         for i in 0 ..< bins { mean[i] /= Double(rows.count) }
         let inBand = (bin(Double(band.range.lowerBound)) ... bin(Double(band.range.upperBound))).clamped(to: 0 ... bins - 1)
         let floor = Self.percentile(Array(mean[inBand]), 0.3)
+        if !band.channels.isEmpty { return busyChannels(mean, floor: floor) }
 
         // Chi parla si mette quasi sempre sul kHz tondo.
         var found: [Voice] = []
@@ -115,6 +137,30 @@ nonisolated struct VoiceFinder: Sendable {
         for v in found.sorted(by: { $0.strength > $1.strength })
         where !kept.contains(where: { abs($0.tuning.hz - v.tuning.hz) < 2000 }) { kept.append(v) }
         return kept
+    }
+
+    /// I canali CB con dentro qualcosa, il piu' forte per primo. Se e' una voce
+    /// lo dice `SpeechEar`: qui l'AM si riconosce dalla portante, una riga
+    /// sottile in mezzo al canale, e l'FM perche' lo riempie tutto. Gli altri
+    /// modi del canale restano come seconda prova.
+    private func busyChannels(_ mean: [Double], floor: Double) -> [Voice] {
+        band.channels.flatMap { hz -> [Voice] in
+            func peak(_ from: Double, _ to: Double) -> Double {
+                let range = bin(Double(hz) + from) ... bin(Double(hz) + to)
+                guard range.lowerBound >= 0, range.upperBound < mean.count else { return -200 }
+                return mean[range].max() ?? -200
+            }
+            let carrier = peak(-500, 500) - floor
+            let sides = (peak(-3500, -1000) + peak(1000, 3500)) / 2 - floor
+            let level = max(carrier, sides)
+            guard level > 6 else { return [] }
+            let number = CitizensBand.channel(at: hz) ?? 0
+            let modes: [Emission] = number >= 36 ? [.lsb, .am, .fm] : carrier - sides > 8 ? [.am, .fm] : [.fm, .am]
+            return modes.enumerated().map { turn, mode in
+                Voice(tuning: CitizensBand.tuning(hz: hz, emission: mode), strength: level - Double(turn) * 12)
+            }
+        }
+        .sorted { $0.strength > $1.strength }
     }
 
     private func bin(_ hz: Double) -> Int { Int(((hz - startHz) / binHz).rounded()) }

@@ -138,7 +138,9 @@ private fun DrawScope.drawScale(
         }
         return
     }
-    val stepHz = if (panorama.highHz - panorama.lowHz > 40_000) 10_000.0 else 5_000.0
+    // La ricerca guarda 200 kHz alla volta: a passo fisso i numeri finiscono uno sull'altro.
+    val hzPerPixel = (panorama.highHz - panorama.lowHz) / size.width
+    val stepHz = listOf(5_000.0, 10_000.0, 20_000.0, 50_000.0, 100_000.0).firstOrNull { it / hzPerPixel >= 48 * density } ?: 200_000.0
     val margin = 18 * density
     var hz = ceil(panorama.lowHz / stepHz) * stepHz
     while (hz < panorama.highHz) {

@@ -78,6 +78,7 @@ struct ContentView: View {
     /// schermata finiva coperta ("setting option is cropped", iPhone 15 Pro).
     @State private var tabBarHeight: CGFloat = 0
     @State private var showWhatsNew = false
+    @State private var bandGuide: WalkieBand?
     @State private var whatsNewAppeared = false
     /// Chi arriva dall'onboarding con "Sono da solo" e' gia' sulla CB: il
     /// suggerimento del selettore in alto gli toglierebbe la parola alla radio.
@@ -274,7 +275,7 @@ struct ContentView: View {
 
             // Banda del walkie: locale, HF, POC
             if !isRadioMode, #available(iOS 16.0, *) {
-                BandSelectorRow(selected: walkieBand, enabled: isPoweredOn, onSelect: selectBand)
+                BandSelectorRow(selected: walkieBand, enabled: isPoweredOn, onSelect: chooseBand)
                     .padding(.top, isCompactHeight ? 8 : 12)
             }
 
@@ -376,7 +377,7 @@ struct ContentView: View {
                 guard WhatsNew.isPending else { return }
                 var busy = paywall != nil || pairingGuide != nil || adManager.isPaywallVisible || adManager.appOpen.isPresenting
                     || showBrowser || showSleepTimer
-                    || showLiveChannels || isTransmitting || multipeerManager.isReceiving
+                    || showLiveChannels || bandGuide != nil || isTransmitting || multipeerManager.isReceiving
                 if #available(iOS 16.0, *) { busy = busy || LiveRadio.shared.isTalking || LiveRadio.shared.room != nil }
                 #if DEBUG
                 busy = busy || (!iapManager.debugTierChosen && !UserDefaults.standard.bool(forKey: "screenshotMode"))
@@ -397,14 +398,14 @@ struct ContentView: View {
         }
     }
 
-    /// Il tasto del foglio delle novita': la lista del POC, con le stanze private in cima.
+    /// Il tasto del foglio delle novita': la CB, che cerca da sola chi parla.
     private func tryWhatsNew() {
         guard #available(iOS 16.0, *) else { return }
         selectedTab = 0
         if isRadioMode { switchMode(toRadio: false) }
         if !isPoweredOn { togglePower() }
-        selectBand(.poc)
-        showLiveChannels = true
+        selectBand(.cb)
+        LiveRadio.shared.findVoice(on: .citizens)
     }
 
     /// Shows the WT/FM toggle discovery hint once, only after onboarding is done.
@@ -752,7 +753,7 @@ struct ContentView: View {
             if isRadioMode {
                 radioSecondaryControlsRow
             } else if walkieBand != .local, #available(iOS 16.0, *) {
-                LiveSecondaryRow(onList: { showLiveChannels = true })
+                LiveSecondaryRow(onList: { showLiveChannels = true }, onGuide: { bandGuide = walkieBand })
             }
 
             mainPlaybackRow
@@ -1275,6 +1276,13 @@ struct ContentView: View {
                          onRooms: roomsAction.map { rooms in { pairingGuide = nil; rooms() } },
                          onClose: closeGuide)
         }
+        .sheet(item: $bandGuide) { band in
+            if #available(iOS 16.0, *), let live = band.live {
+                BandGuide(band: live, ink: Color("PrimaryTextColor"), paper: Color("BackgroundColor"),
+                          onStart: { startFromGuide(live) }, onClose: { bandGuide = nil })
+                    .background(Color("BackgroundColor").ignoresSafeArea())
+            }
+        }
         .onChange(of: selectedTab) { tab in
             // Esplora e Connessioni cercano gli altri telefoni.
             if tab == 1 || tab == 2 { openWalkie() }
@@ -1520,6 +1528,24 @@ struct ContentView: View {
         ThemeSoundManager.shared.play(.channelChange)
     }
 
+    /// Una banda scelta a mano: la prima volta si apre la guida che la spiega.
+    private func chooseBand(_ band: WalkieBand) {
+        selectBand(band)
+        guard walkieBand == band, #available(iOS 16.0, *), let live = band.live, BandGuide.isDue(for: live) else { return }
+        bandGuide = band
+    }
+
+    /// L'ultimo tasto della guida fa quello che la guida ha appena spiegato.
+    @available(iOS 16.0, *)
+    private func startFromGuide(_ band: LiveRadio.Band) {
+        bandGuide = nil
+        switch band {
+        case .hf: LiveRadio.shared.findVoice()
+        case .cb: LiveRadio.shared.findVoice(on: .citizens)
+        case .poc: DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { showLiveChannels = true }
+        }
+    }
+
     /// Cambio di banda dal selettore: il locale torna al walkie fra telefoni,
     /// HF e POC accendono l'ascolto dal vivo.
     private func selectBand(_ band: WalkieBand) {
@@ -1736,7 +1762,23 @@ struct ContentView: View {
         setupMultipeerConnection()
         // Prima le due domande di iOS (microfono e Rete locale), poi la guida.
         DispatchQueue.main.asyncAfter(deadline: .now() + 2) { offerGuide() }
+        #if DEBUG
+        if #available(iOS 16.0, *) { DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) { openBandUnderTest() } }
+        #endif
     }
+
+    #if DEBUG
+    /// `-provaBanda cb` cerca subito una voce sulla CB; con `-provaPagina 2` apre
+    /// invece la guida a quella pagina. Per `scripts/prove/bande_iphone.sh`: toccare
+    /// lo schermo da fuori vuole ogni volta il codice dell'iPhone, questo no.
+    @available(iOS 16.0, *)
+    private func openBandUnderTest() {
+        guard let band = UserDefaults.standard.string(forKey: "provaBanda").flatMap(WalkieBand.init), let live = band.live else { return }
+        showWhatsNew = false
+        selectBand(band)
+        if UserDefaults.standard.integer(forKey: "provaPagina") > 0 { bandGuide = band } else { startFromGuide(live) }
+    }
+    #endif
 
     private func setupMultipeerConnection() {
         TalkyCrossPlatformManager.shared.start()

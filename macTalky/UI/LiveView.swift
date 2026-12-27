@@ -14,6 +14,7 @@ struct LiveView: View {
     @State private var band: LiveRadio.Band = .hf
     @State private var typedFrequency = ""
     @State private var typedWrong = false
+    @State private var guide: LiveRadio.Band?
 
     var body: some View {
         VStack(spacing: 16) {
@@ -28,16 +29,23 @@ struct LiveView: View {
                         display
                             // Spettro, cascata e scala: frequenze basse a sinistra anche in arabo.
                             .environment(\.layoutDirection, .leftToRight)
+                            .layoutPriority(1)
                     }
+                    if band.isKiwi, live.hunt != nil, !live.isOutOfFreeTime { HuntCard() }
                     controls
                     if band == .poc { LiveTalkPanel() }
                     Spacer(minLength: 0)
-                    if live.room == nil { footnote }
+                    if live.room == nil, live.hunt == nil { footnote }
                 }
             }
         }
         .padding(24)
         .onDisappear { live.stop() }
+        .sheet(item: $guide) { band in
+            BandGuide(band: band, ink: .white, paper: .black, onStart: { startFromGuide(band) }, onClose: { guide = nil })
+                .frame(width: 460, height: 660)
+                .background(Talky.panel)
+        }
         // Minuti gratis di oggi finiti: il Mac non ha video premio, solo Pro.
         .onChange(of: live.proPrompt) { _, prompt in
             guard prompt == .freeTime else { return }
@@ -57,10 +65,13 @@ struct LiveView: View {
         HStack(spacing: 10) {
             PanelLabel(MacString.liveReceiver.text)
             Spacer()
+            Button { guide = band } label: { Label(Tour.text("band_guide_open"), systemImage: "questionmark.circle") }
+                .buttonStyle(ChipButtonStyle(accent: Talky.teal))
             ForEach([LiveRadio.Band.hf, .cb, .poc], id: \.self) { b in
                 Button(b == .hf ? MacString.bandHF.text : b == .cb ? "CB 27 MHZ" : MacString.bandPOC.text) {
                     band = b
                     if live.isOn { live.start(b) }
+                    if BandGuide.isDue(for: b) { guide = b }
                 }
                 .buttonStyle(ChipButtonStyle(accent: band == b ? Talky.amber : Talky.dim, filled: band == b))
             }
@@ -69,6 +80,16 @@ struct LiveView: View {
             }
             .buttonStyle(ChipButtonStyle(accent: live.isOn ? Talky.alarm : Talky.signal, filled: true))
             .keyboardShortcut(.space, modifiers: [])
+        }
+    }
+
+    /// L'ultimo tasto della guida fa quello che la guida ha appena spiegato.
+    private func startFromGuide(_ chosen: LiveRadio.Band) {
+        guide = nil
+        switch chosen {
+        case .hf: live.findVoice()
+        case .cb: live.findVoice(on: .citizens)
+        case .poc: if live.band != .poc { live.start(.poc) }
         }
     }
 
@@ -250,7 +271,8 @@ struct LiveView: View {
                                                           : live.spectrumSearching ? MacString.spectrumSearching.text
                                                           : live.spectrumMissing ? MacString.spectrumMissing.text
                                                           : MacString.spectrumWaiting.text))
-                        .frame(height: 230)
+                        // Nella finestra piu' bassa cede altezza alla scheda della ricerca.
+                        .frame(minHeight: 110, maxHeight: 230)
                         .onTapGesture { if live.isOutOfFreeTime { paywall = .live } }
                 }
 
@@ -271,6 +293,7 @@ struct LiveView: View {
 
     private var controls: some View {
         VStack(alignment: .leading, spacing: 10) {
+            if band.isKiwi { voiceButton }
             if band == .cb { cbControls }
             mainControls
         }
@@ -278,6 +301,16 @@ struct LiveView: View {
         .opacity(live.isOn ? 1 : 0.5)
         // Strumento: tasti e frequenze da sinistra a destra anche in arabo.
         .environment(\.layoutDirection, .leftToRight)
+    }
+
+    /// Su una riga sua: accanto agli altri tasti, nella finestra piu' stretta, non si leggeva.
+    private var voiceButton: some View {
+        Button { live.findVoice(on: band == .cb ? .citizens : .amateur) } label: {
+            Label(Tour.text(live.hunt == .voice ? "voice_another" : "voice_someone"), systemImage: "waveform")
+                .frame(maxWidth: .infinity)
+        }
+        .buttonStyle(ChipButtonStyle(filled: true))
+        .disabled(live.hunt == .searching)
     }
 
     /// CB: canali o DX, modo, squelch, frequenza scritta a mano.
@@ -318,25 +351,22 @@ struct LiveView: View {
 
     private var mainControls: some View {
         HStack(spacing: 10) {
-            if band == .hf {
-                Button { live.findVoice() } label: {
-                    Label(Tour.text(live.hunt == .voice ? "voice_another" : "voice_someone"), systemImage: "waveform")
-                }
-                .buttonStyle(ChipButtonStyle(filled: true))
-                .disabled(live.hunt == .searching)
-            }
-            Button { live.step(-1) } label: { Label(MacString.prev.text, systemImage: "backward.fill") }
+            Button { live.step(-1) } label: { Label(MacString.prev.text, systemImage: "backward.fill").labelStyle(.iconOnly) }
                 .buttonStyle(ChipButtonStyle())
+                .help(MacString.prev.text)
                 .keyboardShortcut(.leftArrow, modifiers: [])
-            Button { live.step(1) } label: { Label(MacString.next.text, systemImage: "forward.fill") }
+            Button { live.step(1) } label: { Label(MacString.next.text, systemImage: "forward.fill").labelStyle(.iconOnly) }
                 .buttonStyle(ChipButtonStyle())
+                .help(MacString.next.text)
                 .keyboardShortcut(.rightArrow, modifiers: [])
             if band.isKiwi {
                 Button("-1 kHz") { live.nudge(kHz: -1) }
                     .buttonStyle(ChipButtonStyle(accent: Talky.teal))
+                    .fixedSize()
                     .keyboardShortcut(.downArrow, modifiers: [])
                 Button("+1 kHz") { live.nudge(kHz: 1) }
                     .buttonStyle(ChipButtonStyle(accent: Talky.teal))
+                    .fixedSize()
                     .keyboardShortcut(.upArrow, modifiers: [])
             }
             // Lo SCAN e' solo della CB: sul POC vorrebbe dire entrare e uscire
@@ -355,17 +385,19 @@ struct LiveView: View {
                     }
                 }
                 .buttonStyle(ChipButtonStyle(accent: Talky.teal, filled: live.isScanning))
+                    .fixedSize()
             }
             if band == .poc {
                 Button(MacString.refresh.text) { live.rescanPOC() }
                     .buttonStyle(ChipButtonStyle(accent: Talky.teal))
+                    .fixedSize()
                     .disabled(live.isScouting)
             }
-            Spacer()
+            Spacer(minLength: 0)
             Image(systemName: "speaker.wave.2.fill")
                 .foregroundStyle(Talky.dim)
             Slider(value: Binding(get: { Double(live.volume) }, set: { live.volume = Float($0) }), in: 0 ... 1)
-                .frame(width: 140)
+                .frame(minWidth: 70, maxWidth: 140)
                 .tint(Talky.amber)
         }
     }

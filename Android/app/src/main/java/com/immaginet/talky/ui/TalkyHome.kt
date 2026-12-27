@@ -68,6 +68,7 @@ import com.immaginet.talky.ads.RewardPill
 import com.immaginet.talky.firebase.FirebaseManager
 import com.immaginet.talky.holds
 import com.immaginet.talky.initialAppMode
+import com.immaginet.talky.live.HuntGround
 import com.immaginet.talky.live.LiveBand
 import com.immaginet.talky.live.LiveBandDeck
 import com.immaginet.talky.live.LiveBandHead
@@ -226,6 +227,7 @@ fun TalkyHome(
         selectBand = {
             view.haptic(settings.haptics)
             selectBand(it)
+            if (it != WalkieBand.LOCAL && settings.bandGuideDue(it.id)) show(Screen.BandGuide(it))
         },
         stepChannel = { delta ->
             view.haptic(settings.haptics)
@@ -370,9 +372,19 @@ fun TalkyHome(
             pocListOpen = true
         },
         listenCB = { goTo(WalkieBand.CB) },
-        tryPoc = {
+        hearVoice = {
             settings.seenNotesVersion = WhatsNew.NOTES_VERSION
-            goTo(WalkieBand.POC)
+            goTo(WalkieBand.HF)
+            service.live.findVoice(HuntGround.AMATEUR)
+        },
+        startBand = {
+            closeTop()
+            when (it) {
+                WalkieBand.HF -> service.live.findVoice(HuntGround.AMATEUR)
+                WalkieBand.CB -> service.live.findVoice(HuntGround.CITIZENS)
+                WalkieBand.POC -> pocListOpen = true
+                WalkieBand.LOCAL -> Unit
+            }
         },
         play = ::play
     )
@@ -443,7 +455,9 @@ fun TalkyHome(
                             live = liveSlots(
                                 band, service, poweredOn, pocListOpen,
                                 onPocList = { pocListOpen = it },
-                                onNeedPro = { show(Screen.Paywall(it)) }
+                                onNeedPro = { show(Screen.Paywall(it)) },
+                                onSearchHF = { selectBand(WalkieBand.HF) },
+                                onGuide = { show(Screen.BandGuide(band)) }
                             ),
                             footer = footer
                         )
@@ -548,19 +562,21 @@ private fun liveSlots(
     poweredOn: Boolean,
     pocListOpen: Boolean,
     onPocList: (Boolean) -> Unit,
-    onNeedPro: (String) -> Unit
+    onNeedPro: (String) -> Unit,
+    onSearchHF: () -> Unit,
+    onGuide: () -> Unit
 ): LiveSlots {
     if (band == WalkieBand.POC) {
         return LiveSlots(
             status = { PocStatus(service.rooms, onNeedPro) },
-            head = { PocHead(service.rooms, it.compact, poweredOn, pocListOpen, onPocList, onNeedPro) },
+            head = { PocHead(service.rooms, it.compact, poweredOn, pocListOpen, onPocList, onNeedPro, onGuide) },
             deck = { PocDeck(service.rooms, it.scope, it.compact) }
         )
     }
     val receiver = if (band == WalkieBand.CB) LiveBand.CB else LiveBand.HF
     return LiveSlots(
         status = { LiveBandStatus(receiver) },
-        head = { LiveBandHead(receiver, it.compact, poweredOn, onNeedPro) },
+        head = { LiveBandHead(receiver, it.compact, poweredOn, onNeedPro, onSearchHF, onGuide) },
         deck = { LiveBandDeck(receiver, it.liveScope(receiver)) }
     )
 }

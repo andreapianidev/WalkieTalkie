@@ -26,6 +26,7 @@ import java.io.Serializable
 sealed interface Screen : Serializable {
     data object Themes : Screen
     data object WhatsNew : Screen
+    data class BandGuide(val band: WalkieBand) : Screen
     data class Paywall(val source: String) : Screen
     data class ThemesPack(val themeId: String?) : Screen
     data object YourPro : Screen
@@ -46,7 +47,8 @@ val Screen.isSheet: Boolean get() = this is Screen.SleepTimer || this is Screen.
 class HomeActions(
     val openRooms: () -> Unit,
     val listenCB: () -> Unit,
-    val tryPoc: () -> Unit,
+    val hearVoice: () -> Unit,
+    val startBand: (WalkieBand) -> Unit,
     val play: (RadioStation) -> Unit
 )
 
@@ -69,7 +71,8 @@ fun ScreenHost(
             onClose = onClose,
             onNeedThemes = { onOpen(Screen.ThemesPack(it)) }
         )
-        Screen.WhatsNew -> WhatsNewScreen(onTry = home.tryPoc, onClose = onClose)
+        Screen.WhatsNew -> WhatsNewScreen(onTry = home.hearVoice, onClose = onClose)
+        is Screen.BandGuide -> BandGuide(screen.band, onStart = { home.startBand(screen.band) }, onClose = onClose)
         is Screen.Paywall -> PaywallScreen(screen.source, onClose)
         is Screen.ThemesPack -> ThemesPackSheet(screen.themeId, onClose)
         Screen.YourPro -> YourProScreen(onClose)

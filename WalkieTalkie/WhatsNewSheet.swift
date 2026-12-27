@@ -10,7 +10,7 @@ import SwiftUI
 enum WhatsNew {
     /// La versione di cui parla il foglio. Quando cambiano le novita' cambiano
     /// anche questo numero e le righe qui sotto.
-    static let notesVersion = "4.7"
+    static let notesVersion = "4.7.1"
 
     private static let seenKey = "talky_whats_new_seen"
 
@@ -18,10 +18,10 @@ enum WhatsNew {
         Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
     }
 
-    /// Vero sulla 4.7 (e sulle 4.7.x) finche' il foglio non e' stato visto. Chi
+    /// Vero dalla 4.7.1 (e sulle 4.7.x dopo) finche' il foglio non e' stato visto. Chi
     /// installa adesso lo segna come visto alla fine dell'onboarding.
     static var isPending: Bool {
-        appVersion.hasPrefix(notesVersion)
+        appVersion.hasPrefix("4.7") && appVersion.compare(notesVersion, options: .numeric) != .orderedAscending
             && UserDefaults.standard.string(forKey: seenKey) != notesVersion
     }
 
@@ -31,7 +31,7 @@ enum WhatsNew {
 }
 
 struct WhatsNewSheet: View {
-    /// Porta alla novita' principale, le stanze private.
+    /// Porta alla novita' principale, la voce trovata da sola sulla CB.
     let onTry: () -> Void
 
     @Environment(\.dismiss) private var dismiss
@@ -47,6 +47,8 @@ struct WhatsNewSheet: View {
 
                     // Le stanze vogliono iOS 16, l'aiuto al collegamento c'e' ovunque.
                     if #available(iOS 16.0, *) {
+                        row("person.wave.2.fill", Tour.text("hunt_news"))
+                        row("gobackward", Tour.text("hear_news"))
                         row("text.bubble", Tour.text("chat_news"))
                         row("list.number", Tour.text("guide_news"))
                         row("applewatch.radiowaves.left.and.right", Tour.text("family_watch"))
@@ -69,7 +71,7 @@ struct WhatsNewSheet: View {
                         // schermata del walkie, non sotto un foglio che scende.
                         DispatchQueue.main.asyncAfter(deadline: .now() + 0.4, execute: onTry)
                     } label: {
-                        Text(Tour.text("family_open"))
+                        Text(Tour.text("voice_someone"))
                             .font(.body.weight(.semibold))
                             .foregroundColor(Color("BackgroundColor"))
                             .frame(maxWidth: .infinity)

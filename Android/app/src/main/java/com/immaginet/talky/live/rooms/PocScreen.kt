@@ -91,7 +91,8 @@ fun PocHead(
     poweredOn: Boolean,
     listOpen: Boolean,
     onList: (Boolean) -> Unit,
-    onNeedPro: (String) -> Unit
+    onNeedPro: (String) -> Unit,
+    onGuide: () -> Unit
 ) {
     val state by rooms.state.collectAsState()
     val palette = LocalPalette.current
@@ -125,6 +126,7 @@ fun PocHead(
     KeyRow {
         RoundKey(R.drawable.ic_ui_list, stringResource(R.string.ios_live_channels), { onList(true) }, size = 44.dp)
         RoundKey(R.drawable.ic_ui_refresh, stringResource(R.string.ios_live_refresh), rooms::rescan, size = 44.dp, enabled = !state.scouting)
+        RoundKey(R.drawable.ic_ui_help, stringResource(R.string.band_guide_open), onGuide, size = 44.dp)
     }
     if (listOpen) PocList(rooms, state) { onList(false) }
 }

@@ -24,8 +24,15 @@ releases and from the git history, so they are less detailed than what follows.
 
 ## Talky Android
 
-### [1.8.1] (36) · not released yet
+### [1.8.1] (37) · not released yet
 
+- Hear who's talking now: on HF and on CB one button looks through many receivers at once
+  and stops where it recognises a human voice, in any language. When nobody is talking on
+  CB it says so and offers the radio amateurs instead. The voice is recognised on the
+  phone, nothing is recorded or sent anywhere.
+- An animated guide for HF, CB and POC, in all 18 languages: what you hear, how Talky finds
+  who is talking, how to read the screen, what each button does. It opens the first time
+  you pick a band, then from the question mark button.
 - 200 more radio stations, 535 in all, from 139 countries. Every country now has at least
   one station you can hear for free: before, 49 countries had only Talky Pro ones, Mexico
   among them. Mexico alone goes from 5 to 20, eight of them free.
@@ -198,8 +205,19 @@ Analytics and Crashlytics. No Pro tier, no Live Activities, one base theme.
 
 ## macTalky (macOS)
 
-### [4.7.1] (200) · not released yet
+### [4.7.1] (201) · not released yet
 
+- CB finds the voice for you. Tap "Hear who's talking now" on the CB band: Talky tries the
+  channels on several real receivers at once, near you first and then where it is daytime,
+  recognises a human voice in any language and stops there. When that person stops talking
+  it looks for another one. If nobody is on CB, it says so and offers to search among
+  radio amateurs instead.
+- While it searches, a card says in plain words what is happening: where it is looking, who
+  it found and how far away the receiver is, or what to do when nobody answers.
+- The numbers under the spectrum no longer overlap when the view is wide.
+- HF, CB and POC each have an animated guide, in all 18 languages. It opens the first time
+  you choose the band, and again whenever you tap "How it works".
+- A Brazilian station that was in the list twice has made room for 89 A Rádio Rock.
 - 200 more radio stations, 535 in all, from 139 countries. Every country now has at least
   one station you can hear for free: before, 49 countries had only Talky Pro ones, Mexico
   among them. Mexico alone goes from 5 to 20, eight of them free.
@@ -498,8 +516,19 @@ Sandboxed, no ads, no tracking.
 
 ## Talky iOS
 
-### [4.7.1] (200) · not released yet
+### [4.7.1] (201) · not released yet
 
+- CB finds the voice for you. Tap "Hear who's talking now" on the CB band: Talky tries the
+  channels on several real receivers at once, near you first and then where it is daytime,
+  recognises a human voice in any language and stops there. When that person stops talking
+  it looks for another one. If nobody is on CB, it says so and offers to search among
+  radio amateurs instead.
+- While it searches, a card says in plain words what is happening: where it is looking, who
+  it found and how far away the receiver is, or what to do when nobody answers.
+- The numbers under the spectrum no longer overlap when the view is wide.
+- HF, CB and POC each have an animated guide, in all 18 languages. It opens the first time
+  you choose the band, and again whenever you tap "How it works".
+- A Brazilian station that was in the list twice has made room for 89 A Rádio Rock.
 - 200 more radio stations, 535 in all, from 139 countries. Every country now has at least
   one station you can hear for free: before, 49 countries had only Talky Pro ones, Mexico
   among them. Mexico alone goes from 5 to 20, eight of them free.

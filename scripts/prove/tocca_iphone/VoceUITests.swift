@@ -76,6 +76,40 @@ final class VoceUITests: XCTestCase {
         app.terminate()
     }
 
+    /// Banda CB: la guida sfogliata tutta, poi l'ultimo tasto cerca una voce vera.
+    /// L'esito dipende da chi sta parlando: la prova vuole una risposta chiara, non per forza una voce.
+    func testVoceCB() {
+        app.launchArguments = ["-screenshotMode", "YES", "-talky_is_radio_mode", "NO",
+                               "-AppleLanguages", "(it)", "-AppleLocale", "it_IT"]
+        app.launch()
+        let cb = app.buttons.matching(NSPredicate(format: "label == 'CB' OR label BEGINSWITH 'CB,' OR label BEGINSWITH 'CB '")).firstMatch
+        guard cb.waitForExistence(timeout: 12) else { scrivi("manca"); return XCTFail("non c'e' la banda CB") }
+        // Dopo un aggiornamento davanti c'e' il foglio delle novita'.
+        let novita = app.buttons["Capito"]
+        if novita.waitForExistence(timeout: 6) { scrivi("novita"); novita.tap(); sleep(1) }
+        cb.tap()
+        sleep(2)
+        scrivi("cb")
+        // La prima volta la guida si apre da se'.
+        if !app.buttons["Avanti"].exists { app.buttons["Come funziona"].tap() }
+        for pagina in 1...4 {
+            sleep(3)
+            scrivi("guida-\(pagina)")
+            if pagina < 4 { app.buttons["Avanti"].tap() }
+        }
+        app.buttons.matching(identifier: "Senti chi parla adesso").allElementsBoundByIndex.last { $0.isHittable }?.tap()
+        XCTAssertTrue(app.staticTexts["Cerco qualcuno che parla…"].waitForExistence(timeout: 5))
+        sleep(4)
+        scrivi("cerca")
+        let esito = app.staticTexts.matching(NSPredicate(format: "label IN %@",
+            ["È una persona vera, dal vivo", "Sulla CB adesso non parla nessuno"])).firstMatch
+        XCTAssertTrue(esito.waitForExistence(timeout: 90), "dopo 90 secondi la ricerca non ha detto com'e' andata")
+        scrivi("esito")
+        sleep(8)
+        scrivi("dopo")
+        app.terminate()
+    }
+
     private func scrivi(_ nome: String) {
         let foto = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         foto.name = nome

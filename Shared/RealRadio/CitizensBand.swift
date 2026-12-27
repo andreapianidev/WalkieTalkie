@@ -172,6 +172,21 @@ nonisolated final class Squelch: @unchecked Sendable {
         }
     }
 
+    /// Il ricevitore arriva da una ricerca che qui ha appena sentito parlare: si
+    /// parte aperti, anche se il fondo imparato saltando fra i canali e' alto.
+    func adopted(on tuning: Tuning, enabled: Bool) {
+        locked {
+            spot = Spot(hz: tuning.hz, emission: tuning.emission)
+            if let s = smoothed { floor = min(floor ?? s, s - Self.openMargin) }
+            open = true
+            noiseOnly = false
+            muted = nil
+            recent = []
+            lastAbove = Date()
+            self.enabled = enabled
+        }
+    }
+
     /// Ricevitore nuovo: anche il rumore di fondo e' da reimparare.
     func reset(for tuning: Tuning) {
         locked {

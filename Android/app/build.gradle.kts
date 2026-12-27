@@ -29,7 +29,7 @@ android {
         // AudioManager.kt.
         minSdk = 29
         targetSdk = 36
-        versionCode = 36
+        versionCode = 37
         versionName = "1.8.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -87,6 +87,8 @@ dependencies {
     implementation(libs.firebase.messaging)
     // Senza il plugin: tempi di avvio e schermate, non gli indirizzi delle radio che uno ascolta.
     implementation(libs.firebase.perf)
+    // La voce umana riconosciuta sul telefono, con assets/yamnet.tflite.
+    implementation(libs.litert)
     implementation(libs.play.services.ads)
     implementation(libs.user.messaging.platform)
     implementation(libs.play.review)

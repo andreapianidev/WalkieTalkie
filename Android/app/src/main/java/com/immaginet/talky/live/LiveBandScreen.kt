@@ -24,6 +24,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -45,7 +46,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -95,7 +98,7 @@ fun LiveBandStatus(band: LiveBand) {
     val radio = liveRadio()
     val state by radio.state.collectAsState()
     val kind = stringResource(
-        if (band == LiveBand.CB) R.string.ios_live_hf_kind_citizens else when (state.hfChannel.kind) {
+        if (band == LiveBand.CB) R.string.ios_live_hf_kind_citizens else when (if (state.hunting) HFChannel.Kind.AMATEUR else state.hfChannel.kind) {
             HFChannel.Kind.AVIATION -> R.string.ios_live_hf_kind_aviation
             HFChannel.Kind.TIME -> R.string.ios_live_hf_kind_time
             HFChannel.Kind.AMATEUR -> R.string.ios_live_hf_kind_amateur
@@ -123,7 +126,7 @@ fun LiveBandStatus(band: LiveBand) {
  * Display e tasti della banda HF o CB. Lasciare lo schermo non ferma l'ascolto: lo ferma `LiveRadio.stop()`.
  */
 @Composable
-fun LiveBandHead(band: LiveBand, compact: Boolean, poweredOn: Boolean, onNeedPro: (String) -> Unit) {
+fun LiveBandHead(band: LiveBand, compact: Boolean, poweredOn: Boolean, onNeedPro: (String) -> Unit, onSearchHF: () -> Unit, onGuide: () -> Unit) {
     val radio = liveRadio()
     val state by radio.state.collectAsState()
     val ownership by ProStore.ownership.collectAsState()
@@ -132,8 +135,9 @@ fun LiveBandHead(band: LiveBand, compact: Boolean, poweredOn: Boolean, onNeedPro
     LaunchedEffect(band, poweredOn) { if (poweredOn) radio.start(band) }
 
     Dial(state, band, compact)
+    VoiceSearch(radio, state, band, onSearchHF)
     if (band == LiveBand.CB) CbKeys(radio, state)
-    MainKeys(radio, state, band, ownership.isPro, onChannels = { channelsOpen = true })
+    MainKeys(radio, state, band, ownership.isPro, onChannels = { channelsOpen = true }, onGuide = onGuide)
 
     if (channelsOpen) Channels(radio, state, band) { channelsOpen = false }
     state.prompt?.let { ProDialog(radio, it, onNeedPro) }
@@ -154,6 +158,7 @@ fun LiveBandDeck(band: LiveBand, scopeHeight: Dp) {
 @Composable
 private fun statusText(state: LiveState): String = when {
     state.outOfFreeTime -> stringResource(R.string.ios_live_free_time_up)
+    state.hunt == Hunt.SEARCHING -> stringResource(R.string.voice_searching_title)
     else -> when (val link = state.link) {
         LinkState.Idle, LinkState.Connecting -> stringResource(R.string.ios_live_connecting)
         LinkState.Online -> stringResource(R.string.ios_live_online)
@@ -201,7 +206,7 @@ private fun Dial(state: LiveState, band: LiveBand, compact: Boolean) {
     val palette = LocalPalette.current
     val channel = state.cbChannel.takeIf { band == LiveBand.CB }
     val headline = if (band == LiveBand.HF) {
-        "${stringResource(R.string.live_hf)} · ${state.hfChannel.name}"
+        "${stringResource(R.string.live_hf)} · ${state.hfTitle}"
     } else {
         val where = when {
             channel != null -> stringResource(R.string.live_ch, channel)
@@ -243,6 +248,68 @@ private fun Dial(state: LiveState, band: LiveBand, compact: Boolean) {
     }
 }
 
+/** Il tasto che trova una persona che parla adesso, e a che punto e' la ricerca. */
+@Composable
+private fun VoiceSearch(radio: LiveRadio, state: LiveState, band: LiveBand, onSearchHF: () -> Unit) {
+    val palette = LocalPalette.current
+    val ground = if (band == LiveBand.CB) HuntGround.CITIZENS else HuntGround.AMATEUR
+    val hunt = state.hunt.takeIf { !state.outOfFreeTime }
+    val failed = state.link is LinkState.Failed
+    if (hunt != null) {
+        val title = when {
+            hunt == Hunt.SEARCHING -> R.string.voice_searching_title
+            hunt == Hunt.VOICE -> R.string.voice_live_title
+            failed -> R.string.voice_failed_title
+            hunt == Hunt.WEATHER -> R.string.voice_weather_title
+            else -> R.string.hunt_cb_none_title
+        }
+        val detail = when {
+            state.hunting && state.receiver == null -> stringResource(R.string.voice_waiting)
+            state.hunting -> listOfNotNull(
+                state.cbChannel?.let { stringResource(R.string.live_ch, it) },
+                "${state.tuning.megahertzText} ${stringResource(R.string.live_mhz)}",
+                state.receiver?.shortName,
+                state.distanceKm?.let { stringResource(R.string.live_km, it) }
+            ).joinToString(" · ")
+            failed -> stringResource(R.string.voice_failed_body)
+            hunt == Hunt.WEATHER -> stringResource(R.string.voice_weather_body)
+            else -> stringResource(R.string.hunt_cb_none_body)
+        }
+        Row(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(palette.surface)
+                .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }
+                .padding(horizontal = 14.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            if (hunt == Hunt.SEARCHING) CircularProgressIndicator(Modifier.size(18.dp), palette.accent, strokeWidth = 2.dp)
+            else Box(Modifier.size(9.dp).background(if (hunt == Hunt.VOICE) Lamp.green else Lamp.orange, CircleShape))
+            Column(Modifier.weight(1f)) {
+                Label(stringResource(title), palette.text, 14.sp, bold = true, lines = 2)
+                Label(detail, palette.textSecondary, 12.sp, lines = if (state.hunting) 1 else 4)
+            }
+        }
+    }
+    if (hunt == Hunt.SEARCHING) return
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        val find = stringResource(
+            when (hunt) {
+                null -> R.string.voice_someone
+                Hunt.VOICE -> R.string.voice_another
+                else -> R.string.voice_retry
+            }
+        )
+        PillKey(find, find, Modifier.weight(1f), lit = true) { radio.findVoice(ground) }
+        if (hunt == Hunt.NOTHING && band == LiveBand.CB) {
+            val elsewhere = stringResource(R.string.hunt_try_hf)
+            PillKey(elsewhere, elsewhere, Modifier.weight(1f)) {
+                radio.findVoice(HuntGround.AMATEUR)
+                onSearchHF()
+            }
+        }
+    }
+}
+
 /** Spettro e cascata del ricevitore; se non li manda, le barre dell'audio che arriva. */
 @Composable
 private fun Scope(radio: LiveRadio, state: LiveState, height: Dp) {
@@ -263,10 +330,11 @@ private fun Scope(radio: LiveRadio, state: LiveState, height: Dp) {
                 .clickable(enabled = state.outOfFreeTime) { radio.showFreeTimePrompt() }
         ) {
             PanoramaScope(radio.panorama, state.tuning, amber, Modifier.fillMaxSize())
-            if (!online || radio.panorama.rows == 0) {
+            if (radio.panorama.rows == 0 || !online && state.hunt != Hunt.SEARCHING) {
                 val waiting = stringResource(
                     when {
                         state.outOfFreeTime -> R.string.ios_live_free_time_up
+                        state.hunt == Hunt.SEARCHING -> R.string.voice_waiting
                         state.spectrumSearching -> R.string.ios_live_pan_searching
                         state.spectrumMissing -> R.string.ios_live_pan_missing
                         else -> R.string.ios_live_pan_waiting
@@ -394,7 +462,7 @@ private fun CbKeys(radio: LiveRadio, state: LiveState) {
 }
 
 @Composable
-private fun MainKeys(radio: LiveRadio, state: LiveState, band: LiveBand, isPro: Boolean, onChannels: () -> Unit) = KeyRow {
+private fun MainKeys(radio: LiveRadio, state: LiveState, band: LiveBand, isPro: Boolean, onChannels: () -> Unit, onGuide: () -> Unit) = KeyRow {
     RoundKey(R.drawable.ic_ui_list, stringResource(R.string.ios_live_channels), onChannels, size = 44.dp)
     if (band == LiveBand.HF) {
         PillKey(stringResource(R.string.live_khz_down), stringResource(R.string.ios_live_tune_down), Modifier.width(80.dp)) { radio.nudge(-1) }
@@ -409,6 +477,7 @@ private fun MainKeys(radio: LiveRadio, state: LiveState, band: LiveBand, isPro: 
         )
         PillKey(stringResource(R.string.live_ch_up), stringResource(R.string.ios_live_cb_next), Modifier.width(60.dp)) { radio.step(1) }
     }
+    RoundKey(R.drawable.ic_ui_help, stringResource(R.string.band_guide_open), onGuide, size = 44.dp)
 }
 
 @Composable
@@ -442,7 +511,7 @@ private fun Channels(radio: LiveRadio, state: LiveState, band: LiveBand, onClose
                     ChannelRow(
                         ch.name,
                         "${ch.tuning.megahertzText} $mhz ${ch.tuning.emission.name} · ${stringResource(kind)}",
-                        i == state.hfIndex
+                        !state.hunting && i == state.hfIndex
                     ) {
                         radio.selectHF(i)
                         onClose()
