@@ -11,6 +11,7 @@ Uso:  python3 scripts/audit/scheda.py      (serve PyJWT, vedi asc.py)
 import re
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -37,9 +38,11 @@ def versione(piattaforma):
     for v in vs:
         if v["attributes"]["appStoreState"] in MODIFICABILI:
             return v
-    for v in vs:
-        if v["attributes"]["appStoreState"] == "READY_FOR_SALE":
-            return v
+    # Appena inviata si controlla lei, non quella in vendita che sta per sostituire.
+    for stati in ({"WAITING_FOR_REVIEW", "IN_REVIEW", "PENDING_APPLE_RELEASE", "PROCESSING_FOR_APP_STORE"}, {"READY_FOR_SALE"}):
+        for v in vs:
+            if v["attributes"]["appStoreState"] in stati:
+                return v
     return None
 
 
@@ -73,6 +76,10 @@ def controlla(piattaforma):
             err(f"{tag}: le note per il revisore non parlano della {a['versionString']}: {note[:70]!r}")
     locs = _get(f"/v1/appStoreVersions/{v['id']}/appStoreVersionLocalizations?limit=50")["data"]
     n_vere = stazioni_vere()
+    with ThreadPoolExecutor(4) as insieme:
+        schermate = dict(zip((l["id"] for l in locs), insieme.map(lambda l: _get(
+            f"/v1/appStoreVersionLocalizations/{l['id']}/appScreenshotSets?limit=50"
+            "&include=appScreenshots&fields[appScreenshots]=assetDeliveryState"), locs)))
     link_visti = {}
     formati_per_lingua = {}
     for l in locs:
@@ -116,8 +123,7 @@ def controlla(piattaforma):
         for u in set(re.findall(r"https?://[^\s)\"'>]+", desc)) | {la.get("supportUrl") or "", la.get("marketingUrl") or ""}:
             if u:
                 link_visti.setdefault(u.rstrip(".,;"), []).append(loc)
-        sets = _get(f"/v1/appStoreVersionLocalizations/{l['id']}/appScreenshotSets?limit=50"
-                    "&include=appScreenshots&fields[appScreenshots]=assetDeliveryState")
+        sets = schermate[l["id"]]
         formati = {}
         for s in sets["data"]:
             n = len(s["relationships"]["appScreenshots"]["data"])
@@ -137,8 +143,10 @@ def controlla(piattaforma):
     print(f"  formati schermate: {sorted(tutti)}")
     if piattaforma == "IOS" and not any("IPAD" in f for f in tutti):
         err(f"{tag}: nessuna schermata iPad, l'app gira su iPad")
+    with ThreadPoolExecutor(6) as insieme:
+        risposte = dict(zip(link_visti, insieme.map(vivo, link_visti)))
     for u, dove in sorted(link_visti.items()):
-        c = vivo(u)
+        c = risposte[u]
         if c != "200":
             err(f"{tag}: link {u} risponde {c} (in {len(dove)} lingue)")
         elif "vercel.app" in u:
