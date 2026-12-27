@@ -24,7 +24,7 @@ releases and from the git history, so they are less detailed than what follows.
 
 ## Talky Android
 
-### [1.8.1] (38) · not released yet
+### [1.8.1] (38) · sent to Google Play review on 2026-12-27, replaces 1.8
 
 - Hear who's talking now: on HF and on CB one button looks through many receivers at once
   and stops where it recognises a human voice, in any language. When nobody is talking on
@@ -205,7 +205,7 @@ Analytics and Crashlytics. No Pro tier, no Live Activities, one base theme.
 
 ## macTalky (macOS)
 
-### [4.7.1] (201) · not released yet
+### [4.7.1] (201, App Store build 304) · sent for review on 2026-12-27, replaces 4.7
 
 - CB finds the voice for you. Tap "Hear who's talking now" on the CB band: Talky tries the
   channels on several real receivers at once, near you first and then where it is daytime,
@@ -516,7 +516,7 @@ Sandboxed, no ads, no tracking.
 
 ## Talky iOS
 
-### [4.7.1] (201) · not released yet
+### [4.7.1] (201, App Store build 304) · sent for review on 2026-12-27, replaces 4.7
 
 - CB finds the voice for you. Tap "Hear who's talking now" on the CB band: Talky tries the
   channels on several real receivers at once, near you first and then where it is daytime,

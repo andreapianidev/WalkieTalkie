@@ -1,6 +1,6 @@
 """Mette una versione gia' caricata su un canale di Google Play, con le note di store/testi in 18 lingue.
 
-    uv run --quiet --with 'pyjwt[crypto]' scripts/play_versione.py <canale> <versionCode> <nome> [draft|completed]
+    uv run --quiet --with 'pyjwt[crypto]' scripts/play_versione.py <canale> <versionCode> <nome> [draft|completed] [pacchetto.aab da caricare]
 
 Canali: internal, production. Finche' l'app non e' mai stata pubblicata Google accetta solo draft.
 """
@@ -37,6 +37,9 @@ track, code, name = sys.argv[1:4]
 status = sys.argv[4] if len(sys.argv) > 4 else "draft"
 notes = [{"language": p.stem, "text": json.loads(p.read_text())["notes"]} for p in sorted((STORE / "testi").glob("*.json"))]
 edit = f"{APP}/edits/{call('POST', f'{APP}/edits', {})['id']}"
+if len(sys.argv) > 5:
+    sent = call("POST", f"upload/{edit}/bundles?uploadType=media", Path(sys.argv[5]).read_bytes(), "application/octet-stream")
+    if str(sent["versionCode"]) != code: sys.exit(f"il pacchetto e' il {sent['versionCode']}, non il {code}")
 release = {"name": name, "versionCodes": [code], "status": status, "releaseNotes": notes}
 call("PUT", f"{edit}/tracks/{track}", {"track": track, "releases": [release]})
 call("POST", f"{edit}:commit")
