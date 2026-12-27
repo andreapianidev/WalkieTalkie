@@ -91,8 +91,8 @@ final class StoreShotsUITests: XCTestCase {
                                "-talky_seen_mode_switch_hint", "YES", "-hasSeenFirstRunCoach", "<true/>",
                                "-mumble_rules_accepted", "YES", "-AppleLanguages", "(it)", "-AppleLocale", "it_IT",
                                "-screenshotOpen", "talky://room/\(stanza)"]
+        // Sul telefono di Andrea i consensi li da' solo lui: qui non si tocca nessun avviso.
         app.launch()
-        concedi()
         let tasto = app.buttons["Messaggi"]
         XCTAssertTrue(tasto.waitForExistence(timeout: 60), "l'amico non e' nella stanza")
         let arrivato = app.staticTexts["3 < 5 & ciao 👋"]
