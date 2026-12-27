@@ -11,6 +11,7 @@ import SwiftUI
 struct LiveTalkPanel: View {
     @ObservedObject private var live = LiveRadio.shared
     @State private var showRules = false
+    @State private var showNotes = false
     @State private var reported = false
 
     var body: some View {
@@ -37,7 +38,7 @@ struct LiveTalkPanel: View {
             }
             Spacer()
             if live.showsNotes {
-                RoomChatButton(ink: .white, accent: Talky.amber, onAccent: .black, needsRules: { showRules = true })
+                RoomChatButton(ink: .white, accent: Talky.amber, onAccent: .black, needsRules: { showRules = true }, open: { showNotes = true })
             }
         }
         .opacity(live.state == .online ? 1 : 0.4)
@@ -46,6 +47,7 @@ struct LiveTalkPanel: View {
             if live.room != nil, live.state == .online, !MumbleManners.rulesAccepted { showRules = true }
         }
         .sheet(isPresented: $showRules) { LiveRulesSheet() }
+        .sheet(isPresented: $showNotes) { RoomChat(accent: Talky.amber, onAccent: .black) }
         .alert(MacString.reportMailed.text, isPresented: $reported) {
             Button("OK", role: .cancel) {}
         }

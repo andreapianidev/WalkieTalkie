@@ -106,7 +106,7 @@ internal fun statusText(state: RoomsState): String = when {
 
 /** Tasto da tenere premuto, invito e sicurezza del canale o della stanza collegata. */
 @Composable
-internal fun TalkControls(rooms: Rooms, state: RoomsState, compact: Boolean) {
+internal fun TalkControls(rooms: Rooms, state: RoomsState, compact: Boolean, onOpenNotes: () -> Unit) {
     val palette = LocalPalette.current
     val context = LocalContext.current
     var showRules by rememberSaveable { mutableStateOf(false) }
@@ -142,7 +142,7 @@ internal fun TalkControls(rooms: Rooms, state: RoomsState, compact: Boolean) {
             }
             // Da soli, e senza niente da rileggere, i messaggi non servono: prima viene l'invito.
             if (state.room != null && state.inRoom && (state.audience != 0 || state.notes.isNotEmpty())) {
-                RoomChatButton(rooms, state, onNeedsRules = { showRules = true })
+                RoomChatButton(state) { if (rooms.manners.rulesAccepted) onOpenNotes() else showRules = true }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                 state.room?.let { room ->

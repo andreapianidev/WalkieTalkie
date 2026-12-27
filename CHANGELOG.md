@@ -24,7 +24,7 @@ releases and from the git history, so they are less detailed than what follows.
 
 ## Talky Android
 
-### [1.8] (33)
+### [1.8] (34)
 
 - Write in private rooms too, for when you can't talk. A message instantly reaches
   everyone who is in the room, on iPhone, iPad, Mac and Android, and the button
@@ -32,6 +32,10 @@ releases and from the git history, so they are less detailed than what follows.
 - Messages are not stored: they reach who is there at that moment and disappear
   when you leave the room. Whoever bothers you can be muted or reported from
   their message.
+- The message window stays open, with what you were writing, if the connection
+  drops for a moment or the other person leaves.
+- The last messages stay in view above the keyboard, and a message over 500
+  characters shows the count instead of being cut when sent.
 - The sound display redraws only when the sound changes: a silent room no longer
   keeps the screen working for nothing.
 
@@ -179,7 +183,7 @@ Analytics and Crashlytics. No Pro tier, no Live Activities, one base theme.
 
 ## macTalky (macOS)
 
-### [4.7] (197), with Talky iOS 4.7
+### [4.7] (198), with Talky iOS 4.7
 
 - Write in private rooms too, for when you can't talk. A message instantly reaches
   everyone who is in the room, on iPhone, iPad, Mac and Android, and the button
@@ -187,6 +191,10 @@ Analytics and Crashlytics. No Pro tier, no Live Activities, one base theme.
 - Messages are not stored: they reach who is there at that moment and disappear
   when you leave the room. Whoever bothers you can be muted or reported from
   their message.
+- The message window stays open, with what you were writing, if the connection
+  drops for a moment or the other person leaves.
+- The last messages stay in view above the keyboard, and a message over 500
+  characters shows the count instead of being cut when sent.
 
 ### [4.6] (195, App Store build 299) · sent for review on 2026-12-26, replaces 4.5
 
@@ -460,7 +468,7 @@ Sandboxed, no ads, no tracking.
 
 ## Talky iOS
 
-### [4.7] (197)
+### [4.7] (198)
 
 - Write in private rooms too, for when you can't talk. A message instantly reaches
   everyone who is in the room, on iPhone, iPad, Mac and Android, and the button
@@ -468,6 +476,10 @@ Sandboxed, no ads, no tracking.
 - Messages are not stored: they reach who is there at that moment and disappear
   when you leave the room. Whoever bothers you can be muted or reported from
   their message.
+- The message window stays open, with what you were writing, if the connection
+  drops for a moment or the other person leaves.
+- The last messages stay in view above the keyboard, and a message over 500
+  characters shows the count instead of being cut when sent.
 
 ### [4.6] (195, App Store build 298) · sent for review on 2026-12-26, replaces 4.5
 

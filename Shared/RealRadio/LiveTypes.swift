@@ -85,7 +85,11 @@ nonisolated struct RoomNote: Identifiable, Sendable, Equatable {
     /// Quello che si manda: una riga sola, che il server altrimenti
     /// accorcerebbe da se', e non piu' di `maxLength` caratteri.
     static func tidy(_ raw: String) -> String {
-        String(raw.split(whereSeparator: \.isWhitespace).joined(separator: " ").prefix(maxLength))
+        String(oneLine(raw).prefix(maxLength))
+    }
+
+    static func oneLine(_ raw: String) -> String {
+        raw.split(whereSeparator: \.isWhitespace).joined(separator: " ")
     }
 
     /// Per Mumble il testo e' HTML: < > & viaggiano come entita'.

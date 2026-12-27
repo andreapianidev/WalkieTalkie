@@ -22,6 +22,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -131,12 +134,17 @@ fun PocHead(
 fun PocDeck(rooms: Rooms, scopeHeight: Dp, compact: Boolean) {
     val state by rooms.state.collectAsState()
     val none = "--"
+    // La finestra dei messaggi sta qui e non nel tasto, che sparisce quando cade la rete o l'altro
+    // esce: si porterebbe via quello che si sta scrivendo.
+    var showNotes by rememberSaveable(state.room?.code) { mutableStateOf(false) }
+    val openNotes = { showNotes = true }
+    if (showNotes && state.room != null) RoomChatSheet(rooms, state) { showNotes = false }
     // Collegati, il tasto viene prima di tutto: anche su un telefono basso si parla senza scorrere.
-    if (state.canTalk) TalkControls(rooms, state, compact)
+    if (state.canTalk) TalkControls(rooms, state, compact, openNotes)
     val alone = state.room?.takeIf { state.link == LinkState.ONLINE && state.inRoom && state.audience == 0 }
     if (alone != null) {
         RoomGuide(alone)
-        if (!state.canTalk) TalkControls(rooms, state, compact)
+        if (!state.canTalk) TalkControls(rooms, state, compact, openNotes)
         return
     }
     SoundScope(
@@ -152,7 +160,7 @@ fun PocDeck(rooms: Rooms, scopeHeight: Dp, compact: Boolean) {
         state.link == LinkState.ONLINE -> StatusLine(stringResource(R.string.ios_live_silence), Lamp.green, R.drawable.ic_ui_volume_up)
         else -> StatusLine(statusText(state), state.lamp)
     }
-    if (!state.canTalk) TalkControls(rooms, state, compact)
+    if (!state.canTalk) TalkControls(rooms, state, compact, openNotes)
     DialReadings(
         listOf(
             DialReading(stringResource(R.string.ios_live_server), state.place.ifEmpty { none }),

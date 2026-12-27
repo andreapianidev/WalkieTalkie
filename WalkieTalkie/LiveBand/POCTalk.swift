@@ -13,6 +13,7 @@ struct POCTalkControls: View {
     @ObservedObject var live = LiveRadio.shared
     let compact: Bool
     @State private var showRules = false
+    @State private var showNotes = false
     @State private var report: (server: String, reason: String)?
 
     var body: some View {
@@ -36,7 +37,7 @@ struct POCTalkControls: View {
                 }
                 if live.showsNotes {
                     RoomChatButton(ink: Color("PrimaryTextColor"), accent: Color("PrimaryTextColor"),
-                                   onAccent: Color("BackgroundColor"), needsRules: { showRules = true })
+                                   onAccent: Color("BackgroundColor"), needsRules: { showRules = true }, open: { showNotes = true })
                 }
                 HStack(spacing: 14) {
                     if let room = live.room { POCRoomBadge(room: room) }
@@ -54,6 +55,7 @@ struct POCTalkControls: View {
             if !Task.isCancelled { showRules = true }
         }
         .sheet(isPresented: $showRules) { POCRulesSheet() }
+        .sheet(isPresented: $showNotes) { RoomChat(accent: Color("PrimaryTextColor"), onAccent: Color("BackgroundColor")) }
         .alert("mumble_report_done".localized,
                isPresented: Binding(get: { report != nil }, set: { if !$0 { report = nil } }),
                presenting: report) { sent in

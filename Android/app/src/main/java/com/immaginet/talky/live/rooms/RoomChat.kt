@@ -33,6 +33,7 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -60,9 +61,8 @@ import java.util.Date
 
 /** Sotto il tasto per parlare: apre i messaggi e fa leggere l'ultimo arrivato. Come RoomChat.swift. */
 @Composable
-internal fun RoomChatButton(rooms: Rooms, state: RoomsState, onNeedsRules: () -> Unit) {
+internal fun RoomChatButton(state: RoomsState, onOpen: () -> Unit) {
     val palette = LocalPalette.current
-    var open by rememberSaveable { mutableStateOf(false) }
     val title = stringResource(R.string.chat_title)
     val last = state.notes.lastOrNull { !it.mine }?.takeIf { state.unreadNotes > 0 }
     ReadingDirection {
@@ -72,9 +72,7 @@ internal fun RoomChatButton(rooms: Rooms, state: RoomsState, onNeedsRules: () ->
                 .widthIn(max = 420.dp)
                 .clip(CircleShape)
                 .background(palette.text.copy(alpha = 0.08f))
-                .clickable(role = Role.Button, onClickLabel = title) {
-                    if (rooms.manners.rulesAccepted) open = true else onNeedsRules()
-                }
+                .clickable(role = Role.Button, onClickLabel = title, onClick = onOpen)
                 .padding(horizontal = 14.dp, vertical = 10.dp),
             Arrangement.spacedBy(8.dp), Alignment.CenterVertically
         ) {
@@ -92,12 +90,11 @@ internal fun RoomChatButton(rooms: Rooms, state: RoomsState, onNeedsRules: () ->
             }
         }
     }
-    if (open) RoomChatSheet(rooms, state) { open = false }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun RoomChatSheet(rooms: Rooms, state: RoomsState, onClose: () -> Unit) {
+internal fun RoomChatSheet(rooms: Rooms, state: RoomsState, onClose: () -> Unit) {
     val palette = LocalPalette.current
     DisposableEffect(rooms) {
         rooms.readNotes(true)
@@ -123,6 +120,11 @@ internal fun RoomChat(
     val list = rememberLazyListState()
     LaunchedEffect(state.notes.lastOrNull()?.id) {
         if (state.notes.isNotEmpty()) list.animateScrollToItem(state.notes.lastIndex)
+    }
+    // La tastiera accorcia l'elenco e coprirebbe gli ultimi arrivati.
+    val height by remember { derivedStateOf { list.layoutInfo.viewportSize.height } }
+    LaunchedEffect(height) {
+        if (state.notes.isNotEmpty()) list.scrollToItem(state.notes.lastIndex)
     }
     Column(modifier.fillMaxWidth()) {
         Row(Modifier.padding(start = 20.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -198,7 +200,9 @@ private fun Composer(state: RoomsState, onWrite: (String) -> Boolean) {
     var draft by rememberSaveable { mutableStateOf("") }
     var failed by remember { mutableStateOf(false) }
     val alone = (state.audience ?: 0) == 0
-    val canSend = state.inRoom && !alone && draft.isNotBlank()
+    val length = remember(draft) { RoomNote.oneLine(draft).length }
+    val tooLong = length > RoomNote.MAX_LENGTH
+    val canSend = state.inRoom && !alone && length > 0 && !tooLong
     fun send() {
         if (!canSend) return
         failed = !onWrite(draft)
@@ -211,6 +215,7 @@ private fun Composer(state: RoomsState, onWrite: (String) -> Boolean) {
                 color = if (alone) palette.textSecondary else Lamp.red, fontSize = 12.sp
             )
         }
+        if (tooLong) Text("$length/${RoomNote.MAX_LENGTH}", color = Lamp.red, fontSize = 12.sp)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             OutlinedTextField(
                 draft, { draft = it }, Modifier.weight(1f), singleLine = true,

@@ -8,6 +8,8 @@
 import SwiftUI
 
 /// Sotto il tasto per parlare: apre i messaggi e fa leggere l'ultimo arrivato.
+/// La finestra la tiene chi ospita il tasto: il tasto sparisce quando cade la
+/// rete o l'altro esce, e si porterebbe via quello che si sta scrivendo.
 @available(iOS 16.0, macOS 14.0, *)
 struct RoomChatButton: View {
     @ObservedObject private var live = LiveRadio.shared
@@ -16,7 +18,7 @@ struct RoomChatButton: View {
     let onAccent: Color
     /// Prima di scrivere si accettano le regole, come prima di parlare.
     let needsRules: () -> Void
-    @State private var open = false
+    let open: () -> Void
 
     var body: some View {
         Button(action: show) {
@@ -46,11 +48,10 @@ struct RoomChatButton: View {
         .readingDirection()
         .accessibilityLabel(Tour.text("chat_title"))
         .accessibilityValue(live.unreadNotes > 0 ? "\(live.unreadNotes)" : "")
-        .sheet(isPresented: $open) { RoomChat(accent: accent, onAccent: onAccent) }
     }
 
     private func show() {
-        if MumbleManners.rulesAccepted { open = true } else { needsRules() }
+        if MumbleManners.rulesAccepted { open() } else { needsRules() }
     }
 
     private var preview: String {
@@ -72,7 +73,9 @@ struct RoomChat: View {
     @FocusState private var writing: Bool
 
     private var alone: Bool { (live.audience ?? 0) == 0 }
-    private var canSend: Bool { live.inRoom && !alone && !sending && !RoomNote.tidy(draft).isEmpty }
+    private var length: Int { RoomNote.oneLine(draft).count }
+    private var tooLong: Bool { length > RoomNote.maxLength }
+    private var canSend: Bool { live.inRoom && !alone && !sending && length > 0 && !tooLong }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -117,17 +120,23 @@ struct RoomChat: View {
     }
 
     private var notes: some View {
-        ScrollViewReader { list in
-            ScrollView {
-                LazyVStack(spacing: 10) {
-                    ForEach(live.roomNotes) { bubble($0).id($0.id) }
+        GeometryReader { area in
+            ScrollViewReader { list in
+                ScrollView {
+                    LazyVStack(spacing: 10) {
+                        ForEach(live.roomNotes) { bubble($0).id($0.id) }
+                    }
+                    .padding(16)
                 }
-                .padding(16)
-            }
-            .task(id: live.roomNotes.last?.id) {
-                list.scrollTo(live.roomNotes.last?.id, anchor: .bottom)
+                .task(id: live.roomNotes.last?.id) { showLast(list) }
+                // La tastiera accorcia l'elenco e coprirebbe gli ultimi arrivati.
+                .task(id: area.size.height) { showLast(list) }
             }
         }
+    }
+
+    private func showLast(_ list: ScrollViewProxy) {
+        list.scrollTo(live.roomNotes.last?.id, anchor: .bottom)
     }
 
     private func bubble(_ note: RoomNote) -> some View {
@@ -160,10 +169,13 @@ struct RoomChat: View {
             }
         } label: {
             Image(systemName: "hand.raised")
-                .font(.caption)
-                .foregroundStyle(.secondary)
+                .font(.footnote)
+                .frame(minWidth: 44, minHeight: 36, alignment: .leading)
+                .contentShape(Rectangle())
         }
         .menuStyle(.borderlessButton)
+        // Il menu prende la tinta dell'app, gialla: sul foglio chiaro non si vede.
+        .tint(.secondary)
         .fixedSize()
         .accessibilityLabel(String(format: Tour.text("chat_mute"), note.sender))
     }
@@ -174,6 +186,11 @@ struct RoomChat: View {
                 Text(Tour.text(alone ? "guide_title" : "chat_failed"))
                     .font(.caption)
                     .foregroundColor(failed && !alone ? .red : .secondary)
+            }
+            if tooLong {
+                Text(verbatim: "\(length)/\(RoomNote.maxLength)")
+                    .font(.caption.monospacedDigit())
+                    .foregroundColor(.red)
             }
             HStack(spacing: 10) {
                 TextField(Tour.text("chat_write"), text: $draft)
