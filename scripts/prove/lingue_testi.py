@@ -55,7 +55,7 @@ UGUALI_IN_ALFABETO_LATINO = {
     "paywall.error_title", "private_channels.form.password_label", "paywall.link.privacy",
     "theme.name.ocean", "contact_subject_bug", "equalizer.preset.vocal", "notifications",
     "performance", "performance_title", "station", "live_info_distance", "contact_subject_chat",
-    "w_intent_station", "w_prop_name", "w_prop_title", "tour.perk.eq.title", "tour.perk.sleep.title",
+    "w_intent_station", "w_prop_name", "w_prop_title", "tour.perk.eq.title", "tour.perk.sleep.title", "chat_title",
 }
 ALFABETO_LATINO = {"de", "es", "fr", "id", "it", "ms", "pl", "pt-BR", "tr", "vi"}
 # Lingue dell'app, inglese compreso: russo e arabo dalla 4.3.1.

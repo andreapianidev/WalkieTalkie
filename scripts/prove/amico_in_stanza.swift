@@ -56,6 +56,12 @@ struct Amico {
         func dico(_ cosa: String) { print(Date().formatted(date: .omitted, time: .standard), cosa, "altri: \(amico.altri), sentiti: \(amico.sentiti)") }
         dico(amico.dentro ? "dentro" : "NON dentro")
         try? await Task.sleep(for: .seconds(attesa))
+        // INSIEME=1: prima di scrivere aspetta che entri qualcuno, fino a due minuti.
+        if ProcessInfo.processInfo.environment["INSIEME"] != nil {
+            let fine = Date().addingTimeInterval(120)
+            while amico.altri == 0, Date() < fine { try? await Task.sleep(for: .milliseconds(200)) }
+            try? await Task.sleep(for: .seconds(3))
+        }
         dico(await amico.voce.write("3 < 5 & ciao 👋") ? "scritto" : "NON scritto")
         dico("parlo")
         await amico.voce.keeperTalk()
