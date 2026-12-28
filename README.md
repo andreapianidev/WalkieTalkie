@@ -17,7 +17,7 @@
 [![Commercial use: NOT permitted](https://img.shields.io/badge/Commercial%20use-NOT%20permitted-critical.svg)](#-license)
 [![Source available](https://img.shields.io/badge/Source-Available-brightgreen.svg)]()
 
-> **Talky** runs on **iPhone and iPad**, on the **Mac** ([macTalky](#-mactalky-macos), macOS 26+), on the **Apple Watch** ([4.1, beta](#-new-in-talky-41-beta-talky-on-the-apple-watch)) and on **Android**. iPhone, Mac and Android talk to each other on the same Wi-Fi; the Watch transmits through the iPhone. The SwiftUI app combines **offline peer-to-peer push-to-talk** (Multipeer Connectivity), **real live radio** (HF shortwave and the **CB 27 MHz band** from public KiwiSDR receivers, public POC channels on Mumble, no fake audio anywhere), a **global internet radio browser** (330+ streaming stations across 80+ countries; the iPhone has no FM receiver, and as of 2.46 the app no longer implies it does), **Live Activities + Dynamic Island** controls (iOS 16.2+), a complete **Pro tier** (themes, animated backgrounds, equalizer, recording, sleep timer) and a production-grade **AdMob monetization stack** for the free tier.
+> **Talky** runs on **iPhone and iPad**, on the **Mac** ([macTalky](#-mactalky-macos), macOS 26+), on the **Apple Watch** ([4.1, beta](#-new-in-talky-41-beta-talky-on-the-apple-watch)) and on **Android**. iPhone, Mac and Android talk to each other on the same Wi-Fi; the Watch transmits through the iPhone. The SwiftUI app combines **offline peer-to-peer push-to-talk** (Multipeer Connectivity), **real live radio** (HF shortwave and the **CB 27 MHz band** from public KiwiSDR receivers, public POC channels on Mumble, no fake audio anywhere), a **global internet radio browser** (535 streaming stations across 139 countries; the iPhone has no FM receiver, and as of 2.46 the app no longer implies it does), **Live Activities + Dynamic Island** controls (iOS 16.2+), a complete **Pro tier** (themes, animated backgrounds, equalizer, recording, sleep timer) and a production-grade **AdMob monetization stack** for the free tier.
 
 > ⚠️ **This project is source-available, NOT MIT/Apache/BSD/GPL.** It is distributed under the **[PolyForm Noncommercial License 1.0.0](LICENSE)**: you may read, fork, modify and run it for personal/educational/non-profit purposes, but **commercial use (including shipping a derived app on any app store, paid services, ad-supported services and consulting deliverables) is strictly prohibited without a separate written commercial license.** See [License](#-license) for details and commercial-license contact.
 
@@ -111,7 +111,7 @@ Full list in the [Changelog](CHANGELOG.md). Screenshots of 4.0 will replace the
 - **CB 27 MHz**: all 40 channels plus the DX area (calling on 27.555 USB), AM, FM, LSB and USB, SCAN that stops when someone transmits, automatic squelch. **Hear who's talking now** tries the channels on several receivers at once and stops on a human voice, in any language (it was already there on HF, on CB since 4.7.1). The display shows the receiver, its distance from you, the S-meter and how many dB the signal sits above the noise.
 - **HF shortwave**: aviation weather (VOLMET), time signals, broadcasters and radio amateurs, tuned in 1 kHz steps or typed in.
 - **POC**: public Mumble servers with people on them right now, with live level bars of what you hear. Talky connects only to the server you choose.
-- **World radio**: 330+ stations from 80+ countries, now with their own screen and level bars that follow the audio, HLS streams included.
+- **World radio**: 535 stations from 139 countries, now with their own screen and level bars that follow the audio, HLS streams included.
 - **Widgets** on the Home Screen and the Lock Screen (iOS 17+), and on the Mac desktop: your CB channel for free; with Talky Pro, band propagation with SFI, Kp, the 11/20/40/80 m bands and the Kp forecast, plus sunrise, sunset and the best band right now.
 - **"Your Talky Pro"**: after buying, a page lists everything Pro unlocks and where to find it, in 16 languages.
 - 10 minutes of live listening are free every day, auto SCAN included; Talky Pro removes the limit and adds listening with the screen off.
@@ -150,13 +150,13 @@ If you run a KiwiSDR or a Mumble server and would rather Talky did not use it, o
 
 > ⬇️ **Download**: grab `macTalky.zip` from [**GitHub Releases**](https://github.com/andreapianidev/WalkieTalkie/releases) (macOS 26+, Apple Silicon). First launch: right-click → Open (the GitHub build is not notarized). In-app purchases work only in the [Mac App Store version](https://apps.apple.com/app/id6748584483), on the same App Store record as Talky iOS (universal purchase).
 
-| Walkie: Night Ops backdrop | World-band radio: 330+ stations | Walkie: Olive Drab backdrop |
+| Walkie: Night Ops backdrop | World-band radio: 535 stations | Walkie: Olive Drab backdrop |
 |---|---|---|
 | ![macTalky Walkie, Night Ops](docs/screenshots/macos/walkie_nightops.png) | ![macTalky Radio](docs/screenshots/macos/radio_carbon.png) | ![macTalky Walkie, Olive Drab](docs/screenshots/macos/walkie_olive.png) |
 
 - **Design**: "tactical field console" UI, graphite panels, amber phosphor VFD typography, and a full Metal shader suite via SwiftUI `colorEffect`/`layerEffect`: **5 selectable tactical backdrops** (Carbon, Night Ops, Olive Drab, Desert Fox, Naval Grey, grid, radar sweep, canvas weave, TX/RX-reactive tinting), a phosphor **spectrum VU visualizer** with peak-hold, a **CRT effect** (chromatic aberration + scanlines) on the VFD displays and radio pulse rings around the PTT key.
 - **Push-to-talk**: giant TALK key, hold with the mouse **or hold the Space bar**. 10 s max per transmission (TALKY1 frame cap), segmented VU meter, TX/RX/NET lamps.
-- **Radio**: the full worldwide browser (330+ stations) with search, filters, favorites and recents, Media-key/Now Playing integration.
+- **Radio**: the full worldwide browser (535 stations) with search, filters, favorites and recents, Media-key/Now Playing integration.
 - **Live receiver**: HF shortwave, **CB 27 MHz** (40 channels, DX 27.555, scan, squelch, typed frequency) and POC channels, on the same engine as the iPhone ([`Shared/RealRadio/`](Shared/RealRadio/)). Since 4.0 you talk on POC and in private rooms from the Mac too.
 - **Private channels**: same SHA256 password-derived channel IDs as iOS/Android (Pro).
 - **Universal purchases**: same bundle ID as the iOS app → the Talky Pro subscription and Themes Pack bought on iPhone unlock on the Mac and vice versa (StoreKit 2, no Firebase on macOS). Pro/Themes Pack also unlocks the three premium backdrops.
@@ -171,7 +171,7 @@ If you run a KiwiSDR or a Mumble server and would rather Talky did not use it, o
 - [Live Radio: HF, CB 27 MHz, POC](#-live-radio-hf-cb-27-mhz-poc)
 - [TALKY1 protocol specification](docs/TALKY1.md)
 - [Changelog](CHANGELOG.md)
-- [Radio Browser (330+ stations)](#-radio-browser-330-stations)
+- [Radio Browser (535 stations)](#-radio-browser-535-stations)
 - [Live Activities & Dynamic Island](#-live-activities--dynamic-island)
 - [Theme System (16 themes)](#-theme-system-16-themes)
 - [Pro Tier: IAP & Paywall](#-pro-tier-iap--paywall)
@@ -195,7 +195,7 @@ If you run a KiwiSDR or a Mumble server and would rather Talky did not use it, o
 - 🎙️ **Push-to-Talk** over peer-to-peer (no internet, no servers), up to 8 simultaneous peers, with a relay through a third nearby phone
 - 🔐 **Private rooms** (4.0) to talk far away over the internet, with Apple Push to Talk for Pro
 - 📡 **Real radio, no fake audio**: HF shortwave and the **CB 27 MHz band** (all 40 channels plus the SSB DX area, calling on **27.555 USB**) from public KiwiSDR receivers, and public POC channels on Mumble. Auto and manual scan, automatic squelch, typed frequency
-- 📻 **330+ live radio stations** across **80+ countries**, with favorites, recents, nearby, search and grouping by country/genre
+- 📻 **535 live radio stations** across **139 countries**, with favorites, recents, nearby, search and grouping by country/genre
 - 🏝️ **Live Activities + Dynamic Island** (iOS 16.2+) for both radio and walkie modes, with iOS 17+ interactive controls (play/pause, next/previous from the lock screen and Dynamic Island)
 - 🎨 **16 themes** (5 free + 11 paid/Pro) including 2 fully-animated GPU backgrounds (Black Hole, Galaxy)
 - 🔊 **5-band EQ**, **sleep timer**, **session recording** and **transmission history**
@@ -212,7 +212,7 @@ If you run a KiwiSDR or a Mumble server and would rather Talky did not use it, o
 
 Talky for Android lives in [`Android/`](Android/) inside this same repo, under the **same [PolyForm Noncommercial License](LICENSE)** as the iOS app.
 
-> 🟢 **Coming to Google Play.** Talky 1.6 is in Google's review now. The link
+> 🟢 **Coming to Google Play.** Talky 1.8.1 is in Google's review now. The link
 > will be here as soon as it is published, and **Google Play will be the only
 > place to download the Android app**: automatic updates, and Talky Pro bought
 > through the store. New versions are no longer published here as APK files.
@@ -272,7 +272,7 @@ cp keystore.properties.sample keystore.properties   # then edit values, or remov
 | CB channel step, fine tuning, mode, squelch, typed frequency | ✅ | ✅ |
 | Auto SCAN (CB) | 10 minutes a day, 3 h more with a rewarded video (iPhone) | ✅ |
 | Live listening with the screen off | ❌ | ✅ |
-| Radio stations available | free selection | **All 330+** |
+| Radio stations available | free selection | **All 535** |
 | Station browser (search / favorites / recents / nearby) | ✅ | ✅ |
 | Themes available | 5 base | **All 16** |
 | Animated themes (Black Hole, Galaxy) | ❌ | ✅ |
@@ -411,11 +411,11 @@ purchase or the video resume listening on the same band by themselves.
 
 ---
 
-## 📻 Radio Browser (330+ stations)
+## 📻 Radio Browser (535 stations)
 
 The radio side is a full streaming client (`RadioManager` + `StationBrowserSheet`):
 
-- **330+ live stations** across 80+ countries (Italy, USA, UK, Spain, France, Germany, Japan, Brazil, Australia, Argentina, Mexico, Canada, Netherlands, Sweden, India, and 30+ more)
+- **535 live stations** across 139 countries (Italy, USA, UK, Spain, France, Germany, Japan, Brazil, Australia, Argentina, Mexico, Canada, Netherlands, Sweden, India, and 124 more)
 - **A free selection** for everyone, the rest Pro-only (`isPro` per station; the original list uses `id > 30`)
 - **Smart UX**:
   - 🔍 Full-text search by name / country / genre
@@ -733,7 +733,7 @@ WalkieTalkie/                            ← Repo root (Xcode project + Android 
 │   ├── Managers (core)/
 │   │   ├── AudioManager.swift           ← AVAudioSession + PTT pipeline
 │   │   ├── MultipeerManager.swift       ← MCSession + peer discovery
-│   │   ├── RadioManager.swift           ← AVPlayer + 330+ stations
+│   │   ├── RadioManager.swift           ← AVPlayer + 535 stations
 │   │   ├── NotificationManager.swift    ← Anti-spam local notifications
 │   │   ├── SettingsManager.swift        ← UserDefaults wrapper
 │   │   ├── PowerManager.swift           ← Battery monitoring
