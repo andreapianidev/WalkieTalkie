@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""I quattro prodotti di Talky su Google Play, con il listino di iPhone paese per paese.
+"""I quattro prodotti di Talky su Google Play: listino di iPhone, piu' basso nei paesi a reddito medio e basso.
 
     uv run --with 'pyjwt[crypto]' --with pycountry scripts/play_prodotti.py          mostra i prezzi
     uv run --with 'pyjwt[crypto]' --with pycountry scripts/play_prodotti.py --scrivi  crea o aggiorna e attiva
 
-`prezzi_ios.json` e' il listino letto da App Store Connect. Dove Google Play vende nella stessa valuta il
+`prezzi_ios.json` e' il listino letto da App Store Connect; l'annuale e' rimasto a 9,99 anche dopo che iPhone e' passato
+a 19,99 per i nuovi (27/12/2026). `prezzi_mercato.json` lo supera nei 92 paesi dove quel prezzo e' fuori mercato, con gli
+importi che Etere usa gia' li'. Brasile e Turchia restano sul listino di iPhone: li' si vende. Dove Google Play vende nella stessa valuta il
 prezzo e' identico; dove Apple vende in dollari e Google nella valuta del posto, e' lo stesso valore cambiato.
 La chiave dell'account di servizio sta fuori dal repository: PLAY_SERVICE_ACCOUNT oppure il percorso qui sotto.
 """
@@ -58,7 +60,7 @@ def tidy(amount, sample):
     return max(step, round(amount / step) * step)
 
 
-def price_list(apple):
+def price_list(apple, market):
     converted = {}
 
     def convert(amount, currency):
@@ -80,6 +82,10 @@ def price_list(apple):
             # Il cambio di Google aggiunge l'IVA; quello di Apple e' gia' il prezzo finale.
             here = convert(amount, sold_in)["convertedRegionPrices"][region]
             prices[region] = money(tidy(value(here["price"]) - value(here["taxAmount"]), here["price"]), currency)
+    for region, (amount, currency) in market.items():
+        if prices[region]["currencyCode"] != currency:
+            sys.exit(f"{region}: Google vende in {prices[region]['currencyCode']}, prezzi_mercato.json dice {currency}")
+        prices[region] = money(amount, currency)
     other = {"usdPrice": money(usa, "USD"), "eurPrice": money(float(apple["IRL"][0]), "EUR")}
     return prices, other, base["regionVersion"]["version"]
 
@@ -134,13 +140,14 @@ def one_time(plan, product, prices, other, version):
 
 
 TOKEN = token()
+MARKET = json.loads((HERE / "prezzi_mercato.json").read_text())
 PRODUCTS = {"weekly": ("talky_pro_weekly", "P1W"), "annual": ("talky_pro_annual", "P1Y"),
             "lifetime": ("talky_pro_lifetime", None), "themes": ("talky_themes_allpack", None)}
 for plan, apple in json.loads((HERE / "prezzi_ios.json").read_text()).items():
     product, period = PRODUCTS[plan]
-    prices, other, version = price_list(apple)
+    prices, other, version = price_list(apple, MARKET[plan])
     same = sum(1 for r, p in prices.items() if (c := pycountry.countries.get(alpha_2=r)) and apple.get(c.alpha_3, (0, ""))[1] == p["currencyCode"])
-    print(product, len(prices), "paesi,", same, "uguali a iPhone:",
+    print(product, len(prices), "paesi,", same, "nella valuta di iPhone,", len(MARKET[plan]), "di mercato:",
           {r: f"{value(prices[r]):g} {prices[r]['currencyCode']}" for r in ("IT", "US", "GB", "IN", "BR", "JP", "TR", "AR", "UA", "NG", "MA") if r in prices})
     if "--scrivi" in sys.argv:
         if period:
