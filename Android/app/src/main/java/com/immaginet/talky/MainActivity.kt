@@ -73,6 +73,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Prima del consenso: Google legge la finestra da un altro thread, e se non c'e' ancora la costruisce insieme a noi.
+        enableEdgeToEdge()
         FirebaseManager.init(FirebaseApp.getInstance())
         AdManager.gatherConsentAndInitialize(this)
         ProStore.start(applicationContext)
@@ -84,7 +86,6 @@ class MainActivity : ComponentActivity() {
         link = if (savedInstanceState != null) savedInstanceState.getString(PENDING_LINK)
         else intent.dataString.takeUnless { fromRecents }
         ContextCompat.startForegroundService(this, TalkyForegroundService.intent(applicationContext))
-        enableEdgeToEdge()
         val settings = TalkySettings(this)
         setContent { TalkyRoot(talkyService, settings) }
     }

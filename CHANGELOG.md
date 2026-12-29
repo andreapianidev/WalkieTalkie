@@ -24,6 +24,10 @@ releases and from the git history, so they are less detailed than what follows.
 
 ## Talky Android
 
+### [next] (40) · not sent yet
+
+- Talky no longer closes by itself while opening, which could happen now and then.
+
 ### [1.8.1] (38) · on Google Play, sent for review on 2026-12-27, replaces 1.8
 
 - Hear who's talking now: on HF and on CB one button looks through many receivers at once
