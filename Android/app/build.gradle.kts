@@ -29,7 +29,7 @@ android {
         // AudioManager.kt.
         minSdk = 29
         targetSdk = 36
-        versionCode = 38
+        versionCode = 39
         versionName = "1.8.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

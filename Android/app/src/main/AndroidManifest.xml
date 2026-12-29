@@ -62,6 +62,11 @@
             android:name="firebase_messaging_auto_init_enabled"
             android:value="false" />
 
+        <!-- Glance passa da queste due solo per i tocchi dentro un elenco, e nessun widget qui ne ha. Aperte con un intento
+             vuoto, come fa un controllo automatico dopo ogni uscita, chiudono l'app (visto su OpenMaps). Un widget con un elenco le rivuole. -->
+        <activity android:name="androidx.glance.appwidget.action.ActionTrampolineActivity" tools:node="remove" />
+        <activity android:name="androidx.glance.appwidget.action.InvisibleActionTrampolineActivity" tools:node="remove" />
+
         <receiver
             android:name=".widget.ChannelWidgetReceiver"
             android:exported="false"
