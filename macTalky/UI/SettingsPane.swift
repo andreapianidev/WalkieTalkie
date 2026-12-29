@@ -285,7 +285,7 @@ struct SettingsPane: View {
             }
             Section(MacString.links.text) {
                 Link(MacString.talkyIPhone.text, destination: URL(string: "https://apps.apple.com/app/id6748584483")!)
-                Link(MacString.talkyAndroid.text, destination: URL(string: "https://github.com/andreapianidev/WalkieTalkie/releases")!)
+                Link(MacString.talkyAndroid.text, destination: URL(string: "https://walkie-talky.vercel.app/android")!)
                 Link(MacString.sourceCode.text, destination: URL(string: "https://github.com/andreapianidev/WalkieTalkie")!)
                 Link(MacString.website.text, destination: URL(string: "https://walkie-talky.vercel.app")!)
                 Link("andreapiani.com", destination: URL(string: "https://www.andreapiani.com")!)

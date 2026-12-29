@@ -205,6 +205,11 @@ Analytics and Crashlytics. No Pro tier, no Live Activities, one base theme.
 
 ## macTalky (macOS)
 
+### (202) · unreleased
+
+- In Settings, "Talky for Android" opens Google Play instead of the GitHub releases,
+  where there is nothing to download any more. macTalky itself is only on the Mac App Store.
+
 ### [4.7.1] (201, App Store build 304) · sent for review on 2026-12-27, replaces 4.7
 
 - CB finds the voice for you. Tap "Hear who's talking now" on the CB band: Talky tries the
@@ -515,6 +520,10 @@ Sandboxed, no ads, no tracking.
 ---
 
 ## Talky iOS
+
+### (202), with macTalky (202) · unreleased
+
+- Same build number as the Mac app, nothing changes on iPhone and iPad.
 
 ### [4.7.1] (201, App Store build 304) · sent for review on 2026-12-27, replaces 4.7
 

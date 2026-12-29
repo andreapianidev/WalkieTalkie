@@ -151,7 +151,7 @@ If you run a KiwiSDR or a Mumble server and would rather Talky did not use it, o
 
 **macTalky** is the native macOS 26+ companion app, living in the [`macTalky/`](macTalky/) folder as a third target of the same Xcode project. It speaks the same local **[TALKY1 protocol](docs/TALKY1.md)** (Bonjour `_walkie-talkie._tcp.` + TCP + PCM16 mono 48 kHz) as Talky iOS and Talky Android, so a Mac, an iPhone and an Android phone on the same Wi-Fi all talk to each other.
 
-> ⬇️ **Download**: grab `macTalky.zip` from [**GitHub Releases**](https://github.com/andreapianidev/WalkieTalkie/releases) (macOS 26+, Apple Silicon). First launch: right-click → Open (the GitHub build is not notarized). In-app purchases work only in the [Mac App Store version](https://apps.apple.com/app/id6748584483), on the same App Store record as Talky iOS (universal purchase).
+> ⬇️ **[Download on the Mac App Store](https://apps.apple.com/app/id6748584483)** (macOS 26+). It is the only place to download it, on the same App Store record as Talky iOS: one purchase covers iPhone, iPad and Mac.
 
 | Walkie: Night Ops backdrop | World-band radio: 535 stations | Walkie: Olive Drab backdrop |
 |---|---|---|
