@@ -4,10 +4,12 @@
 
 <img src="docs/screenshots/ios/app_icon.jpg" alt="Talky" width="120">
 
+[<img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="70">](https://play.google.com/store/apps/details?id=com.immaginet.talky.android)
+
 [![Website](https://img.shields.io/badge/Website-walkie--talky.vercel.app-7cf9de.svg?style=flat&logo=vercel&logoColor=white)](https://walkie-talky.vercel.app)
 [![App Store](https://img.shields.io/badge/App%20Store-Free%20Download-0a84ff.svg?style=flat&logo=appstore&logoColor=white)](https://apps.apple.com/app/id6748584483)
 [![iOS](https://img.shields.io/badge/iOS-15.6+-blue.svg)](https://developer.apple.com/ios/)
-[![Google Play](https://img.shields.io/badge/Google%20Play-in%20review-3ddc84.svg?logo=googleplay&logoColor=white)](#-android)
+[![Google Play](https://img.shields.io/badge/Google%20Play-Free%20Download-3ddc84.svg?style=flat&logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.immaginet.talky.android)
 [![macOS](https://img.shields.io/badge/macOS-26+%20(macTalky)-9aa0a6.svg?logo=apple&logoColor=white)](#-mactalky-macos)
 [![watchOS](https://img.shields.io/badge/watchOS-Talky%204.1%20beta-9aa0a6.svg?logo=apple&logoColor=white)](#-new-in-talky-41-beta-talky-on-the-apple-watch)
 [![Swift](https://img.shields.io/badge/Swift-5.9+-orange.svg)](https://swift.org/)
@@ -23,6 +25,7 @@
 
 **Website**: <https://walkie-talky.vercel.app>
 **App Store**: [Talky: Walkie Talkie, Radio](https://apps.apple.com/app/id6748584483) · Free · Bundle ID `com.immaginet.talky`
+**Google Play**: [Talky: Walkie Talkie, CB Radio](https://play.google.com/store/apps/details?id=com.immaginet.talky.android) · Free · Android 10+
 **Repository**: <https://github.com/andreapianidev/WalkieTalkie>
 
 ---
@@ -212,10 +215,11 @@ If you run a KiwiSDR or a Mumble server and would rather Talky did not use it, o
 
 Talky for Android lives in [`Android/`](Android/) inside this same repo, under the **same [PolyForm Noncommercial License](LICENSE)** as the iOS app.
 
-> 🟢 **Coming to Google Play.** Talky 1.8.1 is in Google's review now. The link
-> will be here as soon as it is published, and **Google Play will be the only
-> place to download the Android app**: automatic updates, and Talky Pro bought
-> through the store. New versions are no longer published here as APK files.
+[<img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="70">](https://play.google.com/store/apps/details?id=com.immaginet.talky.android)
+
+> 🟢 **[Talky is on Google Play](https://play.google.com/store/apps/details?id=com.immaginet.talky.android)**, free, for Android 10 and later. It is the
+> only place to download the Android app: automatic updates, and Talky Pro bought
+> through the store. This repository no longer carries APK files.
 >
 > The code stays public: you can read it, build it and change it for
 > noncommercial use. What changed in each version is in [`CHANGELOG.md`](CHANGELOG.md).

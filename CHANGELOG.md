@@ -11,7 +11,7 @@ own version line, so each has its own section below, newest first.
    string, a colour, a comment: always. A build number raised later, on its own,
    no longer says which work it belongs to.
 2. **The marketing version** (`versionName`, `MARKETING_VERSION`) goes up when
-   the work actually reaches a person: an App Store release, a published APK.
+   the work actually reaches a person: an App Store or Google Play release.
 3. **Nothing is released without an entry here first.** If it was worth shipping
    it is worth one line explaining what changes for whoever installs it.
 4. Entries say **what changes for the user**, not what changed in the code.
@@ -24,7 +24,7 @@ releases and from the git history, so they are less detailed than what follows.
 
 ## Talky Android
 
-### [1.8.1] (38) · sent to Google Play review on 2026-12-27, replaces 1.8
+### [1.8.1] (38) · on Google Play, sent for review on 2026-12-27, replaces 1.8
 
 - Hear who's talking now: on HF and on CB one button looks through many receivers at once
   and stops where it recognises a human voice, in any language. When nobody is talking on

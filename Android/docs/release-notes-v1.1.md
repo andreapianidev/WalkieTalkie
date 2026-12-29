@@ -19,7 +19,5 @@ existing AdMob and Firebase integrations.
 
 ## Install
 
-Download `Talky-Android-v1.1.apk` from this release. On first sideload, Android
-may ask you to permit installation from the browser or file manager you used.
-
-Minimum supported version: Android 11 (API 30).
+Talky for Android is on [Google Play](https://play.google.com/store/apps/details?id=com.immaginet.talky.android), for Android 10 and later.
+The APK of this version is no longer offered.
