@@ -547,6 +547,10 @@ Sandboxed, no ads, no tracking.
 
 ## Talky iOS
 
+### [next] (210)
+
+- Apple Watch: a phone call or a headphone change just as a room message starts can no longer close Talky on the wrist.
+
 ### [4.7.2] (209), with macTalky 4.7.2 · replaces 4.7.1
 
 - The talk button opens the microphone as soon as you touch it. iOS held the touch back for up to 0.8 seconds,

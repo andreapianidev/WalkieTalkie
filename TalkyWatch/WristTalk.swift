@@ -173,7 +173,7 @@ nonisolated final class WristTalk: @unchecked Sendable {
         guard !waiting.isEmpty, mouth.isRunning else { return }
         waiting.forEach(schedule)
         waiting = []
-        if !player.isPlaying { player.play() }
+        if !player.isPlaying { player.playIfRunning() }
         #if DEBUG
         if ShotMode.tone { WristMeter.log.notice("altoparlante: \(self.player.isPlaying && self.mouth.isRunning ? "suona" : "MUTO")") }
         #endif
@@ -209,5 +209,13 @@ nonisolated final class WristTalk: @unchecked Sendable {
         } catch {
             return false
         }
+    }
+}
+
+private extension AVAudioPlayerNode {
+    /// Come in MicTap.swift, che il Watch non compila: a motore fermo `play()` chiude l'app.
+    nonisolated func playIfRunning() {
+        guard engine?.isRunning == true else { return }
+        if #available(watchOS 27.0, macOS 27.0, *) { try? playAudio() } else { play() }
     }
 }
