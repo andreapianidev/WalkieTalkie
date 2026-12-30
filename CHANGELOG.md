@@ -209,6 +209,10 @@ Analytics and Crashlytics. No Pro tier, no Live Activities, one base theme.
 
 ## macTalky (macOS)
 
+### (204), with Talky iOS (204) · unreleased
+
+- Stopping or changing a radio station could, now and then, close Talky. Fixed.
+
 ### (202) · unreleased
 
 - In Settings, "Talky for Android" opens Google Play instead of the GitHub releases,
@@ -524,6 +528,10 @@ Sandboxed, no ads, no tracking.
 ---
 
 ## Talky iOS
+
+### (204), with macTalky (204) · unreleased
+
+- Stopping or changing a radio station could, now and then, close Talky. Fixed.
 
 ### (203) · unreleased
 

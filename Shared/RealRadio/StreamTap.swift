@@ -48,10 +48,19 @@ nonisolated final class StreamTap: NSObject, URLSessionDataDelegate, @unchecked 
     }
 
     func stop() {
-        hlsTask?.cancel()
-        hlsTask = nil
-        session?.invalidateAndCancel()
+        let ending = session
         session = nil
+        guard let hls = hlsTask else {
+            ending?.invalidateAndCancel()
+            return
+        }
+        hlsTask = nil
+        hls.cancel()
+        // Chiusa mentre il giro HLS sta per chiederle un segmento, la sessione solleva un'eccezione e l'app si chiude.
+        Task {
+            await hls.value
+            ending?.invalidateAndCancel()
+        }
     }
 
     // MARK: stream continui (Icecast, Shoutcast)
