@@ -173,6 +173,9 @@ final class IAPManager: ObservableObject {
                 case .verified(let transaction):
                     await record(transaction)
 
+                    // Firebase does not see StoreKit 2 purchases by itself: without
+                    // this its revenue only counts renewals.
+                    Analytics.logTransaction(transaction)
                     Analytics.logEvent("purchase_completed", parameters: [
                         "product_id": product.id,
                         "revenue": NSDecimalNumber(decimal: product.price).doubleValue
@@ -250,6 +253,9 @@ final class IAPManager: ObservableObject {
                 case .verified(let transaction):
                     await record(transaction)
 
+                    // Firebase does not see StoreKit 2 purchases by itself: without
+                    // this its revenue only counts renewals.
+                    Analytics.logTransaction(transaction)
                     Analytics.logEvent("themes_pack_purchase_completed", parameters: [
                         "product_id": product.id,
                         "revenue": NSDecimalNumber(decimal: product.price).doubleValue

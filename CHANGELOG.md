@@ -525,6 +525,12 @@ Sandboxed, no ads, no tracking.
 
 ## Talky iOS
 
+### (203) · unreleased
+
+- Purchases are reported to Firebase as revenue. Until now Firebase only counted
+  renewals, so its figure was far below what the App Store paid. Nothing changes
+  for the user.
+
 ### (202), with macTalky (202) · unreleased
 
 - Same build number as the Mac app, nothing changes on iPhone and iPad.
