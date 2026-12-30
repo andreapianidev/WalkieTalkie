@@ -93,19 +93,15 @@ struct MenuBarPanel: View {
         .frame(height: 52)
         .contentShape(RoundedRectangle(cornerRadius: 12))
         .scaleEffect(pttPressed ? 0.98 : 1)
-        .gesture(
-            DragGesture(minimumDistance: 0)
-                .onChanged { _ in
-                    // Half-duplex: niente TX mentre un peer sta trasmettendo.
-                    guard !pttPressed, !receiving else { return }
-                    pttPressed = true
-                    engine.startTransmitting()
-                }
-                .onEnded { _ in
-                    pttPressed = false
-                    engine.stopTransmitting()
-                }
-        )
+        .holdToTalk {
+            // Half-duplex: niente TX mentre un peer sta trasmettendo.
+            guard !pttPressed, !receiving else { return }
+            pttPressed = true
+            engine.startTransmitting()
+        } onRelease: {
+            pttPressed = false
+            engine.stopTransmitting()
+        }
         .animation(.easeOut(duration: 0.15), value: active)
         .animation(.easeOut(duration: 0.15), value: receiving)
     }

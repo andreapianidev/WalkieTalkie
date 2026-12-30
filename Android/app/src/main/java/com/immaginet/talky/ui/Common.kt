@@ -67,6 +67,10 @@ fun Context.openAppSettings() {
     }
 }
 
+fun Context.openWifiPanel() {
+    runCatching { startActivity(Intent(Settings.Panel.ACTION_WIFI)) }
+}
+
 fun Context.openNotificationSettings() {
     runCatching {
         startActivity(

@@ -430,9 +430,7 @@ struct PairingGuide: View {
         }
         .frame(width: 240, height: 210)
         .contentShape(Circle())
-        .gesture(DragGesture(minimumDistance: 0)
-            .onChanged { _ in press() }
-            .onEnded { _ in release() })
+        .holdToTalk(onPress: press, onRelease: release)
         .accessibilityElement()
         .accessibilityLabel(Tour.text("guide_hold"))
         .accessibilityAddTraits(.isButton)

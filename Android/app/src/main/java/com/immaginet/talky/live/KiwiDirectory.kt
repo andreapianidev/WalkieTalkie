@@ -123,6 +123,8 @@ class KiwiDirectory(private val cache: File) {
             if (bands.size != 2 || bands[0] > 100_000 || bands[1] < 29_000_000) return null
             val gps = s("gps").trim(' ', '(', ')').split(',').mapNotNull { it.trim().toDoubleOrNull() }
             if (gps.size != 2 || (gps[0] == 0.0 && gps[1] == 0.0)) return null
+            // toDouble legge anche "NaN", e la distanza arrotondata chiuderebbe l'app.
+            if (gps[0] !in -90.0..90.0 || gps[1] !in -180.0..180.0 || url.port > 65_535) return null
             return KiwiReceiver(
                 id = s("id").ifEmpty { host },
                 name = s("name").trim(),

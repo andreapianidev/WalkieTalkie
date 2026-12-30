@@ -14,6 +14,14 @@ sealed interface KiwiFrame {
         const val SOUND_HEADER = 10
         private const val WATERFALL_HEADER = 16
         private const val COMPRESSED = 0x10
+        val RATES = 4_000.0..192_000.0
+
+        /** I Kiwi arrivano a 14. */
+        const val DEEPEST_ZOOM = 20
+
+        /** Un numero mandato dal ricevitore, se e' credibile: toDouble legge anche "Infinity" e "NaN". */
+        fun number(params: Map<String, String?>, name: String, range: ClosedFloatingPointRange<Double>): Double? =
+            params[name]?.toDoubleOrNull()?.takeIf { it in range }
 
         fun parse(data: ByteArray): KiwiFrame? {
             if (data.size < 3) return null

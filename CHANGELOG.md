@@ -24,9 +24,11 @@ releases and from the git history, so they are less detailed than what follows.
 
 ## Talky Android
 
-### [next] (40) · not sent yet
+### [1.8.2] (41) · replaces 1.8.1
 
 - Talky no longer closes by itself while opening, which could happen now and then.
+- If the phone cannot give Talky a speaker for a moment, the voice is skipped and Talky
+  stays open. The same goes for a far away radio receiver that sends impossible numbers.
 
 ### [1.8.1] (38) · on Google Play, sent for review on 2026-12-27, replaces 1.8
 
@@ -209,12 +211,15 @@ Analytics and Crashlytics. No Pro tier, no Live Activities, one base theme.
 
 ## macTalky (macOS)
 
-### (204), with Talky iOS (204) · unreleased
+### [4.7.2] (205), with Talky iOS 4.7.2 · replaces 4.7.1
 
 - Stopping or changing a radio station could, now and then, close Talky. Fixed.
-
-### (202) · unreleased
-
+- A very long number typed as a CB frequency closed Talky. Now it says the frequency is wrong.
+- A receiver or a room server that sends impossible numbers no longer closes Talky.
+- Switching to another app while holding the talk button or the space bar ends the message.
+  Before, the microphone could stay open.
+- Unplugging the headphones while someone is talking is safer: Talky checks that the sound
+  output is there before playing.
 - In Settings, "Talky for Android" opens Google Play instead of the GitHub releases,
   where there is nothing to download any more. macTalky itself is only on the Mac App Store.
 
@@ -529,19 +534,22 @@ Sandboxed, no ads, no tracking.
 
 ## Talky iOS
 
-### (204), with macTalky (204) · unreleased
+### [4.7.2] (205), with macTalky 4.7.2 · replaces 4.7.1
 
 - Stopping or changing a radio station could, now and then, close Talky. Fixed.
-
-### (203) · unreleased
-
+- A very long number typed as a CB frequency closed Talky. Now it says the frequency is wrong.
+- A receiver or a room server that sends impossible numbers no longer closes Talky.
+- Letting go of the talk button could, rarely, close Talky while it was still writing your voice. Fixed.
+- Long messages to an Android phone or a Mac arrive whole. They were cut after 11 seconds,
+  and nobody was told.
+- If something interrupts you while you hold the talk button (Control Center, a system alert,
+  another app), the message ends there and is sent. Before, the microphone could stay open.
+- Control Center or a system alert no longer drops the link with an Android phone or a Mac.
+- Unplugging the headphones while someone is talking is safer: Talky checks that the sound
+  output is there before playing.
 - Purchases are reported to Firebase as revenue. Until now Firebase only counted
   renewals, so its figure was far below what the App Store paid. Nothing changes
   for the user.
-
-### (202), with macTalky (202) · unreleased
-
-- Same build number as the Mac app, nothing changes on iPhone and iPad.
 
 ### [4.7.1] (201, App Store build 304) · sent for review on 2026-12-27, replaces 4.7
 

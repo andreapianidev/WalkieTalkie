@@ -85,7 +85,7 @@ class MainActivity : ComponentActivity() {
         val fromRecents = intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0
         link = if (savedInstanceState != null) savedInstanceState.getString(PENDING_LINK)
         else intent.dataString.takeUnless { fromRecents }
-        ContextCompat.startForegroundService(this, TalkyForegroundService.intent(applicationContext))
+        TalkyForegroundService.startIfAllowed(this)
         val settings = TalkySettings(this)
         setContent { TalkyRoot(talkyService, settings) }
     }

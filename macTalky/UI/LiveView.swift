@@ -339,14 +339,8 @@ struct LiveView: View {
         }
     }
 
-    /// Accetta "27.555", "27,555" e anche "27555" (kHz).
     private func tuneTyped() {
-        let text = typedFrequency.replacingOccurrences(of: ",", with: ".").trimmingCharacters(in: .whitespaces)
-        guard let value = Double(text) else {
-            typedWrong = true
-            return
-        }
-        typedWrong = !live.tuneCB(hz: Int((value < 100 ? value * 1_000_000 : value * 1000).rounded()))
+        typedWrong = !(CitizensBand.typed(typedFrequency).map(live.tuneCB(hz:)) ?? false)
     }
 
     private var mainControls: some View {

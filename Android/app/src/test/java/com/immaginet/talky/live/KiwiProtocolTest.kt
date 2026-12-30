@@ -57,6 +57,32 @@ class KiwiProtocolTest {
     }
 
     @Test
+    fun `numbers that cannot be true are refused`() {
+        val sent = KiwiFrame.params("a=NaN b=Infinity c=0 d=-12000 e=1e300 f=12001.135 g")
+        for (name in listOf("a", "b", "c", "d", "e", "g", "missing")) {
+            assertNull(name, KiwiFrame.number(sent, name, KiwiFrame.RATES))
+        }
+        assertEquals(12001.135, KiwiFrame.number(sent, "f", KiwiFrame.RATES)!!, 1e-9)
+    }
+
+    @Test
+    fun `receivers without a real place or port are left out`() {
+        fun list(gps: String, url: String) = KiwiDirectory.parse(
+            "var x = [{\"offline\":\"no\",\"status\":\"active\",\"url\":\"$url\",\"bands\":\"0-30000000\",\"gps\":\"$gps\"},]"
+        )
+        assertEquals(1, list("(45.0, 9.0)", "http://kiwi.example:8073").size)
+        assertEquals(0, list("(NaN, 9.0)", "http://kiwi.example:8073").size)
+        assertEquals(0, list("(45.0, Infinity)", "http://kiwi.example:8073").size)
+        assertEquals(0, list("(45.0, 9.0)", "http://kiwi.example:99999").size)
+    }
+
+    @Test
+    fun `a typed frequency can be anything`() {
+        assertEquals(27_555_000, CitizensBand.parseTyped("27,555"))
+        for (text in listOf("NaN", "Infinity", "1e300", "9".repeat(40), "-1", "")) assertNull(text, CitizensBand.parseTyped(text))
+    }
+
+    @Test
     fun `passband and mode follow the emission`() {
         assertEquals(-3000..-300, KiwiFrame.passband(Tuning(7_000_000, Emission.LSB, 2700)))
         assertEquals(-4500..4500, KiwiFrame.passband(Tuning(7_000_000, Emission.AM, 2250)))

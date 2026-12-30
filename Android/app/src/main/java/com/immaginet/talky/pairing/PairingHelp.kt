@@ -1,10 +1,6 @@
 package com.immaginet.talky.pairing
 
-import android.content.Context
-import android.content.Intent
-import android.net.Uri
 import android.os.SystemClock
-import android.provider.Settings
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -32,6 +28,8 @@ import com.immaginet.talky.R
 import com.immaginet.talky.mayFindNearby
 import com.immaginet.talky.net.CrossPlatformWalkieManager
 import com.immaginet.talky.net.Motivo
+import com.immaginet.talky.ui.openAppSettings
+import com.immaginet.talky.ui.openWifiPanel
 import com.immaginet.talky.ui.theme.LocalPalette
 import kotlinx.coroutines.delay
 
@@ -88,7 +86,7 @@ fun PairingHelp(
                         fontWeight = FontWeight.Bold
                     )
                     Text(stringResource(R.string.walkie_pairing_denied_body), color = palette.text)
-                    WalkieButton(stringResource(R.string.ios_pairing_open_settings)) { openAppSettings(context) }
+                    WalkieButton(stringResource(R.string.ios_pairing_open_settings)) { context.openAppSettings() }
                 }
                 PairingAdvice.NO_NETWORK -> {
                     Text(
@@ -98,7 +96,7 @@ fun PairingHelp(
                     )
                     Text(stringResource(R.string.walkie_pairing_no_wifi_body), color = palette.text)
                     WalkieButton(stringResource(R.string.ios_pairing_open_settings)) {
-                        context.startActivity(Intent(Settings.Panel.ACTION_WIFI))
+                        context.openWifiPanel()
                     }
                 }
                 PairingAdvice.SEARCHING, PairingAdvice.CHECKLIST -> {
@@ -182,13 +180,4 @@ private fun Checklist(onRooms: (() -> Unit)?) {
             Text(stringResource(R.string.ios_pairing_open_rooms), color = palette.accent)
         }
     }
-}
-
-private fun openAppSettings(context: Context) {
-    context.startActivity(
-        Intent(
-            Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-            Uri.fromParts("package", context.packageName, null)
-        )
-    )
 }

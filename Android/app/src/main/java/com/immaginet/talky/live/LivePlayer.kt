@@ -7,6 +7,7 @@ import android.media.AudioFormat
 import android.media.AudioManager
 import android.media.AudioTrack
 import android.os.Build
+import android.util.Log
 import com.immaginet.talky.audio.Silence
 import kotlin.concurrent.thread
 
@@ -86,9 +87,16 @@ class LivePlayer(context: Context, private val onFocusLost: () -> Unit) {
                 val rate = buffer.sampleRate
                 val out = if (current?.sampleRate == rate) current else {
                     current?.release()
+                    track = null
                     written = 0
                     applied = -1f
-                    newTrack(rate).also { track = it }
+                    val fresh = newTrack(rate)
+                    if (fresh == null) {
+                        buffer.clear()
+                        Thread.sleep(500)
+                        continue
+                    }
+                    fresh.also { track = it }
                 }
                 val wanted = Silence.gain(volume)
                 if (applied != wanted) {
@@ -103,7 +111,15 @@ class LivePlayer(context: Context, private val onFocusLost: () -> Unit) {
         }
     }
 
-    private fun newTrack(rate: Int): AudioTrack {
+    /** Null se il telefono non da' un altoparlante, per esempio con troppe app che suonano: si riprova, senza chiudersi. */
+    private fun newTrack(rate: Int): AudioTrack? = try {
+        openTrack(rate)
+    } catch (refused: RuntimeException) {
+        Log.w("Talky", "altoparlante non disponibile", refused)
+        null
+    }
+
+    private fun openTrack(rate: Int): AudioTrack {
         val format = AudioFormat.Builder()
             .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
             .setSampleRate(rate)

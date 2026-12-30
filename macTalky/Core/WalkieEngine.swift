@@ -132,7 +132,8 @@ final class WalkieEngine: NSObject, ObservableObject {
     // Audio capture
     private var captureEngine: AVAudioEngine?
     private var captureConverter: AVAudioConverter?
-    private let captureAccumulator = PCMAccumulator()
+    /// 10,5 s: il frame TALKY1 arriva a 1 MB in PCM16, oltre si taglia.
+    private let captureAccumulator = PCMAccumulator(seconds: 10.5)
     private var transmitTimer: Timer?
     private var transmitStartDate: Date?
 
@@ -803,8 +804,7 @@ final class WalkieEngine: NSObject, ObservableObject {
         // buffer prima di partire, altrimenti il node va in underrun a ogni
         // esitazione della rete. Un frame unico (iOS) supera subito la soglia.
         if !playbackStarted, Double(queuedFrames) / Constant.sampleRate >= Constant.prerollSeconds {
-            playbackStarted = true
-            node.play()
+            playbackStarted = node.playIfRunning()
         }
     }
 
@@ -862,8 +862,7 @@ final class WalkieEngine: NSObject, ObservableObject {
 
         // Trasmissione più corta del pre-roll: parti comunque.
         if !playbackStarted, queuedFrames > 0, idle >= Constant.prerollTimeout {
-            playbackStarted = true
-            playbackNode?.play()
+            playbackStarted = playbackNode?.playIfRunning() ?? false
         }
 
         if playbackStarted, queuedFrames <= 0, idle >= Constant.receiveTailSeconds {
@@ -1099,40 +1098,5 @@ extension WalkieEngine: NetServiceBrowserDelegate {
     func netServiceBrowser(_ browser: NetServiceBrowser, didNotSearch errorDict: [String: NSNumber]) {
         logger.logNetworkWarning("TALKY1 browser failed: \(errorDict)")
         setStatus(MacString.stDiscovery.text)
-    }
-}
-
-// MARK: - PCMAccumulator
-
-/// Accumulatore thread-safe per i buffer PCM provenienti dal thread audio realtime.
-/// `nonisolated` esplicito: il progetto usa default-MainActor isolation, ma questo
-/// oggetto è toccato dal tap audio fuori dal main thread.
-final class PCMAccumulator: @unchecked Sendable {
-    private let lock = NSLock()
-    private var data = Data()
-    /// 10.5 s di Float32 mono @48kHz — oltre, la trasmissione viene troncata
-    /// (il frame TALKY1 max è 1 MB in PCM16).
-    private let maxBytes = Int(48000 * 10.5) * MemoryLayout<Float32>.size
-
-    func reset() {
-        lock.lock()
-        data = Data()
-        lock.unlock()
-    }
-
-    func append(_ chunk: Data) {
-        lock.lock()
-        if data.count < maxBytes {
-            data.append(chunk.prefix(maxBytes - data.count))
-        }
-        lock.unlock()
-    }
-
-    func drain() -> Data {
-        lock.lock()
-        let out = data
-        data = Data()
-        lock.unlock()
-        return out
     }
 }

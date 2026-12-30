@@ -76,7 +76,8 @@ nonisolated enum KiwiDirectory {
 
         let gps = s("gps").trimmingCharacters(in: CharacterSet(charactersIn: "() "))
             .split(separator: ",").compactMap { Double($0.trimmingCharacters(in: .whitespaces)) }
-        guard gps.count == 2, !(gps[0] == 0 && gps[1] == 0) else { return nil }
+        guard gps.count == 2, !(gps[0] == 0 && gps[1] == 0),
+              (-90 ... 90).contains(gps[0]), (-180 ... 180).contains(gps[1]) else { return nil }
 
         return KiwiReceiver(
             id: s("id").isEmpty ? host : s("id"),
@@ -264,9 +265,9 @@ actor KiwiListener {
                 dropWaterfall()
                 return
             }
-            if let v = p["bandwidth"] ?? nil, let bw = Double(v), bw > 0 { kiwiBandwidth = bw }
-            if let v = p["wf_fft_size"] ?? nil, let n = Double(v), n > 0 { fftSize = n }
-            if let v = p["zoom_max"] ?? nil, let z = Double(v) { zoomMax = z }
+            if let bw = KiwiFrame.number(p, "bandwidth", in: 1e6 ... 1e8) { kiwiBandwidth = bw }
+            if let n = KiwiFrame.number(p, "wf_fft_size", in: 256 ... 65_536) { fftSize = n }
+            if let z = KiwiFrame.number(p, "zoom_max", in: 0 ... KiwiFrame.deepestZoom) { zoomMax = z }
             if p["wf_setup"] != nil, !wfReady {
                 wfReady = true
                 wf?.send("SET ident_user=Talky")
@@ -280,13 +281,14 @@ actor KiwiListener {
                 wf?.send("SET keepalive")
             }
         case let .waterfall(xBin, zoom, bins):
-            guard !bins.isEmpty else { return }
+            guard !bins.isEmpty, Double(zoom) <= KiwiFrame.deepestZoom else { return }
             if !spectrumTold {
                 spectrumTold = true
                 eventSink.yield(.spectrum(true))
             }
             // x_bin e' contato in fette dello zoom massimo, dal bordo a 0 Hz.
             let startHz = Double(xBin) * kiwiBandwidth / (fftSize * pow(2, zoomMax))
+            guard startHz <= kiwiBandwidth else { return }
             let binHz = kiwiBandwidth / (fftSize * pow(2, Double(zoom)))
             // Un byte per fetta: dBm + 255.
             eventSink.yield(.sweep(SpectrumSweep(startHz: startHz, binHz: binHz, dBm: bins.map { Float($0) - 255 })))
@@ -391,10 +393,14 @@ actor KiwiListener {
             refuse(.refused)
             return
         }
-        if let v = p["audio_rate"] ?? nil, let rate = Double(v) {
+        if let rate = KiwiFrame.number(p, "audio_rate", in: KiwiFrame.rates) {
             snd?.send("SET AR OK in=\(Int(rate)) out=44100")
         }
-        if let v = p["sample_rate"] ?? nil, let rate = Double(v) {
+        if p["sample_rate"] != nil {
+            guard let rate = KiwiFrame.number(p, "sample_rate", in: KiwiFrame.rates) else {
+                refuse(.refused)
+                return
+            }
             sampleRate = rate
             adpcm.reset()
             snd?.send("SET squelch=0 max=0")
@@ -490,6 +496,15 @@ nonisolated enum KiwiFrame {
     case other
 
     static let compressed: UInt8 = 0x10
+    static let rates = 4_000.0 ... 192_000.0
+    /// I Kiwi arrivano a 14.
+    static let deepestZoom = 20.0
+
+    /// Un numero mandato dal ricevitore, se e' credibile. Double legge anche "inf" e "nan", che in Int chiudono l'app.
+    static func number(_ p: [String: String?], _ name: String, in range: ClosedRange<Double>) -> Double? {
+        guard let text = p[name] ?? nil, let n = Double(text), range.contains(n) else { return nil }
+        return n
+    }
 
     static func parse(_ data: Data) -> KiwiFrame? {
         guard data.count >= 3 else { return nil }

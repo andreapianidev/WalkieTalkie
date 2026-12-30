@@ -193,7 +193,9 @@ nonisolated final class StreamTap: NSObject, URLSessionDataDelegate, @unchecked 
 
     static func targetDuration(_ text: String) -> Double {
         for line in text.split(whereSeparator: \.isNewline) where line.hasPrefix("#EXT-X-TARGETDURATION:") {
-            return Double(line.dropFirst("#EXT-X-TARGETDURATION:".count)) ?? 6
+            // Lo scrive il server: un numero smisurato non sta nei nanosecondi dell'attesa e chiuderebbe l'app.
+            guard let seconds = Double(line.dropFirst("#EXT-X-TARGETDURATION:".count)), (0 ... 60).contains(seconds) else { return 6 }
+            return seconds
         }
         return 6
     }

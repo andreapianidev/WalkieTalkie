@@ -68,6 +68,9 @@ struct WalkieView: View {
         }
         .onAppear(perform: installKeyMonitor)
         .onDisappear(perform: removeKeyMonitor)
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didResignActiveNotification)) { _ in
+            releaseSpacebar()
+        }
     }
 
     // MARK: - Channel display
@@ -169,19 +172,15 @@ struct WalkieView: View {
             .foregroundStyle(active || receiving ? Talky.coal : Talky.text)
         }
         .contentShape(Circle())
-        .gesture(
-            DragGesture(minimumDistance: 0)
-                .onChanged { _ in
-                    // Half-duplex: mentre un peer parla il tasto non arma il mic.
-                    guard !pttPressed, !receiving else { return }
-                    pttPressed = true
-                    engine.startTransmitting()
-                }
-                .onEnded { _ in
-                    pttPressed = false
-                    engine.stopTransmitting()
-                }
-        )
+        .holdToTalk {
+            // Half-duplex: mentre un peer parla il tasto non arma il mic.
+            guard !pttPressed, !receiving else { return }
+            pttPressed = true
+            engine.startTransmitting()
+        } onRelease: {
+            pttPressed = false
+            engine.stopTransmitting()
+        }
         .opacity(receiving ? 0.9 : 1)
         .animation(.easeOut(duration: 0.18), value: active)
         .animation(.easeOut(duration: 0.18), value: receiving)
@@ -354,9 +353,14 @@ struct WalkieView: View {
             NSEvent.removeMonitor(keyMonitor)
             self.keyMonitor = nil
         }
-        if engine.isTransmitting {
-            engine.stopTransmitting()
-        }
+        releaseSpacebar()
+    }
+
+    /// Il rilascio della barra arriva solo a chi ha il fuoco: cambiando app a barra
+    /// premuta non arriva, e il microfono resterebbe aperto.
+    private func releaseSpacebar() {
+        pttPressed = false
+        engine.stopTransmitting()
     }
 }
 

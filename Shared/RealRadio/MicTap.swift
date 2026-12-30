@@ -19,6 +19,43 @@ extension AVAudioInputNode {
     }
 }
 
+extension AVAudioPlayerNode {
+    /// Falso se il motore e' fermo: cuffie staccate o uscita cambiata un attimo prima. Li' `play()` puo' chiudere l'app.
+    @discardableResult
+    nonisolated func playIfRunning() -> Bool {
+        guard engine?.isRunning == true else { return false }
+        if #available(iOS 27.0, macOS 27.0, *) { return (try? playAudio()) != nil }
+        play()
+        return true
+    }
+}
+
+/// La voce registrata: il microfono la scrive dal suo thread mentre il principale la prende o la butta.
+nonisolated final class PCMAccumulator: @unchecked Sendable {
+    private let lock = NSLock()
+    private var data = Data()
+    private let maxBytes: Int
+
+    init(seconds: Double = .infinity) {
+        maxBytes = seconds.isFinite ? Int(VoiceResampler.rate * seconds) * MemoryLayout<Float32>.size : .max
+    }
+
+    func reset() { lock.withLock { data = Data() } }
+
+    func append(_ chunk: Data) {
+        lock.withLock {
+            if data.count < maxBytes { data.append(chunk.prefix(maxBytes - data.count)) }
+        }
+    }
+
+    func drain() -> Data {
+        lock.withLock {
+            defer { data = Data() }
+            return data
+        }
+    }
+}
+
 /// La voce come viaggia fra i telefoni: Float32 mono a 48 kHz, qualunque sia il microfono.
 nonisolated final class VoiceResampler {
     static let rate: Double = 48_000

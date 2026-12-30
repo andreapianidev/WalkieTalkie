@@ -79,6 +79,15 @@ class TalkyForegroundService : Service() {
         fun intent(applicationContext: Context): Intent =
             Intent(applicationContext, TalkyForegroundService::class.java)
 
+        /** Android lo nega a un'app che in quell'istante non e' davanti: si riprova quando la schermata torna visibile. */
+        fun startIfAllowed(context: Context) {
+            try {
+                ContextCompat.startForegroundService(context, intent(context.applicationContext))
+            } catch (refused: IllegalStateException) {
+                Log.w("Talky", "avvio del servizio negato", refused)
+            }
+        }
+
         fun playIntent(context: Context, stationId: Int): Intent = intent(context)
             .setAction(ACTION_PLAY)
             // Due PendingIntent con soli extra diversi sarebbero lo stesso.
@@ -375,7 +384,7 @@ class TalkyForegroundService : Service() {
         appVisible = true
         talkerAlerts.clear()
         // Dopo uno stop per inattivita' il solo bind non basta: deve restare avviato.
-        if (!isStopped) ContextCompat.startForegroundService(this, intent(applicationContext))
+        if (!isStopped) startIfAllowed(this)
     }
 
     private fun resumeWalkie() {

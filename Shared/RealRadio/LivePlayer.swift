@@ -117,7 +117,7 @@ nonisolated final class LivePlayer: @unchecked Sendable {
         holding = []
         holdingFrames = 0
         batch.forEach(schedule)
-        if !player.isPlaying { player.play() }
+        if !player.isPlaying { player.playIfRunning() }
     }
 
     private func resume() {

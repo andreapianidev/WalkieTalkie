@@ -28,12 +28,31 @@ final class VoceUITests: XCTestCase {
         sleep(UInt32(ProcessInfo.processInfo.environment["ATTESA"] ?? "") ?? 12)
         scrivi("collegato")
         XCTAssertFalse(app.alerts.firstMatch.exists, "una finestra copre il tasto")
+        // PREMI: oltre 11 secondi la voce verso Android e Mac parte a pezzi, e deve arrivare tutta.
+        let secondi = ProcessInfo.processInfo.environment["PREMI"].flatMap(TimeInterval.init) ?? 5
         for giro in 1...2 {
             print("PREMO \(giro)")
-            tasto.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).press(forDuration: 5)
+            tasto.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).press(forDuration: secondi)
             print("LASCIO \(giro)")
             sleep(2)
         }
+        scrivi("dopo")
+    }
+
+    /// voce_da_iphone.sh apre un'altra app a dito premuto: il tocco si annulla e il messaggio deve chiudersi li'.
+    func testAnnullato() {
+        app.launchArguments = ["-screenshotMode", "YES", "-talky_is_radio_mode", "NO"]
+        app.launch()
+        let tasti = (ProcessInfo.processInfo.environment["TASTI"] ?? "HOLD").split(separator: "|").map(String.init)
+        let tasto = app.staticTexts.matching(NSPredicate(format: "label IN %@", tasti)).firstMatch
+        XCTAssertTrue(tasto.waitForExistence(timeout: 8))
+        sleep(UInt32(ProcessInfo.processInfo.environment["ATTESA"] ?? "") ?? 12)
+        scrivi("collegato")
+        print("PREMO")
+        tasto.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).press(forDuration: 14)
+        print("LASCIO")
+        app.activate()
+        XCTAssertTrue(tasto.waitForExistence(timeout: 5), "il tasto e' rimasto giu'")
         scrivi("dopo")
     }
 

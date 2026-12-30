@@ -32,6 +32,11 @@ nonisolated struct Trasmissione {
         static let audioPonte = 48_000 * 4 * 30
     }
 
+    /// Il PCM16 di un messaggio nei frame che ogni Talky accetta. `massimo` e' pari: un campione non si spezza.
+    static func pezzi(_ pcm16: Data, da massimo: Int) -> [Data] {
+        stride(from: 0, to: pcm16.count, by: massimo).map { Data(pcm16.dropFirst($0).prefix(massimo)) }
+    }
+
     let id: String
     /// uid di chi ha parlato, e il suo nome da mostrare a chi ascolta.
     let origine: String

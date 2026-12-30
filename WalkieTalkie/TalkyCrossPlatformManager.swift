@@ -175,22 +175,23 @@ final class TalkyCrossPlatformManager: NSObject, ObservableObject {
             }
             guard !scelte.isEmpty else { return }
 
-            var pcm16 = self.convertFloat32ToPCM16LE(data)
-            if pcm16.count > Self.maxFrameBytes {
-                pcm16 = pcm16.prefix(Self.maxFrameBytes)
-            }
+            let pcm16 = self.convertFloat32ToPCM16LE(data)
             guard !pcm16.isEmpty else { return }
+            // In un frame solo ci stanno 11 secondi: di piu' va a pezzi, come fa Android, e si chiude con AUDIO_END.
+            let pezzi = Trasmissione.pezzi(pcm16, da: Self.maxFrameBytes)
 
             var fields = trasmissione.campi
             fields["byteCount"] = "\(pcm16.count)"
             fields["sampleRate"] = "48000"
             fields["channels"] = "1"
             fields["encoding"] = "pcm_s16le"
+            if pezzi.count > 1 { fields[Trasmissione.Chiave.flusso] = "1" }
             let meta = self.encodeLine(type: "AUDIO_META", fields: fields)
 
             for connection in scelte.values.compactMap(\.last) {
                 self.sendFrame(Data(meta.utf8), on: connection)
-                self.sendFrame(pcm16, on: connection)
+                pezzi.forEach { self.sendFrame($0, on: connection) }
+                if pezzi.count > 1 { self.sendFrame(Data(self.encodeLine(type: "AUDIO_END", fields: [:]).utf8), on: connection) }
             }
 
             self.logger.logAudioInfo("Cross-platform audio inviato: \(pcm16.count) bytes a \(scelte.count) peer")

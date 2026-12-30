@@ -12,6 +12,7 @@ import android.media.AudioTrack
 import android.media.MediaRecorder
 import android.os.Build
 import android.os.Process
+import android.util.Log
 import java.io.Closeable
 import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.TimeUnit
@@ -155,6 +156,12 @@ class AudioManager(
                     if (chunk.size < PREROLL_BYTES) Thread.sleep(PREROLL_MS)
                     track = newTrack()
                 }
+                if (track == null) {
+                    queuedBytes.addAndGet(-chunk.size)
+                    focus?.let(system::abandonAudioFocusRequest)
+                    onReceiving(false)
+                    continue
+                }
                 track.setVolume(Silence.gain())
                 track.write(chunk, 0, chunk.size, AudioTrack.WRITE_BLOCKING)
                 queuedBytes.addAndGet(-chunk.size)
@@ -167,7 +174,15 @@ class AudioManager(
         }
     }
 
-    private fun newTrack(): AudioTrack {
+    /** Null se il telefono non da' un altoparlante: si perde il messaggio, l'app resta aperta. */
+    private fun newTrack(): AudioTrack? = try {
+        openTrack()
+    } catch (refused: RuntimeException) {
+        Log.w("Talky", "altoparlante non disponibile", refused)
+        null
+    }
+
+    private fun openTrack(): AudioTrack {
         val minimum = AudioTrack.getMinBufferSize(SAMPLE_RATE, AudioFormat.CHANNEL_OUT_MONO, ENCODING)
         return AudioTrack.Builder()
             .setAudioAttributes(speech)

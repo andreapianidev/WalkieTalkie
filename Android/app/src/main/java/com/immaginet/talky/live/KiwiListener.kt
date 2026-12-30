@@ -173,8 +173,10 @@ class KiwiListener(
             "down" in p -> return fail(LiveProblem.DOWN, refused = true)
             "redirect" in p -> return fail(LiveProblem.REFUSED, refused = true)
         }
-        p["audio_rate"]?.toDoubleOrNull()?.let { send(snd, "SET AR OK in=${it.toInt()} out=44100") }
-        val rate = p["sample_rate"]?.toDoubleOrNull() ?: return
+        KiwiFrame.number(p, "audio_rate", KiwiFrame.RATES)?.let { send(snd, "SET AR OK in=${it.toInt()} out=44100") }
+        if ("sample_rate" !in p) return
+        val rate = KiwiFrame.number(p, "sample_rate", KiwiFrame.RATES)
+            ?: return fail(LiveProblem.REFUSED, refused = true)
         sampleRate = Math.round(rate).toInt()
         adpcm.reset()
         ready = true
@@ -246,9 +248,9 @@ class KiwiListener(
             dropWaterfall()
             return
         }
-        p["bandwidth"]?.toDoubleOrNull()?.takeIf { it > 0 }?.let { bandwidthHz = it }
-        p["wf_fft_size"]?.toDoubleOrNull()?.takeIf { it > 0 }?.let { fftSize = it }
-        p["zoom_max"]?.toDoubleOrNull()?.let { zoomMax = it }
+        KiwiFrame.number(p, "bandwidth", 1e6..1e8)?.let { bandwidthHz = it }
+        KiwiFrame.number(p, "wf_fft_size", 256.0..65_536.0)?.let { fftSize = it }
+        KiwiFrame.number(p, "zoom_max", 0.0..KiwiFrame.DEEPEST_ZOOM.toDouble())?.let { zoomMax = it }
         if ("wf_setup" in p && !wfReady) {
             wfReady = true
             send(wf, "SET ident_user=Talky")
@@ -259,14 +261,15 @@ class KiwiListener(
     }
 
     private fun onWaterfall(frame: KiwiFrame.Waterfall) {
+        // xBin e' contato in fette dello zoom massimo, dal bordo a 0 Hz.
+        val startHz = frame.xBin * bandwidthHz / (fftSize * 2.0.pow(zoomMax))
+        if (frame.zoom > KiwiFrame.DEEPEST_ZOOM || startHz > bandwidthHz) return
         synchronized(this) {
             if (!spectrumTold) {
                 spectrumTold = true
                 emit(LiveEvent.Spectrum(true))
             }
         }
-        // xBin e' contato in fette dello zoom massimo, dal bordo a 0 Hz.
-        val startHz = frame.xBin * bandwidthHz / (fftSize * 2.0.pow(zoomMax))
         val binHz = bandwidthHz / (fftSize * 2.0.pow(frame.zoom))
         emit(LiveEvent.Sweep(SpectrumSweep(startHz, binHz, frame.dBm)))
     }

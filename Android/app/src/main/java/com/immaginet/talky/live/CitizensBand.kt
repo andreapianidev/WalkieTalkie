@@ -75,6 +75,7 @@ object CitizensBand {
     /** Accetta "27.555", "27,555" e anche "27555" (kHz). Null se non e' CB. */
     fun parseTyped(text: String): Int? {
         val value = text.replace(',', '.').trim().toDoubleOrNull() ?: return null
+        if (value.isNaN()) return null
         val hz = (if (value < 100) value * 1_000_000 else value * 1000).roundToInt()
         return hz.takeIf { it in dial }
     }

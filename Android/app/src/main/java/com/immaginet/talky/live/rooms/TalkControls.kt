@@ -5,7 +5,6 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -62,6 +61,7 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import com.immaginet.talky.R
 import com.immaginet.talky.ui.Lamp
 import com.immaginet.talky.ui.holdToTalk
+import com.immaginet.talky.ui.openAppSettings
 import com.immaginet.talky.ui.theme.LocalPalette
 
 /** Passa alla paywall la richiesta di Pro e la consuma. */
@@ -136,7 +136,7 @@ internal fun TalkControls(rooms: Rooms, state: RoomsState, compact: Boolean, onO
                 Text(stringResource(R.string.ios_mumble_listen_only), color = palette.textSecondary, fontSize = 12.sp)
             }
             if (state.micDenied) {
-                TextButton({ openAppSettings(context) }) {
+                TextButton({ context.openAppSettings() }) {
                     Text(stringResource(R.string.ios_mumble_mic_denied), color = Lamp.orange, fontSize = 12.sp)
                 }
             }
@@ -308,10 +308,6 @@ private fun RulesDialog(manners: MumbleManners, onClose: () -> Unit) {
         }
     )
 }
-
-private fun openAppSettings(context: Context) = context.startActivity(
-    Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null))
-)
 
 /** La segnalazione a chi gestisce Talky: una mail gia' scritta. [quote] e' il messaggio di cui ci si lamenta. */
 internal fun mailReport(context: Context, server: String, reason: String, quote: String = "") {

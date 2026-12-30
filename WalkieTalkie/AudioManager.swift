@@ -145,11 +145,11 @@ class AudioManager: ObservableObject {
         guard !player.isPlaying else { return }
         if Double(framesInCoda) / sampleRate >= Coda.preroll {
             avvioRitardato?.cancel()
-            player.play()
+            player.playIfRunning()
         } else if avvioRitardato == nil {
             let avvio = DispatchWorkItem { [weak self] in
                 self?.avvioRitardato = nil
-                if self?.playbackPlayerNode === player, !player.isPlaying { player.play() }
+                if self?.playbackPlayerNode === player, !player.isPlaying { player.playIfRunning() }
             }
             avvioRitardato = avvio
             DispatchQueue.main.asyncAfter(deadline: .now() + Coda.attesaPreroll, execute: avvio)

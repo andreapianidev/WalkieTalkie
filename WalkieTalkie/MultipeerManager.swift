@@ -79,6 +79,8 @@ class MultipeerManager: NSObject, ObservableObject {
     /// giri automatici e ripartenze della ricerca.
     private var orologio: Timer?
     private var attivaObserver: NSObjectProtocol?
+    private var backgroundObserver: NSObjectProtocol?
+    private var passataInBackground = false
     /// Abbiamo ceduto all'invito incrociato dell'altro: il nostro, che lui
     /// rifiuta, arriva qui come `.notConnected` e non e' un fallimento.
     private var cedutoIl: [MCPeerID: Date] = [:]
@@ -136,8 +138,7 @@ class MultipeerManager: NSObject, ObservableObject {
     // Audio
     private var audioEngine: AVAudioEngine?
     private var inputNode: AVAudioInputNode?
-    private var resampler = VoiceResampler()
-    private var recordedAudioData = Data()
+    private let recorded = PCMAccumulator()
     
     override init() {
         session = MCSession(peer: myPeerID, securityIdentity: nil, encryptionPreference: .optional)
@@ -174,6 +175,11 @@ class MultipeerManager: NSObject, ObservableObject {
         ) { [weak self] _ in
             self?.riprendiDopoPrimoPiano()
         }
+        backgroundObserver = NotificationCenter.default.addObserver(
+            forName: UIApplication.didEnterBackgroundNotification, object: nil, queue: .main
+        ) { [weak self] _ in
+            self?.passataInBackground = true
+        }
         // Le build 141 e 142 si fidavano di un uid annunciato in chiaro: via.
         UserDefaults.standard.removeObject(forKey: "multipeer_trusted_devices")
         // Quello che arriva intero da un Android o da un Mac passa anche agli
@@ -187,6 +193,7 @@ class MultipeerManager: NSObject, ObservableObject {
     
     deinit {
         if let attivaObserver { NotificationCenter.default.removeObserver(attivaObserver) }
+        if let backgroundObserver { NotificationCenter.default.removeObserver(backgroundObserver) }
         orologio?.invalidate()
         heartbeatTimer?.invalidate()
         session.delegate = nil
@@ -617,19 +624,6 @@ class MultipeerManager: NSObject, ObservableObject {
         logger.logNetworkInfo("Disconnesso da tutti i peer")
     }
     
-    // MARK: - Performance Optimization
-
-    /// Restituisce i dati audio invariati: il PCM viene già inviato come messaggio
-    /// reliable singolo da Multipeer e il framework si occupa di chunking/MTU.
-    /// La precedente "compressione" stride-skipping corrompeva il waveform (Float32
-    /// interleaved trattato come byte stream) producendo rumore su >4 peer.
-    /// Lo strato di caching basato su `Data.hashValue` era anch'esso fragile
-    /// (hash randomizzato per processo + collisioni → audio scambiato fra
-    /// utterance diverse). Una vera compressione audio richiede Opus/AAC.
-    func optimizeBandwidth(for audioData: Data) -> Data {
-        return audioData
-    }
-    
     // MARK: - Audio Methods
     
     private func setupAudio() {
@@ -693,13 +687,6 @@ class MultipeerManager: NSObject, ObservableObject {
         // Registra l'inizio della trasmissione per il tracking
         transmissionStartTime = Date()
 
-        // Da qui e fino a fine trasmissione nessun paywall può aprirsi: un
-        // walkie-talkie che interrompe chi sta parlando per vendergli qualcosa
-        // è esattamente il motivo per cui si prendono le stelle singole.
-        Task { @MainActor in
-            PaywallTriggerManager.shared.isConversationActive = true
-        }
-
         // Ferma e resetta l'audio engine se già attivo
         if let audioEngine = audioEngine, audioEngine.isRunning {
             inputNode?.removeTap(onBus: 0)
@@ -713,8 +700,15 @@ class MultipeerManager: NSObject, ObservableObject {
             return
         }
 
+        // Da qui e fino a fine trasmissione nessun paywall può aprirsi: un
+        // walkie-talkie che interrompe chi sta parlando per vendergli qualcosa
+        // è esattamente il motivo per cui si prendono le stelle singole.
+        Task { @MainActor in
+            PaywallTriggerManager.shared.isConversationActive = true
+        }
+
         do {
-            recordedAudioData = Data()
+            recorded.reset()
 
             guard let mic = inputNode.micFormat else {
                 let error = WalkieTalkieError.invalidAudioFormat
@@ -725,9 +719,9 @@ class MultipeerManager: NSObject, ObservableObject {
                 return
             }
 
-            resampler = VoiceResampler()
-            try inputNode.tapMic(format: mic) { [weak self] buffer, _ in
-                self?.accumulateAudioData(buffer)
+            let resampler = VoiceResampler()
+            try inputNode.tapMic(format: mic) { [recorded] buffer, _ in
+                recorded.append(resampler.pcm(from: buffer))
             }
             audioEngine.prepare()
             try audioEngine.start()
@@ -745,9 +739,7 @@ class MultipeerManager: NSObject, ObservableObject {
         inputNode.removeTap(onBus: 0)
         audioEngine.stop()
 
-        if !recordedAudioData.isEmpty {
-            sendAccumulatedAudio()
-        }
+        sendAccumulatedAudio()
         
         // Traccia l'uso del walkie talkie in Firebase
         if let startTime = transmissionStartTime {
@@ -773,30 +765,13 @@ class MultipeerManager: NSObject, ObservableObject {
 
         logger.logAudioInfo("Trasmissione audio arrestata.")
     }
-    
 
-
-    
-    private func accumulateAudioData(_ buffer: AVAudioPCMBuffer) {
-        guard buffer.frameLength > 0 else {
-            logger.logAudioDebug("Buffer audio vuoto, skip accumulo")
-            return
-        }
-        
-        let audioData = resampler.pcm(from: buffer)
-        recordedAudioData.append(audioData)
-        logger.logAudioDebug("Audio accumulato: \(audioData.count) bytes, totale: \(recordedAudioData.count) bytes")
-    }
-    
-
-    
     private func sendAccumulatedAudio() {
-        guard !recordedAudioData.isEmpty else {
+        let audio = recorded.drain()
+        guard !audio.isEmpty else {
             logger.logAudioDebug("Nessun audio da inviare")
             return
         }
-        let audio = optimizeBandwidth(for: recordedAudioData)
-        recordedAudioData = Data()
 
         let trasmissione = Trasmissione.nuova(nome: myPeerID.displayName)
         // Se ci torna indietro da un ponte non va suonato a chi l'ha detto.
@@ -1103,7 +1078,12 @@ extension MultipeerManager {
     }
 
     fileprivate func riprendiDopoPrimoPiano() {
+        let eraInBackground = passataInBackground
+        passataInBackground = false
         guard isBrowsing, connectedPeers.isEmpty, invitiInCoda.isEmpty else { return }
+        // Una finestra di sistema o il Centro di Controllo non sono uno schermo spento:
+        // ripartire qui staccava l'Android o il Mac con cui si stava parlando.
+        guard eraInBackground || TalkyCrossPlatformManager.shared.connectedPeerCount == 0 else { return }
         riavviaRicerca(motivo: "app tornata in primo piano")
         nuovaRicerca()
         avviaOrologio()

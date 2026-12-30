@@ -1101,25 +1101,18 @@ struct ContentView: View {
                 .scaleEffect(isTransmitting ? 0.95 : 1.0)
                 .animation(.easeInOut(duration: 0.1), value: isTransmitting)
                 .opacity(isPoweredOn ? 1.0 : 0.3)
-                .gesture(
-                    // Spento non trasmette
-                    !isPoweredOn ? nil : DragGesture(minimumDistance: 0)
-                        .onChanged { _ in
-                            if !isTransmitting && isPoweredOn && walkieBand == .local {
-                                // Controlla permessi prima di trasmettere
-                                if !audioManager.hasAudioPermission {
-                                    checkMicrophonePermission()
-                                    return
-                                }
-                                startTransmitting()
-                            }
-                        }
-                        .onEnded { _ in
-                            if isTransmitting {
-                                stopTransmitting()
-                            }
-                        }
-                )
+                // Spento non trasmette
+                .holdToTalk(enabled: isPoweredOn) {
+                    guard !isTransmitting, walkieBand == .local else { return }
+                    // Controlla permessi prima di trasmettere
+                    if !audioManager.hasAudioPermission {
+                        checkMicrophonePermission()
+                        return
+                    }
+                    startTransmitting()
+                } onRelease: {
+                    if isTransmitting { stopTransmitting() }
+                }
 
                 // Status sotto il pulsante
                 localSpeakerStatus

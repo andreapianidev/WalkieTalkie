@@ -134,9 +134,11 @@ nonisolated struct ProtoFields {
                 i += 8
                 fields[field, default: []].append(.fixed64(v))
             case 2:
-                guard let n = next(), i + Int(n) <= b.count else { return nil }
-                fields[field, default: []].append(.bytes(Data(b[i ..< i + Int(n)])))
-                i += Int(n)
+                // La lunghezza la scrive il server: fino a 64 bit, piu' di quanto sta in un Int.
+                guard let n = next(), n <= UInt64(b.count - i) else { return nil }
+                let end = i + Int(n)
+                fields[field, default: []].append(.bytes(Data(b[i ..< end])))
+                i = end
             case 5:
                 guard i + 4 <= b.count else { return nil }
                 var v: UInt32 = 0

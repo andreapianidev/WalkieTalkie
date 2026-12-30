@@ -25,6 +25,8 @@ private const val MAX_MESSAGE = 4 shl 20
 
 private fun connect(host: String, port: Int): Socket = Socket().apply {
     try {
+        // Un rimando puo' portare una porta impossibile: InetSocketAddress la rifiuta con un'altra eccezione.
+        if (port !in 1..65_535) throw IOException("bad port $port")
         connect(InetSocketAddress(host, port), CONNECT_TIMEOUT_MS)
         soTimeout = 15_000
         tcpNoDelay = true
@@ -98,7 +100,7 @@ class KiwiSocket private constructor(
             var length = (second and 0x7F).toLong()
             if (length == 126L) length = input.readUnsignedShort().toLong()
             else if (length == 127L) length = input.readLong()
-            if (length < 0 || length + (parts?.size() ?: 0) > MAX_MESSAGE) throw IOException("frame too large")
+            if (length !in 0..MAX_MESSAGE || length + (parts?.size() ?: 0) > MAX_MESSAGE) throw IOException("frame too large")
             val mask = if (second and 0x80 != 0) ByteArray(4).also(input::readFully) else null
             val payload = ByteArray(length.toInt()).also(input::readFully)
             if (mask != null) for (i in payload.indices) payload[i] = (payload[i].toInt() xor mask[i % 4].toInt()).toByte()

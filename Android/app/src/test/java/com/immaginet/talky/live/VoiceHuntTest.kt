@@ -102,6 +102,14 @@ class VoiceHuntTest {
     }
 
     @Test
+    fun `a receiver that sends an impossible sample rate is left alone`() {
+        for (rate in listOf("0", "NaN", "Infinity", "-12000")) {
+            val broken = FakeKiwi(ham(), sampleRate = rate).also(kiwis::add)
+            assertNull(rate, hunt(HuntGround.AMATEUR, listOf(broken.receiver("broken"))))
+        }
+    }
+
+    @Test
     fun `nobody talking gives nothing and leaves no receiver connected`() {
         val empty = kiwi(null)
         val full = kiwi(ham(), isFull = true)

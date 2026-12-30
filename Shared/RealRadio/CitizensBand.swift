@@ -29,6 +29,15 @@ nonisolated enum CitizensBand {
     /// Dove la manopola puo' andare: dal canale 1 alla fine della zona DX.
     static let dial = 26_960_000 ... 27_860_000
 
+    /// Una frequenza scritta a mano: "27.555", "27,555" e anche "27555" (kHz). Nil se e' fuori dalla manopola.
+    static func typed(_ text: String) -> Int? {
+        guard let value = Double(text.replacingOccurrences(of: ",", with: ".").trimmingCharacters(in: .whitespaces)) else { return nil }
+        let hz = (value < 100 ? value * 1_000_000 : value * 1000).rounded()
+        // Prima il confronto, poi la conversione: un numero lunghissimo non sta in un Int.
+        guard hz >= Double(dial.lowerBound), hz <= Double(dial.upperBound) else { return nil }
+        return Int(hz)
+    }
+
     /// Le frequenze che la scansione DX tocca, sul passo di 5 kHz.
     static let dxSteps: [Int] = Array(stride(from: dxLow, through: dxHigh, by: dxRaster))
 

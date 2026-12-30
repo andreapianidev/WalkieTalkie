@@ -982,15 +982,8 @@ struct LiveChannelsSheet: View {
         }
     }
 
-    /// Accetta "27.555", "27,555" e anche "27555" (kHz).
     private func tuneTyped() {
-        let text = typedFrequency.replacingOccurrences(of: ",", with: ".").trimmingCharacters(in: .whitespaces)
-        guard let value = Double(text) else {
-            typedWrong = true
-            return
-        }
-        let hz = Int((value < 100 ? value * 1_000_000 : value * 1000).rounded())
-        if live.tuneCB(hz: hz) {
+        if let hz = CitizensBand.typed(typedFrequency), live.tuneCB(hz: hz) {
             typedWrong = false
             dismiss()
         } else {

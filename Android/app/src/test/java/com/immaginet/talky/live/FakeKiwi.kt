@@ -22,7 +22,8 @@ internal class FakeKiwi(
     private val sendsSpectrum: Boolean = true,
     private val isFull: Boolean = false,
     /** Un ricevitore vero apre l'audio e la cascata quando gli pare, non insieme. */
-    private val soundAfterMs: Long = 0
+    private val soundAfterMs: Long = 0,
+    private val sampleRate: String = "12000"
 ) {
     private val server = ServerSocket(0, 10, InetAddress.getLoopbackAddress())
     private val sockets = CopyOnWriteArrayList<Socket>()
@@ -74,7 +75,7 @@ internal class FakeKiwi(
     private fun sendSound(output: OutputStream) {
         Thread.sleep(soundAfterMs)
         if (isFull) return output.frame("MSG too_busy=4".toByteArray())
-        output.frame("MSG audio_rate=12000 sample_rate=12000".toByteArray())
+        output.frame("MSG audio_rate=$sampleRate sample_rate=$sampleRate".toByteArray())
         while (true) {
             Thread.sleep(20)
             val here = voice?.let { abs(it.hz - hz) < 100 } == true

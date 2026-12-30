@@ -6,5 +6,5 @@ cd "$(dirname "$0")/../.."
 OUT=$(mktemp -d); trap 'rm -rf "$OUT"' EXIT
 cat "${1:-Shared/RealRadio/LivePlayer.swift}" scripts/prove/passaggio_breve.swift > "$OUT/player.swift"
 printf 'struct PCMChunk: Sendable { var samples: [Float]; var sampleRate: Double }\n' > "$OUT/chunk.swift"
-swiftc -parse-as-library -swift-version 5 "$OUT/player.swift" "$OUT/chunk.swift" -o "$OUT/prova"
+swiftc -parse-as-library -swift-version 5 "$OUT/player.swift" "$OUT/chunk.swift" Shared/RealRadio/MicTap.swift -o "$OUT/prova"
 "$OUT/prova"
