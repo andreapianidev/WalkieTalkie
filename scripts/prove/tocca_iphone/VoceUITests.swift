@@ -42,7 +42,7 @@ final class VoceUITests: XCTestCase {
     /// voce_da_iphone.sh apre un'altra app a dito premuto: il tocco si annulla e il messaggio deve chiudersi li'.
     func testAnnullato() {
         app.launchArguments = ["-screenshotMode", "YES", "-talky_is_radio_mode", "NO"]
-        app.launch()
+        if ProcessInfo.processInfo.environment["GIA_APERTA"] == nil { app.launch() } else { app.activate() }
         let tasti = (ProcessInfo.processInfo.environment["TASTI"] ?? "HOLD").split(separator: "|").map(String.init)
         let tasto = app.staticTexts.matching(NSPredicate(format: "label IN %@", tasti)).firstMatch
         XCTAssertTrue(tasto.waitForExistence(timeout: 8))

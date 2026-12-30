@@ -219,7 +219,7 @@ Analytics and Crashlytics. No Pro tier, no Live Activities, one base theme.
 
 ## macTalky (macOS)
 
-### [4.7.2] (208), with Talky iOS 4.7.2 · replaces 4.7.1
+### [4.7.2] (209), with Talky iOS 4.7.2 · replaces 4.7.1
 
 - A long message sent by an iPhone or another Mac plays to the end. Talky stopped it about half way.
 - Leaving or changing channel while Talky was still looking up a nearby phone could close it. Fixed.
@@ -547,10 +547,11 @@ Sandboxed, no ads, no tracking.
 
 ## Talky iOS
 
-### [4.7.2] (208), with macTalky 4.7.2 · replaces 4.7.1
+### [4.7.2] (209), with macTalky 4.7.2 · replaces 4.7.1
 
 - The talk button opens the microphone as soon as you touch it. iOS held the touch back for up to 0.8 seconds,
   and the first word could be lost.
+- Leaving Talky while still holding the talk button sends what you said. About half the times it was lost.
 - After a phone call or unplugged headphones cut a message short, the name of who was talking no longer stays on screen.
 - Switching the walkie off, or changing channel, stops a message that is still playing.
 - "Discover Talky Pro" in the live radio menu waits for the menu to close before opening the page.

@@ -744,6 +744,7 @@ class MultipeerManager: NSObject, ObservableObject {
 
         guard let audioEngine = audioEngine, let inputNode = inputNode else { return }
 
+        restaSveglio()
         inputNode.removeTap(onBus: 0)
         audioEngine.stop()
 
@@ -772,6 +773,19 @@ class MultipeerManager: NSObject, ObservableObject {
         }
 
         logger.logAudioInfo("Trasmissione audio arrestata.")
+    }
+
+    /// Chi esce da Talky con il dito sul tasto chiude il messaggio, ma a microfono fermo iOS addormenta l'app
+    /// prima che la voce sia partita. Si chiede qualche secondo in piu'.
+    private func restaSveglio() {
+        var attesa = UIBackgroundTaskIdentifier.invalid
+        let basta = {
+            guard attesa != .invalid else { return }
+            UIApplication.shared.endBackgroundTask(attesa)
+            attesa = .invalid
+        }
+        attesa = UIApplication.shared.beginBackgroundTask(withName: "voce in partenza", expirationHandler: basta)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 10, execute: basta)
     }
 
     private func sendAccumulatedAudio() {
