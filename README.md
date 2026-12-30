@@ -158,7 +158,7 @@ If you run a KiwiSDR or a Mumble server and would rather Talky did not use it, o
 | ![macTalky Walkie, Night Ops](docs/screenshots/macos/walkie_nightops.png) | ![macTalky Radio](docs/screenshots/macos/radio_carbon.png) | ![macTalky Walkie, Olive Drab](docs/screenshots/macos/walkie_olive.png) |
 
 - **Design**: "tactical field console" UI, graphite panels, amber phosphor VFD typography, and a full Metal shader suite via SwiftUI `colorEffect`/`layerEffect`: **5 selectable tactical backdrops** (Carbon, Night Ops, Olive Drab, Desert Fox, Naval Grey, grid, radar sweep, canvas weave, TX/RX-reactive tinting), a phosphor **spectrum VU visualizer** with peak-hold, a **CRT effect** (chromatic aberration + scanlines) on the VFD displays and radio pulse rings around the PTT key.
-- **Push-to-talk**: giant TALK key, hold with the mouse **or hold the Space bar**. 10 s max per transmission (TALKY1 frame cap), segmented VU meter, TX/RX/NET lamps.
+- **Push-to-talk**: giant TALK key, hold with the mouse **or hold the Space bar**. 2 minutes max per message, segmented VU meter, TX/RX/NET lamps.
 - **Radio**: the full worldwide browser (535 stations) with search, filters, favorites and recents, Media-key/Now Playing integration.
 - **Live receiver**: HF shortwave, **CB 27 MHz** (40 channels, DX 27.555, scan, squelch, typed frequency) and POC channels, on the same engine as the iPhone ([`Shared/RealRadio/`](Shared/RealRadio/)). Since 4.0 you talk on POC and in private rooms from the Mac too.
 - **Private channels**: same SHA256 password-derived channel IDs as iOS/Android (Pro).

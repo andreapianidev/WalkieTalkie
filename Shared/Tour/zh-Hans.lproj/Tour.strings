@@ -222,3 +222,4 @@
 "band_poc_fact_listen" = "有些频道只能听：遇到时 Talky 会告诉你。";
 "voice_live_body" = "一位无线电爱好者正在讲话，由离你约 %d km 的接收机收到。对方讲完后，Talky 会再找别人。";
 "hunt_cb_live" = "正在 %1$@ 上讲话，由离你约 %2$d km 的接收机收到。对方讲完后，Talky 会再找别人。";
+"purchase.pending" = "购买正在等待批准。一确认就会自动解锁。";

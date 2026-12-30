@@ -11,6 +11,8 @@ import SwiftUI
 struct FirstRunCoachView: View {
     let connectedPeersCount: Int
     let isTransmitting: Bool
+    /// Dal fondo fin sopra il tasto Parla.
+    let spaceBelow: CGFloat
     let onGoToExplore: () -> Void
     let onDismiss: () -> Void
 
@@ -20,7 +22,9 @@ struct FirstRunCoachView: View {
     }
 
     var body: some View {
+        // Tutti e due sopra il tasto Parla: in alto il primo copriva il cambio fra WalkieTalkie e Radio.
         VStack {
+            Spacer()
             if stage == .noPeers {
                 banner(
                     title: OnboardingStrings.coachNoPeersTitle,
@@ -30,11 +34,9 @@ struct FirstRunCoachView: View {
                     actionIcon: "arrow.down.right.circle.fill",
                     onAction: onGoToExplore
                 )
-                .padding(.top, 8)
-                .transition(.move(edge: .top).combined(with: .opacity))
-                Spacer()
+                .padding(.bottom, spaceBelow)
+                .transition(.move(edge: .bottom).combined(with: .opacity))
             } else if stage == .pressPTT {
-                Spacer()
                 banner(
                     title: OnboardingStrings.coachPressPTTTitle,
                     body: OnboardingStrings.coachPressPTTBody,
@@ -43,7 +45,7 @@ struct FirstRunCoachView: View {
                     actionIcon: nil,
                     onAction: nil
                 )
-                .padding(.bottom, 220)
+                .padding(.bottom, spaceBelow)
                 .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
@@ -68,6 +70,7 @@ struct FirstRunCoachView: View {
                 Image(systemName: icon)
                     .font(.title3)
                     .foregroundColor(.yellow)
+                    .allowsHitTesting(false)
 
                 VStack(alignment: .leading, spacing: 4) {
                     Text(title)
@@ -78,6 +81,7 @@ struct FirstRunCoachView: View {
                         .foregroundColor(.white.opacity(0.85))
                         .fixedSize(horizontal: false, vertical: true)
                 }
+                .allowsHitTesting(false)
 
                 Spacer(minLength: 4)
 
@@ -86,6 +90,7 @@ struct FirstRunCoachView: View {
                         .font(.footnote.weight(.semibold))
                         .foregroundColor(.white.opacity(0.7))
                         .frame(width: 24, height: 24)
+                        .contentShape(Rectangle())
                 }
                 .accessibilityLabel(OnboardingStrings.coachDismiss)
             }
@@ -112,10 +117,13 @@ struct FirstRunCoachView: View {
         .background(
             RoundedRectangle(cornerRadius: 16)
                 .fill(Color.black.opacity(0.88))
+                // I tasti che restano sotto l'aiuto si premono lo stesso.
+                .allowsHitTesting(false)
         )
         .overlay(
             RoundedRectangle(cornerRadius: 16)
                 .stroke(Color.yellow.opacity(0.4), lineWidth: 1)
+                .allowsHitTesting(false)
         )
         .shadow(color: .black.opacity(0.3), radius: 10, y: 4)
     }
@@ -129,6 +137,7 @@ struct FirstRunCoachView: View {
         FirstRunCoachView(
             connectedPeersCount: 0,
             isTransmitting: false,
+            spaceBelow: 220,
             onGoToExplore: {},
             onDismiss: {}
         )

@@ -56,6 +56,52 @@ final class VoceUITests: XCTestCase {
         scrivi("dopo")
     }
 
+    /// Due iPhone veri fra loro, con testAccetta sull'altro: questo cerca, tocca il + accanto al primo telefono e ascolta.
+    func testCollega() {
+        apri()
+        // I suggerimenti del primo avvio coprono i tasti, come a chi installa adesso.
+        let capito = app.buttons["Capito"].firstMatch
+        if capito.waitForExistence(timeout: 5) { capito.tap(); sleep(1) }
+        app.buttons.matching(identifier: "Esplora").allElementsBoundByIndex.last?.tap()
+        let piu = app.buttons["Invia richiesta di connessione"].firstMatch
+        XCTAssertTrue(piu.waitForExistence(timeout: 40), "l'altro iPhone non si vede")
+        scrivi("trovato")
+        piu.tap()
+        app.buttons["Parla"].firstMatch.tap()
+        let unito = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH '1 '")).firstMatch
+        XCTAssertTrue(unito.waitForExistence(timeout: 45), "il collegamento non riesce")
+        scrivi("collegato")
+        sleep(UInt32(ProcessInfo.processInfo.environment["ATTESA"] ?? "") ?? 60)
+        scrivi("dopo")
+    }
+
+    /// L'altro iPhone: accetta e parla per PREMI secondi.
+    func testAccetta() {
+        apri()
+        let accetta = app.alerts.buttons["Accetta"]
+        let unito = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH '1 '")).firstMatch
+        let fine = Date() + 70
+        while Date() < fine, !unito.exists {
+            if accetta.exists { scrivi("invito"); accetta.tap() }
+            usleep(300_000)
+        }
+        XCTAssertTrue(unito.exists, "nessun collegamento")
+        sleep(3)
+        let secondi = ProcessInfo.processInfo.environment["PREMI"].flatMap(TimeInterval.init) ?? 45
+        print("PREMO")
+        app.staticTexts["TIENI"].firstMatch.press(forDuration: secondi)
+        print("LASCIO")
+        sleep(5)
+        scrivi("dopo")
+    }
+
+    private func apri() {
+        app.launchArguments = ["-screenshotMode", "YES", "-talky_is_radio_mode", "NO", "-isOnboardingComplete", "YES", "-hasSeenFirstRunCoach", "NO", "-talky_whats_new_seen", "4.7.1",
+                               "-AppleLanguages", "(it)"]
+        app.launch()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10))
+    }
+
     /// Con amico_vicino.py acceso: arriva una voce, il tasto dice di chi e', si riascolta e si ferma da solo.
     func testRiascolta() {
         app.launchArguments = ["-screenshotMode", "YES", "-talky_is_radio_mode", "NO"]

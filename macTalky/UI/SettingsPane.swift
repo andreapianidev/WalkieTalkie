@@ -14,6 +14,7 @@ struct SettingsPane: View {
     @EnvironmentObject private var settings: SettingsManager
     @EnvironmentObject private var radio: RadioManager
     @State private var writing: MailTopic?
+    @State private var purchaseMessage: String?
 
     var body: some View {
         TabView {
@@ -68,10 +69,9 @@ struct SettingsPane: View {
         Form {
             Section(MacString.pushToTalk.text) {
                 Toggle(MacString.holdSpace.text, isOn: $settings.spacebarPTT)
-                LabeledContent(MacString.maxTransmission.text) { Text(MacString.tenSeconds.text) }
-                Text(MacString.transmissionNote.text)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                LabeledContent(MacString.maxTransmission.text) {
+                    Text(Duration.seconds(VoiceMessage.longest).formatted(.units(allowed: [.minutes], width: .wide)))
+                }
             }
             Section(MacString.microphone.text) {
                 LabeledContent(MacString.permission.text) {
@@ -200,9 +200,20 @@ struct SettingsPane: View {
                     ForEach(iap.products.filter { ProductID.subscriptionIDs.contains($0.id) }, id: \.id) { product in
                         LabeledContent(product.displayName.isEmpty ? product.id : product.displayName) {
                             Button(product.displayPrice) {
-                                Task { _ = try? await iap.purchase(product) }
+                                Task {
+                                    purchaseMessage = nil
+                                    do {
+                                        _ = try await iap.purchase(product)
+                                        if iap.awaitsApproval { purchaseMessage = RestaOfferta.testo("purchase.pending") }
+                                    } catch {
+                                        purchaseMessage = RestaOfferta.testo("resta.error.buy")
+                                    }
+                                }
                             }
                         }
+                    }
+                    if let purchaseMessage {
+                        Text(purchaseMessage).foregroundStyle(.secondary)
                     }
                     if iap.products.isEmpty {
                         Text(MacString.loadingProducts.text)

@@ -2,7 +2,7 @@
 # creato da Andrea Piani - 27/12/26 - https://www.andreapiani.com - prova_riascolto_android.sh
 # L'ultimo messaggio ricevuto si riascolta, nell'app Android vera: arriva da amico_vicino.py, si legge il tasto, si preme.
 # Serve l'APK Debug gia' compilato. Poi: coda-simulatore esegui --progetto Talky --stima 4 -- scripts/prove/prova_riascolto_android.sh
-# Variabili: OUT (cartella delle foto).
+# Variabili: OUT (cartella delle foto), LUNGO=120 (un messaggio di due minuti: si riascolta e si ferma a mano).
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 sdk=${ANDROID_HOME:-$HOME/Library/Android/sdk}; app=com.immaginet.talky.android
@@ -33,8 +33,10 @@ for _ in $(seq 30); do
 done
 [ -n "$porta" ] || { foto senza-porta; echo "NO   il walkie non e' acceso, foto in $out"; exit 1; }
 "$adb" forward tcp:41080 tcp:$((16#$porta)) >/dev/null
-python3 scripts/prove/amico_vicino.py --porta 41080 --secondi 90 > "$out/amico.log" 2>&1 &
+python3 scripts/prove/amico_vicino.py --porta 41080 --secondi $((90 + ${LUNGO:-0})) ${LUNGO:+--lungo $LUNGO} > "$out/amico.log" 2>&1 &
 esito=1
+# Finche' il messaggio suona dal vivo il tasto non c'e'.
+[ -z "${LUNGO:-}" ] || sleep "$LUNGO"
 for _ in $(seq 30); do
   schermo; grep -q 'Réécouter · Luca' "$out/schermo.xml" && { esito=0; break; }
   # I suggerimenti della prima volta coprono tutto.
@@ -58,7 +60,12 @@ P
 "$adb" shell input tap "$x" "$y"; foto suona
 "$adb" shell dumpsys audio | grep -E "u/pid:$uid/.*state:started" | tail -1 > "$out/suona.txt" || true
 [ -s "$out/suona.txt" ] && echo "OK   suona" || { echo "NO   nessun suono in corso"; esito=1; }
+if [ -n "${LUNGO:-}" ]; then
+  sleep 6; "$adb" shell dumpsys audio | grep -qE "u/pid:$uid/.*state:started" && echo "OK   dopo 6 s suona ancora" || { echo "NO   il messaggio lungo si e' fermato"; esito=1; }
+  "$adb" shell input tap "$x" "$y"
+fi
 sleep 4; foto finito
 "$adb" shell dumpsys audio | grep -qE "u/pid:$uid/.*state:started" && { echo "NO   non si ferma"; esito=1; } || echo "OK   finisce da solo"
-"$adb" logcat -d | grep -E "FATAL EXCEPTION" | head -5 || true
+"$adb" logcat -d | grep -A5 "FATAL EXCEPTION" | head -8 | grep . && esito=1
+[ -n "$("$adb" shell pidof $app)" ] || { echo "NO   l'app si e' chiusa"; esito=1; }
 echo "foto in $out"; exit $esito

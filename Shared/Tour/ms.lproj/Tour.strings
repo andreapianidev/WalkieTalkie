@@ -222,3 +222,4 @@
 "band_poc_fact_listen" = "Sesetengah saluran hanya boleh didengar: Talky akan beritahu.";
 "voice_live_body" = "Seorang radio amatur sedang bercakap sekarang, ditangkap oleh penerima kira-kira %d km dari kamu. Bila dia berhenti, Talky cari orang lain.";
 "hunt_cb_live" = "Sedang bercakap sekarang di %1$@, ditangkap oleh penerima kira-kira %2$d km dari kamu. Bila dia berhenti, Talky cari orang lain.";
+"purchase.pending" = "Pembelian sedang menunggu kelulusan. Ia akan dibuka sendiri sebaik sahaja disahkan.";

@@ -30,6 +30,20 @@ extension AVAudioPlayerNode {
     }
 }
 
+/// Quanto dura al massimo un messaggio del walkie, uguale su iPhone, Mac e Android
+/// (`TalkyProtocol.MAX_MESSAGE_BYTES`). Chi registra si ferma qui e manda; chi riceve,
+/// riascolta o fa da ponte ne tiene altrettanto, cosi' arriva sempre intero.
+nonisolated enum VoiceMessage {
+    static let longest: Double = 120
+    static let pcm16Bytes = Int(longest * VoiceResampler.rate) * 2
+    static let floatBytes = pcm16Bytes * 2
+
+    /// Il PCM16 nei frame che ogni Talky accetta. `size` e' pari: un campione non si spezza.
+    static func frames(_ pcm16: Data, size: Int) -> [Data] {
+        stride(from: 0, to: pcm16.count, by: size).map { Data(pcm16.dropFirst($0).prefix(size)) }
+    }
+}
+
 /// La voce registrata: il microfono la scrive dal suo thread mentre il principale la prende o la butta.
 nonisolated final class PCMAccumulator: @unchecked Sendable {
     private let lock = NSLock()

@@ -115,11 +115,11 @@ class CrossPlatformWalkieManager(
 
     val lastVoice = LastVoice(appContext)
 
-    private val audioManager = AudioManager(appContext) { active ->
+    private val audioManager = AudioManager(appContext) { heard ->
         main.post {
-            if (active) lastVoice.stop()
-            if (!active) talker = null
-            remoteAudioActive = active
+            if (heard != null) lastVoice.stop()
+            talker = heard
+            remoteAudioActive = heard != null
         }
     }
     private var link: Talky1Link? = null
@@ -261,7 +261,7 @@ class CrossPlatformWalkieManager(
             val own = ByteArrayOutputStream().takeIf { ProStore.isPro }
             try {
                 if (talk != null) {
-                    audioManager.capture(MAX_TALK_BYTES, key::get) { chunk ->
+                    audioManager.capture(TalkyProtocol.MAX_MESSAGE_BYTES, key::get) { chunk ->
                         talk.frame(chunk)
                         own?.write(chunk)
                     }
@@ -270,7 +270,7 @@ class CrossPlatformWalkieManager(
                 main.post { log("microphone: ${error.message}") }
             } finally {
                 talk?.end()
-                // Tetto dei 10 s o microfono perso: il tasto risulta lasciato.
+                // Limite di durata o microfono perso: il tasto risulta lasciato.
                 key.set(false)
                 // Se intanto e' partita un'altra trasmissione, lo stato e' suo.
                 main.post { if (talkKey === key) onTransmissionStateChanged?.invoke(false) }
@@ -302,8 +302,7 @@ class CrossPlatformWalkieManager(
         }
 
         override fun voice(pcm: ByteArray, talker: String) {
-            main.post { this@CrossPlatformWalkieManager.talker = talker }
-            audioManager.play(pcm)
+            audioManager.play(pcm, talker)
         }
 
         override fun heard(talker: String, pcm: ByteArray) {
@@ -529,8 +528,5 @@ class CrossPlatformWalkieManager(
 
     private companion object {
         const val NSD_RETRY_MS = 3_000L
-
-        /** 10 s di PCM16 a 48 kHz: il tetto di TALKY1, oltre il quale un ponte taglia. */
-        const val MAX_TALK_BYTES = 10 * TalkyProtocol.SAMPLE_RATE * 2
     }
 }

@@ -177,6 +177,9 @@ object ProStore {
     private fun trackPurchase(event: String, offer: Offer?, params: Map<String, Any>) =
         FirebaseManager.trackEvent(if (offer == Offer.THEMES) "themes_pack_$event" else event, params)
 
+    private fun trackAsked(event: String) =
+        trackPurchase(event, asked, mapOf("product_id" to (asked?.productId ?: "unknown")))
+
     private fun trackRestore() {
         if (owned.value.isPro) {
             val product = counter.value.subscription?.offer ?: Offer.LIFETIME
@@ -311,13 +314,17 @@ object ProStore {
                     purchases.isNotEmpty() -> Notice.PENDING
                     else -> null
                 }
+                if (paid.isEmpty() && purchases.isNotEmpty()) trackAsked("purchase_pending")
                 paid.flatMap { it.productIds }.forEach { id ->
                     trackPurchase("purchase_completed", Offer.entries.find { it.productId == id }, mapOf("product_id" to id))
                 }
                 queryPurchases()
             }
-            BillingResponseCode.USER_CANCELED -> Unit
-            BillingResponseCode.ITEM_ALREADY_OWNED -> restore()
+            BillingResponseCode.USER_CANCELED -> trackAsked("purchase_cancelled")
+            BillingResponseCode.ITEM_ALREADY_OWNED -> {
+                trackAsked("purchase_already_owned")
+                restore()
+            }
             else -> {
                 Log.w(TAG, "Purchase: ${result.responseCode} ${result.debugMessage}")
                 trackPurchase("purchase_failed", asked, mapOf("code" to result.responseCode.toString()))

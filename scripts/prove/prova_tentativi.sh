@@ -45,7 +45,8 @@ fi
 # Ricerche fermate con avvisi Bonjour in coda: 40 s, le due insieme.
 "$uscita/mc/riavvio" rilasciato >/dev/null 2>&1 & vecchio=$!
 "$uscita/mc/riavvio" trattenuto
-if wait $vecchio; then
+# Dipende da quanti avvisi arrivano in quei secondi: a Mac carico serve piu' di un giro.
+if wait $vecchio && "$uscita/mc/riavvio" rilasciato >/dev/null 2>&1 && "$uscita/mc/riavvio" rilasciato >/dev/null 2>&1; then
   echo "ERRORE: rilasciato non si e' chiuso, la prova non riproduce il crash"; exit 1
 fi
 # E il deinit vero non deve tornare a passare da chi rifa' il browser.

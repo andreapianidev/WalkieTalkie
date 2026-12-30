@@ -4,5 +4,5 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 OUT=$(mktemp -d); trap 'rm -rf "$OUT"' EXIT
 swiftc -suppress-warnings -parse-as-library -swift-version 5 -sanitize=thread -o "$OUT/prova" \
-  scripts/prove/voce_registrata.swift Shared/RealRadio/MicTap.swift WalkieTalkie/Ponte.swift
+  scripts/prove/voce_registrata.swift Shared/RealRadio/MicTap.swift
 "$OUT/prova"

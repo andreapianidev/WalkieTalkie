@@ -78,6 +78,8 @@ struct ContentView: View {
     /// schermata finiva coperta ("setting option is cropped", iPhone 15 Pro).
     @State private var tabBarHeight: CGFloat = 0
     @State private var showWhatsNew = false
+    /// Il bordo alto del tasto Parla sullo schermo: l'aiuto del primo avvio gli sta sopra, mai davanti.
+    @State private var talkButtonTop: CGFloat = 0
     @State private var bandGuide: WalkieBand?
     @State private var whatsNewAppeared = false
     /// Chi arriva dall'onboarding con "Sono da solo" e' gia' sulla CB: il
@@ -170,17 +172,17 @@ struct ContentView: View {
                 .frame(maxWidth: Self.columnWidth)
                 .frame(maxWidth: .infinity)
 
-                // First-run coach overlay (non-blocking)
-                if !settingsManager.hasSeenFirstRunCoach && selectedTab == 0 && !isRadioMode && walkieBand == .local {
+                // First-run coach overlay (non-blocking), one tip at a time.
+                if !settingsManager.hasSeenFirstRunCoach && !showModeSwitchHint && selectedTab == 0 && !isRadioMode && walkieBand == .local {
                     FirstRunCoachView(
                         connectedPeersCount: connectedWalkiePeerCount,
                         isTransmitting: isTransmitting,
+                        spaceBelow: talkButtonTop > 0 ? geometry.frame(in: .global).maxY - talkButtonTop + 12 : 220,
                         onGoToExplore: {
                             withAnimation { selectedTab = 1 }
                         },
                         onDismiss: dismissFirstRunCoach
                     )
-                    .allowsHitTesting(true)
                 }
 
                 // Mode switch discovery hint (one-time, after onboarding)
@@ -201,6 +203,7 @@ struct ContentView: View {
                         .transition(.move(edge: .bottom).combined(with: .opacity))
                 }
             }
+            .onPreferenceChange(TalkButtonTopKey.self) { talkButtonTop = $0 }
             .onAppear {
                 applyOnboardingStartPath()
                 maybeShowModeSwitchHint()
@@ -1098,6 +1101,9 @@ struct ContentView: View {
                             .animation(.easeInOut(duration: 0.8).repeatForever(autoreverses: true), value: isTransmitting)
                     }
                 }
+                .background(GeometryReader { proxy in
+                    Color.clear.preference(key: TalkButtonTopKey.self, value: proxy.frame(in: .global).minY)
+                })
                 .scaleEffect(isTransmitting ? 0.95 : 1.0)
                 .animation(.easeInOut(duration: 0.1), value: isTransmitting)
                 .opacity(isPoweredOn ? 1.0 : 0.3)
@@ -1304,6 +1310,12 @@ struct ContentView: View {
                 stopTransmitting()
             }
         }
+        // Al limite di un messaggio si manda da solo quello che si e' detto.
+        .task(id: isTransmitting) {
+            guard isTransmitting else { return }
+            try? await Task.sleep(nanoseconds: UInt64(VoiceMessage.longest * 1_000_000_000))
+            if !Task.isCancelled, isTransmitting { stopTransmitting() }
+        }
         .onAppear { tellWrist() }
         .onChange(of: connectedWalkiePeerCount) { _ in tellWrist() }
         .alert("error".localized, isPresented: $showingErrorAlert) {
@@ -1398,8 +1410,9 @@ struct ContentView: View {
             // paywall o un foglio aperto non si sovrappone niente: il trigger
             // non risulta mostrato, quindi PaywallTriggerManager lo riprova.
             let trigger = note.userInfo?["trigger"] as? String ?? "unknown"
-            guard paywall == nil, !showBrowser, !showLiveChannels, !showSleepTimer, !showWhatsNew, !showInvite, pairingGuide == nil else {
-                PaywallFlowLog.log("paywall \(trigger) non aperto: schermata modale gia' aperta (paywall=\(paywall != nil), browser=\(showBrowser), canali=\(showLiveChannels), timer=\(showSleepTimer))")
+            if let screen = screenOverWalkie {
+                PaywallFlowLog.log("paywall \(trigger) non aperto: davanti c'e' \(screen)")
+                PaywallTriggerManager.shared.blockedBy = screen
                 return
             }
             paywall = PaywallOpening(trigger: trigger, feature: note.userInfo?["feature"] as? String)
@@ -1414,6 +1427,21 @@ struct ContentView: View {
         }
     }
 
+
+    /// La schermata che copre il walkie: sotto, un paywall non comparirebbe. Il nome va in Analytics.
+    private var screenOverWalkie: String? {
+        if paywall != nil { return "paywall" }
+        if bandGuide != nil { return "band_guide" }
+        if pairingGuide != nil { return "pairing_guide" }
+        if showBrowser { return "station_browser" }
+        if showLiveChannels { return "live_channels" }
+        if showSleepTimer { return "sleep_timer" }
+        if showWhatsNew { return "whats_new" }
+        if showInvite { return "invite" }
+        if RestaOfferta.shared.proposta != nil { return "retention_offer" }
+        if showingConnectionAlert || showingErrorAlert || showingPermissionAlert { return "alert" }
+        return nil
+    }
 
     // MARK: - Etere.AI
 
@@ -1852,6 +1880,11 @@ struct ContentView: View {
 struct PairingGuideOpening: Identifiable {
     let source: String
     var id: String { source }
+}
+
+private struct TalkButtonTopKey: PreferenceKey {
+    static var defaultValue: CGFloat = 0
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = max(value, nextValue()) }
 }
 
 private struct TabBarHeightKey: PreferenceKey {

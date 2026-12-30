@@ -30,6 +30,8 @@ final class IAPManager: ObservableObject {
     }
     @Published var activeSubscription: Product? = nil
     @Published var isLoading: Bool = false
+    /// L'ultimo acquisto aspetta un'approvazione (Chiedi di acquistare, banca): si dice, senno' sembra annullato.
+    @Published private(set) var awaitsApproval = false
 
     /// True se l'utente ha acquistato il themes pack non-consumable.
     /// Le View possono osservarlo per aggiornare l'UI dei badge "PRO" sui temi.
@@ -156,6 +158,7 @@ final class IAPManager: ObservableObject {
     func purchase(_ product: Product) async throws -> Bool {
         logger.logInfo("IAPManager: purchase_initiated \(product.id)")
 
+        awaitsApproval = false
         isLoading = true
         defer { isLoading = false }
 
@@ -181,6 +184,7 @@ final class IAPManager: ObservableObject {
                 return false
 
             case .pending:
+                awaitsApproval = true
                 logger.logInfo("IAPManager: purchase pending per \(product.id)")
                 return false
 
@@ -213,6 +217,7 @@ final class IAPManager: ObservableObject {
 
         logger.logInfo("IAPManager: themes_pack_purchase_initiated")
 
+        awaitsApproval = false
         isLoading = true
         defer { isLoading = false }
 
@@ -238,6 +243,7 @@ final class IAPManager: ObservableObject {
                 return false
 
             case .pending:
+                awaitsApproval = true
                 logger.logInfo("IAPManager: themes pack purchase pending")
                 return false
 

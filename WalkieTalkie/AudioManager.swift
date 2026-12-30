@@ -26,15 +26,17 @@ class AudioManager: ObservableObject {
     private var framesInCoda = 0 {
         didSet { if isSounding != (framesInCoda > 0) { isSounding = framesInCoda > 0 } }
     }
+    /// Chi parla in ogni buffer in coda, il primo e' quello che suona.
+    private var vociInCoda: [String?] = []
+    /// Sul main, quando comincia a sentirsi la voce di un altro.
+    var onTalker: ((String) -> Void)?
     private var avvioRitardato: DispatchWorkItem?
     private var spegnimento: DispatchWorkItem?
 
     private enum Coda {
-        /// Un messaggio solo non suona piu' di cosi'.
-        static let massimoMessaggio: Double = 30
         /// Audio in attesa oltre il quale quello nuovo si scarta: meglio perdere
-        /// un messaggio che sentire una conversazione con un minuto di ritardo.
-        static let massimoInAttesa: Double = 60
+        /// un messaggio che sentire la conversazione troppo in ritardo. Ce ne stanno due dei piu' lunghi.
+        static let massimoInAttesa = VoiceMessage.longest * 2
         /// Pochi frame da Android vanno in underrun se partono subito.
         static let preroll: Double = 0.15
         static let attesaPreroll: Double = 0.12
@@ -88,7 +90,7 @@ class AudioManager: ObservableObject {
         Double(bytes) / (4 * VoiceResampler.rate)
     }
 
-    func playReceivedAudio(_ data: Data) {
+    func playReceivedAudio(_ data: Data, talker: String? = nil) {
         // Il chiamante (MultipeerManager) invoca questo metodo da una coda globale
         // di background. Le mutazioni dei player (playbackAudioEngine,
         // playbackPlayerNode) devono avvenire sullo stesso thread: si serializza
@@ -98,11 +100,11 @@ class AudioManager: ObservableObject {
             self.logger.logAudioDebug("Riproduzione audio ricevuto: \(data.count) bytes")
 
             // Usa AVAudioEngine per riprodurre i dati PCM raw
-            self.playPCMAudio(data)
+            self.playPCMAudio(data, talker: talker)
         }
     }
     
-    private func playPCMAudio(_ data: Data) {
+    private func playPCMAudio(_ data: Data, talker: String?) {
         // La frequenza del messaggio, non quella delle cuffie: a quella ci pensa il mixer.
         let sampleRate = VoiceResampler.rate
         guard let player = preparaRiproduzione(sampleRate: sampleRate),
@@ -113,7 +115,7 @@ class AudioManager: ObservableObject {
         }
 
         let spazio = Int(sampleRate * Coda.massimoInAttesa) - framesInCoda
-        let frameCount = min(data.count / MemoryLayout<Float32>.size, Int(sampleRate * Coda.massimoMessaggio), spazio)
+        let frameCount = min(data.count / MemoryLayout<Float32>.size, Int(sampleRate * VoiceMessage.longest), spazio)
         guard frameCount > 0 else {
             logger.logAudioWarning("Coda di riproduzione piena: messaggio da \(data.count) bytes scartato")
             return
@@ -132,11 +134,15 @@ class AudioManager: ObservableObject {
         LastVoice.shared.stop()
         spegnimento?.cancel()
         framesInCoda += frameCount
+        vociInCoda.append(talker)
+        if vociInCoda.count == 1, let talker { onTalker?(talker) }
         player.scheduleBuffer(buffer, completionCallbackType: .dataPlayedBack) { [weak self] _ in
             DispatchQueue.main.async {
                 // Un player gia' sostituito (cambio di frequenza) non conta piu'.
                 guard let self, self.playbackPlayerNode === player else { return }
                 self.framesInCoda = max(0, self.framesInCoda - frameCount)
+                let finita = self.vociInCoda.isEmpty ? nil : self.vociInCoda.removeFirst()
+                if let prossima = self.vociInCoda.first ?? nil, prossima != finita { self.onTalker?(prossima) }
                 if self.framesInCoda == 0 { self.programmaSpegnimento() }
             }
         }
@@ -218,6 +224,7 @@ class AudioManager: ObservableObject {
         playbackAudioEngine = nil
         playbackSampleRate = 0
         framesInCoda = 0
+        vociInCoda.removeAll()
         player?.stop()
         engine?.stop()
     }

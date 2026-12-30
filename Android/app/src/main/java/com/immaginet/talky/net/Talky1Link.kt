@@ -1,5 +1,8 @@
 package com.immaginet.talky.net
 
+import android.os.ParcelFileDescriptor
+import android.system.Os
+import android.system.OsConstants
 import com.immaginet.talky.protocol.MemoriaPonte
 import com.immaginet.talky.protocol.PeerChannelPolicy
 import com.immaginet.talky.protocol.TalkyFrameWriter
@@ -82,7 +85,7 @@ class Talky1Link(
     private class InArrivo(
         /** null = versione senza ponte: si suona e basta. */
         val trasmissione: Trasmissione?,
-        /** Android manda tanti frame fino ad AUDIO_END, iPhone e Mac uno solo. */
+        /** Android manda tanti frame fino ad AUDIO_END, iPhone e Mac uno solo se ci sta. */
         val flusso: Boolean,
         val attesi: Int,
         val doppione: Boolean
@@ -260,6 +263,7 @@ class Talky1Link(
             socket.soTimeout = HANDSHAKE_TIMEOUT_MS
             socket.tcpNoDelay = true
             socket.keepAlive = true
+            noticeSilence(socket)
             val writer = TalkyFrameWriter(DataOutputStream(BufferedOutputStream(socket.getOutputStream())))
             val input = DataInputStream(BufferedInputStream(socket.getInputStream()))
             writer.write(encode(TalkyMessage.hello(uid, deviceName.take(NAME_LIMIT), channelAtStart)))
@@ -284,6 +288,17 @@ class Talky1Link(
         } catch (error: Exception) {
             runCatching { socket.close() }
             if (dialed != null) onNet { dialFailed(dialed, error) }
+        }
+    }
+
+    /** Di suo il keepalive parte dopo due ore: cosi' chi esce dal Wi-Fi senza salutare cade dopo 90 s di silenzio. */
+    private fun noticeSilence(socket: Socket) {
+        runCatching {
+            ParcelFileDescriptor.fromSocket(socket).use {
+                Os.setsockoptInt(it.fileDescriptor, OsConstants.IPPROTO_TCP, TCP_KEEPIDLE, 30)
+                Os.setsockoptInt(it.fileDescriptor, OsConstants.IPPROTO_TCP, TCP_KEEPINTVL, 10)
+                Os.setsockoptInt(it.fileDescriptor, OsConstants.IPPROTO_TCP, TCP_KEEPCNT, 6)
+            }
         }
     }
 
@@ -374,7 +389,7 @@ class Talky1Link(
         if (current?.doppione == true) return
         listener.voice(frame, talker(link, current))
         if (current == null) return
-        val room = TalkyFrameWriter.MAX_PAYLOAD_BYTES - current.pcm.size()
+        val room = TalkyProtocol.MAX_MESSAGE_BYTES - current.pcm.size()
         if (room > 0) current.pcm.write(frame, 0, minOf(room, frame.size))
         if (!current.flusso && current.pcm.size() >= current.attesi) conclude(link)
     }
@@ -407,6 +422,9 @@ class Talky1Link(
             it != relay.from && Trasmissione.idCorto(it) !in relay.trasmissione.raggiunti
         }
         if (targets.isEmpty()) return
+        val pieces = (0 until relay.pcm.size step TalkyFrameWriter.MAX_PAYLOAD_BYTES).map {
+            relay.pcm.copyOfRange(it, minOf(it + TalkyFrameWriter.MAX_PAYLOAD_BYTES, relay.pcm.size))
+        }
         val copy = relay.trasmissione.perIlPonte(uid, relay.from, targets.keys)
         val meta = encode(
             TalkyMessage.audioMeta(
@@ -414,10 +432,12 @@ class Talky1Link(
                 sampleRate = TalkyProtocol.SAMPLE_RATE,
                 channels = TalkyProtocol.CHANNELS,
                 encoding = TalkyProtocol.PCM_ENCODING,
-                ponte = copy.campi
+                ponte = if (pieces.size > 1) copy.campi + (TalkyProtocol.Keys.STREAM to "1") else copy.campi
             )
         )
-        targets.values.forEach { it.last().send(meta, relay.pcm) }
+        val end = if (pieces.size > 1) listOf(encode(TalkyMessage.audioEnd())) else emptyList()
+        val frames = (listOf(meta) + pieces + end).toTypedArray()
+        targets.values.forEach { it.last().send(*frames) }
         listener.log("relayed to ${targets.size}")
     }
 
@@ -468,7 +488,11 @@ class Talky1Link(
 
         const val HANDSHAKE_TIMEOUT_MS = 10_000
         private const val HEARTBEAT_SECONDS = 10L
-        private const val RELAY_MAX_WAIT_SECONDS = 30L
+        // linux/tcp.h, OsConstants non li ha.
+        private const val TCP_KEEPIDLE = 4
+        private const val TCP_KEEPINTVL = 5
+        private const val TCP_KEEPCNT = 6
+        private const val RELAY_MAX_WAIT_SECONDS = 150L
         private const val LINKS_PER_PEER = 4
         private const val OUTBOX_LIMIT = 512
         private const val NAME_LIMIT = 64

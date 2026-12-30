@@ -81,6 +81,8 @@ final class Prova: NSObject, MCSessionDelegate, MCNearbyServiceBrowserDelegate, 
         log("sessione con \(p.displayName): \(nome)")
         guard stato == .connected else { return }
         collegato = true
+        // MUTO=1: nessun suono sul telefono, si misura solo quanto ci mette la sua voce ad arrivare.
+        if ProcessInfo.processInfo.environment["MUTO"] != nil { return }
         // Un secondo di La a 440 Hz, Float32 mono a 48 kHz: e' il formato che
         // `AudioManager.playPCMAudio` si aspetta (lo suona alla frequenza della
         // sessione del telefono, 48 kHz sull'altoparlante dell'iPhone).
@@ -108,7 +110,8 @@ final class Prova: NSObject, MCSessionDelegate, MCNearbyServiceBrowserDelegate, 
         if String(data: d, encoding: .utf8) == "HEARTBEAT" {
             log("HEARTBEAT da \(p.displayName)")
         } else {
-            log("ricevuti \(d.count) byte di audio da \(p.displayName)")
+            log("ricevuti \(d.count) byte di audio da \(p.displayName), \(d.count / 192_000) s di voce")
+            if ProcessInfo.processInfo.environment["MUTO"] != nil, d.count > 100_000 { exit(0) }
         }
     }
 

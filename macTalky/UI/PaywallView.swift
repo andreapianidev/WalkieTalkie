@@ -347,6 +347,7 @@ struct PaywallView: View {
         Task {
             do {
                 _ = try await action()
+                if iap.awaitsApproval { errorMessage = RestaOfferta.testo("purchase.pending") }
             } catch {
                 errorMessage = error.localizedDescription
             }

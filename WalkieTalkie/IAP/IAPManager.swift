@@ -31,6 +31,8 @@ final class IAPManager: ObservableObject {
     }
     @Published var activeSubscription: Product? = nil
     @Published var isLoading: Bool = false
+    /// L'ultimo acquisto aspetta un'approvazione (Chiedi di acquistare, banca): si dice, senno' sembra annullato.
+    @Published private(set) var awaitsApproval = false
 
     /// True se l'utente ha acquistato il themes pack non-consumable.
     /// Le View possono osservarlo per aggiornare l'UI dei badge "PRO" sui temi.
@@ -161,6 +163,7 @@ final class IAPManager: ObservableObject {
         ])
         logger.logInfo("IAPManager: purchase_initiated \(product.id)")
 
+        awaitsApproval = false
         isLoading = true
         defer { isLoading = false }
 
@@ -184,10 +187,7 @@ final class IAPManager: ObservableObject {
                     return true
 
                 case .unverified(_, let error):
-                    Analytics.logEvent("purchase_failed", parameters: [
-                        "product_id": product.id,
-                        "error": "unverified: \(error.localizedDescription)"
-                    ])
+                    // L'evento lo registra il catch qui sotto, una volta sola.
                     logger.logError(error, context: "IAPManager: unverified transaction")
                     throw error
                 }
@@ -198,6 +198,7 @@ final class IAPManager: ObservableObject {
                 return false
 
             case .pending:
+                awaitsApproval = true
                 Analytics.logEvent("purchase_pending", parameters: ["product_id": product.id])
                 logger.logInfo("IAPManager: purchase pending per \(product.id)")
                 return false
@@ -241,6 +242,7 @@ final class IAPManager: ObservableObject {
         ])
         logger.logInfo("IAPManager: themes_pack_purchase_initiated")
 
+        awaitsApproval = false
         isLoading = true
         defer { isLoading = false }
 
@@ -264,18 +266,18 @@ final class IAPManager: ObservableObject {
                     return true
 
                 case .unverified(_, let error):
-                    Analytics.logEvent("themes_pack_purchase_failed", parameters: [
-                        "error": "unverified: \(error.localizedDescription)"
-                    ])
                     logger.logError(error, context: "IAPManager.purchaseThemesPack: unverified")
                     throw error
                 }
 
             case .userCancelled:
+                Analytics.logEvent("themes_pack_purchase_cancelled", parameters: ["product_id": product.id])
                 logger.logInfo("IAPManager: utente ha annullato l'acquisto themes pack")
                 return false
 
             case .pending:
+                awaitsApproval = true
+                Analytics.logEvent("themes_pack_purchase_pending", parameters: ["product_id": product.id])
                 logger.logInfo("IAPManager: themes pack purchase pending")
                 return false
 

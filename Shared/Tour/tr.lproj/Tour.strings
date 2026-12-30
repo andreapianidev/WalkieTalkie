@@ -222,3 +222,4 @@
 "band_poc_fact_listen" = "Bazı kanallarda sadece dinlenebilir: Talky bunu sana yazar.";
 "voice_live_body" = "Şu an konuşan bir radyo amatörü, senden yaklaşık %d km uzaktaki bir alıcıdan. Susunca Talky başka birini bulur.";
 "hunt_cb_live" = "%1$@ üzerinde şu an konuşuyor, senden yaklaşık %2$d km uzaktaki bir alıcıdan. Susunca Talky başka birini bulur.";
+"purchase.pending" = "Satın alma onay bekliyor. Onaylanır onaylanmaz kendiliğinden açılır.";

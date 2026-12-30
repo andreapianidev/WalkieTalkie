@@ -57,6 +57,7 @@
 "resta.note" = "You pay once for the first year, then it renews at %@ a year. Cancel anytime in your Apple Account settings.";
 "resta.error.server" = "I can't prepare the offer right now. Try again in a little while: you haven't been charged.";
 "resta.error.buy" = "The purchase didn't go through and you haven't been charged. Try again in a little while.";
+"purchase.pending" = "The purchase is waiting for approval. It unlocks by itself as soon as it is confirmed.";
 
 "resta.why.title" = "Why are you leaving?";
 "resta.why.subtitle" = "It takes a second and helps me improve Talky.";

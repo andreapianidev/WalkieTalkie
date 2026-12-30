@@ -65,10 +65,10 @@ class Talky1LinkTest {
 
         assertEquals(report.toString(), 0, phones.waitFor())
         // Ogni messaggio intero una volta sola: senza ponte, il doppione, quattro
-        // col ponte, il flusso di tre pezzi, quello durante il nostro, quello intero
+        // col ponte, il flusso di tre pezzi, i due minuti, quello durante il nostro, quello intero
         // dopo la copia interrotta.
         assertEquals(
-            listOf(4096, 4096, 4096, 4096, 4096, 4096, 4096 * 3, 4096, 4096 * 2),
+            listOf(4096, 4096, 4096, 4096, 4096, 4096, 4096 * 3, 120 * 96_000 / 4096 * 4096, 4096, 4096 * 2),
             heard.map { it.second }
         )
         // Chi ha parlato e' il nome d'origine, non chi ha fatto da tramite.

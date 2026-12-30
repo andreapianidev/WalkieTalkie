@@ -28,13 +28,6 @@ nonisolated struct Trasmissione {
         static let origine = 64
         static let nome = 64
         static let raggiunti = 64
-        /// Audio ritrasmesso su Multipeer: 30 s di Float32 a 48 kHz.
-        static let audioPonte = 48_000 * 4 * 30
-    }
-
-    /// Il PCM16 di un messaggio nei frame che ogni Talky accetta. `massimo` e' pari: un campione non si spezza.
-    static func pezzi(_ pcm16: Data, da massimo: Int) -> [Data] {
-        stride(from: 0, to: pcm16.count, by: massimo).map { Data(pcm16.dropFirst($0).prefix(massimo)) }
     }
 
     let id: String

@@ -6,9 +6,14 @@ import android.media.AudioFocusRequest
 import android.media.AudioFormat
 import android.media.AudioManager as SystemAudio
 import android.media.AudioTrack
+import android.os.Handler
+import android.os.Looper
+import android.os.SystemClock
+import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import kotlin.concurrent.thread
 
 /**
  * L'ultimo messaggio ricevuto dal walkie, da riascoltare. Sta solo in memoria: la voce degli
@@ -21,6 +26,9 @@ class LastVoice(context: Context) {
         .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
         .build()
     private var pcm = ByteArray(0)
+    private val main = Handler(Looper.getMainLooper())
+
+    @Volatile
     private var track: AudioTrack? = null
     private var focus: AudioFocusRequest? = null
 
@@ -39,9 +47,50 @@ class LastVoice(context: Context) {
 
     fun toggle() {
         if (playing) return stop()
-        val frames = pcm.size / 2
+        val message = pcm
+        val frames = message.size / 2
         if (frames == 0) return
-        val voice = AudioTrack.Builder()
+        val voice = try {
+            newTrack()
+        } catch (refused: RuntimeException) {
+            Log.w("Talky", "altoparlante non disponibile", refused)
+            return
+        }
+        track = voice
+        focus = AudioFocusRequest.Builder(SystemAudio.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
+            .setAudioAttributes(speech).build().also { system.requestAudioFocus(it) }
+        playing = true
+        thread(name = "talky-hear-again") { play(voice, message, frames) }
+    }
+
+    /** A pezzi: due minuti in un blocco solo superano la memoria che Android da' a un suono. */
+    private fun play(voice: AudioTrack, message: ByteArray, frames: Int) {
+        try {
+            voice.setVolume(Silence.gain())
+            voice.play()
+            var at = 0
+            while (track === voice && at < frames * 2) {
+                val written = voice.write(message, at, minOf(CHUNK_BYTES, frames * 2 - at))
+                if (written <= 0) break
+                at += written
+            }
+            if (track === voice) voice.stop()
+            // Quello che resta nel buffer: mezzo secondo al massimo.
+            val tail = SystemClock.elapsedRealtime() + 1_000
+            while (track === voice && voice.playbackHeadPosition < at / 2 && SystemClock.elapsedRealtime() < tail) {
+                Thread.sleep(20)
+            }
+        } catch (gone: IllegalStateException) {
+            Log.w("Talky", "riascolto interrotto", gone)
+        } finally {
+            voice.release()
+            main.post { if (track === voice) stop() }
+        }
+    }
+
+    private fun newTrack(): AudioTrack {
+        val minimum = AudioTrack.getMinBufferSize(SAMPLE_RATE, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT)
+        return AudioTrack.Builder()
             .setAudioAttributes(speech)
             .setAudioFormat(
                 AudioFormat.Builder()
@@ -50,30 +99,16 @@ class LastVoice(context: Context) {
                     .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
                     .build()
             )
-            .setBufferSizeInBytes(frames * 2)
-            .setTransferMode(AudioTrack.MODE_STATIC)
+            .setBufferSizeInBytes(maxOf(minimum, CHUNK_BYTES * 2))
+            .setTransferMode(AudioTrack.MODE_STREAM)
             .build()
-        if (voice.write(pcm, 0, frames * 2) != frames * 2) return voice.release()
-        voice.setVolume(Silence.gain())
-        voice.notificationMarkerPosition = frames
-        voice.setPlaybackPositionUpdateListener(object : AudioTrack.OnPlaybackPositionUpdateListener {
-            override fun onMarkerReached(done: AudioTrack) {
-                if (track === done) stop()
-            }
-
-            override fun onPeriodicNotification(track: AudioTrack) = Unit
-        })
-        track = voice
-        focus = AudioFocusRequest.Builder(SystemAudio.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
-            .setAudioAttributes(speech).build().also { system.requestAudioFocus(it) }
-        voice.play()
-        playing = true
     }
 
-    /** Anche quando arriva una voce dal vivo o si preme per parlare. */
+    /** Anche quando arriva una voce dal vivo o si preme per parlare. Il suono lo libera il suo thread. */
     fun stop() {
-        track?.release()
+        val voice = track
         track = null
+        runCatching { voice?.pause() }
         focus?.let(system::abandonAudioFocusRequest)
         focus = null
         playing = false
@@ -81,6 +116,7 @@ class LastVoice(context: Context) {
 
     companion object {
         private const val SAMPLE_RATE = 48_000
+        private const val CHUNK_BYTES = 8192
 
         /** Un tocco per sbaglio sul tasto (meno di 0,4 s) non cancella il messaggio vero di prima. */
         fun worthKeeping(pcmBytes: Int): Boolean = pcmBytes >= SAMPLE_RATE * 2 * 4 / 10

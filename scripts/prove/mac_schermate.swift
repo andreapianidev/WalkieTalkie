@@ -9,7 +9,7 @@ struct FakeProduct {
 
 @MainActor final class FakeIAP: ObservableObject {
     @Published var isProUser = false
-    let hasLifetime = false
+    let hasLifetime = false, awaitsApproval = false
     let products = [FakeProduct(id: ProductID.lifetimeID, displayPrice: "24,99 €"),
                     FakeProduct(id: ProductID.yearly.rawValue, displayPrice: "19,99 €"),
                     FakeProduct(id: ProductID.weekly.rawValue, displayPrice: "2,99 €"),
@@ -104,6 +104,23 @@ struct Schermate {
                 scatta("9-suona", walkie)
                 await aspetta(5) { !voce.isPlaying }
                 dico("finisce da solo", !voce.isPlaying)
+                engine.stop()
+                exit(0)
+            }
+            app.run()
+        }
+
+        // SOLO=lungo: con amico_vicino.py --lungo 120, due minuti in arrivo e due minuti mandati.
+        if ambiente["SOLO"] == "lungo" {
+            Task { @MainActor in
+                let engine = WalkieEngine.shared, voce = LastVoice.shared
+                func aspetta(_ secondi: Int, _ fatto: () -> Bool) async { for _ in 0..<secondi * 4 where !fatto() { try? await Task.sleep(for: .milliseconds(250)) } }
+                engine.start()
+                await aspetta(30) { voce.talker == "Marta" }
+                await aspetta(20) { voce.talker == "Luca" }
+                print(voce.talker == "Luca" ? "OK  " : "NO  ", "arriva il messaggio lungo, collegati \(engine.connectedPeerCount)")
+                engine.sendAudio(floatPCM: Data(count: VoiceMessage.floatBytes))
+                try? await Task.sleep(for: .seconds(6))
                 engine.stop()
                 exit(0)
             }

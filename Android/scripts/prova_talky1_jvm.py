@@ -199,6 +199,20 @@ uno.manda(riga("AUDIO_END"))
 r = ritrasmesso()
 esito(r is not None and r[1] == pcm * 3, "un flusso Android si ritrasmette intero dopo AUDIO_END")
 
+# Due minuti, il massimo: il ponte li tiene tutti e li rimanda a pezzi sotto 1 MiB.
+lungo = pcm * (120 * 96_000 // len(pcm))
+MIB = 1024 * 1024
+uno.manda(riga("AUDIO_META", byteCount=str(len(lungo)), sampleRate="48000", channels="1", encoding="pcm_s16le",
+               **ponte(A, stream="1")))
+for i in range(0, len(lungo), MIB):
+    uno.manda(lungo[i:i + MIB])
+uno.manda(riga("AUDIO_END"))
+meta = decodifica(tre.prossimo(5))
+arrivato = b""
+while decodifica(frame := tre.prossimo(5)) is None:
+    arrivato += frame
+esito(meta[1].get("stream") == "1" and arrivato == lungo, f"due minuti passano interi dal ponte: {len(arrivato) / 96_000:.0f} s")
+
 # Mentre il tasto e' premuto la ritrasmissione aspetta.
 chiedi("TALK_BEGIN")
 while (frame := tre.prossimo(0.5)) is not None:

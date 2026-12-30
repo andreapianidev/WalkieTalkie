@@ -1,11 +1,13 @@
 package com.immaginet.talky.firebase
 
 import android.content.Context
+import android.os.Build
 import android.os.Bundle
 import androidx.core.content.edit
 import com.google.firebase.FirebaseApp
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.crashlytics.FirebaseCrashlytics
+import com.immaginet.talky.BuildConfig
 
 /**
  * Gli eventi hanno i nomi di iOS. Nei parametri mai nomi di dispositivi o di
@@ -13,10 +15,13 @@ import com.google.firebase.crashlytics.FirebaseCrashlytics
  */
 object FirebaseManager {
 
+    private val EMULATORS = setOf("ranchu", "goldfish")
     private var analytics: FirebaseAnalytics? = null
 
     fun init(app: FirebaseApp) {
         analytics = FirebaseAnalytics.getInstance(app.applicationContext)
+        // Le nostre prove non sono clienti: ne' le build di prova ne' gli emulatori.
+        analytics?.setAnalyticsCollectionEnabled(!BuildConfig.DEBUG && Build.HARDWARE !in EMULATORS)
         FirebaseCrashlytics.getInstance().setCrashlyticsCollectionEnabled(true)
     }
 

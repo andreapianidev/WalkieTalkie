@@ -222,3 +222,4 @@
 "band_poc_fact_listen" = "Na niektórych kanałach można tylko słuchać: Talky ci o tym powie.";
 "voice_live_body" = "Krótkofalowiec mówi właśnie teraz, słychać go z odbiornika ok. %d km od ciebie. Gdy skończy, Talky znajdzie kogoś innego.";
 "hunt_cb_live" = "Ktoś mówi teraz na %1$@, słychać to z odbiornika ok. %2$d km od ciebie. Gdy skończy, Talky znajdzie kogoś innego.";
+"purchase.pending" = "Zakup czeka na zatwierdzenie. Odblokuje się sam, gdy tylko zostanie potwierdzony.";

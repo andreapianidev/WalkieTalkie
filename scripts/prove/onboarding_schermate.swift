@@ -66,13 +66,15 @@ struct Product: Identifiable {
 
 final class IAPManager: ObservableObject {
     static let shared = IAPManager()
-    let isProUser = false, hasLifetime = false
+    let isProUser = false, hasLifetime = false, awaitsApproval = false
     let products = [Product(id: ProductID.lifetimeID, price: 24.99), Product(id: ProductID.yearly.rawValue, price: 19.99),
                     Product(id: ProductID.weekly.rawValue, price: 2.99)]
     func loadMissingProducts() async {}
     func purchase(_ p: Product) async throws -> Bool { false }
     func restorePurchases() async throws {}
 }
+
+enum RestaOfferta { static func testo(_ chiave: String) -> String { Bundle.main.localizedString(forKey: chiave, value: nil, table: "Tour") } }
 
 final class SettingsManager: ObservableObject {
     static let shared = SettingsManager()

@@ -13,6 +13,7 @@ import android.media.MediaRecorder
 import android.os.Build
 import android.os.Process
 import android.util.Log
+import com.immaginet.talky.protocol.TalkyProtocol
 import java.io.Closeable
 import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.TimeUnit
@@ -27,10 +28,11 @@ import java.util.concurrent.atomic.AtomicInteger
  */
 class AudioManager(
     context: Context,
-    private val onReceiving: (Boolean) -> Unit
+    /** Chi si sente adesso, null quando la coda e' finita. */
+    private val onHearing: (String?) -> Unit
 ) : Closeable {
     private val system = context.getSystemService(SystemAudio::class.java)
-    private val queue = LinkedBlockingQueue<ByteArray>()
+    private val queue = LinkedBlockingQueue<Voice>()
     private val queuedBytes = AtomicInteger()
     private val speech = AudioAttributes.Builder()
         .setUsage(AudioAttributes.USAGE_MEDIA)
@@ -39,11 +41,13 @@ class AudioManager(
 
     private val player = Thread(::playQueue, "talky-voice").apply { start() }
 
-    fun play(pcm: ByteArray) {
-        // Oltre un minuto di arretrato meglio perdere un messaggio che sentirlo in ritardo.
+    private class Voice(val pcm: ByteArray, val talker: String)
+
+    fun play(pcm: ByteArray, talker: String) {
+        // Oltre due messaggi dei piu' lunghi in coda, meglio perderne uno che sentirlo troppo in ritardo.
         if (queuedBytes.get() + pcm.size > MAX_QUEUED_BYTES) return
         queuedBytes.addAndGet(pcm.size)
-        queue.add(pcm)
+        queue.add(Voice(pcm, talker))
     }
 
     /**
@@ -135,22 +139,29 @@ class AudioManager(
         Process.setThreadPriority(Process.THREAD_PRIORITY_AUDIO)
         var track: AudioTrack? = null
         var focus: AudioFocusRequest? = null
+        var heard: String? = null
         try {
             while (!Thread.currentThread().isInterrupted) {
-                val chunk = if (track == null) {
+                val voice = if (track == null) {
                     queue.take()
                 } else {
                     queue.poll(RemoteAudioPolicy.INACTIVITY_TIMEOUT_MS, TimeUnit.MILLISECONDS)
                 }
-                if (chunk == null) {
+                if (voice == null) {
                     track?.release()
                     track = null
                     focus?.let(system::abandonAudioFocusRequest)
-                    onReceiving(false)
+                    heard = null
+                    onHearing(null)
                     continue
                 }
+                val chunk = voice.pcm
+                // Il nome segue la voce che suona, non l'ultimo messaggio arrivato in coda.
+                if (heard != voice.talker) {
+                    heard = voice.talker
+                    onHearing(heard)
+                }
                 if (track == null) {
-                    onReceiving(true)
                     focus = focus(SystemAudio.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
                     // Un attimo di scorta: i pezzi piccoli di Android arrivano a scatti.
                     if (chunk.size < PREROLL_BYTES) Thread.sleep(PREROLL_MS)
@@ -159,7 +170,8 @@ class AudioManager(
                 if (track == null) {
                     queuedBytes.addAndGet(-chunk.size)
                     focus?.let(system::abandonAudioFocusRequest)
-                    onReceiving(false)
+                    heard = null
+                    onHearing(null)
                     continue
                 }
                 track.setVolume(Silence.gain())
@@ -213,6 +225,6 @@ class AudioManager(
         const val CHUNK_BYTES = 4096
         const val PREROLL_BYTES = SAMPLE_RATE * 2 * 15 / 100
         const val PREROLL_MS = 120L
-        const val MAX_QUEUED_BYTES = SAMPLE_RATE * 2 * 60
+        const val MAX_QUEUED_BYTES = TalkyProtocol.MAX_MESSAGE_BYTES * 2
     }
 }

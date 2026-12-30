@@ -138,7 +138,7 @@ class MultipeerManager: NSObject, ObservableObject {
     // Audio
     private var audioEngine: AVAudioEngine?
     private var inputNode: AVAudioInputNode?
-    private let recorded = PCMAccumulator()
+    private let recorded = PCMAccumulator(seconds: VoiceMessage.longest)
     
     override init() {
         session = MCSession(peer: myPeerID, securityIdentity: nil, encryptionPreference: .optional)
@@ -186,6 +186,11 @@ class MultipeerManager: NSObject, ObservableObject {
         // iPhone collegati qui, e viceversa: l'iPhone e' il ponte fra i trasporti.
         TalkyCrossPlatformManager.shared.daInoltrare = { [weak self] trasmissione, audio, da in
             self?.inoltra(trasmissione.perIlPonte(arrivataDa: da), audio: audio, tranneUID: da)
+        }
+        audioManager.onTalker = { [weak self] in
+            guard let self, self.isReceiving, self.currentTalkerName != $0 else { return }
+            self.currentTalkerName = $0
+            self.syncWalkieLiveActivity()
         }
         TalkyCrossPlatformManager.shared.comincia = { [weak self] in self?.mostraRicezione(da: $0) }
         TalkyCrossPlatformManager.shared.finisce = { [weak self] in self?.ricezioneFinita(da: $0, byte: $1) }
@@ -842,7 +847,7 @@ class MultipeerManager: NSObject, ObservableObject {
     /// Suona un messaggio ricevuto e aggiorna indicatori e cronologia. Sul main.
     private func riproduci(_ audio: Data, talker: String) {
         mostraRicezione(da: talker)
-        audioManager.playReceivedAudio(audio)
+        audioManager.playReceivedAudio(audio, talker: talker)
         LastVoice.shared.keep(audio, float: true, from: talker)
         ricezioneFinita(da: talker, byte: audio.count)
     }
@@ -851,7 +856,8 @@ class MultipeerManager: NSObject, ObservableObject {
     private func mostraRicezione(da talker: String) {
         spegniIndicatore?.cancel()
         isReceiving = true
-        currentTalkerName = talker
+        // Con un'altra voce che suona ancora, il nome cambia quando tocca a questa.
+        if !audioManager.isSounding { currentTalkerName = talker }
         syncWalkieLiveActivity()
         FirstTimeEventTracker.shared.fireOnce(FirstTimeEventTracker.Events.reception)
         notificationManager.sendIncomingTransmissionNotification()
@@ -865,14 +871,21 @@ class MultipeerManager: NSObject, ObservableObject {
         if byte > 0 {
             TransmissionHistoryManager.shared.recordReception(peerName: talker, dataSize: byte)
         }
+        spegniIndicatore(fra: 2)
+    }
+
+    /// Un messaggio arriva tutto insieme e poi suona anche due minuti: finche' si sente, chi parla resta scritto.
+    private func spegniIndicatore(fra secondi: TimeInterval) {
         spegniIndicatore?.cancel()
         let spegni = DispatchWorkItem { [weak self] in
-            self?.isReceiving = false
-            self?.currentTalkerName = nil
-            self?.syncWalkieLiveActivity()
+            guard let self else { return }
+            guard !self.audioManager.isSounding else { return self.spegniIndicatore(fra: 0.5) }
+            self.isReceiving = false
+            self.currentTalkerName = nil
+            self.syncWalkieLiveActivity()
         }
         spegniIndicatore = spegni
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2, execute: spegni)
+        DispatchQueue.main.asyncAfter(deadline: .now() + secondi, execute: spegni)
     }
 }
 
@@ -943,10 +956,14 @@ extension MultipeerManager {
     /// Un tentativo e' finito senza collegamento: motivo a Firebase, e il giro
     /// dopo se `Tentativi` lo concede. Sul main.
     fileprivate func chiudiTentativo(_ peer: MCPeerID, motivo: Tentativi.Motivo) {
-        Funnel.log(Funnel.connectionFailed, ["reason": motivo.rawValue, "transport": "multipeer"])
         let chiave = Self.chiave(peer)
         peerPerChiave[chiave] = peer
-        switch tentativi.caduto(chiave, motivo: motivo, ora: Date()) {
+        let decisione = tentativi.caduto(chiave, motivo: motivo, ora: Date())
+        // `gave_up` dice chi e' rimasto davvero fuori: un giro andato male spesso riesce al successivo.
+        var finito = false
+        if case .arrenditi = decisione { finito = true }
+        Funnel.log(Funnel.connectionFailed, ["reason": motivo.rawValue, "transport": "multipeer", "gave_up": finito ? "yes" : "no"])
+        switch decisione {
         case .riprova(let numero, let fra):
             logger.logNetworkInfo("\(peer.displayName): \(motivo.rawValue), tentativo \(numero) fra \(Int(fra)) s")
             avviaOrologio()
@@ -1233,7 +1250,7 @@ extension MultipeerManager: MCSessionDelegate {
     func session(_ session: MCSession, didReceive data: Data, fromPeer peerID: MCPeerID) {
         DispatchQueue.main.async {
             // Gestisci messaggi heartbeat
-            if let message = String(data: data, encoding: .utf8), message == "HEARTBEAT" {
+            if data == Data("HEARTBEAT".utf8) {
                 self.logger.logNetworkDebug("Heartbeat ricevuto da \(peerID.displayName)")
                 return
             }
@@ -1283,8 +1300,8 @@ extension MultipeerManager: MCSessionDelegate {
             self.riproduci(audio, talker: nome)
 
             if trasmissione.ttl > 1 {
-                if audio.count > Trasmissione.Limite.audioPonte {
-                    audio = audio.prefix(Trasmissione.Limite.audioPonte)
+                if audio.count > VoiceMessage.floatBytes {
+                    audio = audio.prefix(VoiceMessage.floatBytes)
                 }
                 let da = self.uidPerPeer[peerID]
                 self.inoltra(trasmissione.perIlPonte(arrivataDa: da), audio: audio, tranneMultipeer: peerID, tranneUID: da)

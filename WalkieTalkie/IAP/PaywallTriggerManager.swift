@@ -128,6 +128,8 @@ final class PaywallTriggerManager {
     /// Il trigger proattivo richiesto e non ancora confermato da `PaywallView`.
     /// Finche' non arriva la conferma il trigger NON e' consumato.
     private var awaitingConfirmation: Trigger?
+    /// Cosa c'era davanti quando ContentView non ha potuto aprire l'ultimo paywall chiesto.
+    var blockedBy: String?
 
     /// Tempo concesso alla vista per comparire dopo la richiesta. `onAppear`
     /// arriva in meno di mezzo secondo: 4 s sono un margine largo.
@@ -233,6 +235,7 @@ final class PaywallTriggerManager {
 
         PaywallFlowLog.log("paywall richiesto (trigger=\(trigger.rawValue))")
         awaitingConfirmation = trigger
+        blockedBy = nil
 
         // Il paywall sta per aprirsi: l'app-open non deve infilarsi nel mezzo.
         // Si alza solo `suppressNextResume`, che si consuma da sé al primo
@@ -274,7 +277,8 @@ final class PaywallTriggerManager {
     private func presentationFailed(_ trigger: Trigger) {
         awaitingConfirmation = nil
         PaywallFlowLog.log("paywall fallito (trigger=\(trigger.rawValue)): nessuna comparsa entro 4 s, trigger ancora disponibile")
-        Analytics.logEvent("paywall_present_failed", parameters: ["trigger": trigger.rawValue])
+        // "unknown": la richiesta e' passata, ma una schermata che ContentView non conosce l'ha coperta.
+        Analytics.logEvent("paywall_present_failed", parameters: ["trigger": trigger.rawValue, "reason": blockedBy ?? "unknown"])
         NotificationCenter.default.post(
             name: Self.presentFailed, object: nil,
             userInfo: ["trigger": trigger.rawValue])

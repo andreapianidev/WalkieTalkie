@@ -61,6 +61,8 @@ object TalkyProtocol {
     const val DEFAULT_CHANNEL = "public"
     const val PCM_ENCODING = "pcm_s16le"
     const val SAMPLE_RATE = 48000
+    /** Un messaggio dura al massimo 2 minuti, come `VoiceMessage` su iPhone e Mac. */
+    const val MAX_MESSAGE_BYTES = 120 * 48_000 * 2
     const val CHANNELS = 1
 
     object Keys {

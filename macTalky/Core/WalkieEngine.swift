@@ -26,9 +26,6 @@ final class WalkieEngine: NSObject, ObservableObject {
         static let txtProtocolValue = "talky1"
         static let defaultChannel = "public"
         static let sampleRate: Double = 48000
-        /// Durata massima di una singola trasmissione PTT (una trasmissione = un frame,
-        /// e il receiver iOS/Android scarta frame > 1 MB ≈ 10.9 s di PCM16 @48k).
-        static let maxTransmitSeconds: Double = 10
         /// Jitter buffer prima di far partire il player node su uno stream a
         /// frame piccoli (Android). Sotto questa soglia si parte comunque dopo
         /// `prerollTimeout` — le trasmissioni brevissime non devono restare in coda.
@@ -126,14 +123,14 @@ final class WalkieEngine: NSObject, ObservableObject {
         var pcm16 = Data()
     }
     private var inArrivo: [ObjectIdentifier: InArrivo] = [:]
-    /// Tutti scartano i frame sopra 1 MB: oltre non si manda.
+    /// Tutti scartano i frame sopra 1 MB: un messaggio piu' lungo va a pezzi.
     private static let maxFrameBytes = 1024 * 1024
 
     // Audio capture
     private var captureEngine: AVAudioEngine?
     private var captureConverter: AVAudioConverter?
     /// 10,5 s: il frame TALKY1 arriva a 1 MB in PCM16, oltre si taglia.
-    private let captureAccumulator = PCMAccumulator(seconds: 10.5)
+    private let captureAccumulator = PCMAccumulator(seconds: VoiceMessage.longest)
     private var transmitTimer: Timer?
     private var transmitStartDate: Date?
 
@@ -356,13 +353,13 @@ final class WalkieEngine: NSObject, ObservableObject {
         let timer = Timer(timeInterval: 0.1, repeats: true) { [weak self] _ in
             guard let self, let start = self.transmitStartDate else { return }
             self.transmitElapsed = Date().timeIntervalSince(start)
-            if self.transmitElapsed >= Constant.maxTransmitSeconds {
+            if self.transmitElapsed >= VoiceMessage.longest {
                 self.stopTransmitting()
             }
         }
         // `.common`: il PTT si tiene premuto col mouse, quindi il run loop è in
         // event tracking e un timer in modalità default si fermerebbe proprio
-        // lì — cronometro fermo e cap dei 10 s che non scatta.
+        // lì: cronometro fermo e limite di durata che non scatta.
         RunLoop.main.add(timer, forMode: .common)
         transmitTimer = timer
     }
@@ -401,8 +398,7 @@ final class WalkieEngine: NSObject, ObservableObject {
             guard let self else { return }
             guard !self.connections.isEmpty else { return }
 
-            var pcm16 = self.convertFloat32ToPCM16LE(data)
-            if pcm16.count > Self.maxFrameBytes { pcm16 = pcm16.prefix(Self.maxFrameBytes) }
+            let pcm16 = self.convertFloat32ToPCM16LE(data)
             guard !pcm16.isEmpty else { return }
 
             let trasmissione = Trasmissione.nuova(origine: self.uid,
@@ -417,7 +413,8 @@ final class WalkieEngine: NSObject, ObservableObject {
         }
     }
 
-    /// AUDIO_META con i campi del ponte, poi il frame audio. Partono di seguito
+    /// AUDIO_META con i campi del ponte, poi l'audio: in un frame solo, o a pezzi
+    /// chiusi da AUDIO_END se non ci sta. Partono di seguito
     /// sulla stessa coda, quindi un messaggio ritrasmesso non si infila mai in
     /// mezzo a un altro. Su `queue`.
     private func manda(_ pcm16: Data, trasmissione: Trasmissione, a destinatari: [NWConnection]) {
@@ -426,10 +423,13 @@ final class WalkieEngine: NSObject, ObservableObject {
         fields["sampleRate"] = "48000"
         fields["channels"] = "1"
         fields["encoding"] = "pcm_s16le"
+        let pezzi = VoiceMessage.frames(pcm16, size: Self.maxFrameBytes)
+        if pezzi.count > 1 { fields[Trasmissione.Chiave.flusso] = "1" }
         let meta = Data(encodeLine(type: "AUDIO_META", fields: fields).utf8)
         for connection in destinatari {
             sendFrame(meta, on: connection)
-            sendFrame(pcm16, on: connection)
+            pezzi.forEach { sendFrame($0, on: connection) }
+            if pezzi.count > 1 { sendFrame(Data(encodeLine(type: "AUDIO_END", fields: [:]).utf8), on: connection) }
         }
     }
 
@@ -473,11 +473,21 @@ final class WalkieEngine: NSObject, ObservableObject {
         }
     }
 
+    /// TCP da solo non si accorge di chi esce dal Wi-Fi senza salutare: dopo 90 s di silenzio la connessione cade.
+    private static var parametri: NWParameters {
+        let tcp = NWProtocolTCP.Options()
+        tcp.enableKeepalive = true
+        tcp.keepaliveIdle = 30
+        tcp.keepaliveInterval = 10
+        tcp.keepaliveCount = 6
+        return NWParameters(tls: nil, tcp: tcp)
+    }
+
     // MARK: - Listener / Bonjour
 
     private func startListener() {
         do {
-            let listener = try NWListener(using: .tcp)
+            let listener = try NWListener(using: Self.parametri)
             self.listener = listener
 
             listener.newConnectionHandler = { [weak self] connection in
@@ -589,7 +599,7 @@ final class WalkieEngine: NSObject, ObservableObject {
         let endpointHost = NWEndpoint.Host(peer.host)
         guard let endpointPort = NWEndpoint.Port(rawValue: UInt16(peer.port)) else { return }
 
-        let connection = NWConnection(host: endpointHost, port: endpointPort, using: .tcp)
+        let connection = NWConnection(host: endpointHost, port: endpointPort, using: Self.parametri)
         connection.stateUpdateHandler = { [weak self] state in
             guard let self else { return }
             switch state {
@@ -657,9 +667,9 @@ final class WalkieEngine: NSObject, ObservableObject {
     private func receiveFrame(on connection: NWConnection) {
         connection.receive(minimumIncompleteLength: 4, maximumLength: 4) { [weak self] header, _, isComplete, error in
             guard let self else { return }
-            if error != nil { return }
+            if error != nil { return connection.cancel() }
             guard let header, header.count == 4 else {
-                if isComplete { connection.cancel() }
+                connection.cancel()
                 return
             }
 
@@ -667,11 +677,11 @@ final class WalkieEngine: NSObject, ObservableObject {
                 (partial << 8) | UInt32(byte)
             }
 
-            guard length > 0, length <= 1024 * 1024 else { return }
+            guard length > 0, length <= 1024 * 1024 else { return connection.cancel() }
 
             connection.receive(minimumIncompleteLength: Int(length), maximumLength: Int(length)) { [weak self] payload, _, payloadComplete, payloadError in
                 guard let self else { return }
-                if payloadError != nil { return }
+                if payloadError != nil { return connection.cancel() }
                 if let payload {
                     self.handleFrame(payload, from: connection)
                 }
@@ -705,7 +715,7 @@ final class WalkieEngine: NSObject, ObservableObject {
         }
 
         guard var corrente = inArrivo[chiave] else { return }
-        let spazio = Self.maxFrameBytes - corrente.pcm16.count
+        let spazio = VoiceMessage.pcm16Bytes - corrente.pcm16.count
         if spazio > 0 { corrente.pcm16.append(payload.prefix(spazio)) }
         inArrivo[chiave] = corrente
         if !corrente.flusso, corrente.pcm16.count >= corrente.attesi {
@@ -872,7 +882,7 @@ final class WalkieEngine: NSObject, ObservableObject {
 
         // Salvagente contro una coda che non si svuota più. La soglia include la
         // durata dell'audio ancora accodato, altrimenti troncherebbe le
-        // trasmissioni iOS, che arrivano in un frame unico da 10 s: lì `idle`
+        // trasmissioni iOS, che arrivano tutte insieme: lì `idle`
         // cresce da subito mentre il buffer è ancora tutto da riprodurre.
         let queuedSeconds = Double(max(queuedFrames, 0)) / Constant.sampleRate
         if idle >= queuedSeconds + Constant.receiveHardTimeout {

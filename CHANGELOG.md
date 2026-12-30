@@ -24,8 +24,12 @@ releases and from the git history, so they are less detailed than what follows.
 
 ## Talky Android
 
-### [1.8.2] (41) · replaces 1.8.1
+### [1.8.2] (42) · replaces 1.8.1
 
+- One message can last up to 2 minutes. It was 10 seconds.
+- The name on screen is the person you are hearing. With messages waiting, it showed the last one that arrived.
+- A nearby phone that leaves the Wi-Fi without closing Talky drops out of the connected list after about 90 seconds.
+- Cancelled, pending and already owned purchases are recorded, as on iPhone. Test builds and emulators no longer count as customers.
 - Talky no longer closes by itself while opening, which could happen now and then.
 - If the phone cannot give Talky a speaker for a moment, the voice is skipped and Talky
   stays open. The same goes for a far away radio receiver that sends impossible numbers.
@@ -211,11 +215,14 @@ Analytics and Crashlytics. No Pro tier, no Live Activities, one base theme.
 
 ## macTalky (macOS)
 
-### [4.7.2] (205), with Talky iOS 4.7.2 · replaces 4.7.1
+### [4.7.2] (206), with Talky iOS 4.7.2 · replaces 4.7.1
 
 - Stopping or changing a radio station could, now and then, close Talky. Fixed.
 - A very long number typed as a CB frequency closed Talky. Now it says the frequency is wrong.
 - A receiver or a room server that sends impossible numbers no longer closes Talky.
+- A nearby phone that leaves the Wi-Fi without closing Talky drops out of the connected list after about 90 seconds.
+- A purchase that waits for approval, such as Ask to Buy, now says so. Before, it looked cancelled.
+- One message can last up to 2 minutes. It was 10 seconds.
 - Switching to another app while holding the talk button or the space bar ends the message.
   Before, the microphone could stay open.
 - Unplugging the headphones while someone is talking is safer: Talky checks that the sound
@@ -534,14 +541,24 @@ Sandboxed, no ads, no tracking.
 
 ## Talky iOS
 
-### [4.7.2] (205), with macTalky 4.7.2 · replaces 4.7.1
+### [4.7.2] (206), with macTalky 4.7.2 · replaces 4.7.1
 
 - Stopping or changing a radio station could, now and then, close Talky. Fixed.
 - A very long number typed as a CB frequency closed Talky. Now it says the frequency is wrong.
 - A receiver or a room server that sends impossible numbers no longer closes Talky.
+- When a nearby Android or Mac closed Talky, the iPhone kept showing it as connected and did not call it again.
+  Now it drops out at once, and Talky calls it back if it is still nearby.
+- A purchase that waits for approval, such as Ask to Buy, now says so. Before, it looked cancelled.
 - Letting go of the talk button could, rarely, close Talky while it was still writing your voice. Fixed.
-- Long messages to an Android phone or a Mac arrive whole. They were cut after 11 seconds,
-  and nobody was told.
+- The Pro page no longer tries to open behind the HF, CB and POC guide, where it never appeared. When it cannot open, the reason is recorded.
+- Yearly plans bought from the come-back offer are now counted as revenue in Firebase.
+- First-time tips come one at a time, and no longer cover the switch between WalkieTalkie and World Radio.
+- The first-time tip "Now hold here" no longer covers the talk button. It took the touch, so nothing was sent.
+- One message can last up to 2 minutes and arrives whole. Between two iPhones only 30 seconds
+  were heard, and an Android phone or a Mac got the first 11.
+- The name of who is talking stays on screen for as long as you hear them. It went away after 2 seconds.
+- With messages waiting, the name is the person you are hearing, not the last one that arrived.
+- When the 2 minutes are over, Talky sends what you said by itself.
 - If something interrupts you while you hold the talk button (Control Center, a system alert,
   another app), the message ends there and is sent. Before, the microphone could stay open.
 - Control Center or a system alert no longer drops the link with an Android phone or a Mac.

@@ -222,3 +222,4 @@
 "band_poc_fact_listen" = "Một số kênh chỉ nghe được: Talky sẽ báo cho bạn.";
 "voice_live_body" = "Một người chơi vô tuyến nghiệp dư đang nói, thu từ máy thu cách bạn khoảng %d km. Khi họ ngừng, Talky tìm người khác.";
 "hunt_cb_live" = "Đang nói trên %1$@, thu từ máy thu cách bạn khoảng %2$d km. Khi họ ngừng, Talky tìm người khác.";
+"purchase.pending" = "Giao dịch mua đang chờ phê duyệt. Sẽ tự mở khóa ngay khi được xác nhận.";

@@ -232,9 +232,14 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
         // Inizializza Firebase
         FirebaseApp.configure()
 
-        // Abilita Analytics
+        // Le build di prova, simulatore compreso, non contano come clienti.
+        #if DEBUG
+        Analytics.setAnalyticsCollectionEnabled(false)
+        #else
         Analytics.setAnalyticsCollectionEnabled(true)
+        #endif
         RestaOfferta.registra = { Analytics.logEvent($0, parameters: $1) }
+        RestaOfferta.registraAcquisto = { Analytics.logTransaction($0) }
 
         // Configura Crashlytics
         Crashlytics.crashlytics().setCrashlyticsCollectionEnabled(true)

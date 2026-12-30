@@ -282,7 +282,7 @@ struct PaywallView: View {
         .task(id: yearlyProduct?.id) {
             await refreshTrialEligibility()
         }
-        .alert("paywall.error_title".localized, isPresented: $showErrorAlert) {
+        .alert(iap.awaitsApproval ? "Talky Pro" : "paywall.error_title".localized, isPresented: $showErrorAlert) {
             Button("OK", role: .cancel) {}
         } message: {
             Text(errorMessage)
@@ -872,6 +872,9 @@ struct PaywallView: View {
         do {
             if try await iap.purchase(product) {
                 withAnimation(.spring(response: 0.45, dampingFraction: 0.9)) { showYourPro = true }
+            } else if iap.awaitsApproval {
+                errorMessage = RestaOfferta.testo("purchase.pending")
+                showErrorAlert = true
             }
         } catch {
             errorMessage = "paywall.error.purchase_failed".localized

@@ -107,7 +107,7 @@ struct WalkieView: View {
     // MARK: - PTT
 
     private var transmitProgress: Double {
-        min(engine.transmitElapsed / 10.0, 1.0)
+        min(engine.transmitElapsed / VoiceMessage.longest, 1.0)
     }
 
     private var pttButton: some View {
@@ -119,7 +119,7 @@ struct WalkieView: View {
             PulseField(mode: active ? 1 : receiving ? 2 : 0)
                 .frame(width: 340, height: 340)
 
-            // Anello progresso trasmissione (max 10s)
+            // Anello progresso trasmissione, pieno al limite di durata
             Circle()
                 .stroke(Talky.stroke, lineWidth: 5)
                 .frame(width: 236, height: 236)

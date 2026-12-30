@@ -19,9 +19,9 @@ func check(_ ok: Bool, _ what: String) { print(ok ? "OK  " : "NO  ", what); if !
         check(short.drain().count == 48_000 * 4, "il limite di durata taglia al secondo giusto")
 
         let limit = 1024 * 1024
-        for seconds in [1, 10, 11, 25, 60] {
+        for seconds in [1, 10, 11, 30, 120] {
             let pcm = Data((0 ..< seconds * 96_000).map { UInt8(truncatingIfNeeded: $0 &* 31) })
-            let parts = Trasmissione.pezzi(pcm, da: limit)
+            let parts = VoiceMessage.frames(pcm, size: limit)
             check(parts.reduce(Data(), +) == pcm && parts.allSatisfy { $0.count <= limit && $0.count % 2 == 0 },
                   "\(seconds) s: \(parts.count) pezzi, tutto l'audio")
         }

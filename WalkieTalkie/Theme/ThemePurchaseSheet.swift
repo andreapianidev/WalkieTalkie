@@ -97,7 +97,7 @@ struct ThemePurchaseSheet: View {
             ])
             Task { await iap.loadMissingProducts() }
         }
-        .alert("paywall.error_title".localized, isPresented: $showErrorAlert) {
+        .alert(iap.awaitsApproval ? "Talky" : "paywall.error_title".localized, isPresented: $showErrorAlert) {
             Button("OK", role: .cancel) {}
         } message: {
             Text(errorMessage)
@@ -334,6 +334,9 @@ struct ThemePurchaseSheet: View {
                 // Applica subito il tema che ha triggherato il paywall — best UX.
                 _ = ThemeManager.shared.setTheme(theme)
                 dismiss()
+            } else if iap.awaitsApproval {
+                errorMessage = RestaOfferta.testo("purchase.pending")
+                showErrorAlert = true
             }
         } catch {
             errorMessage = "paywall.error.purchase_failed".localized

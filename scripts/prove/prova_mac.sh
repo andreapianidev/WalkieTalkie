@@ -4,6 +4,7 @@
 # stazioni Pro fino alla fine dei minuti. Nessuna finestra visibile.
 #   scripts/prove/prova_mac.sh <cartella> [lingue...]      (predefinite: it)
 # SOLO=stanza disegna solo una stanza privata appena aperta, SOLO=messaggi quelli scritti fra due persone,
+# SOLO=lungo riceve e manda due minuti di voce (con amico_vicino.py --lungo 120 acceso),
 # SOLO=cb cerca una voce sulla CB dai ricevitori veri,
 # SOLO=ripresa toglie la rete per 15 secondi e guarda che si rientri nella stanza da soli.
 set -euo pipefail

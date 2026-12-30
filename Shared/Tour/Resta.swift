@@ -32,6 +32,9 @@ final class RestaOfferta: ObservableObject {
     /// Eventi Firebase su iPhone; sul Mac, senza Firebase, non fa niente.
     static var registra: (String, [String: Any]) -> Void = { _, _ in }
 
+    /// L'incasso per Firebase, che da solo non vede gli acquisti di StoreKit 2.
+    static var registraAcquisto: (Transaction) -> Void = { _ in }
+
     enum Passo { case offerta, motivo, grazie }
 
     @Published var proposta: Resta.Proposta?
@@ -147,16 +150,22 @@ final class RestaOfferta: ObservableObject {
             switch try await annuale.purchase(options: opzioni) {
             case .success(.verified(let transazione)):
                 await IAPManager.shared.record(transazione)
+                Self.registraAcquisto(transazione)
                 Self.registra("retention_offer_purchased", ["kind": proposta.tipo])
                 self.proposta = nil
             case .success(.unverified):
+                Self.registra("retention_offer_failed", ["kind": proposta.tipo])
                 errore = Self.testo("resta.error.buy")
-            case .userCancelled, .pending:
-                break
+            case .userCancelled:
+                Self.registra("retention_offer_cancelled", ["kind": proposta.tipo])
+            case .pending:
+                Self.registra("retention_offer_pending", ["kind": proposta.tipo])
+                errore = Self.testo("purchase.pending")
             @unknown default:
                 break
             }
         } catch {
+            Self.registra("retention_offer_failed", ["kind": proposta.tipo])
             errore = Self.testo("resta.error.buy")
         }
     }

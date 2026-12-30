@@ -222,3 +222,4 @@
 "band_poc_fact_listen" = "En algunos canales solo se puede escuchar: Talky te avisa.";
 "voice_live_body" = "Un radioaficionado que habla ahora mismo, captado por un receptor a unos %d km de ti. Cuando pare, Talky busca otro.";
 "hunt_cb_live" = "Hablando ahora mismo en %1$@, captado por un receptor a unos %2$d km de ti. Cuando pare, Talky busca otro.";
+"purchase.pending" = "La compra está pendiente de aprobación. Se desbloquea sola en cuanto se confirme.";
