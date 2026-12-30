@@ -98,7 +98,8 @@ final class VoceUITests: XCTestCase {
     private func apri() {
         app.launchArguments = ["-screenshotMode", "YES", "-talky_is_radio_mode", "NO", "-isOnboardingComplete", "YES", "-hasSeenFirstRunCoach", "NO", "-talky_whats_new_seen", "4.7.1",
                                "-AppleLanguages", "(it)"]
-        app.launch()
+        // GIA_APERTA: Talky e' partita da devicectl con la console attaccata, un altro avvio la staccherebbe.
+        if ProcessInfo.processInfo.environment["GIA_APERTA"] == nil { app.launch() } else { app.activate() }
         XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10))
     }
 
