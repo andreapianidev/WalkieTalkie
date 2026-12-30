@@ -76,8 +76,9 @@ class MainActivity : ComponentActivity() {
         // Prima del consenso: Google legge la finestra da un altro thread, e se non c'e' ancora la costruisce insieme a noi.
         enableEdgeToEdge()
         FirebaseManager.init(FirebaseApp.getInstance())
-        AdManager.gatherConsentAndInitialize(this)
+        // Prima degli annunci: chi ha gia' Pro non deve vedere il modulo di consenso.
         ProStore.start(applicationContext)
+        AdManager.gatherConsentAndInitialize(this)
         Passes.load(applicationContext)
         LiveRadio.hasLivePass = { Passes.isLiveActive }
         LiveRadio.offerPass = { activity, granted -> AdManager.watchForLive(activity, "live", granted) }

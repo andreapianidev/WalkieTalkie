@@ -24,7 +24,7 @@ for i in $(seq "$volte"); do
   [ -n "$("$adb" shell pidof $app)" ] || { chiuse=$((chiuse + 1)); echo "avvio $i: chiusa"; }
   [ "$i" -le 2 ] && "$adb" exec-out screencap -p > "$out/avvio$i.png"
 done
-"$adb" logcat -b crash -d > "$out/crash.log"; errori=$(grep -c "FATAL EXCEPTION\|Fatal signal" "$out/crash.log")
-grep -m3 -A6 "FATAL EXCEPTION" "$out/crash.log"
+"$adb" logcat -b crash -d > "$out/crash.log"; errori=$(grep -c "Process: $app\|>>> $app" "$out/crash.log")  # non quelle di uiautomator
+grep -m3 -A6 "Process: $app" "$out/crash.log"
 echo "$volte avvii, $chiuse chiusure, $errori errori nel registro, $muti senza finestra, foto in $out"
 [ $chiuse = 0 ] && [ "$errori" = 0 ] && [ $muti = 0 ]

@@ -62,6 +62,11 @@ def parla(s, fine, canale="public"):
         print("collegato a", msg[1].get("name"), flush=True)
         threading.Thread(target=ascolta, args=(s,), daemon=True).start()
         time.sleep(1)
+        if a.insieme:
+            messaggio(s, "Marta", 10, False)
+            messaggio(s, "Luca", 10, False)
+            time.sleep(max(0, fine - time.time()))
+            return
         messaggio(s, "Marta", 2, False)
         time.sleep(4)
         messaggio(s, "Luca", a.lungo or 2, True, 1024 * 1024 if a.lungo else 4096)
@@ -76,6 +81,7 @@ def parla(s, fine, canale="public"):
 ap = argparse.ArgumentParser()
 ap.add_argument("--porta", type=int)
 ap.add_argument("--lungo", type=int, help="secondi del messaggio di Luca, mandato tutto insieme come da un iPhone")
+ap.add_argument("--insieme", action="store_true", help="solo due messaggi da 10 s nello stesso momento, prima Marta e poi Luca: il nome deve seguire la voce")
 ap.add_argument("--secondi", type=int, default=40)
 a = ap.parse_args()
 fine = time.time() + a.secondi

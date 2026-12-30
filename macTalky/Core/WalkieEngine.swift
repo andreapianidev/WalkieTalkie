@@ -149,6 +149,8 @@ final class WalkieEngine: NSObject, ObservableObject {
     /// True dopo il `play()` della ricezione corrente (post pre-roll).
     private var playbackStarted = false
     private var lastAudioArrival = Date.distantPast
+    /// Quando finira' di suonare tutto quello che e' in coda.
+    private var playbackEnd = Date.distantPast
     private var receiveWatchdog: Timer?
     private lazy var playbackFormat = AVAudioFormat(commonFormat: .pcmFormatFloat32,
                                                     sampleRate: Constant.sampleRate,
@@ -216,6 +218,8 @@ final class WalkieEngine: NSObject, ObservableObject {
             service?.stop()
             self.browser?.stop()
             self.browser = nil
+            // Rilasciate a metà ricerca, CFNetwork le richiama quando non ci sono più.
+            self.resolvingServices.forEach { $0.stop() }
             // `resolvingServices` è toccato solo dai delegate NetService, che
             // girano sul main runloop: svuotarlo da `queue` sarebbe una race.
             self.resolvingServices.removeAll()
@@ -480,6 +484,8 @@ final class WalkieEngine: NSObject, ObservableObject {
         tcp.keepaliveIdle = 30
         tcp.keepaliveInterval = 10
         tcp.keepaliveCount = 6
+        // Con della voce ancora senza risposta il keepalive non parte: vale questo.
+        tcp.connectionDropTime = 90
         return NWParameters(tls: nil, tcp: tcp)
     }
 
@@ -801,6 +807,7 @@ final class WalkieEngine: NSObject, ObservableObject {
         if !isReceiving { beginReceiving() }
 
         queuedFrames += Int(frameCount)
+        playbackEnd = max(playbackEnd, Date()).addingTimeInterval(Double(frameCount) / Constant.sampleRate)
         node.scheduleBuffer(buffer, at: nil, options: [], completionCallbackType: .dataPlayedBack) { [weak self] _ in
             DispatchQueue.main.async {
                 guard let self else { return }
@@ -880,12 +887,9 @@ final class WalkieEngine: NSObject, ObservableObject {
             return
         }
 
-        // Salvagente contro una coda che non si svuota più. La soglia include la
-        // durata dell'audio ancora accodato, altrimenti troncherebbe le
-        // trasmissioni iOS, che arrivano tutte insieme: lì `idle`
-        // cresce da subito mentre il buffer è ancora tutto da riprodurre.
-        let queuedSeconds = Double(max(queuedFrames, 0)) / Constant.sampleRate
-        if idle >= queuedSeconds + Constant.receiveHardTimeout {
+        // Salvagente contro una coda che non si svuota più. Un messaggio lungo arriva
+        // tutto insieme, a pezzi da 11 secondi: contare da `lastAudioArrival` lo tagliava a metà.
+        if Date() >= playbackEnd.addingTimeInterval(Constant.receiveHardTimeout) {
             logger.logAudioWarning("Ricezione chiusa dal timeout di sicurezza (coda non svuotata)")
             endReceiving()
         }
@@ -898,6 +902,7 @@ final class WalkieEngine: NSObject, ObservableObject {
         playbackEngine?.stop()
         playbackStarted = false
         queuedFrames = 0
+        playbackEnd = .distantPast
 
         guard isReceiving else { return }
         isReceiving = false
@@ -1039,7 +1044,7 @@ extension WalkieEngine: NetServiceDelegate {
     }
 
     func netServiceDidResolveAddress(_ sender: NetService) {
-        defer { resolvingServices.removeAll { $0 === sender } }
+        defer { releaseResolved(sender) }
         guard sender.name != ownServiceName else { return }
 
         let txtData = sender.txtRecordData().flatMap(NetService.dictionary(fromTXTRecord:))
@@ -1069,8 +1074,14 @@ extension WalkieEngine: NetServiceDelegate {
         }
     }
 
+    /// Ferma la ricerca e la rilascia al giro dopo: CFNetwork sta ancora usando il servizio mentre ci avvisa.
+    private func releaseResolved(_ service: NetService) {
+        service.stop()
+        DispatchQueue.main.async { self.resolvingServices.removeAll { $0 === service } }
+    }
+
     func netService(_ sender: NetService, didNotResolve errorDict: [String: NSNumber]) {
-        resolvingServices.removeAll { $0 === sender }
+        releaseResolved(sender)
         logger.logNetworkWarning("TALKY1 resolve failed: \(errorDict)")
     }
 }

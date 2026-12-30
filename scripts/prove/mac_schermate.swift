@@ -110,7 +110,7 @@ struct Schermate {
             app.run()
         }
 
-        // SOLO=lungo: con amico_vicino.py --lungo 120, due minuti in arrivo e due minuti mandati.
+        // SOLO=lungo: con amico_vicino.py --lungo 120, due minuti in arrivo (LUNGO=secondi) e due minuti mandati.
         if ambiente["SOLO"] == "lungo" {
             Task { @MainActor in
                 let engine = WalkieEngine.shared, voce = LastVoice.shared
@@ -119,6 +119,11 @@ struct Schermate {
                 await aspetta(30) { voce.talker == "Marta" }
                 await aspetta(20) { voce.talker == "Luca" }
                 print(voce.talker == "Luca" ? "OK  " : "NO  ", "arriva il messaggio lungo, collegati \(engine.connectedPeerCount)")
+                // Arriva tutto insieme: si deve sentire fino in fondo, non solo ricevere.
+                let atteso = Double(ambiente["LUNGO"] ?? "120")!, inizio = Date()
+                await aspetta(Int(atteso) + 10) { !engine.isReceiving }
+                let suonato = Date().timeIntervalSince(inizio)
+                print(suonato > atteso - 2 && suonato < atteso + 5 ? "OK  " : "NO  ", "suonato per \(Int(suonato)) s su \(Int(atteso))")
                 engine.sendAudio(floatPCM: Data(count: VoiceMessage.floatBytes))
                 try? await Task.sleep(for: .seconds(6))
                 engine.stop()

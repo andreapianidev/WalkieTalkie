@@ -298,6 +298,8 @@ class Talky1Link(
                 Os.setsockoptInt(it.fileDescriptor, OsConstants.IPPROTO_TCP, TCP_KEEPIDLE, 30)
                 Os.setsockoptInt(it.fileDescriptor, OsConstants.IPPROTO_TCP, TCP_KEEPINTVL, 10)
                 Os.setsockoptInt(it.fileDescriptor, OsConstants.IPPROTO_TCP, TCP_KEEPCNT, 6)
+                // Con un battito o una voce senza risposta Linux non fa partire il keepalive e insiste un quarto d'ora.
+                Os.setsockoptInt(it.fileDescriptor, OsConstants.IPPROTO_TCP, TCP_USER_TIMEOUT, 90_000)
             }
         }
     }
@@ -492,6 +494,7 @@ class Talky1Link(
         private const val TCP_KEEPIDLE = 4
         private const val TCP_KEEPINTVL = 5
         private const val TCP_KEEPCNT = 6
+        private const val TCP_USER_TIMEOUT = 18
         private const val RELAY_MAX_WAIT_SECONDS = 150L
         private const val LINKS_PER_PEER = 4
         private const val OUTBOX_LIMIT = 512

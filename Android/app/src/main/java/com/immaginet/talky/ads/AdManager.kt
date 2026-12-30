@@ -33,6 +33,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import java.lang.ref.WeakReference
 
 object AdManager {
     private const val TAG = "AdManager"
@@ -45,6 +46,10 @@ object AdManager {
     private var appContext: Context? = null
     private var consentInformationRequested = false
     private var consentInFlight = false
+    /** La schermata di adesso: ruotando il telefono cambia mentre il modulo si sta ancora caricando. */
+    private var screen = WeakReference<Activity>(null)
+    /** Quella su cui e' aperto il modulo. */
+    private var formScreen: WeakReference<Activity>? = null
     private var mobileAdsInitialized = false
     private var consentInformation: ConsentInformation? = null
     private var pendingInterstitial: Job? = null
@@ -115,11 +120,17 @@ object AdManager {
     fun gatherConsentAndInitialize(activity: Activity) {
         Passes.load(activity)
         appContext = activity.applicationContext
+        screen = WeakReference(activity)
         if (!hasSeenOnboarding(activity)) appOpenBlocked = true
         // `canRequestAds` resta falso: nessun modulo di consenso e nessun annuncio.
         if (!AdConfig.isConfigured || ProStore.isPro) {
             privacyFlow.complete(Unit)
             return
+        }
+        // Ruotato con il modulo aperto: il modulo se n'e' andato con la schermata vecchia e non rispondera' piu'.
+        if (formScreen != null && !formScreen?.get().isAlive()) {
+            formScreen = null
+            consentInFlight = false
         }
         if (consentInFlight || mobileAdsInitialized) return
         consentInFlight = true
@@ -135,10 +146,7 @@ object AdManager {
             params,
             {
                 consentInformationRequested = true
-                UserMessagingPlatform.loadAndShowConsentFormIfRequired(activity) { error ->
-                    if (error != null) Log.e(TAG, "Consent form error: ${error.message}")
-                    closeConsent(activity)
-                }
+                askConsent(activity.applicationContext, information)
             },
             { error ->
                 consentInformationRequested = true
@@ -146,6 +154,31 @@ object AdManager {
                 closeConsent(activity)
             }
         )
+    }
+
+    /**
+     * Si carica e si mostra in due passi: `loadAndShowConsentFormIfRequired` apre il modulo sulla schermata di partenza
+     * anche se intanto non c'e' piu', e Android chiude l'app.
+     */
+    private fun askConsent(context: Context, information: ConsentInformation) {
+        if (information.consentStatus != ConsentInformation.ConsentStatus.REQUIRED) return closeConsent(context)
+        UserMessagingPlatform.loadConsentForm(context, { form ->
+            val here = screen.get()
+            if (here == null || !here.isAlive()) {
+                // Si riprova da capo quando Talky torna davanti.
+                consentInFlight = false
+            } else {
+                formScreen = WeakReference(here)
+                form.show(here) { error ->
+                    formScreen = null
+                    if (error != null) Log.e(TAG, "Consent form error: ${error.message}")
+                    closeConsent(context)
+                }
+            }
+        }, { error ->
+            Log.e(TAG, "Consent form error: ${error.message}")
+            closeConsent(context)
+        })
     }
 
     fun showPrivacyOptions(activity: Activity) {
@@ -224,7 +257,7 @@ object AdManager {
         }
     }
 
-    private fun closeConsent(activity: Activity) {
+    private fun closeConsent(context: Context) {
         consentInFlight = false
         privacyOptionsRequired = consentInformation?.privacyOptionsRequirementStatus ==
             ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED
@@ -235,13 +268,13 @@ object AdManager {
             return
         }
         if (requestGate.tryOpen(consentInformationRequested, canRequestAds)) {
-            MobileAds.initialize(activity.applicationContext) {
+            MobileAds.initialize(context.applicationContext) {
                 scope.launch {
                     mobileAdsInitialized = true
                     preload()
                     // Avvio a freddo: l'annuncio di apertura, se arriva e il momento lo permette.
                     if (!appOpenBlocked && !ProStore.isPro && !Passes.adsRemoved) {
-                        appOpen.load { showAppOpen(activity) }
+                        appOpen.load { screen.get()?.let(::showAppOpen) }
                     }
                 }
             }
@@ -335,7 +368,9 @@ object AdManager {
         rewardPillVisible = false
     }
 
+    private fun Activity?.isAlive(): Boolean = this != null && !isFinishing && !isDestroyed
+
     private fun Activity.isInFront(): Boolean =
-        !isFinishing && !isDestroyed &&
+        isAlive() &&
             (this as? ComponentActivity)?.lifecycle?.currentState?.isAtLeast(Lifecycle.State.RESUMED) != false
 }

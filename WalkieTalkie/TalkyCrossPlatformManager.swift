@@ -45,6 +45,7 @@ final class TalkyCrossPlatformManager: NSObject, ObservableObject {
 
     private var listener: NWListener?
     private var netService: NetService?
+    /// Solo sul main: scritto anche dalla coda di rete, un riavvio veloce ne lasciava uno acceso.
     private var browser: NetServiceBrowser?
     private var resolvingServices: [NetService] = []
     /// Nome Bonjour -> uid del peer. Il nome del servizio non e' il nome del
@@ -145,12 +146,13 @@ final class TalkyCrossPlatformManager: NSObject, ObservableObject {
         listener = nil
         // NetService e browser vivono sul main run loop: si fermano li'.
         let service = netService
-        let browser = browser
         netService = nil
-        self.browser = nil
         DispatchQueue.main.async {
             service?.stop()
-            browser?.stop()
+            self.browser?.stop()
+            self.browser = nil
+            // Rilasciate a meta' ricerca, CFNetwork le richiama quando non ci sono piu' e l'app si chiude.
+            self.resolvingServices.forEach { $0.stop() }
             self.resolvingServices.removeAll()
             self.serviceNameToPeerID.removeAll()
             self.annunciati.removeAll()
@@ -215,6 +217,8 @@ final class TalkyCrossPlatformManager: NSObject, ObservableObject {
         tcp.keepaliveIdle = 30
         tcp.keepaliveInterval = 10
         tcp.keepaliveCount = 6
+        // Con della voce ancora senza risposta il keepalive non parte: vale questo.
+        tcp.connectionDropTime = 90
         return NWParameters(tls: nil, tcp: tcp)
     }
 
@@ -287,7 +291,7 @@ final class TalkyCrossPlatformManager: NSObject, ObservableObject {
             browser.delegate = self
             browser.schedule(in: .main, forMode: .common)
             browser.searchForServices(ofType: Constant.serviceType, inDomain: Constant.serviceDomain)
-            self.queue.async { self.browser = browser }
+            self.browser = browser
         }
     }
 
@@ -712,7 +716,7 @@ extension TalkyCrossPlatformManager: NetServiceDelegate {
     }
 
     func netServiceDidResolveAddress(_ sender: NetService) {
-        defer { resolvingServices.removeAll { $0 === sender } }
+        defer { rilascia(sender) }
         guard sender.name.hasPrefix("Talky iPhone") == false else { return }
         // Mai chiamare se stessi o un peer gia' collegato con un altro nome.
         let peerUID = sender.txtRecordData().flatMap(NetService.dictionary(fromTXTRecord:))?["uid"]
@@ -749,8 +753,14 @@ extension TalkyCrossPlatformManager: NetServiceDelegate {
         }
     }
 
+    /// Ferma la ricerca e la rilascia al giro dopo: CFNetwork sta ancora usando il servizio mentre ci avvisa.
+    private func rilascia(_ service: NetService) {
+        service.stop()
+        DispatchQueue.main.async { self.resolvingServices.removeAll { $0 === service } }
+    }
+
     func netService(_ sender: NetService, didNotResolve errorDict: [String : NSNumber]) {
-        resolvingServices.removeAll { $0 === sender }
+        rilascia(sender)
         logger.logNetworkWarning("Cross-platform resolve failed: \(errorDict)")
     }
 }

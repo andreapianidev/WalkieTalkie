@@ -211,6 +211,18 @@ class AudioManager: ObservableObject {
         DispatchQueue.main.asyncAfter(deadline: .now() + Coda.spegniDopo, execute: lavoro)
     }
 
+    /// Una telefonata o le cuffie staccate fermano l'engine senza chiudere i buffer: la voce risulterebbe
+    /// in corso per sempre, con il nome di chi parla sullo schermo.
+    func chiudiSeFerma() {
+        guard isSounding, avvioRitardato == nil,
+              !(playbackAudioEngine?.isRunning == true && playbackPlayerNode?.isPlaying == true) else { return }
+        logger.logAudioWarning("Riproduzione fermata dal sistema: coda svuotata")
+        stopCurrentPlayback()
+    }
+
+    /// Un messaggio dura anche due minuti: spento il walkie o cambiato canale non deve continuare.
+    func taci() { DispatchQueue.main.async { self.stopCurrentPlayback() } }
+
     private func stopCurrentPlayback() {
         avvioRitardato?.cancel()
         avvioRitardato = nil

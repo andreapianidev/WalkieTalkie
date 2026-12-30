@@ -397,7 +397,10 @@ struct LiveSecondaryRow: View {
                 })
             }
             Button("live_pro_discover".localized) {
-                PaywallTriggerManager.shared.requestForLiveFeature(prompt.rawValue)
+                // Chiesta mentre questo menu si sta chiudendo, la pagina puo' non aprirsi e il tasto sembra rotto.
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
+                    PaywallTriggerManager.shared.requestForLiveFeature(prompt.rawValue)
+                }
             }
             Button("cancel".localized, role: .cancel) {}
         } message: { prompt in

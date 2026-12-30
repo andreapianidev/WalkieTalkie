@@ -523,6 +523,9 @@ class MultipeerManager: NSObject, ObservableObject {
         runOnMain {
             self.isAdvertising = false
             self.isBrowsing = false
+            // Chi parlava sul canale vecchio non puo' piu' dire che ha finito.
+            self.audioManager.taci()
+            self.spegniIndicatore(fra: 0)
             self.connectedPeers.removeAll()
             self.discoveredPeers.removeAll()
             self.trovatoDa.removeAll()
@@ -879,6 +882,7 @@ class MultipeerManager: NSObject, ObservableObject {
         spegniIndicatore?.cancel()
         let spegni = DispatchWorkItem { [weak self] in
             guard let self else { return }
+            self.audioManager.chiudiSeFerma()
             guard !self.audioManager.isSounding else { return self.spegniIndicatore(fra: 0.5) }
             self.isReceiving = false
             self.currentTalkerName = nil

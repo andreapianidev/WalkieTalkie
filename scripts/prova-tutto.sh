@@ -21,7 +21,7 @@ una() {
 export -f una
 printf '%s\n' statico apertura_paywall chiave_stanze guida guida_bande guida_schermate kiwi_muto microfono numeri_storti \
   onboarding passaggio_breve prima_stazione stanza_guidata streamtap tentativi ultima_voce voce_polso voce_registrata \
-  voce_stanze mac finestra_android | xargs -P 3 -I{} bash -c 'una {}' | tee "$OUT_PROVE/esito.txt"
+  voce_stanze mac mac_lungo finestra_android | xargs -P 3 -I{} bash -c 'una {}' | tee "$OUT_PROVE/esito.txt"
 ok=$(grep -c '^OK' "$OUT_PROVE/esito.txt"); no=$(grep -c '^NO' "$OUT_PROVE/esito.txt")
 echo "$ok passate, $no fallite, saltate perche' vogliono un apparecchio o durano troppo: android, iphone, watch, simulatore, radio_suonano, trova_voci, lingue"
 [ "$no" = 0 ]

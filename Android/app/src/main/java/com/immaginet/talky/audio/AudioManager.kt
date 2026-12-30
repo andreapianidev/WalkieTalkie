@@ -41,13 +41,22 @@ class AudioManager(
 
     private val player = Thread(::playQueue, "talky-voice").apply { start() }
 
-    private class Voice(val pcm: ByteArray, val talker: String)
+    /** Sale quando si spegne o si cambia canale: le voci di prima non si sentono piu'. */
+    private val round = AtomicInteger()
+
+    private class Voice(val pcm: ByteArray, val talker: String, val round: Int)
 
     fun play(pcm: ByteArray, talker: String) {
         // Oltre due messaggi dei piu' lunghi in coda, meglio perderne uno che sentirlo troppo in ritardo.
         if (queuedBytes.get() + pcm.size > MAX_QUEUED_BYTES) return
         queuedBytes.addAndGet(pcm.size)
-        queue.add(Voice(pcm, talker))
+        queue.add(Voice(pcm, talker, round.get()))
+    }
+
+    /** Un messaggio dura anche due minuti: spento il walkie o cambiato canale non deve continuare. */
+    fun hush() {
+        round.incrementAndGet()
+        while (true) queuedBytes.addAndGet(-(queue.poll() ?: return).pcm.size)
     }
 
     /**
@@ -174,9 +183,16 @@ class AudioManager(
                     onHearing(null)
                     continue
                 }
-                track.setVolume(Silence.gain())
-                track.write(chunk, 0, chunk.size, AudioTrack.WRITE_BLOCKING)
+                val healthy = write(track, voice)
                 queuedBytes.addAndGet(-chunk.size)
+                if (!healthy) {
+                    // L'altoparlante e' cambiato sotto (cuffie, servizio audio riavviato): il prossimo pezzo ne apre uno nuovo.
+                    track.release()
+                    track = null
+                    focus?.let(system::abandonAudioFocusRequest)
+                    heard = null
+                    onHearing(null)
+                }
             }
         } catch (_: InterruptedException) {
             // close()
@@ -184,6 +200,18 @@ class AudioManager(
             track?.release()
             focus?.let(system::abandonAudioFocusRequest)
         }
+    }
+
+    /** A fettine: in un blocco solo da 11 secondi il muto e lo spegnimento aspetterebbero la fine. Falso se l'altoparlante non risponde. */
+    private fun write(track: AudioTrack, voice: Voice): Boolean {
+        var at = 0
+        while (at < voice.pcm.size && voice.round == round.get()) {
+            track.setVolume(Silence.gain())
+            val written = track.write(voice.pcm, at, minOf(CHUNK_BYTES, voice.pcm.size - at), AudioTrack.WRITE_BLOCKING)
+            if (written <= 0) return false
+            at += written
+        }
+        return true
     }
 
     /** Null se il telefono non da' un altoparlante: si perde il messaggio, l'app resta aperta. */

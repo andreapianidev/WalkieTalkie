@@ -66,20 +66,20 @@ class LastVoice(context: Context) {
     /** A pezzi: due minuti in un blocco solo superano la memoria che Android da' a un suono. */
     private fun play(voice: AudioTrack, message: ByteArray, frames: Int) {
         try {
-            voice.setVolume(Silence.gain())
             voice.play()
             var at = 0
             while (track === voice && at < frames * 2) {
+                voice.setVolume(Silence.gain())
                 val written = voice.write(message, at, minOf(CHUNK_BYTES, frames * 2 - at))
                 if (written <= 0) break
                 at += written
             }
-            if (track === voice) voice.stop()
-            // Quello che resta nel buffer: mezzo secondo al massimo.
+            // Quello che resta nel buffer: mezzo secondo al massimo. Prima di `stop`, che riporta la posizione a zero.
             val tail = SystemClock.elapsedRealtime() + 1_000
             while (track === voice && voice.playbackHeadPosition < at / 2 && SystemClock.elapsedRealtime() < tail) {
                 Thread.sleep(20)
             }
+            if (track === voice) voice.stop()
         } catch (gone: IllegalStateException) {
             Log.w("Talky", "riascolto interrotto", gone)
         } finally {

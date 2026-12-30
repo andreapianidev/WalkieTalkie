@@ -208,6 +208,7 @@ class CrossPlatformWalkieManager(
     fun setChannel(newChannel: String) {
         if (newChannel == currentChannel) return
         stopTransmitting()
+        audioManager.hush()
         currentChannel = newChannel
         PrivateChannels.of(appContext).channelId = newChannel
         if (link == null) start() else rejoin()
@@ -219,6 +220,7 @@ class CrossPlatformWalkieManager(
     fun suspendNetwork() {
         stopTransmitting()
         lastVoice.stop()
+        audioManager.hush()
         stopSearch()
         main.removeCallbacks(searchWatch)
         if (networkCallbackRegistered) {

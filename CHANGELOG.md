@@ -24,8 +24,12 @@ releases and from the git history, so they are less detailed than what follows.
 
 ## Talky Android
 
-### [1.8.2] (42) · replaces 1.8.1
+### [1.8.2] (43) · replaces 1.8.1
 
+- Turning the phone while the ads consent form was still loading could close Talky the first time you opened it. Fixed.
+- Switching the walkie off, or changing channel, stops a message that is still playing. A long one went on to the end.
+- Mute acts at once on a message that is playing.
+- If you have Talky Pro, the ads consent form no longer appears when you open the app.
 - One message can last up to 2 minutes. It was 10 seconds.
 - The name on screen is the person you are hearing. With messages waiting, it showed the last one that arrived.
 - A nearby phone that leaves the Wi-Fi without closing Talky drops out of the connected list after about 90 seconds.
@@ -215,8 +219,10 @@ Analytics and Crashlytics. No Pro tier, no Live Activities, one base theme.
 
 ## macTalky (macOS)
 
-### [4.7.2] (206), with Talky iOS 4.7.2 · replaces 4.7.1
+### [4.7.2] (207), with Talky iOS 4.7.2 · replaces 4.7.1
 
+- A long message sent by an iPhone or another Mac plays to the end. Talky stopped it about half way.
+- Leaving or changing channel while Talky was still looking up a nearby phone could close it. Fixed.
 - Stopping or changing a radio station could, now and then, close Talky. Fixed.
 - A very long number typed as a CB frequency closed Talky. Now it says the frequency is wrong.
 - A receiver or a room server that sends impossible numbers no longer closes Talky.
@@ -541,8 +547,12 @@ Sandboxed, no ads, no tracking.
 
 ## Talky iOS
 
-### [4.7.2] (206), with macTalky 4.7.2 · replaces 4.7.1
+### [4.7.2] (207), with macTalky 4.7.2 · replaces 4.7.1
 
+- After a phone call or unplugged headphones cut a message short, the name of who was talking no longer stays on screen.
+- Switching the walkie off, or changing channel, stops a message that is still playing.
+- "Discover Talky Pro" in the live radio menu waits for the menu to close before opening the page.
+- Leaving or changing channel while Talky was still looking up a nearby phone could close it. Fixed.
 - Stopping or changing a radio station could, now and then, close Talky. Fixed.
 - A very long number typed as a CB frequency closed Talky. Now it says the frequency is wrong.
 - A receiver or a room server that sends impossible numbers no longer closes Talky.
@@ -556,7 +566,7 @@ Sandboxed, no ads, no tracking.
 - The first-time tip "Now hold here" no longer covers the talk button. It took the touch, so nothing was sent.
 - One message can last up to 2 minutes and arrives whole. Between two iPhones only 30 seconds
   were heard, and an Android phone or a Mac got the first 11.
-- The name of who is talking stays on screen for as long as you hear them. It went away after 2 seconds.
+- While you hear someone, the walkie shows who is talking, as on Android. It only said that a message was arriving.
 - With messages waiting, the name is the person you are hearing, not the last one that arrived.
 - When the 2 minutes are over, Talky sends what you said by itself.
 - If something interrupts you while you hold the talk button (Control Center, a system alert,

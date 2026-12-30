@@ -1161,9 +1161,11 @@ struct ContentView: View {
                                 .foregroundColor(.blue)
                                 .scaleEffect(1.2)
                                 .animation(.easeInOut(duration: 0.5).repeatForever(autoreverses: true), value: multipeerManager.isReceiving)
-                            Text("reception_in_progress".localized)
+                            Text(multipeerManager.currentTalkerName.map { String(format: "live_speaking".localized, $0) }
+                                 ?? "reception_in_progress".localized)
                                 .font(.caption2)
                                 .fontWeight(.bold)
+                                .lineLimit(1)
                                 .foregroundColor(.blue)
                         }
                     } else if let talker = lastVoice.talker, !audioManager.isSounding {
@@ -1723,6 +1725,8 @@ struct ContentView: View {
                 stopTransmitting()
             }
             
+            audioManager.taci()
+
             // Disconnetti da tutti i peer
             multipeerManager.stopBrowsing()
             multipeerManager.stopAdvertising()
