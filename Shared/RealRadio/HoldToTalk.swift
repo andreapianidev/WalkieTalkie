@@ -19,10 +19,10 @@ private struct HoldToTalk: ViewModifier {
     let enabled: Bool
     let onPress: () -> Void
     let onRelease: () -> Void
-    @GestureState private var held = false
     @State private var pressed = false
 
     #if os(macOS)
+    @GestureState private var held = false
     private static let away = NSApplication.didResignActiveNotification
     #else
     private static let away = UIApplication.willResignActiveNotification
@@ -30,11 +30,15 @@ private struct HoldToTalk: ViewModifier {
 
     func body(content: Content) -> some View {
         content
+            #if os(macOS)
             .gesture(DragGesture(minimumDistance: 0).updating($held) { _, state, _ in state = true },
                      including: enabled ? .all : .subviews)
             .onChange(of: held) { isHeld in
                 if isHeld { press() } else { release() }
             }
+            #else
+            .overlay(FingerDown(enabled: enabled, onDown: press, onUp: release))
+            #endif
             .onChange(of: enabled) { isEnabled in
                 if !isEnabled { release() }
             }
@@ -54,4 +58,50 @@ private struct HoldToTalk: ViewModifier {
         onRelease()
     }
 }
+
+#if !os(macOS)
+/// iOS consegna i gesti di SwiftUI solo dopo aver escluso i suoi ("System gesture gate timed out"): il tasto partiva
+/// 0,8 secondi dopo il dito, e l'inizio della frase si perdeva (30/12/2026, iPhone vero). Un riconoscitore UIKit non aspetta.
+private struct FingerDown: UIViewRepresentable {
+    let enabled: Bool
+    let onDown: () -> Void
+    let onUp: () -> Void
+
+    func makeCoordinator() -> Coordinator { Coordinator() }
+
+    func makeUIView(context: Context) -> RoundView {
+        let view = RoundView()
+        let touch = UILongPressGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.changed))
+        touch.minimumPressDuration = 0
+        view.addGestureRecognizer(touch)
+        return view
+    }
+
+    func updateUIView(_ view: RoundView, context: Context) {
+        context.coordinator.onDown = onDown
+        context.coordinator.onUp = onUp
+        view.isUserInteractionEnabled = enabled
+    }
+
+    final class Coordinator: NSObject {
+        var onDown: () -> Void = {}
+        var onUp: () -> Void = {}
+
+        @objc func changed(_ touch: UILongPressGestureRecognizer) {
+            switch touch.state {
+            case .began: onDown()
+            case .ended, .cancelled, .failed: onUp()
+            default: break
+            }
+        }
+    }
+
+    /// I tasti sono tondi: negli angoli il dito resta di chi sta sotto.
+    final class RoundView: UIView {
+        override func point(inside point: CGPoint, with event: UIEvent?) -> Bool {
+            hypot(point.x - bounds.midX, point.y - bounds.midY) <= min(bounds.width, bounds.height) / 2
+        }
+    }
+}
+#endif
 #endif

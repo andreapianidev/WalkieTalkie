@@ -129,18 +129,13 @@ struct POCTalkControls: View {
     }
 }
 
-/// Il tasto da tenere premuto. Lo stato del dito vive qui e non nella vista
-/// che lo contiene: se il tasto sparisce a meta' pressione si riparte puliti,
-/// e un gesto annullato chiude il passaggio invece di lasciarlo aperto.
+/// Il tasto da tenere premuto: se sparisce a meta' pressione, `holdToTalk` chiude il passaggio.
 @available(iOS 16.0, *)
 private struct POCTalkButton: View {
     let talking: Bool
     let compact: Bool
     let onPress: () -> Void
     let onRelease: () -> Void
-    @GestureState private var held = false
-    @State private var pressed = false
-    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         let size: CGFloat = compact ? 64 : 84
@@ -156,22 +151,7 @@ private struct POCTalkButton: View {
                 .foregroundColor(talking ? .red : .black)
         }
         .contentShape(Circle())
-        // Prima dello scorrimento: lo ScrollView di FitOrScroll non si prende il dito.
-        .highPriorityGesture(
-            DragGesture(minimumDistance: 0).updating($held) { _, state, _ in state = true }
-        )
-        .onChange(of: held) { isHeld in
-            if isHeld {
-                pressed = true
-                onPress()
-            } else {
-                release()
-            }
-        }
-        .onChange(of: scenePhase) { phase in
-            if phase != .active { release() }
-        }
-        .onDisappear(perform: release)
+        .holdToTalk(onPress: onPress, onRelease: onRelease)
         .overlay(alignment: .bottom) {
             Text((talking ? "mumble_talking" : "mumble_hold_to_talk").localized)
                 .font(.caption2)
@@ -183,12 +163,6 @@ private struct POCTalkButton: View {
         .padding(.bottom, compact ? 14 : 18)
         .accessibilityLabel("mumble_hold_to_talk".localized)
         .accessibilityAddTraits(.isButton)
-    }
-
-    private func release() {
-        guard pressed else { return }
-        pressed = false
-        onRelease()
     }
 }
 
