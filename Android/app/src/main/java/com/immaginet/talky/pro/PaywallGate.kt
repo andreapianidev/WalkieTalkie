@@ -11,7 +11,9 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 
 /** Quello che la paywall ricorda fra un avvio e l'altro. */
 data class PaywallMemory(
@@ -44,6 +46,10 @@ object PaywallRules {
         return nowMs - last >= MIN_INTERVAL_MS
     }
 
+    // Interrompere per vendere quello che qui non si puo' comprare (niente Play, niente rete, prezzi
+    // non ancora arrivati) non serve a nessuno.
+    fun canSell(source: String, shop: ShopStatus): Boolean = source !in proactive || shop == ShopStatus.OPEN
+
     /** La paywall e' comparsa davvero: solo adesso il traguardo si consuma. */
     fun shown(source: String, memory: PaywallMemory, nowMs: Long): PaywallMemory = memory.copy(
         fired = if (source in proactive) memory.fired + source else memory.fired,
@@ -53,6 +59,7 @@ object PaywallRules {
 }
 
 object PaywallGate {
+    private const val SHOP_WAIT_MS = 5_000L
     private const val PREFS = "talky_pro"
     private const val SESSIONS = "paywall_sessions"
     private const val TRANSMISSIONS = "paywall_transmissions"
@@ -64,7 +71,7 @@ object PaywallGate {
     private val opened = MutableSharedFlow<String>(extraBufferCapacity = 1)
     val requests: SharedFlow<String> = opened
 
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    private val scope by lazy { CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate) }
     private var prefs: SharedPreferences? = null
     private var asked: String? = null
     private var sessionCounted = false
@@ -93,8 +100,7 @@ object PaywallGate {
 
     fun ask(source: String) {
         if (!PaywallRules.allows(source, memory, ProStore.isPro, talking, System.currentTimeMillis(), inRoom)) return
-        // Interrompere per vendere quello che qui non si puo' comprare (copia da GitHub, niente Play) non serve a nessuno.
-        if (source in PaywallRules.proactive && ProStore.shop.value.status == ShopStatus.UNAVAILABLE) return
+        if (!PaywallRules.canSell(source, ProStore.shop.value.status)) return
         asked = source
         opened.tryEmit(source)
     }
@@ -113,6 +119,7 @@ object PaywallGate {
         scope.launch {
             AdManager.awaitPrivacyFlow()
             delay(1_500)
+            withTimeoutOrNull(SHOP_WAIT_MS) { ProStore.shop.first { it.status != ShopStatus.CONNECTING } }
             ask(source)
         }
     }
@@ -125,9 +132,10 @@ object PaywallGate {
     }
 
     internal fun shown(source: String) {
+        // Anche quella aperta da una funzione bloccata: un traguardo due minuti dopo sarebbe insistere.
+        remember(PaywallRules.shown(source, memory, System.currentTimeMillis()))
         if (source == asked) {
             asked = null
-            remember(PaywallRules.shown(source, memory, System.currentTimeMillis()))
             FirebaseManager.trackEvent("paywall_triggered", mapOf("trigger" to source, "shown_total" to memory.shown))
         }
         FirebaseManager.trackEvent("paywall_shown", mapOf("trigger" to source))

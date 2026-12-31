@@ -27,12 +27,13 @@ object FirebaseManager {
     }
 
     fun trackEvent(eventName: String, params: Map<String, Any> = emptyMap()) {
+        val analytics = analytics ?: return
         val bundle = Bundle().apply {
             params.forEach { (key, value) ->
                 if (value is Int) putLong(key, value.toLong()) else putString(key, value.toString())
             }
         }
-        analytics?.logEvent(eventName, bundle)
+        analytics.logEvent(eventName, bundle)
     }
 
     /** Gli eventi "first_" partono una volta per installazione. */

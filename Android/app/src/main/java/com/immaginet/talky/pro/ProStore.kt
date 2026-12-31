@@ -122,6 +122,11 @@ object ProStore {
         }
     }
 
+    /** Con la paywall aperta: riprova senza rimettere la rotella dove si legge gia' "non disponibile". */
+    fun retryPrices() {
+        if (client?.isReady == true) queryPrices() else connect(quietly = true)
+    }
+
     fun buy(activity: Activity, offer: Offer) {
         val billing = client
         val product = details[offer]
@@ -196,11 +201,11 @@ object ProStore {
         outcome.value = null
     }
 
-    private fun connect() {
+    private fun connect(quietly: Boolean = false) {
         val billing = client ?: return
         if (connecting || billing.isReady) return
         connecting = true
-        if (counter.value.status == ShopStatus.UNAVAILABLE) counter.update { it.copy(status = ShopStatus.CONNECTING) }
+        if (!quietly && counter.value.status == ShopStatus.UNAVAILABLE) counter.update { it.copy(status = ShopStatus.CONNECTING) }
         billing.startConnection(object : BillingClientStateListener {
             override fun onBillingSetupFinished(result: BillingResult) {
                 main.post {

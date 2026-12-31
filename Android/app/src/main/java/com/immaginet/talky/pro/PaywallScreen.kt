@@ -61,10 +61,14 @@ import com.immaginet.talky.ads.RewardAdCard
 import com.immaginet.talky.ui.openLink
 import com.immaginet.talky.ui.theme.LocalPalette
 import com.immaginet.talky.ui.theme.TalkyPalette
+import kotlinx.coroutines.delay
 
 private const val REPOSITORY = "https://github.com/andreapianidev/WalkieTalkie"
 
 private val Brand = Color(0xFFFFCC00)
+
+private val PLANS = listOf(Offer.WEEKLY, Offer.YEARLY, Offer.LIFETIME)
+private val PRICE_RETRIES_MS = listOf(3_000L, 10_000L, 30_000L, 60_000L)
 
 /** Carta chiara o notte calda con il giallo di Talky: la paywall ha colori suoi, come su iPhone, con ogni tema. */
 @Composable
@@ -101,6 +105,7 @@ private fun Paywall(source: String, onClose: () -> Unit) {
         mutableStateOf(if (PaywallGate.memory.dismissed >= 2) Offer.LIFETIME else Offer.YEARLY)
     }
     var bought by rememberSaveable { mutableStateOf(false) }
+    var seen by rememberSaveable { mutableStateOf(false) }
 
     val selected = selectedPlan(preferred, shop.prices.keys)
     val price = shop.prices[selected]
@@ -113,7 +118,17 @@ private fun Paywall(source: String, onClose: () -> Unit) {
     LaunchedEffect(Unit) {
         ProStore.consumeNotice()
         ProStore.refresh()
-        PaywallGate.shown(source)
+        // Ruotando il telefono la schermata rinasce, ma la persona l'ha vista una volta sola.
+        if (!seen) {
+            seen = true
+            PaywallGate.shown(source)
+        }
+        // Rete assente o Play lento: i prezzi arrivano senza dover chiudere e riaprire.
+        for (wait in PRICE_RETRIES_MS) {
+            delay(wait)
+            if (ProStore.shop.value.prices.keys.containsAll(PLANS)) break
+            ProStore.retryPrices()
+        }
     }
     DisposableEffect(Unit) {
         AdManager.paywallVisible = true
@@ -302,7 +317,7 @@ private fun PlanList(shop: Shop, selected: Offer, onSelect: (Offer) -> Unit) {
     val weekly = shop.prices[Offer.WEEKLY]
     val yearly = shop.prices[Offer.YEARLY]
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        listOf(Offer.WEEKLY, Offer.YEARLY, Offer.LIFETIME)
+        PLANS
             .filter { showsPlan(it, shop.prices.keys, answered) }
             .forEach { plan ->
                 PlanRow(plan, shop.prices[plan]?.formatted, plan == selected, onClick = { onSelect(plan) }) { ink ->
