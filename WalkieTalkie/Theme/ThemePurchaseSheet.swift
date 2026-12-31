@@ -50,13 +50,6 @@ struct ThemePurchaseSheet: View {
         iap.products.first(where: { $0.id == ProductID.themesPackID })
     }
 
-    /// Prezzo da mostrare: preferisce `displayPrice` da StoreKit (localizzato),
-    /// fallback al prezzo nominale del pack se i prodotti non sono caricati.
-    private var priceText: String {
-        if let p = product { return p.displayPrice }
-        return "€4,99"
-    }
-
     private var isAnimatedTheme: Bool {
         theme == .blackHole || theme == .galaxy
     }
@@ -203,11 +196,17 @@ struct ThemePurchaseSheet: View {
                         .foregroundColor(.black)
                         .lineLimit(1)
                         .minimumScaleFactor(0.8)
-                    Text("·")
-                        .foregroundColor(.black.opacity(0.5))
-                    Text(priceText)
-                        .font(.system(size: 16, weight: .heavy))
-                        .foregroundColor(.black)
+                    // Senza risposta dell'App Store niente cifra: quella giusta cambia da paese a paese.
+                    if let product {
+                        Text("·")
+                            .foregroundColor(.black.opacity(0.5))
+                        Text(product.displayPrice)
+                            .font(.system(size: 16, weight: .heavy))
+                            .foregroundColor(.black)
+                    } else {
+                        ProgressView()
+                            .progressViewStyle(CircularProgressViewStyle(tint: .black))
+                    }
                 }
             }
             .frame(maxWidth: .infinity)
