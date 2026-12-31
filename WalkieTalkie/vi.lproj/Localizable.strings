@@ -48,8 +48,8 @@
 "status" = "Trạng thái";
 "channel_1" = "Kênh 1";
 "en" = "VI";
-"hold" = "GIỮ";
-"pressed" = "ĐANG NHẤN";
+"hold" = "NHẤN";
+"pressed" = "VÀ GIỮ";
 "to_talk" = "ĐỂ NÓI";
 "release" = "THẢ";
 "to_send" = "ĐỂ GỬI";

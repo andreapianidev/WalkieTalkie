@@ -49,7 +49,7 @@
 "channel_1" = "頻道 1";
 "en" = "中文";
 "hold" = "按住";
-"pressed" = "已按下";
+"pressed" = "不放";
 "to_talk" = "說話";
 "release" = "放開";
 "to_send" = "發送";

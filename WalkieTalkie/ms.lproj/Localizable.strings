@@ -48,8 +48,8 @@
 "status" = "Status";
 "channel_1" = "Saluran 1";
 "en" = "MS";
-"hold" = "TAHAN";
-"pressed" = "DITEKAN";
+"hold" = "TEKAN";
+"pressed" = "DAN TAHAN";
 "to_talk" = "UNTUK BERCAKAP";
 "release" = "LEPASKAN";
 "to_send" = "UNTUK HANTAR";

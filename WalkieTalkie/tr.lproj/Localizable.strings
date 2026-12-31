@@ -48,9 +48,9 @@
 "status" = "Durum";
 "channel_1" = "Kanal 1";
 "en" = "TR";
-"hold" = "BASILI TUT";
-"pressed" = "BASILI";
-"to_talk" = "KONUŞMAK İÇİN";
+"hold" = "BASILI";
+"pressed" = "TUT";
+"to_talk" = "VE KONUŞ";
 "release" = "BIRAK";
 "to_send" = "GÖNDERMEK İÇİN";
 "active" = "ETKİN";

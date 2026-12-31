@@ -49,7 +49,7 @@
 "channel_1" = "频道 1";
 "en" = "ZH";
 "hold" = "按住";
-"pressed" = "按下中";
+"pressed" = "不放";
 "to_talk" = "讲话";
 "release" = "松开";
 "to_send" = "发送";

@@ -49,7 +49,7 @@
 "channel_1" = "ช่อง 1";
 "en" = "TH";
 "hold" = "กดค้าง";
-"pressed" = "กำลังกด";
+"pressed" = "ไว้";
 "to_talk" = "เพื่อพูด";
 "release" = "ปล่อย";
 "to_send" = "เพื่อส่ง";

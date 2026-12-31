@@ -48,8 +48,8 @@
 "status" = "Status";
 "channel_1" = "Kanal 1";
 "en" = "DE";
-"hold" = "HALTEN";
-"pressed" = "GEDRÜCKT";
+"hold" = "GEDRÜCKT";
+"pressed" = "HALTEN";
 "to_talk" = "ZUM SPRECHEN";
 "release" = "LOSLASSEN";
 "to_send" = "ZUM SENDEN";

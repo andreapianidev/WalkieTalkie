@@ -48,9 +48,9 @@
 "status" = "상태";
 "channel_1" = "채널 1";
 "en" = "KO";
-"hold" = "길게 누르기";
-"pressed" = "누르는 중";
-"to_talk" = "말하려면";
+"hold" = "길게";
+"pressed" = "눌러서";
+"to_talk" = "말하기";
 "release" = "놓기";
 "to_send" = "보내려면";
 "active" = "작동 중";

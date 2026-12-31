@@ -49,7 +49,7 @@
 "channel_1" = "Channel 1";
 "en" = "EN";
 "hold" = "HOLD";
-"pressed" = "PRESSED";
+"pressed" = "DOWN";
 "to_talk" = "TO TALK";
 "release" = "RELEASE";
 "to_send" = "TO SEND";

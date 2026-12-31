@@ -49,8 +49,8 @@
 "channel_1" = "チャンネル1";
 "en" = "JA";
 "hold" = "長押し";
-"pressed" = "押下中";
-"to_talk" = "して話す";
+"pressed" = "して";
+"to_talk" = "話す";
 "release" = "離す";
 "to_send" = "と送信";
 "active" = "動作中";
