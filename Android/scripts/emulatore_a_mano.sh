@@ -5,7 +5,7 @@
 #     coda-simulatore esegui --progetto "Talky Android" --stima 10 -- Android/scripts/emulatore_a_mano.sh
 cd "${0:A:h}/.."
 sdk=$HOME/Library/Android/sdk
-if pgrep -f qemu-system > /dev/null; then print "un emulatore e' gia' acceso"; exit 75; fi
+if pgrep -f '^[^ ]*/qemu-system' > /dev/null; then print "un emulatore e' gia' acceso"; exit 75; fi
 # Si prova il codice che c'e' adesso, non la build di prima.
 apk=app/build/outputs/apk/debug/app-debug.apk
 if [[ ! -e $apk || -n $(find app/src/main app/build.gradle.kts -newer $apk -type f | head -1) ]]; then
