@@ -8,22 +8,10 @@
     <string name="app_starting">Đang khởi động Talky…</string>
     <string name="channel_private">Riêng</string>
     <string name="channel_private_caps">RIÊNG</string>
-    <string name="private_dialog_title">Kênh có mật khẩu</string>
-    <string name="private_dialog_body">Dùng cùng một mật khẩu trên iPhone, Mac và Android để vào cùng một kênh.</string>
-    <string name="private_dialog_password">Mật khẩu</string>
-    <string name="private_dialog_password_hint">Ít nhất %1$d ký tự</string>
     <string name="private_dialog_warning">Kênh tách riêng những người trong mạng nội bộ, nhưng lưu lượng TALKY1 không được mã hoá.</string>
-    <string name="private_dialog_join">Tham gia</string>
-    <string name="private_dialog_cancel">Huỷ</string>
     <string name="ptt_hint_ready">Giữ để nói</string>
     <string name="peers_empty">Đang chờ một iPhone, Mac hoặc Android trong cùng mạng Wi-Fi.</string>
-    <string name="log_title">Nhật ký</string>
-    <string name="radio_select_station">Chọn một đài</string>
     <string name="radio_buffering">Đang tải…</string>
-    <string name="radio_prev">Trước</string>
-    <string name="radio_stop">Dừng</string>
-    <string name="radio_next">Sau</string>
-    <string name="radio_stations_count">Đài (%1$d)</string>
     <string name="status_advertising">Đang hiển thị · đang tìm</string>
     <string name="status_stopped">Đã dừng</string>
 

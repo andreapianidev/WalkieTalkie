@@ -9,7 +9,9 @@ enum class TalkyMessageType {
     INVITE,
     ACCEPT,
     AUDIO_META,
-    AUDIO_END
+    AUDIO_END,
+    /** Il messaggio con questo id e' arrivato intero: va solo a chi l'ha chiesto. */
+    AUDIO_ACK
 }
 
 data class TalkyMessage(
@@ -23,7 +25,8 @@ data class TalkyMessage(
                 fields = mapOf(
                     TalkyProtocol.Keys.UID to uid,
                     TalkyProtocol.Keys.NAME to name,
-                    TalkyProtocol.Keys.CHANNEL to channel
+                    TalkyProtocol.Keys.CHANNEL to channel,
+                    TalkyProtocol.Keys.ACK to "1"
                 )
             )
 
@@ -50,6 +53,9 @@ data class TalkyMessage(
 
         fun audioEnd(): TalkyMessage =
             TalkyMessage(type = TalkyMessageType.AUDIO_END)
+
+        fun audioAck(id: String): TalkyMessage =
+            TalkyMessage(TalkyMessageType.AUDIO_ACK, mapOf(TalkyProtocol.Keys.MSG_ID to id))
     }
 }
 
@@ -82,6 +88,8 @@ object TalkyProtocol {
         const val REACHED = "reached"
         /** "1": l'audio arriva a pezzi fino ad AUDIO_END, come lo manda Android. */
         const val STREAM = "stream"
+        /** In HELLO: so mandare AUDIO_ACK. In AUDIO_META: lo aspetto. */
+        const val ACK = "ack"
     }
 
     fun encodeLine(message: TalkyMessage): String {

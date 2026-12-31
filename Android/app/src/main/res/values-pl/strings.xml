@@ -10,26 +10,14 @@
     <string name="channel_private">Prywatny</string>
     <string name="channel_private_caps">PRYWATNY</string>
 
-    <string name="private_dialog_title">Kanał z hasłem</string>
-    <string name="private_dialog_body">Użyj tego samego hasła na iPhonie, Macu i Androidzie, aby dołączyć do tego samego kanału.</string>
-    <string name="private_dialog_password">Hasło</string>
-    <string name="private_dialog_password_hint">Min. %1$d zn.</string>
     <string name="private_dialog_warning">Kanał oddziela urządzenia w sieci lokalnej, ale ruch TALKY1 nie jest szyfrowany.</string>
-    <string name="private_dialog_join">Dołącz</string>
-    <string name="private_dialog_cancel">Anuluj</string>
 
     <string name="ptt_hint_ready">Przytrzymaj, aby mówić</string>
 
     <string name="peers_empty">Czekam na iPhone\'a, Maca lub Androida w tej samej sieci Wi-Fi.</string>
 
-    <string name="log_title">Dziennik</string>
 
-    <string name="radio_select_station">Wybierz stację</string>
     <string name="radio_buffering">Buforowanie…</string>
-    <string name="radio_prev">Poprz.</string>
-    <string name="radio_stop">Stop</string>
-    <string name="radio_next">Nast.</string>
-    <string name="radio_stations_count">Stacje (%1$d)</string>
 
     <string name="status_advertising">Widoczny · szukam</string>
     <string name="status_stopped">Zatrzymano</string>

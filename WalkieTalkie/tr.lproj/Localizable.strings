@@ -32,8 +32,6 @@
 "disconnected_from_device" = "%@ ile bağlantı kesildi";
 "incoming_transmission" = "Gelen yayın";
 "receiving_audio_message" = "Ses mesajı alınıyor";
-"background_scan" = "Arka planda tarama";
-"scanning_for_devices" = "Yakındaki cihazlar aranıyor";
 "notifications" = "Bildirimler";
 "enable_notifications" = "Bildirimleri aç";
 "disable_notifications" = "Bildirimleri kapat";
@@ -42,9 +40,6 @@
 "notifications_activated_message" = "Artık cihaz bulma ve yayınlar için bildirim alacaksın";
 
 // MARK: - Battery Status
-"charging" = "Şarj oluyor";
-"full" = "Dolu";
-"unplugged" = "Fişten çıkarıldı";
 
 // MARK: - Main Interface
 "radio_fm" = "Dünya Radyosu";
@@ -97,7 +92,6 @@
 "no_recommendations" = "Şu an bir öneri yok. Performans en iyi durumda!";
 "full_report" = "Tam rapor";
 "close" = "Kapat";
-"too_many_connections_warning" = "Çok fazla bağlantı var (%d). En iyi performans için 6-8 ile sınırlamak daha iyi";
 
 // MARK: - Radio
 "station" = "İstasyon";
@@ -108,17 +102,14 @@
 "scanning" = "Aranıyor…";
 
 // MARK: - Connections View
-"connections_title" = "Bağlantılar";
 "manage_connections" = "Telsiz bağlantılarını yönet";
 "connected_devices" = "Bağlı cihazlar";
-"scanning_in_progress" = "Aranıyor…";
 "offline" = "Çevrimdışı";
 "online" = "Çevrimiçi";
 "advertising" = "Görünür";
 "browsing" = "Aranıyor";
 "on" = "AÇIK";
 "off" = "KAPALI";
-"connected_devices_count" = "Bağlı cihazlar";
 "no_devices_connected" = "Bağlı cihaz yok";
 "devices_nearby_hint" = "Diğer cihazların yakında olduğundan, uygulamanın açık olduğundan ve aynı Wi-Fi ağında bulunduğundan emin ol";
 "connected" = "Bağlı";
@@ -128,7 +119,6 @@
 "disconnect_confirmation" = "Tüm cihazlarla bağlantıyı kesmek istediğine emin misin?";
 
 // MARK: - Explore View
-"explore_title" = "Keşfet";
 "scan_nearby_devices" = "Yakındaki cihazları ara";
 "detected_devices" = "Bulunan cihazlar";
 "no_devices_detected" = "Cihaz bulunamadı";
@@ -138,13 +128,10 @@
 "available" = "Uygun";
 "tap_plus_to_invite" = "Bir iPhone veya iPad'e istek göndermek için + simgesine dokun; karşı cihazın kabul etmesi gerekir. Mac ve Android kendiliğinden bağlanır.";
 "send_connection_request" = "Bağlantı isteği gönder";
-"invitation_sent" = "İstek gönderildi";
 
 // MARK: - Settings View
-"settings_title" = "Ayarlar";
 "configure_app" = "Uygulamanı yapılandır";
 "audio" = "Ses";
-"background_audio_description" = "Kullanım sırasında arka plan sesi";
 "haptic_feedback" = "Dokunsal geri bildirim";
 "vibration_on_buttons" = "Düğmelere basınca titreşim";
 "auto_connect" = "Otomatik bağlan";
@@ -174,10 +161,6 @@
 "view_performance" = "Performans istatistiklerini gör";
 
 // MARK: - Background Audio
-"background_playback" = "Arka planda çalma";
-"background_playback_description" = "Uygulama arka plandayken radyoyu çalmayı sürdür";
-"now_playing" = "Şimdi çalıyor";
-"control_center_info" = "Çalmayı Denetim Merkezi'nden ve kilit ekranından yönet";
 
 // MARK: - Appearance
 "appearance" = "Görünüm";
@@ -198,7 +181,6 @@
 "audio_transmission_error" = "Ses gönderilirken hata oluştu. Lütfen yeniden dene.";
 
 // MARK: - Errors
-"no_connected_peers" = "Bağlı cihaz yok";
 
 // MARK: - Onboarding
 
@@ -312,6 +294,7 @@
 
 // Private channels
 "private_channels.title" = "Özel kanallar";
+"channel.public" = "Genel kanal";
 "private_channels.close" = "Kapat";
 "private_channels.channel_fallback" = "Kanal";
 "private_channels.public_state_title" = "Ortak moddasın";
@@ -588,11 +571,7 @@
 "onboarding_start_title" = "Nereden başlamak istersin?";
 "onboarding_start_solo" = "Yalnızım";
 "whats_new_title" = "Talky %@ yenilikleri";
-"whats_new_poc" = "POC kanallarında artık sadece dinlemiyor, konuşuyorsun da.";
-"whats_new_rooms" = "Davetle girilen özel odalar, uzaktaki arkadaşlarla da konuşmak için. İnternet gerekir.";
-"whats_new_widgets" = "Ana Ekran için yeni widget'lar ve yeni denetimler.";
 "whats_new_pairing" = "Bağlantı yardımı: diğer telefon görünmüyorsa Talky neyi kontrol edeceğini ve onu nasıl davet edeceğini söyler.";
-"whats_new_try" = "POC'de konuşmayı dene";
 
 /* Onboarding: un solo permesso, il microfono */
 "onboarding_mic_description" = "Telsizle konuşmak için gerekir. Canlı CB ve radyo onsuz da çalışır.";

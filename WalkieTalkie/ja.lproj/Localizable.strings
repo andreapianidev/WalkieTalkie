@@ -32,8 +32,6 @@
 "disconnected_from_device" = "%@から切断しました";
 "incoming_transmission" = "受信中";
 "receiving_audio_message" = "音声メッセージを受信中";
-"background_scan" = "バックグラウンド検索";
-"scanning_for_devices" = "近くのデバイスを検索中";
 "notifications" = "通知";
 "enable_notifications" = "通知をオンにする";
 "disable_notifications" = "通知をオフにする";
@@ -42,9 +40,6 @@
 "notifications_activated_message" = "デバイスの検出と送受信の通知が届くようになります";
 
 // MARK: - Battery Status
-"charging" = "充電中";
-"full" = "満充電";
-"unplugged" = "電源未接続";
 
 // MARK: - Main Interface
 "radio_fm" = "ワールドラジオ";
@@ -97,7 +92,6 @@
 "no_recommendations" = "今のところ提案はありません。パフォーマンスは良好です。";
 "full_report" = "詳細レポート";
 "close" = "閉じる";
-"too_many_connections_warning" = "接続が多すぎます (%d)。最適なパフォーマンスのため6〜8台までを推奨します";
 
 // MARK: - Radio
 "station" = "局";
@@ -108,17 +102,14 @@
 "scanning" = "検索中…";
 
 // MARK: - Connections View
-"connections_title" = "接続";
 "manage_connections" = "トランシーバーの接続を管理";
 "connected_devices" = "接続中のデバイス";
-"scanning_in_progress" = "検索中…";
 "offline" = "オフライン";
 "online" = "オンライン";
 "advertising" = "公開中";
 "browsing" = "検索中";
 "on" = "オン";
 "off" = "オフ";
-"connected_devices_count" = "接続中のデバイス";
 "no_devices_connected" = "接続中のデバイスはありません";
 "devices_nearby_hint" = "他のデバイスが近くにあり、アプリを開いていて、同じWi-Fiネットワークにあることを確認してください";
 "connected" = "接続済み";
@@ -128,7 +119,6 @@
 "disconnect_confirmation" = "すべてのデバイスとの接続を切断しますか？";
 
 // MARK: - Explore View
-"explore_title" = "さがす";
 "scan_nearby_devices" = "近くのデバイスを検索";
 "detected_devices" = "検出したデバイス";
 "no_devices_detected" = "デバイスが見つかりません";
@@ -138,13 +128,10 @@
 "available" = "利用可能";
 "tap_plus_to_invite" = "+をタップしてiPhoneまたはiPadにリクエストを送ります。相手側で承認が必要です。MacとAndroidは自動で接続されます。";
 "send_connection_request" = "接続リクエストを送信";
-"invitation_sent" = "リクエスト送信済み";
 
 // MARK: - Settings View
-"settings_title" = "設定";
 "configure_app" = "アプリを設定";
 "audio" = "オーディオ";
-"background_audio_description" = "使用中に流れる背景音";
 "haptic_feedback" = "触覚フィードバック";
 "vibration_on_buttons" = "ボタンを押したときに振動";
 "auto_connect" = "自動接続";
@@ -174,10 +161,6 @@
 "view_performance" = "パフォーマンス統計を見る";
 
 // MARK: - Background Audio
-"background_playback" = "バックグラウンド再生";
-"background_playback_description" = "アプリがバックグラウンドでもラジオを再生し続けます";
-"now_playing" = "再生中";
-"control_center_info" = "コントロールセンターとロック画面から再生を操作できます";
 
 // MARK: - Appearance
 "appearance" = "外観";
@@ -198,7 +181,6 @@
 "audio_transmission_error" = "音声の送信でエラーが発生しました。もう一度お試しください。";
 
 // MARK: - Errors
-"no_connected_peers" = "接続中のデバイスはありません";
 
 // MARK: - Onboarding
 
@@ -312,6 +294,7 @@
 
 // Private channels
 "private_channels.title" = "プライベートチャンネル";
+"channel.public" = "公開チャンネル";
 "private_channels.close" = "閉じる";
 "private_channels.channel_fallback" = "チャンネル";
 "private_channels.public_state_title" = "現在は公開モードです";
@@ -589,11 +572,7 @@
 "onboarding_start_title" = "どこから始めますか？";
 "onboarding_start_solo" = "ひとりです";
 "whats_new_title" = "Talky %@ の新機能";
-"whats_new_poc" = "POCチャンネルで、聴くだけでなく話せるようになりました。";
-"whats_new_rooms" = "招待制のプライベートルームで、離れた友だちとも話せます。インターネットが必要です。";
-"whats_new_widgets" = "ホーム画面用の新しいウィジェットと新しいコントロール。";
 "whats_new_pairing" = "接続のサポート：相手の端末が見つからないとき、確認することと招待の方法をTalkyが案内します。";
-"whats_new_try" = "POCで話してみる";
 
 /* Onboarding: un solo permesso, il microfono */
 "onboarding_mic_description" = "トランシーバーで話すために使います。CBのライブ受信とラジオはなくても使えます。";

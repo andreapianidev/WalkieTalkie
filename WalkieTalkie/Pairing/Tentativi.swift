@@ -103,6 +103,7 @@ struct Tentativi {
     private var dal: [String: Date] = [:]
 
     func fase(_ chiave: String) -> Fase? { fasi[chiave] }
+    func invitatoDaNoi(_ chiave: String) -> Bool { (giri[chiave] ?? 0) > 0 }
 
     /// Parte un invito. Il tocco dell'utente apre una serie nuova; un giro
     /// automatico no. Nil se non va mandato: uno e' gia' in corso, oppure la

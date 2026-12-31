@@ -48,4 +48,11 @@ do {
 }
 check(Faults.isDead(Data()) && Faults.isDead(Data(count: 96_000)), "microfono muto riconosciuto")
 check(!Faults.isDead(Data(count: 96_000) + Data([1])), "una voce non e' un microfono muto")
+do {
+    var air = DeadAir()
+    let pause = (0 ..< 29).filter { _ in air.passes(peak: 0.0001, seconds: 1) }.count
+    let song = air.passes(peak: 0.1, seconds: 1)
+    let dead = (0 ..< 90).filter { _ in air.passes(peak: 0.0001, seconds: 1) }.count
+    check(pause == 0 && !song && dead == 1, "radio che trasmette silenzio: detto una volta, mai per una pausa fra due brani")
+}
 exit(bad == 0 ? 0 : 1)

@@ -120,7 +120,7 @@ final class Prova: NSObject, MCSessionDelegate, MCNearbyServiceBrowserDelegate, 
     func session(_ s: MCSession, didFinishReceivingResourceWithName n: String, fromPeer p: MCPeerID, at u: URL?, withError e: Error?) {}
 }
 
-/// L'intestazione di WalkieTalkie/Ponte.swift: parole Float32 con i due byte
+/// L'intestazione di WalkieTalkie/IntestazioneMultipeer.swift: parole Float32 con i due byte
 /// alti a zero ("TK" "R1", numero di parole, testo dei campi due byte per parola).
 func intestazionePonte(id: String, ttl: Int) -> Data {
     let testo = Array("msgId=\(id)|origin=prova-mac|originName=Talky%20Prova%20Mac|ttl=\(ttl)|reached=prova-ma".utf8)

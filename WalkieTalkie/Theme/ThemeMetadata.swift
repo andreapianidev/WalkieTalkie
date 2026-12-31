@@ -11,7 +11,6 @@ struct ThemeMetadata {
     let iconName: String
     let isProLocked: Bool
 
-    var customFontName: String? = nil
     var soundPackID: String? = nil
 
     // MARK: - Palette Completa
@@ -37,9 +36,6 @@ struct ThemeMetadata {
     /// Per .gradient: colore bottom del gradiente
     var gradientBottom: Color? = nil
 
-    /// Stile delle card: piatte (.flat), elevate con ombra (.elevated), cyber (.cyber)
-    var cardStyle: ThemeCardStyle = .elevated
-
     /// Glow / alone attorno agli elementi accent (per temi dark/cyber)
     var accentGlow: Color? = nil
 }
@@ -50,15 +46,4 @@ enum ThemeBackgroundStyle: String, Codable {
     case solid
     case gradient
     case animated
-}
-
-// MARK: - Card Style
-
-enum ThemeCardStyle: String, Codable {
-    /// Sfondo piatto senza ombra
-    case flat
-    /// Sfondo con ombra elevata standard
-    case elevated
-    /// Sfondo cyber con gradiente verticale + stroke bianco 10% + ombra nera 50%
-    case cyber
 }

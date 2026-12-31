@@ -66,7 +66,8 @@ enum TalkyPro {
                 return true
             }
         }
-        return false
+        // Nel widget lo Store a volte non risponde: vale quello che ha scritto l'app.
+        return RadioShelf.appSaysPro == true
         #endif
     }
 }

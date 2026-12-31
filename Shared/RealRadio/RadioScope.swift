@@ -46,8 +46,9 @@ final class RadioScope: NSObject, @unchecked Sendable {
         }
     }
 
-    func attach(url: URL, player: AVPlayer) {
+    func attach(url: URL, player: AVPlayer, name: String) {
         stopTap()
+        bands.whenDead { Faults.shared.report(.radioSilent, name + " dead air") }
         self.url = url
         self.player = player
         statusObservation = player.observe(\.timeControlStatus, options: [.new]) { [weak self] player, _ in

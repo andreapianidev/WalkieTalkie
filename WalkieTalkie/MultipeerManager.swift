@@ -68,7 +68,6 @@ class MultipeerManager: NSObject, ObservableObject {
     /// la domanda a schermo dopo 14 s (`durataInvito`) contando su questo.
     private let connectionTimeout: TimeInterval = 15.0
     private var heartbeatTimer: Timer?
-    private var lastHeartbeatSent: Date = Date()
 
     private var tentativi = Tentativi()
     /// Il peer dietro ogni chiave di `fasiCollegamento`.
@@ -80,6 +79,7 @@ class MultipeerManager: NSObject, ObservableObject {
     private var orologio: Timer?
     private var attivaObserver: NSObjectProtocol?
     private var backgroundObserver: NSObjectProtocol?
+    private var microfonoObservers: [NSObjectProtocol] = []
     private var passataInBackground = false
     /// Abbiamo ceduto all'invito incrociato dell'altro: il nostro, che lui
     /// rifiuta, arriva qui come `.notConnected` e non e' un fallimento.
@@ -92,7 +92,8 @@ class MultipeerManager: NSObject, ObservableObject {
     /// Chi e' stato rifiutato non deve tornare a chiedere subito: per dieci
     /// minuti i suoi inviti si declinano senza mostrare niente.
     private let declineCooldown: TimeInterval = 600
-    private let maxConcurrentConnections = 8
+    /// Multipeer tiene otto telefoni per sessione, contando il nostro.
+    private let maxConcurrentConnections = 7
     
     // MARK: - Inviti e ponte (tutto sul main)
 
@@ -137,7 +138,6 @@ class MultipeerManager: NSObject, ObservableObject {
     
     // Audio
     private var audioEngine: AVAudioEngine?
-    private var inputNode: AVAudioInputNode?
     private let recorded = PCMAccumulator(seconds: VoiceMessage.longest)
     
     override init() {
@@ -150,7 +150,8 @@ class MultipeerManager: NSObject, ObservableObject {
             "deviceName": UIDevice.current.name,
             "channel": initialChannel,
             "uid": Ponte.shared.uidLocale,
-            "ponte": "1"
+            "ponte": "1",
+            Trasmissione.Chiave.ricevuta: "1"
         ]
         advertiser = MCNearbyServiceAdvertiser(peer: myPeerID, discoveryInfo: discoveryInfo, serviceType: serviceType)
         browser = MCNearbyServiceBrowser(peer: myPeerID, serviceType: serviceType)
@@ -164,10 +165,16 @@ class MultipeerManager: NSObject, ObservableObject {
         advertiser.delegate = self
         browser.delegate = self
 
-        // Con la radio accesa la sessione audio e' sua: prenderla adesso farebbe
-        // saltare la stazione partita nell'onboarding. `startTransmitting` la
-        // configura comunque, e fermare la radio la restituisce al walkie.
-        if RadioManager.shared.currentStation == nil { setupAudio() }
+        microfonoObservers = [
+            NotificationCenter.default.addObserver(forName: .AVAudioEngineConfigurationChange, object: nil, queue: .main) { [weak self] note in
+                let motore = note.object as AnyObject
+                MainActor.assumeIsolated { self?.microfonoCambiato(motore) }
+            },
+            NotificationCenter.default.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: .main) { [weak self] note in
+                guard note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt == AVAudioSession.InterruptionType.began.rawValue else { return }
+                MainActor.assumeIsolated { if self?.transmissionStartTime != nil { self?.microphoneLost.send() } }
+            },
+        ]
         // Tornati da un'altra app o dallo schermo spento il browser Multipeer
         // spesso non vede piu' nessuno finche' non riparte: si riparte da capo.
         attivaObserver = NotificationCenter.default.addObserver(
@@ -199,6 +206,7 @@ class MultipeerManager: NSObject, ObservableObject {
     deinit {
         if let attivaObserver { NotificationCenter.default.removeObserver(attivaObserver) }
         if let backgroundObserver { NotificationCenter.default.removeObserver(backgroundObserver) }
+        microfonoObservers.forEach(NotificationCenter.default.removeObserver)
         orologio?.invalidate()
         heartbeatTimer?.invalidate()
         session.delegate = nil
@@ -245,6 +253,7 @@ class MultipeerManager: NSObject, ObservableObject {
     }
 
     func startBrowsing() {
+        TalkyCrossPlatformManager.shared.start()
         guard !isBrowsing else {
             logger.logNetworkDebug("Browsing già attivo")
             return
@@ -434,16 +443,6 @@ class MultipeerManager: NSObject, ObservableObject {
         return nil
     }
     
-    // MARK: - Simulator Detection
-
-    private var isRunningOnSimulator: Bool {
-        #if targetEnvironment(simulator)
-        return true
-        #else
-        return false
-        #endif
-    }
-
     // MARK: - Connection Management Methods
     
     private func startHeartbeat() {
@@ -464,7 +463,6 @@ class MultipeerManager: NSObject, ObservableObject {
         guard !connectedPeers.isEmpty else { return }
         
         guard let heartbeatData = "HEARTBEAT".data(using: .utf8) else { return }
-        lastHeartbeatSent = Date()
         
         for peer in connectedPeers {
             do {
@@ -543,7 +541,8 @@ class MultipeerManager: NSObject, ObservableObject {
             "deviceName": UIDevice.current.name,
             "channel": currentChannelID,
             "uid": instanceID,
-            "ponte": "1"
+            "ponte": "1",
+            Trasmissione.Chiave.ricevuta: "1"
         ]
         advertiser = MCNearbyServiceAdvertiser(peer: myPeerID, discoveryInfo: discoveryInfo, serviceType: serviceType)
         advertiser.delegate = self
@@ -575,35 +574,23 @@ class MultipeerManager: NSObject, ObservableObject {
     func syncWalkieLiveActivity() {
         guard #available(iOS 16.2, *) else { return }
         let manager = LiveActivityManager.shared
-        if connectedPeers.isEmpty {
-            manager.endWalkie()
-            return
-        }
-        let names = connectedPeers.map { $0.displayName }
+        guard connectedWalkies > 0 else { return manager.endWalkie() }
+        let altri = TalkyCrossPlatformManager.shared
+        let names = connectedPeers.map(\.displayName) + altri.peers.filter { altri.connectedPeerIDs.contains($0.id) }.map(\.name)
         manager.startOrUpdateWalkie(
-            connectedPeerCount: connectedPeers.count,
+            connectedPeerCount: connectedWalkies,
             peerNames: names,
-            channelName: liveActivityChannelDisplayName,
+            channelName: channelLabel,
             talkerName: currentTalkerName
         )
     }
 
-    /// Etichetta canale leggibile dall'utente, usata nella Live Activity.
-    private var liveActivityChannelDisplayName: String {
-        Self.makeLiveActivityChannelDisplayName()
-    }
+    /// Il canale nella lingua di chi usa l'app, per la Live Activity e il Watch.
+    var channelLabel: String { PrivateChannelManager.shared.currentChannelName ?? "channel.public".localized }
 
-    /// Versione esposta per altri moduli (LiveActivityManager) — stessa logica.
-    var liveActivityChannelDisplayNamePublic: String {
-        Self.makeLiveActivityChannelDisplayName()
-    }
-
-    private static func makeLiveActivityChannelDisplayName() -> String {
-        let raw = UserDefaults.standard.string(forKey: "private_channel_id") ?? "public"
-        return raw == "public" ? "Pubblico" : "Privato"
-    }
-
+    /// Tutti, anche Android e Mac: da spento o scollegato Talky non deve piu' farsi trovare.
     func disconnect() {
+        TalkyCrossPlatformManager.shared.stop()
         session.disconnect()
         fermaBrowser()
         advertiser.stopAdvertisingPeer()
@@ -622,7 +609,8 @@ class MultipeerManager: NSObject, ObservableObject {
             self.daAccoppiare.removeAll()
             self.invitatiDaNoi.removeAll()
             self.declinaTuttiGliInviti()
-            self.currentTalkerName = nil
+            self.audioManager.taci()
+            self.spegniIndicatore(fra: 0)
             self.isAdvertising = false
             self.isBrowsing = false
             self.connectionStatus = "status.disconnected".localized
@@ -634,51 +622,42 @@ class MultipeerManager: NSObject, ObservableObject {
     
     // MARK: - Audio Methods
     
-    private func setupAudio() {
-        logger.logAudioInfo("Inizializzazione sistema audio...")
-        
+    /// Con un telefono collegato la sessione e' gia' attiva (`prendiSessione`): qui si rimette solo a posto.
+    private func openMicrophone() throws {
+        let sessione = AVAudioSession.sharedInstance()
+        try sessione.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker, .allowBluetoothHFP])
+        try sessione.setPreferredSampleRate(VoiceResampler.rate)
+        try sessione.setPreferredInputNumberOfChannels(1)
+        try sessione.setPreferredIOBufferDuration(0.02)
+        try sessione.setActive(true)
+
+        let engine = AVAudioEngine()
+        let input = engine.inputNode
+        guard let formato = input.micFormat else { throw MicProblem.noInput }
+        let resampler = VoiceResampler()
         do {
-            let audioSession = AVAudioSession.sharedInstance()
-            
-            // Configura categoria audio con parametri specifici
-            try audioSession.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker, .allowBluetoothHFP])
-            logger.logAudioDebug("Categoria audio configurata: playAndRecord")
-            
-            // Configura parametri audio specifici per assicurare compatibilità hardware
-            try audioSession.setPreferredSampleRate(48000.0)
-            try audioSession.setPreferredInputNumberOfChannels(1)
-            try audioSession.setPreferredIOBufferDuration(0.02) // 20ms buffer
-            
-            // Attiva sessione audio
-            try audioSession.setActive(true)
-            logger.logAudioDebug("Sessione audio attivata con parametri: SR=\(audioSession.sampleRate), CH=\(audioSession.inputNumberOfChannels)")
-            
-            // Inizializza audio engine
-            audioEngine = AVAudioEngine()
-            guard let audioEngine = audioEngine else {
-                let error = WalkieTalkieError.audioEngineNotAvailable
-                logger.logAudioError(error, context: "Inizializzazione audio engine")
-                DispatchQueue.main.async {
-                    self.lastError = error
-                }
-                return
+            try input.tapMic(format: formato) { [recorded] buffer, _ in
+                recorded.append(resampler.pcm(from: buffer))
             }
-            
-            inputNode = audioEngine.inputNode
-            logger.logAudioInfo("Sistema audio inizializzato correttamente")
-            
+            engine.prepare()
+            try engine.start()
         } catch {
-            let walkieError = WalkieTalkieError.audioSetupFailed(underlying: error)
-            logger.logAudioError(walkieError, context: "Setup audio")
-            if transmissionStartTime != nil { micFailed("audio session", error) }
-            DispatchQueue.main.async {
-                self.lastError = walkieError
-            }
+            input.removeTap(onBus: 0)
+            throw error
         }
+        audioEngine = engine
     }
-    
+
+    private func closeMicrophone() {
+        audioEngine?.inputNode.removeTap(onBus: 0)
+        audioEngine?.stop()
+        audioEngine = nil
+    }
+
     private var transmissionStartTime: Date?
-    
+    /// Il microfono se n'e' andato a tasto premuto (telefonata, cuffie): la schermata chiude il messaggio e lo manda.
+    let microphoneLost = PassthroughSubject<Void, Never>()
+
     func startTransmitting() {
         logger.logAudioInfo("Avvio trasmissione audio...")
         LastVoice.shared.stop()
@@ -692,97 +671,56 @@ class MultipeerManager: NSObject, ObservableObject {
             lastError = WalkieTalkieError.audioPermissionDenied
             return
         }
-        
-        // Registra l'inizio della trasmissione per il tracking
-        transmissionStartTime = Date()
-
-        // Ferma e resetta l'audio engine se già attivo
-        if let audioEngine = audioEngine, audioEngine.isRunning {
-            inputNode?.removeTap(onBus: 0)
-            audioEngine.stop()
-        }
-        
-        setupAudio()
-
-        guard let audioEngine = audioEngine, let inputNode = inputNode else {
-            lastError = WalkieTalkieError.audioEngineNotAvailable
-            return
-        }
 
         // Da qui e fino a fine trasmissione nessun paywall può aprirsi: un
         // walkie-talkie che interrompe chi sta parlando per vendergli qualcosa
         // è esattamente il motivo per cui si prendono le stelle singole.
-        Task { @MainActor in
-            PaywallTriggerManager.shared.isConversationActive = true
-        }
+        PaywallTriggerManager.shared.isConversationActive = true
 
+        closeMicrophone()
+        recorded.reset()
         do {
-            recorded.reset()
-
-            guard let mic = inputNode.micFormat else {
-                let error = WalkieTalkieError.invalidAudioFormat
-                logger.logAudioError(error, context: "Il microfono non ha canali")
-                micFailed("no input")
-                DispatchQueue.main.async {
-                    self.lastError = error
-                }
-                return
-            }
-
-            let resampler = VoiceResampler()
-            try inputNode.tapMic(format: mic) { [recorded] buffer, _ in
-                recorded.append(resampler.pcm(from: buffer))
-            }
-            audioEngine.prepare()
-            try audioEngine.start()
+            try openMicrophone()
+            transmissionStartTime = Date()
             logger.logAudioInfo("Trasmissione audio avviata.")
         } catch {
-            micFailed("engine", error)
-            lastError = WalkieTalkieError.audioTransmissionFailed(underlying: error)
+            micFailed("start", error)
+            lastError = WalkieTalkieError.audioSetupFailed(underlying: error)
         }
     }
 
-    /// Senza ora d'inizio il rilascio del tasto non racconta lo stesso guasto una seconda volta.
-    private func micFailed(_ step: String, _ error: Error? = nil) {
-        transmissionStartTime = nil
+    /// Cuffie collegate o staccate mentre si parla: iOS ferma il motore. Si riapre senza buttare quello gia' detto.
+    private func microfonoCambiato(_ motore: AnyObject) {
+        guard transmissionStartTime != nil, motore === audioEngine else { return }
+        closeMicrophone()
+        do { try openMicrophone() } catch { micFailed("device changed", error) }
+    }
+
+    private func micFailed(_ step: String, _ error: Error) {
         Faults.shared.report(.micFailed, "walkie " + step, error)
+        // Al giro dopo: la schermata sta ancora aprendo la trasmissione.
+        DispatchQueue.main.async { self.microphoneLost.send() }
     }
 
     func stopTransmitting() {
-        logger.logAudioInfo("Arresto trasmissione audio...")
-
-        guard let audioEngine = audioEngine, let inputNode = inputNode else { return }
+        // La conversazione è finita: da qui il paywall può tornare a parlare. Va rilasciato prima di registrare
+        // la trasmissione, altrimenti il traguardo delle 20 verrebbe scartato da solo.
+        PaywallTriggerManager.shared.isConversationActive = false
+        guard let inizio = transmissionStartTime else { return }
+        transmissionStartTime = nil
 
         restaSveglio()
-        inputNode.removeTap(onBus: 0)
-        audioEngine.stop()
-
-        sendAccumulatedAudio()
-        
-        // Traccia l'uso del walkie talkie in Firebase
-        if let startTime = transmissionStartTime {
-            let duration = Date().timeIntervalSince(startTime)
-            firebaseManager.trackWalkieTalkieUsage(duration: duration)
-            transmissionStartTime = nil
-        }
-
-        // Una trasmissione conclusa CON almeno un peer connesso è l'unico momento
-        // in cui abbiamo la prova che l'app ha fatto il suo mestiere. È lì, e solo
-        // lì, che ha senso chiedere una recensione: il conteggio dei peer viene
-        // letto adesso perché dopo il teardown potrebbe già essere cambiato.
-        let peersAtEndOfTransmission = connectedPeers.count
-        Task { @MainActor in
-            ReviewPromptManager.shared.recordTransmission(connectedPeerCount: peersAtEndOfTransmission)
-            // La conversazione è finita: da qui il paywall può tornare a parlare.
-            // Va rilasciato prima di registrare la trasmissione, altrimenti il
-            // traguardo delle 20 scatterebbe con il flag ancora alzato e verrebbe
-            // scartato da solo.
-            PaywallTriggerManager.shared.isConversationActive = false
-            PaywallTriggerManager.shared.registerTransmission(connectedPeerCount: peersAtEndOfTransmission)
-        }
-
-        logger.logAudioInfo("Trasmissione audio arrestata.")
+        closeMicrophone()
+        let durata = Date().timeIntervalSince(inizio)
+        // Solo la voce partita davvero conta come uso dell'app, e solo allora ha senso chiedere una recensione.
+        guard sendAccumulatedAudio(durata: durata) else { return }
+        firebaseManager.trackWalkieTalkieUsage(duration: durata)
+        ReviewPromptManager.shared.recordTransmission(connectedPeerCount: connectedWalkies)
+        PaywallTriggerManager.shared.registerTransmission(connectedPeerCount: connectedWalkies)
     }
+
+    /// iPhone, Android e Mac insieme.
+    private var connectedWalkies: Int { connectedPeers.count + TalkyCrossPlatformManager.shared.connectedPeerCount }
 
     /// Chi esce da Talky con il dito sul tasto chiude il messaggio, ma a microfono fermo iOS addormenta l'app
     /// prima che la voce sia partita. Si chiede qualche secondo in piu'.
@@ -797,15 +735,16 @@ class MultipeerManager: NSObject, ObservableObject {
         DispatchQueue.main.asyncAfter(deadline: .now() + 10, execute: basta)
     }
 
-    private func sendAccumulatedAudio() {
+    /// Vero se il messaggio e' partito per qualcuno.
+    private func sendAccumulatedAudio(durata: TimeInterval) -> Bool {
         let audio = recorded.drain()
         // Un tocco breve puo' non registrare niente; un secondo di silenzio perfetto no.
-        if let start = transmissionStartTime, Date().timeIntervalSince(start) > 1, Faults.isDead(audio) {
+        if durata > 1, Faults.isDead(audio) {
             Faults.shared.report(.micSilent, audio.isEmpty ? "walkie empty" : "walkie zeros")
         }
         guard !audio.isEmpty else {
             logger.logAudioDebug("Nessun audio da inviare")
-            return
+            return false
         }
 
         let trasmissione = Trasmissione.nuova(nome: myPeerID.displayName)
@@ -815,24 +754,25 @@ class MultipeerManager: NSObject, ObservableObject {
 
         if let errore = invio.errore {
             lastError = WalkieTalkieError.audioTransmissionFailed(underlying: errore)
-            logger.logAudioError(lastError!, context: "Errore invio audio accumulato")
+            logger.logAudioError(errore, context: "Errore invio audio accumulato")
             Faults.shared.report(.voiceNotSent, "multipeer", errore)
         }
-        guard invio.mandati > 0 || invio.errore != nil else {
-            logger.logAudioDebug("Nessun peer connesso per l'invio audio accumulato")
-            // Il tasto si apre solo con qualcuno collegato: se n'e' andato mentre si parlava.
-            Faults.shared.report(.voiceNotSent, "nobody left")
-            return
+        guard invio.mandati > 0 else {
+            if invio.errore == nil {
+                // Il tasto si apre solo con qualcuno collegato: se n'e' andato mentre si parlava, e chi ha parlato deve saperlo.
+                lastError = .noConnectedPeers
+                Faults.shared.report(.voiceNotSent, "nobody left")
+            }
+            return false
         }
-        if invio.mandati > 0 {
-            Funnel.once(Funnel.transmissionSuccess, ["peer_count": invio.mandati])
-        }
+        Funnel.once(Funnel.transmissionSuccess, ["peer_count": invio.mandati])
         logger.logAudioInfo("Messaggio audio inviato a \(invio.mandati) peer: \(audio.count) bytes")
 
         // Pro recording: salva una copia dell'audio trasmesso (no-op se non Pro).
         DispatchQueue.main.async {
             RecordingsManager.shared.saveTransmittedAudio(audio)
         }
+        return true
     }
 
     /// Manda un messaggio a chi non l'ha ancora, su Multipeer e su TALKY1:
@@ -847,7 +787,9 @@ class MultipeerManager: NSObject, ObservableObject {
             guard let uid else { return false }
             return uid == tranneUID || trasmissione.raggiunti.contains(Ponte.idCorto(uid))
         }
-        let viaMultipeer = connectedPeers.filter { $0 != tranneMultipeer && !giaServito(uidPerPeer[$0]) }
+        // `connectedPeers` si aggiorna un attimo dopo: con uno gia' uscito `send` fallisce per tutti.
+        let vivi = session.connectedPeers
+        let viaMultipeer = connectedPeers.filter { vivi.contains($0) && $0 != tranneMultipeer && !giaServito(uidPerPeer[$0]) }
         let viaTalky1 = TalkyCrossPlatformManager.shared.connectedPeerIDs.filter { !giaServito($0) }
         guard !viaMultipeer.isEmpty || !viaTalky1.isEmpty else { return (0, nil) }
 
@@ -862,6 +804,9 @@ class MultipeerManager: NSObject, ObservableObject {
             do {
                 try session.send(IntestazioneMultipeer.impacchetta(uscita, audio: audio), toPeers: viaMultipeer, with: .reliable)
                 mandati += viaMultipeer.count
+                if uscita.vuoleRicevuta {
+                    Ricevute.shared.partito(uscita.id, a: viaMultipeer.map(Self.chiave), via: "multipeer", byte: audio.count)
+                }
             } catch {
                 errore = error
                 logger.logNetworkError(error, context: "Invio Multipeer (ttl \(uscita.ttl))")
@@ -928,7 +873,7 @@ class MultipeerManager: NSObject, ObservableObject {
 extension MultipeerManager {
     /// Chiave stabile di un peer per `fasiCollegamento`: due MCPeerID dello
     /// stesso telefono (stesso avvio) hanno lo stesso hash.
-    static func chiave(_ peer: MCPeerID) -> String { "\(peer.hash)" }
+    nonisolated static func chiave(_ peer: MCPeerID) -> String { "\(peer.hash)" }
 
     func faseCollegamento(_ peer: MCPeerID) -> Tentativi.Fase? {
         fasiCollegamento[Self.chiave(peer)]
@@ -992,12 +937,14 @@ extension MultipeerManager {
     fileprivate func chiudiTentativo(_ peer: MCPeerID, motivo: Tentativi.Motivo) {
         let chiave = Self.chiave(peer)
         peerPerChiave[chiave] = peer
+        // Chi non risponde ha Talky chiusa, chi era gia' collegato se n'e' andato: guasto e' solo un si' che non si chiude.
+        let guasto = tentativi.invitatoDaNoi(chiave) && motivo.siRiprova && motivo != .scaduto && !giaCollegati.contains(peer)
         let decisione = tentativi.caduto(chiave, motivo: motivo, ora: Date())
         // `gave_up` dice chi e' rimasto davvero fuori: un giro andato male spesso riesce al successivo.
         var finito = false
         if case .arrenditi = decisione { finito = true }
         Funnel.log(Funnel.connectionFailed, ["reason": motivo.rawValue, "transport": "multipeer", "gave_up": finito ? "yes" : "no"])
-        if finito, motivo.siRiprova { Faults.shared.report(.linkGaveUp, "multipeer " + motivo.rawValue) }
+        if finito, guasto { Faults.shared.report(.linkGaveUp, "multipeer " + motivo.rawValue) }
         switch decisione {
         case .riprova(let numero, let fra):
             logger.logNetworkInfo("\(peer.displayName): \(motivo.rawValue), tentativo \(numero) fra \(Int(fra)) s")
@@ -1125,8 +1072,24 @@ extension MultipeerManager {
             if annunciava, self.isAdvertising { self.advertiser.startAdvertisingPeer() }
             if cercava, self.isBrowsing { self.browser.startBrowsingForPeers() }
         }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 10) { [weak self] in self?.togliFantasmi() }
         TalkyCrossPlatformManager.shared.riavvia()
         LocalNetworkGuard.shared.recheck()
+    }
+
+    /// Dopo una ripartenza l'uscita di chi aveva trovato il browser vecchio non arriva piu' a nessuno: chi il nuovo
+    /// non ha ritrovato in dieci secondi non c'e'.
+    private func togliFantasmi() {
+        guard isBrowsing else { return }
+        for (peer, trovato) in trovatoDa where trovato.browser !== browser && !connectedPeers.contains(peer) {
+            let chiave = Self.chiave(peer)
+            guard tentativi.fase(chiave)?.inCorso != true else { continue }
+            trovatoDa[peer] = nil
+            discoveredPeers.removeAll { $0 == peer }
+            tentativi.dimentica(chiave)
+            peerPerChiave[chiave] = nil
+        }
+        pubblicaFasi()
     }
 
     fileprivate func riprendiDopoPrimoPiano() {
@@ -1179,6 +1142,7 @@ extension MultipeerManager: MCSessionDelegate {
             switch state {
             case .connected:
                 if !self.connectedPeers.contains(peerID) {
+                    if self.connectedPeers.isEmpty { self.audioManager.prendiSessione() }
                     self.connectedPeers.append(peerID)
                     self.logger.logNetworkInfo("Peer \(peerID.displayName) connesso. Totale connessi: \(self.connectedPeers.count)")
 
@@ -1230,6 +1194,7 @@ extension MultipeerManager: MCSessionDelegate {
                 if wasConnected {
                     // Traccia disconnessione in Firebase
                     self.firebaseManager.trackDeviceDisconnection()
+                    Ricevute.shared.perso(Self.chiave(peerID))
                     
                     self.hapticManager.connectionLost()
                     self.notificationManager.sendConnectionLostNotification(deviceName: peerID.displayName)
@@ -1306,6 +1271,8 @@ extension MultipeerManager: MCSessionDelegate {
             let trasmissione: Trasmissione
             var audio: Data
             switch pacchetto {
+            case .ricevuta(let id):
+                return Ricevute.shared.arrivato(id, a: Self.chiave(peerID), via: "multipeer")
             case .coppia(let segreto):
                 // Solo da chi abbiamo invitato noi, e una volta: e' la sua
                 // risposta al nostro tocco, non qualcosa che un peer qualsiasi
@@ -1326,7 +1293,15 @@ extension MultipeerManager: MCSessionDelegate {
             if trasmissione.ttl == Trasmissione.ttlIniziale, !trasmissione.origine.isEmpty {
                 self.uidPerPeer[peerID] = trasmissione.origine
             }
-            guard Ponte.shared.primaVolta(trasmissione.id) else {
+            let prima = Ponte.shared.primaVolta(trasmissione.id)
+            if trasmissione.vuoleRicevuta {
+                Ricevute.shared.risponde(Self.chiave(peerID))
+                Ponte.shared.quandoArrivato(trasmissione.id, su: .main) {
+                    // Se non parte lo segnala chi la aspetta.
+                    try? session.send(IntestazioneMultipeer.impacchettaRicevuta(id: trasmissione.id), toPeers: [peerID], with: .reliable)
+                }
+            }
+            guard prima else {
                 self.logger.logAudioDebug("Ponte: doppione da \(peerID.displayName) scartato")
                 return
             }
@@ -1431,6 +1406,12 @@ extension MultipeerManager: MCNearbyServiceAdvertiserDelegate {
                 return
             }
 
+            guard self.connectedPeers.count + self.accettatiInAttesa.count < self.maxConcurrentConnections else {
+                self.logger.logNetworkWarning("Invito di \(peerID.displayName) declinato: gruppo pieno")
+                invitationHandler(false, nil)
+                return
+            }
+
             // Ci siamo invitati a vicenda nello stesso momento: due si' aprono
             // due negoziazioni per la stessa coppia e Multipeer resta appeso
             // ("bleibt hängen"). Vale un invito solo, quello dell'uid minore,
@@ -1515,6 +1496,7 @@ extension MultipeerManager: MCNearbyServiceBrowserDelegate {
         DispatchQueue.main.async {
             if let uid = info?["uid"] { self.uidPerPeer[peerID] = uid }
             if info?["ponte"] == "1" { self.peerConPonte.insert(peerID) }
+            if info?[Trasmissione.Chiave.ricevuta] == "1" { Ricevute.shared.risponde(Self.chiave(peerID)) }
             self.trovatoDa[peerID] = (browser, peerID)
             Funnel.once(Funnel.peerFound, ["transport": "multipeer"])
             if !self.discoveredPeers.contains(peerID) {

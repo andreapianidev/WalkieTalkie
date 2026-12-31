@@ -5,6 +5,7 @@
 
 Il primo messaggio (2 s) e' intero come da un Mac, da "Marta"; dopo 4 secondi "Luca" ne manda uno a pezzi come
 Android. Poi un tocco di 0,1 s, che non deve prendere il posto di quello di Luca. Tutto silenzio.
+Di ogni messaggio chiede la ricevuta (docs/TALKY1.md) e scrive quando arriva.
 Parla sul canale di chi trova. Con --porta chiama 127.0.0.1 (emulatore), senza si annuncia e chiama i Talky trovati. Esce con 1 se non si collega nessuno.
 """
 import argparse, atexit, pathlib, signal, socket, subprocess, sys, threading, time, uuid
@@ -13,12 +14,13 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "audit")
 from talky1_prova import TIPO, decodifica, manda, ricevi, riga, risolvi, sfoglia  # noqa: E402
 
 UID = "amico-" + uuid.uuid4().hex[:8]
-blocco, collegati = threading.Lock(), {}
+blocco, collegati, mandati = threading.Lock(), {}, {}
 
 
 def messaggio(s, nome, secondi, a_pezzi, pezzo=4096):
     pcm = bytes(int(96_000 * secondi))
-    campi = dict(msgId=str(uuid.uuid4()), origin=UID, originName=nome, ttl="1", reached=UID[:8])
+    campi = dict(msgId=str(uuid.uuid4()), origin=UID, originName=nome, ttl="1", reached=UID[:8], ack="1")
+    mandati[campi["msgId"]] = nome
     if a_pezzi:
         campi["stream"] = "1"
     manda(s, riga("AUDIO_META", byteCount=str(0 if a_pezzi else len(pcm)), sampleRate="48000", channels="1", encoding="pcm_s16le", **campi))
@@ -38,6 +40,11 @@ def ascolta(s):
         while True:
             dati = ricevi(s, 200)
             tipo, campi = decodifica(dati) or (None, {})
+            if tipo == "AUDIO_ACK":
+                print("ricevuta:", mandati.get(campi.get("msgId"), "sconosciuta"), flush=True)
+                continue
+            if tipo == "HEARTBEAT":
+                continue
             if tipo == "AUDIO_META":
                 byte, flusso = 0, campi.get("stream") == "1"
             elif tipo is None:

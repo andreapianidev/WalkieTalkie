@@ -3,6 +3,8 @@ package com.immaginet.talky.recordings
 import android.content.Context
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import com.immaginet.talky.firebase.Fault
+import com.immaginet.talky.firebase.Faults
 import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -23,7 +25,7 @@ class RecordingShelf(private val folder: File) {
         runCatching {
             folder.mkdirs()
             File(folder, "$now.wav").writeBytes(wavHeader(pcm.size) + pcm)
-        }
+        }.onFailure { Faults.report(Fault.RECORDING_FAILED, "save", it) }
         scan().drop(MAX_RECORDINGS).forEach { it.file.delete() }
         state.value = scan()
     }

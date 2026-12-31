@@ -169,6 +169,11 @@ extension RoomPushToTalk: PTChannelManagerDelegate {
             self.joined = channelUUID
             if self.joining == channelUUID { self.joining = nil }
             // Rilanciata da una notifica o dopo un riavvio: si rientra nella stanza.
+            if RadioManager.shared.currentStation != nil {
+                // Riaperta dal widget della radio: la stanza non parla sopra la musica.
+                channelManager.leaveChannel(channelUUID: channelUUID)
+                return
+            }
             if self.live.room == nil, let last = self.live.lastRoom, last.pushToTalkID == channelUUID {
                 self.joinedRoom = last
                 self.live.joinRoom(last)
@@ -235,6 +240,8 @@ extension RoomPushToTalk: PTChannelManagerDelegate {
                 self.live.joinRoom(last)
             } else if self.live.room != nil, !self.live.isOn {
                 self.live.start(.poc)
+            } else {
+                self.live.rejoinRoom()
             }
             self.clearPushedSpeaker(channelUUID)
         }

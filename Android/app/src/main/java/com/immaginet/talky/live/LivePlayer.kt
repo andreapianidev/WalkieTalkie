@@ -11,7 +11,6 @@ import android.util.Log
 import com.immaginet.talky.audio.Silence
 import com.immaginet.talky.firebase.Fault
 import com.immaginet.talky.firebase.Faults
-import kotlin.concurrent.thread
 
 /** L'altoparlante dell'ascolto dal vivo. Tutto quello che si sente arriva dal ricevitore. */
 class LivePlayer(context: Context, private val onFocusLost: () -> Unit) {
@@ -42,7 +41,10 @@ class LivePlayer(context: Context, private val onFocusLost: () -> Unit) {
         if (audio.requestAudioFocus(focus) != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) return false
         volume = 1f
         buffer.clear()
-        worker = thread(name = "live player") { run() }
+        // Assegnato prima di partire: il ciclo si ferma appena non e' piu' lui il lavoratore.
+        val fresh = Thread(::run, "live player")
+        worker = fresh
+        fresh.start()
         return true
     }
 

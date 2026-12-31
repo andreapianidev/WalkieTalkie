@@ -130,7 +130,13 @@ class LiveRadio private constructor(context: Context) {
     private var levelShown = 0.0
 
     private val yamnet by lazy { Yamnet(app) }
-    private val ear = SpeechEar { yamnet.speech(it) }
+    private val ear = SpeechEar {
+        // Un modello che non si carica su un telefono non deve chiudere Talky: la ricerca non trova voci.
+        runCatching { yamnet.speech(it) }.getOrElse { broken ->
+            Faults.report(Fault.LIVE_FAILED, "ear", broken)
+            0f
+        }
+    }
     private var huntJob: Job? = null
     private var huntShown = 0.0
     private var lastVoice = 0.0

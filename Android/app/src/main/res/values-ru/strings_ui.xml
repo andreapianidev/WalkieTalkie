@@ -8,10 +8,6 @@
     <string name="ui_previous">Назад</string>
     <string name="ui_next">Вперёд</string>
     <string name="ui_power">Питание</string>
-    <string name="ui_play">Воспроизвести</string>
-    <string name="ui_pause">Пауза</string>
-    <string name="ui_volume_up">Громче</string>
-    <string name="ui_volume_down">Тише</string>
     <string name="ui_manage_subscription_subtitle">Изменить или отменить в Google Play</string>
     <string name="ui_instruction_connect">Устройства в одной сети Wi-Fi с открытым Talky находят друг друга сами: ничего подтверждать не нужно.</string>
     <string name="ui_ob_p1_title">Рация и радио всего мира в вашем телефоне</string>

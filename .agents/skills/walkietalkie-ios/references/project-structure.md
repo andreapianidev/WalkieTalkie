@@ -39,13 +39,11 @@ WalkieTalkie/                              ← Root Xcode project (iOS 15.6)
 │   │── SettingsManager.swift               ← ObservableObject UserDefaults wrapper
 │   ├── AudioManager.swift                  ← AVAudioSession + PTT capture/render + white noise + EQ chain
 │   ├── MultipeerManager.swift              ← MCSession P2P engine (discovery, advertising, audio TX/RX, heartbeat)
-│   ├── RadioManager.swift                  ← 310 stazioni, AVPlayer streaming, KVO, Now Playing, Live Activity glue
 │   ├── NotificationManager.swift           ← UNUserNotificationCenter delegate, anti-spam cooldowns
 │   ├── PowerManager.swift                  ← Battery level + Low Power Mode monitoring
 │   ├── HapticManager.swift                 ← CoreHaptics (light/medium/heavy taps, success/error/warning)
 │   ├── FirebaseManager.swift               ← Analytics + Crashlytics wrapper
 │   ├── PerformanceMonitor.swift            ← Connection/latency profiling
-│   ├── Logger.swift                        ← OSLog wrapper + WalkieTalkieError enum
 │   │
 │   ├── LiveActivity/                       ← App-side orchestrazione Live Activities
 │   │   ├── LiveActivityManager.swift       ← @MainActor singleton: start/update/end serializzati, intent handler
@@ -59,11 +57,9 @@ WalkieTalkie/                              ← Root Xcode project (iOS 15.6)
 │   │   ├── InterstitialAdCoordinator.swift ← Frequency-capped interstitials (5/day, 180s interval)
 │   │   ├── RewardedAdCoordinator.swift     ← Rewarded ad: "remove ads for 1h"
 │   │   ├── NativeAdCoordinator.swift       ← Native Advanced ad loader
-│   │   └── AdViewControllerRepresentable.swift ← UIKit GAD ad → SwiftUI bridge
+│   │   └── AdRootViewController.swift ← UIKit GAD ad → SwiftUI bridge
 │   │
 │   ├── IAP/                                ← StoreKit 2 (iOS 15+)
-│   │   ├── IAPProducts.swift               ← ProductID enum (ProWeeklyWT, ProAnnualYT, themes pack)
-│   │   ├── IAPManager.swift                ← @MainActor StoreKit 2: purchase, restore, entitlements, listener
 │   │   └── PaywallView.swift               ← Fullscreen paywall UI ("Field Radio" design, adaptive palette)
 │   │
 │   ├── Theme/                              ← 16-theme engine
@@ -75,7 +71,6 @@ WalkieTalkie/                              ← Root Xcode project (iOS 15.6)
 │   │   ├── ThemeManager.swift              ← @MainActor singleton: load/save/validate Pro access
 │   │   ├── ThemeSelectorView.swift         ← Theme picker grid UI
 │   │   ├── ThemePurchaseSheet.swift        ← Single-theme purchase flow
-│   │   ├── FontManager.swift               ← Custom PostScript font registration
 │   │   ├── ThemeSoundManager.swift         ← Themed sound packs (morse, sonar, glitch, synth, radio)
 │   │   └── AnimatedBackgroundView.swift    ← GPU-animated backgrounds (TimelineView + Canvas, 60fps)
 │   │
@@ -86,7 +81,6 @@ WalkieTalkie/                              ← Root Xcode project (iOS 15.6)
 │   │
 │   ├── Channels/                           ← Canali privati
 │   │   ├── PrivateChannelSheet.swift       ← Password-protected channel UI
-│   │   └── PrivateChannelManager.swift     ← Channel creation/validation logic
 │   │
 │   ├── Audio/                              ← Pro audio features
 │   │   ├── EqualizerManager.swift          ← 5-band EQ (AVAudioUnitEQ)
@@ -109,7 +103,9 @@ WalkieTalkie/                              ← Root Xcode project (iOS 15.6)
 │   └── zh-Hant.lproj/
 │
 ├── Info.plist                              ← Permissions (mic, Bonjour, Bluetooth, Live Activities), GAD ID, URL scheme
-└── GoogleService-Info.plist                ← Firebase project config (walkietalkie-6f630)
+└── Shared/App/                ← IAPManager, IAPProducts, PrivateChannelManager, Logger (iPhone e Mac)
+    Shared/RealRadio/RadioManager.swift ← 535 stazioni, una copia sola
+    Shared/App/GoogleService-Info.plist     ← Firebase project config (walkietalkie-6f630)
 ```
 
 ---

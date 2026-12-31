@@ -32,8 +32,6 @@
 "disconnected_from_device" = "Đã ngắt kết nối khỏi %@";
 "incoming_transmission" = "Đang có tín hiệu đến";
 "receiving_audio_message" = "Đang nhận tin nhắn thoại";
-"background_scan" = "Quét nền";
-"scanning_for_devices" = "Đang tìm thiết bị ở gần";
 "notifications" = "Thông báo";
 "enable_notifications" = "Bật thông báo";
 "disable_notifications" = "Tắt thông báo";
@@ -42,9 +40,6 @@
 "notifications_activated_message" = "Từ giờ bạn sẽ nhận thông báo khi phát hiện thiết bị và khi có tín hiệu";
 
 // MARK: - Battery Status
-"charging" = "Đang sạc";
-"full" = "Đầy";
-"unplugged" = "Chưa cắm sạc";
 
 // MARK: - Main Interface
 "radio_fm" = "Radio thế giới";
@@ -97,7 +92,6 @@
 "no_recommendations" = "Hiện chưa có gợi ý nào. Hiệu năng đang rất tốt!";
 "full_report" = "Báo cáo đầy đủ";
 "close" = "Đóng";
-"too_many_connections_warning" = "Quá nhiều kết nối (%d), nên giới hạn ở 6-8 để có hiệu năng tốt nhất";
 
 // MARK: - Radio
 "station" = "Đài";
@@ -108,17 +102,14 @@
 "scanning" = "Đang tìm…";
 
 // MARK: - Connections View
-"connections_title" = "Kết nối";
 "manage_connections" = "Quản lý kết nối bộ đàm";
 "connected_devices" = "Thiết bị đã kết nối";
-"scanning_in_progress" = "Đang tìm…";
 "offline" = "Ngoại tuyến";
 "online" = "Trực tuyến";
 "advertising" = "Đang hiển thị";
 "browsing" = "Đang tìm";
 "on" = "BẬT";
 "off" = "TẮT";
-"connected_devices_count" = "Thiết bị đã kết nối";
 "no_devices_connected" = "Chưa có thiết bị nào kết nối";
 "devices_nearby_hint" = "Hãy chắc chắn các thiết bị khác ở gần, đang mở ứng dụng và cùng một mạng Wi-Fi";
 "connected" = "Đã kết nối";
@@ -128,7 +119,6 @@
 "disconnect_confirmation" = "Bạn có chắc muốn ngắt kết nối với tất cả thiết bị không?";
 
 // MARK: - Explore View
-"explore_title" = "Khám phá";
 "scan_nearby_devices" = "Tìm thiết bị ở gần";
 "detected_devices" = "Thiết bị đã tìm thấy";
 "no_devices_detected" = "Không tìm thấy thiết bị nào";
@@ -138,13 +128,10 @@
 "available" = "Sẵn sàng";
 "tap_plus_to_invite" = "Chạm + để gửi yêu cầu tới một iPhone hoặc iPad; thiết bị kia phải chấp nhận. Mac và Android tự kết nối.";
 "send_connection_request" = "Gửi yêu cầu kết nối";
-"invitation_sent" = "Đã gửi yêu cầu";
 
 // MARK: - Settings View
-"settings_title" = "Cài đặt";
 "configure_app" = "Thiết lập ứng dụng của bạn";
 "audio" = "Âm thanh";
-"background_audio_description" = "Âm nền khi đang dùng";
 "haptic_feedback" = "Phản hồi rung";
 "vibration_on_buttons" = "Rung khi nhấn nút";
 "auto_connect" = "Tự động kết nối";
@@ -174,10 +161,6 @@
 "view_performance" = "Xem thống kê hiệu năng";
 
 // MARK: - Background Audio
-"background_playback" = "Phát ở chế độ nền";
-"background_playback_description" = "Tiếp tục phát radio khi ứng dụng chạy nền";
-"now_playing" = "Đang phát";
-"control_center_info" = "Điều khiển phát từ Trung tâm điều khiển và màn hình khoá";
 
 // MARK: - Appearance
 "appearance" = "Giao diện";
@@ -198,7 +181,6 @@
 "audio_transmission_error" = "Lỗi khi truyền âm thanh. Vui lòng thử lại.";
 
 // MARK: - Errors
-"no_connected_peers" = "Chưa có thiết bị nào kết nối";
 
 // MARK: - Onboarding
 
@@ -312,6 +294,7 @@
 
 // Private channels
 "private_channels.title" = "Kênh riêng";
+"channel.public" = "Kênh công khai";
 "private_channels.close" = "Đóng";
 "private_channels.channel_fallback" = "Kênh";
 "private_channels.public_state_title" = "Bạn đang ở chế độ công khai";
@@ -588,11 +571,7 @@
 "onboarding_start_title" = "Bạn muốn bắt đầu từ đâu?";
 "onboarding_start_solo" = "Tôi chỉ có một mình";
 "whats_new_title" = "Có gì mới trong Talky %@";
-"whats_new_poc" = "Trên các kênh POC giờ bạn có thể nói, không chỉ nghe.";
-"whats_new_rooms" = "Phòng riêng có lời mời, để nói chuyện cả với bạn bè ở xa. Cần internet.";
-"whats_new_widgets" = "Tiện ích mới cho Màn hình chính và điều khiển mới.";
 "whats_new_pairing" = "Trợ giúp kết nối: nếu điện thoại kia không hiện ra, Talky cho bạn biết cần kiểm tra gì và cách mời họ.";
-"whats_new_try" = "Thử nói trên POC";
 
 /* Onboarding: un solo permesso, il microfono */
 "onboarding_mic_description" = "Cần để nói qua bộ đàm. CB trực tiếp và radio vẫn dùng được khi không có nó.";

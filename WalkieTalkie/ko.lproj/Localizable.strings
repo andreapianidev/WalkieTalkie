@@ -32,8 +32,6 @@
 "disconnected_from_device" = "%@에서 연결 해제됨";
 "incoming_transmission" = "수신 중";
 "receiving_audio_message" = "음성 메시지 수신 중";
-"background_scan" = "백그라운드 검색";
-"scanning_for_devices" = "근처 기기 검색 중";
 "notifications" = "알림";
 "enable_notifications" = "알림 켜기";
 "disable_notifications" = "알림 끄기";
@@ -42,9 +40,6 @@
 "notifications_activated_message" = "이제 기기 발견과 송수신 알림을 받게 됩니다";
 
 // MARK: - Battery Status
-"charging" = "충전 중";
-"full" = "완전 충전";
-"unplugged" = "전원 미연결";
 
 // MARK: - Main Interface
 "radio_fm" = "월드 라디오";
@@ -97,7 +92,6 @@
 "no_recommendations" = "지금은 권장 사항이 없습니다. 성능이 최적입니다!";
 "full_report" = "전체 보고서";
 "close" = "닫기";
-"too_many_connections_warning" = "연결이 너무 많습니다 (%d). 최적 성능을 위해 6~8대로 제한하세요";
 
 // MARK: - Radio
 "station" = "방송국";
@@ -108,17 +102,14 @@
 "scanning" = "검색 중…";
 
 // MARK: - Connections View
-"connections_title" = "연결";
 "manage_connections" = "무전기 연결 관리";
 "connected_devices" = "연결된 기기";
-"scanning_in_progress" = "검색 중…";
 "offline" = "오프라인";
 "online" = "온라인";
 "advertising" = "공개 중";
 "browsing" = "검색 중";
 "on" = "켬";
 "off" = "끔";
-"connected_devices_count" = "연결된 기기";
 "no_devices_connected" = "연결된 기기가 없습니다";
 "devices_nearby_hint" = "다른 기기가 가까이 있고 앱이 열려 있으며 같은 Wi-Fi 네트워크에 있는지 확인하세요";
 "connected" = "연결됨";
@@ -128,7 +119,6 @@
 "disconnect_confirmation" = "모든 기기와의 연결을 해제할까요?";
 
 // MARK: - Explore View
-"explore_title" = "탐색";
 "scan_nearby_devices" = "근처 기기 검색";
 "detected_devices" = "발견된 기기";
 "no_devices_detected" = "발견된 기기가 없습니다";
@@ -138,13 +128,10 @@
 "available" = "사용 가능";
 "tap_plus_to_invite" = "+를 눌러 iPhone 또는 iPad에 요청을 보내세요. 상대 기기에서 수락해야 합니다. Mac과 Android는 자동으로 연결됩니다.";
 "send_connection_request" = "연결 요청 보내기";
-"invitation_sent" = "요청 보냄";
 
 // MARK: - Settings View
-"settings_title" = "설정";
 "configure_app" = "앱 설정";
 "audio" = "오디오";
-"background_audio_description" = "사용 중 배경음";
 "haptic_feedback" = "햅틱 피드백";
 "vibration_on_buttons" = "버튼을 누를 때 진동";
 "auto_connect" = "자동 연결";
@@ -174,10 +161,6 @@
 "view_performance" = "성능 통계 보기";
 
 // MARK: - Background Audio
-"background_playback" = "백그라운드 재생";
-"background_playback_description" = "앱이 백그라운드에 있어도 라디오를 계속 재생";
-"now_playing" = "재생 중";
-"control_center_info" = "제어 센터와 잠금 화면에서 재생을 제어할 수 있습니다";
 
 // MARK: - Appearance
 "appearance" = "화면 스타일";
@@ -198,7 +181,6 @@
 "audio_transmission_error" = "음성 전송 오류입니다. 다시 시도해 주세요.";
 
 // MARK: - Errors
-"no_connected_peers" = "연결된 기기가 없습니다";
 
 // MARK: - Onboarding
 
@@ -312,6 +294,7 @@
 
 // Private channels
 "private_channels.title" = "비공개 채널";
+"channel.public" = "공개 채널";
 "private_channels.close" = "닫기";
 "private_channels.channel_fallback" = "채널";
 "private_channels.public_state_title" = "지금은 공개 모드입니다";
@@ -589,11 +572,7 @@
 "onboarding_start_title" = "어디서 시작할까요?";
 "onboarding_start_solo" = "혼자예요";
 "whats_new_title" = "Talky %@의 새로운 기능";
-"whats_new_poc" = "이제 POC 채널에서 듣기만 하는 게 아니라 말할 수 있습니다.";
-"whats_new_rooms" = "초대 전용 비공개 방으로 멀리 있는 친구와도 대화하세요. 인터넷이 필요합니다.";
-"whats_new_widgets" = "홈 화면용 새 위젯과 새 제어 항목.";
 "whats_new_pairing" = "연결 도움말: 상대 휴대폰이 보이지 않으면 Talky가 확인할 것과 초대하는 방법을 알려줍니다.";
-"whats_new_try" = "POC에서 말해보기";
 
 /* Onboarding: un solo permesso, il microfono */
 "onboarding_mic_description" = "무전기로 말할 때 필요합니다. CB 실시간 청취와 라디오는 없어도 됩니다.";

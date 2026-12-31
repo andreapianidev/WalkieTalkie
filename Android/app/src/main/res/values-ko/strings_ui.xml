@@ -8,10 +8,6 @@
     <string name="ui_previous">이전</string>
     <string name="ui_next">다음</string>
     <string name="ui_power">전원</string>
-    <string name="ui_play">재생</string>
-    <string name="ui_pause">일시정지</string>
-    <string name="ui_volume_up">음량 높이기</string>
-    <string name="ui_volume_down">음량 낮추기</string>
     <string name="ui_manage_subscription_subtitle">Google Play에서 변경 또는 해지</string>
     <string name="ui_instruction_connect">같은 Wi-Fi에서 Talky를 연 기기는 서로 자동으로 찾습니다. 수락할 것이 없습니다.</string>
     <string name="ui_ob_p1_title">휴대폰 속 무전기와 세계 라디오</string>

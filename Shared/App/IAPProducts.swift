@@ -53,14 +53,4 @@ enum ProductID: String, CaseIterable {
     static func isThemesPack(_ id: String) -> Bool {
         return id == themesPackID
     }
-
-    /// True se il prodotto è l'abbonamento annuale.
-    var isYearly: Bool {
-        return self == .yearly
-    }
-
-    /// True se il prodotto è l'abbonamento settimanale.
-    var isWeekly: Bool {
-        return self == .weekly
-    }
 }

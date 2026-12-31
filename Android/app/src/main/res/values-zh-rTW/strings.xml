@@ -8,22 +8,10 @@
     <string name="app_starting">正在啟動 Talky…</string>
     <string name="channel_private">私人</string>
     <string name="channel_private_caps">私人</string>
-    <string name="private_dialog_title">帶密碼的頻道</string>
-    <string name="private_dialog_body">在 iPhone、Mac 和 Android 上使用同一個密碼，就能進入同一個頻道。</string>
-    <string name="private_dialog_password">密碼</string>
-    <string name="private_dialog_password_hint">至少 %1$d 個字元</string>
     <string name="private_dialog_warning">頻道只是在區域網路裡把人分開，TALKY1 的流量並沒有加密。</string>
-    <string name="private_dialog_join">加入</string>
-    <string name="private_dialog_cancel">取消</string>
     <string name="ptt_hint_ready">按住說話</string>
     <string name="peers_empty">正在等待同一個 Wi-Fi 網路裡的 iPhone、Mac 或 Android。</string>
-    <string name="log_title">紀錄</string>
-    <string name="radio_select_station">選一個電台</string>
     <string name="radio_buffering">載入中…</string>
-    <string name="radio_prev">上一個</string>
-    <string name="radio_stop">停止</string>
-    <string name="radio_next">下一個</string>
-    <string name="radio_stations_count">電台 (%1$d)</string>
     <string name="status_advertising">可被發現 · 搜尋中</string>
     <string name="status_stopped">已停止</string>
 

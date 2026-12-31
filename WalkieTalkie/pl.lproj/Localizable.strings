@@ -32,8 +32,6 @@
 "disconnected_from_device" = "Rozłączono z %@";
 "incoming_transmission" = "Przychodząca transmisja";
 "receiving_audio_message" = "Odbieranie wiadomości głosowej";
-"background_scan" = "Skanowanie w tle";
-"scanning_for_devices" = "Szukam urządzeń w pobliżu";
 "notifications" = "Powiadomienia";
 "enable_notifications" = "Włącz powiadomienia";
 "disable_notifications" = "Wyłącz powiadomienia";
@@ -42,9 +40,6 @@
 "notifications_activated_message" = "Od teraz dostaniesz powiadomienia o wykrytych urządzeniach i transmisjach";
 
 // MARK: - Battery Status
-"charging" = "Ładowanie";
-"full" = "Pełna";
-"unplugged" = "Odłączona";
 
 // MARK: - Main Interface
 "radio_fm" = "Radio ze świata";
@@ -97,7 +92,6 @@
 "no_recommendations" = "Na razie brak zaleceń. Wydajność jest optymalna!";
 "full_report" = "Pełny raport";
 "close" = "Zamknij";
-"too_many_connections_warning" = "Za dużo połączeń (%d). Dla najlepszej wydajności ogranicz je do 6-8";
 
 // MARK: - Radio
 "station" = "Stacja";
@@ -108,17 +102,14 @@
 "scanning" = "Skanowanie...";
 
 // MARK: - Connections View
-"connections_title" = "Połączenia";
 "manage_connections" = "Zarządzaj połączeniami krótkofalówki";
 "connected_devices" = "Połączone urządzenia";
-"scanning_in_progress" = "Trwa skanowanie...";
 "offline" = "Offline";
 "online" = "Online";
 "advertising" = "Widoczny";
 "browsing" = "Szukanie";
 "on" = "WŁ.";
 "off" = "WYŁ.";
-"connected_devices_count" = "Połączone urządzenia";
 "no_devices_connected" = "Brak połączonych urządzeń";
 "devices_nearby_hint" = "Upewnij się, że inne urządzenia są w pobliżu, mają otwartą aplikację i są w tej samej sieci Wi-Fi";
 "connected" = "Połączono";
@@ -128,7 +119,6 @@
 "disconnect_confirmation" = "Na pewno chcesz rozłączyć wszystkie urządzenia?";
 
 // MARK: - Explore View
-"explore_title" = "Odkrywaj";
 "scan_nearby_devices" = "Skanuj urządzenia w pobliżu";
 "detected_devices" = "Wykryte urządzenia";
 "no_devices_detected" = "Nie wykryto urządzeń";
@@ -138,13 +128,10 @@
 "available" = "Dostępne";
 "tap_plus_to_invite" = "Stuknij +, aby wysłać prośbę do iPhone'a lub iPada; drugie urządzenie musi ją zaakceptować. Mac i Android łączą się automatycznie.";
 "send_connection_request" = "Wyślij prośbę o połączenie";
-"invitation_sent" = "Prośba wysłana";
 
 // MARK: - Settings View
-"settings_title" = "Ustawienia";
 "configure_app" = "Skonfiguruj aplikację";
 "audio" = "Dźwięk";
-"background_audio_description" = "Dźwięk w tle podczas używania";
 "haptic_feedback" = "Wibracje";
 "vibration_on_buttons" = "Wibracja po naciśnięciu przycisków";
 "auto_connect" = "Automatyczne łączenie";
@@ -174,10 +161,6 @@
 "view_performance" = "Pokaż statystyki wydajności";
 
 // MARK: - Background Audio
-"background_playback" = "Odtwarzanie w tle";
-"background_playback_description" = "Radio gra dalej, gdy aplikacja jest w tle";
-"now_playing" = "Teraz gra";
-"control_center_info" = "Steruj odtwarzaniem z centrum sterowania i ekranu blokady";
 
 // MARK: - Appearance
 "appearance" = "Wygląd";
@@ -198,7 +181,6 @@
 "audio_transmission_error" = "Błąd nadawania dźwięku. Spróbuj ponownie.";
 
 // MARK: - Errors
-"no_connected_peers" = "Brak połączonych urządzeń";
 
 // MARK: - Onboarding
 
@@ -312,6 +294,7 @@
 
 // Private channels
 "private_channels.title" = "Kanały prywatne";
+"channel.public" = "Kanał publiczny";
 "private_channels.close" = "Zamknij";
 "private_channels.channel_fallback" = "Kanał";
 "private_channels.public_state_title" = "Jesteś w trybie publicznym";
@@ -588,11 +571,7 @@
 "onboarding_start_title" = "Od czego chcesz zacząć?";
 "onboarding_start_solo" = "Jestem sam";
 "whats_new_title" = "Nowości w Talky %@";
-"whats_new_poc" = "Na kanałach POC możesz teraz mówić, a nie tylko słuchać.";
-"whats_new_rooms" = "Pokoje prywatne z zaproszeniem, by rozmawiać też ze znajomymi z daleka. Wymagają internetu.";
-"whats_new_widgets" = "Nowe widżety na ekran początkowy i nowe przyciski sterowania.";
 "whats_new_pairing" = "Pomoc w łączeniu: jeśli drugi telefon się nie pojawia, Talky powie Ci, co sprawdzić i jak go zaprosić.";
-"whats_new_try" = "Spróbuj mówić na POC";
 
 /* Onboarding: un solo permesso, il microfono */
 "onboarding_mic_description" = "Służy do mówienia przez krótkofalówkę. CB na żywo i radio działają też bez niego.";

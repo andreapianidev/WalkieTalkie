@@ -32,8 +32,6 @@
 "disconnected_from_device" = "Déconnecté de %@";
 "incoming_transmission" = "Transmission entrante";
 "receiving_audio_message" = "Réception d'un message audio";
-"background_scan" = "Recherche en arrière-plan";
-"scanning_for_devices" = "Recherche d'appareils à proximité";
 "notifications" = "Notifications";
 "enable_notifications" = "Activer les notifications";
 "disable_notifications" = "Désactiver les notifications";
@@ -42,9 +40,6 @@
 "notifications_activated_message" = "Vous recevrez désormais des notifications pour les appareils détectés et les transmissions";
 
 // MARK: - Battery Status
-"charging" = "En charge";
-"full" = "Pleine";
-"unplugged" = "Débranché";
 
 // MARK: - Main Interface
 "radio_fm" = "Radio du monde";
@@ -97,7 +92,6 @@
 "no_recommendations" = "Aucune recommandation pour le moment. La performance est optimale !";
 "full_report" = "Rapport complet";
 "close" = "Fermer";
-"too_many_connections_warning" = "Trop de connexions (%d) : mieux vaut se limiter à 6-8 pour une performance optimale";
 
 // MARK: - Radio
 "station" = "Station";
@@ -108,17 +102,14 @@
 "scanning" = "Recherche…";
 
 // MARK: - Connections View
-"connections_title" = "Connexions";
 "manage_connections" = "Gérer les connexions talkie-walkie";
 "connected_devices" = "Appareils connectés";
-"scanning_in_progress" = "Recherche en cours…";
 "offline" = "Hors ligne";
 "online" = "En ligne";
 "advertising" = "Visible";
 "browsing" = "Recherche";
 "on" = "ON";
 "off" = "OFF";
-"connected_devices_count" = "Appareils connectés";
 "no_devices_connected" = "Aucun appareil connecté";
 "devices_nearby_hint" = "Vérifiez que les autres appareils sont à proximité, l'app ouverte, et sur le même réseau Wi-Fi";
 "connected" = "Connecté";
@@ -128,7 +119,6 @@
 "disconnect_confirmation" = "Voulez-vous vraiment vous déconnecter de tous les appareils ?";
 
 // MARK: - Explore View
-"explore_title" = "Explorer";
 "scan_nearby_devices" = "Rechercher les appareils à proximité";
 "detected_devices" = "Appareils détectés";
 "no_devices_detected" = "Aucun appareil détecté";
@@ -138,13 +128,10 @@
 "available" = "Disponible";
 "tap_plus_to_invite" = "Touchez + pour envoyer une demande à un iPhone ou un iPad ; l'autre appareil doit l'accepter. Mac et Android se connectent automatiquement.";
 "send_connection_request" = "Envoyer une demande de connexion";
-"invitation_sent" = "Demande envoyée";
 
 // MARK: - Settings View
-"settings_title" = "Réglages";
 "configure_app" = "Configurer votre app";
 "audio" = "Audio";
-"background_audio_description" = "Son de fond pendant l'utilisation";
 "haptic_feedback" = "Retour haptique";
 "vibration_on_buttons" = "Vibration à l'appui sur les boutons";
 "auto_connect" = "Connexion auto";
@@ -174,10 +161,6 @@
 "view_performance" = "Voir les statistiques de performance";
 
 // MARK: - Background Audio
-"background_playback" = "Lecture en arrière-plan";
-"background_playback_description" = "Continuer la radio quand l'app est en arrière-plan";
-"now_playing" = "En cours de lecture";
-"control_center_info" = "Contrôlez la lecture depuis le centre de contrôle et l'écran verrouillé";
 
 // MARK: - Appearance
 "appearance" = "Apparence";
@@ -198,7 +181,6 @@
 "audio_transmission_error" = "Erreur de transmission audio. Veuillez réessayer.";
 
 // MARK: - Errors
-"no_connected_peers" = "Aucun appareil connecté";
 
 // MARK: - Onboarding
 
@@ -312,6 +294,7 @@
 
 // Private channels
 "private_channels.title" = "Canaux privés";
+"channel.public" = "Canal public";
 "private_channels.close" = "Fermer";
 "private_channels.channel_fallback" = "Canal";
 "private_channels.public_state_title" = "Vous êtes en mode public";
@@ -588,11 +571,7 @@
 "onboarding_start_title" = "Par où voulez-vous commencer ?";
 "onboarding_start_solo" = "Je suis seul";
 "whats_new_title" = "Nouveautés de Talky %@";
-"whats_new_poc" = "Sur les canaux POC, on peut maintenant parler, pas seulement écouter.";
-"whats_new_rooms" = "Des salons privés sur invitation, pour parler aussi avec des amis éloignés. Internet nécessaire.";
-"whats_new_widgets" = "De nouveaux widgets pour l'écran d'accueil et de nouvelles commandes.";
 "whats_new_pairing" = "Aide à la connexion : si l'autre téléphone n'apparaît pas, Talky vous dit quoi vérifier et comment l'inviter.";
-"whats_new_try" = "Essayer de parler sur POC";
 
 /* Onboarding: un solo permesso, il microfono */
 "onboarding_mic_description" = "Il sert à parler avec le talkie. La CB en direct et la radio marchent aussi sans.";

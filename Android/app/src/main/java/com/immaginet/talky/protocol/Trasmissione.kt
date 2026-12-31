@@ -21,7 +21,9 @@ data class Trasmissione(
      * rimanda. In un gruppo tutti collegati con tutti, senza questo elenco
      * ogni messaggio verrebbe ricopiato da ognuno a ognuno.
      */
-    val raggiunti: Set<String>
+    val raggiunti: Set<String>,
+    /** Chi l'ha mandata aspetta AUDIO_ACK. Solo sulla prima tratta: un ponte non lo chiede. */
+    val vuoleRicevuta: Boolean = false
 ) {
     val campi: Map<String, String>
         get() = mapOf(
@@ -30,12 +32,12 @@ data class Trasmissione(
             TalkyProtocol.Keys.ORIGIN_NAME to nomeOrigine,
             TalkyProtocol.Keys.TTL to ttl.toString(),
             TalkyProtocol.Keys.REACHED to raggiunti.sorted().take(LIMITE_RAGGIUNTI).joinToString(",")
-        )
+        ) + if (vuoleRicevuta) mapOf(TalkyProtocol.Keys.ACK to "1") else emptyMap()
 
     /** La copia da ritrasmettere: una tratta in meno, e chi l'ha gia'. */
     fun perIlPonte(locale: String, arrivataDa: String?, destinatari: Collection<String>): Trasmissione {
         val gia = listOfNotNull(locale, origine, arrivataDa) + destinatari
-        return copy(ttl = ttl - 1, raggiunti = raggiunti + gia.map(::idCorto))
+        return copy(ttl = ttl - 1, raggiunti = raggiunti + gia.map(::idCorto), vuoleRicevuta = false)
     }
 
     companion object {
@@ -56,7 +58,8 @@ data class Trasmissione(
                 origine = origine,
                 nomeOrigine = nome.take(LIMITE_NOME),
                 ttl = TTL_INIZIALE,
-                raggiunti = (listOf(origine) + destinatari).take(LIMITE_RAGGIUNTI).map(::idCorto).toSet()
+                raggiunti = (listOf(origine) + destinatari).take(LIMITE_RAGGIUNTI).map(::idCorto).toSet(),
+                vuoleRicevuta = true
             )
 
         /** null se il messaggio viene da una versione senza ponte o se l'id e' fuori misura. */
@@ -71,7 +74,8 @@ data class Trasmissione(
                 ttl = minOf(ttl, TTL_INIZIALE),
                 raggiunti = campi[TalkyProtocol.Keys.REACHED].orEmpty()
                     .split(',').filter { it.isNotEmpty() }
-                    .take(LIMITE_RAGGIUNTI).map(::idCorto).toSet()
+                    .take(LIMITE_RAGGIUNTI).map(::idCorto).toSet(),
+                vuoleRicevuta = campi[TalkyProtocol.Keys.ACK] == "1"
             )
         }
 
@@ -107,6 +111,10 @@ class MemoriaPonte(private val capienza: Int = 256) {
         inCorso.remove(id)
         ricorda(id)
     }
+
+    /** Arrivato per intero, da qualunque strada. */
+    @Synchronized
+    fun arrivato(id: String): Boolean = id in visti
 
     @Synchronized
     fun abbandona(id: String) {

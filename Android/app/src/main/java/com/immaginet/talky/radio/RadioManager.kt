@@ -5,6 +5,7 @@ import android.content.Context
 import android.media.AudioManager
 import android.net.ConnectivityManager
 import android.net.Network
+import android.net.NetworkCapabilities
 import android.os.Handler
 import android.os.Looper
 import androidx.annotation.OptIn
@@ -41,6 +42,7 @@ import com.immaginet.talky.pro.ProStore
 import java.io.Closeable
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
+import kotlin.math.abs
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -109,7 +111,9 @@ class RadioManager(context: Context) : Closeable {
     private var lastFailure: PlaybackException? = null
     private val stillSilent = Runnable {
         val station = station
-        if (station != null && player.playWhenReady && !player.isPlaying) Faults.report(Fault.RADIO_SILENT, station.name)
+        // Zittita da una telefonata non e' un guasto.
+        val silenced = player.playbackSuppressionReason != Player.PLAYBACK_SUPPRESSION_REASON_NONE
+        if (station != null && player.playWhenReady && !player.isPlaying && !silenced) Faults.report(Fault.RADIO_SILENT, station.name)
     }
     /** Le radio ancora da provare per il primo ascolto. */
     private var toTry: List<RadioStation> = emptyList()
@@ -163,6 +167,11 @@ class RadioManager(context: Context) : Closeable {
         override fun onAvailable(network: Network) {
             handler.post { if (waitingForNetwork) reload() }
         }
+
+        override fun onCapabilitiesChanged(network: Network, capabilities: NetworkCapabilities) {
+            if (!capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)) return
+            handler.post { if (waitingForNetwork) reload() }
+        }
     }
 
     init {
@@ -181,7 +190,9 @@ class RadioManager(context: Context) : Closeable {
                 }
             }
             .build()
-        connectivity.registerDefaultNetworkCallback(networkCallback)
+        // Android ne concede un numero limitato: senza, la radio non riparte da sola ma suona.
+        runCatching { connectivity.registerDefaultNetworkCallback(networkCallback) }
+            .onFailure { Faults.report(Fault.RADIO_STOPPED, "network callback", it) }
         scope.launch { ProStore.ownership.collect { RadioEqualizer.apply() } }
         scope.launch { Silence.on.collect { player.volume = Silence.gain(level) } }
         scope.launch {
@@ -279,7 +290,7 @@ class RadioManager(context: Context) : Closeable {
         stop()
         SleepTimer.shared.cancel()
         scope.cancel()
-        connectivity.unregisterNetworkCallback(networkCallback)
+        runCatching { connectivity.unregisterNetworkCallback(networkCallback) }
         handler.removeCallbacks(stillSilent)
         session.release()
         player.release()
@@ -347,6 +358,10 @@ class RadioManager(context: Context) : Closeable {
             if (wait != null) {
                 retryPending = true
                 handler.postDelayed(retry, wait)
+            } else if (!reachesInternet()) {
+                // Un Wi-Fi che non porta a internet: si riparte quando torna, non si da' la colpa alla stazione.
+                waitingForNetwork = true
+                error = R.string.radio_error_offline
             } else {
                 if (!reconnect.hasPlayed) library.failedToStart(station.id)
                 Faults.report(
@@ -359,11 +374,16 @@ class RadioManager(context: Context) : Closeable {
         publish()
     }
 
+    private fun reachesInternet() = connectivity.getNetworkCapabilities(connectivity.activeNetwork)
+        ?.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED) == true
+
     private fun publish() {
         val current = station
         val playing = current != null && player.isPlaying
         val buffering = current != null && !playing && (retryPending || waitingForNetwork ||
-            (player.playWhenReady && player.playbackState == Player.STATE_BUFFERING))
+            (player.playWhenReady && player.playbackState == Player.STATE_BUFFERING) ||
+            // Zittita da una telefonata o da un vocale: riprende da sola, e il servizio non deve chiudersi intanto.
+            (player.playWhenReady && player.playbackSuppressionReason != Player.PLAYBACK_SUPPRESSION_REASON_NONE))
         val next = RadioStatus(
             isPlaying = playing,
             stationName = current?.name.orEmpty(),
@@ -487,16 +507,23 @@ class RadioManager(context: Context) : Closeable {
         private var rate = 0
         private var channels = 1
         private var encoding = C.ENCODING_INVALID
+        private var deadAir = DeadAir()
 
         override fun flush(sampleRateHz: Int, channelCount: Int, encoding: Int) {
             rate = sampleRateHz
             channels = channelCount
             this.encoding = encoding
+            deadAir = DeadAir()
         }
 
         override fun handleBuffer(buffer: ByteBuffer) {
-            if (!bands.watched || encoding != C.ENCODING_PCM_16BIT) return
+            if (encoding != C.ENCODING_PCM_16BIT || rate <= 0) return
             val pcm = buffer.order(ByteOrder.nativeOrder()).asShortBuffer()
+            val peak = (0 until pcm.remaining()).maxOfOrNull { abs(pcm.get(it).toInt()) } ?: return
+            if (deadAir.passes(peak, pcm.remaining().toDouble() / channels / rate)) {
+                handler.post { station?.let { Faults.report(Fault.RADIO_SILENT, "${it.name} dead air") } }
+            }
+            if (!bands.watched) return
             val mono = FloatArray(pcm.remaining() / channels) {
                 var sum = 0
                 repeat(channels) { sum += pcm.get() }

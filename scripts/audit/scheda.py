@@ -53,7 +53,7 @@ def vivo(url):
 
 
 def stazioni_vere():
-    testo = (ROOT / "WalkieTalkie/RadioManager.swift").read_text()
+    testo = (ROOT / "Shared/RealRadio/RadioManager.swift").read_text()
     return sum(1 for r in testo.splitlines() if "RadioStation(id:" in r and "??" not in r)
 
 

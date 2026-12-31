@@ -141,6 +141,8 @@ actor KiwiListener {
     private var ready = false
     private var failed = false
     private var pendingTune: Task<Void, Never>?
+    /// Chi cambia canale mentre ci si collega lascerebbe un posto occupato sul ricevitore, senza nessuno che lo chiuda.
+    private var closed = false
     /// L'ultima volta che il ricevitore ha mandato qualcosa. Alcuni accettano il
     /// collegamento e poi tacciono: senza un limite si resta in "Connessione".
     private var heard = ContinuousClock.now
@@ -163,6 +165,7 @@ actor KiwiListener {
         if host.hasSuffix(".proxy.kiwisdr.com") {
             (host, port) = await KiwiAddress.resolve(host: host, port: port, path: "/\(stamp &- 1)/SND")
         }
+        guard !closed else { return }
         guard let sndURL = streamURL("SND") else {
             refuse(.refused)
             return
@@ -173,9 +176,10 @@ actor KiwiListener {
             try await snd.open()
         } catch {
             snd.close()
-            lost(.timeout)
+            if !closed { lost(.timeout) }
             return
         }
+        guard !closed else { return snd.close() }
         snd.send("SET auth t=kiwi p=")
         heard = .now
         tasks.append(Task { [weak self] in await self?.pump(snd) })
@@ -189,6 +193,7 @@ actor KiwiListener {
     }
 
     func disconnect() {
+        closed = true
         tasks.forEach { $0.cancel() }
         tasks = []
         pendingTune?.cancel()

@@ -8,7 +8,11 @@ import Foundation
 import AVFoundation
 import Combine
 import MediaPlayer
+#if os(iOS)
 import UIKit
+#else
+import AppKit
+#endif
 import os.log
 
 /// Qualità nominale dello stream — derivata dall'URL.
@@ -128,6 +132,14 @@ class RadioManager: NSObject, ObservableObject {
     /// Controllo "ascolto vero" in sospeso, vedi `scheduleListenCheck`.
     private var listenCheck: DispatchWorkItem?
     private var silenceCheck: DispatchWorkItem?
+    /// Pausa chiesta da chi ascolta, anche staccando le cuffie: finita una telefonata la radio non riparte da sola.
+    private var pausedByHand = false
+    /// Il player si e' fermato con un errore: un altro `play()` non lo riaccende.
+    private var spent = false
+    /// Da quando si sente la stazione, nil finche' non e' partita.
+    private var heardSince: Date?
+    private var rejoin: DispatchWorkItem?
+    private var rejoins = 0
     /// Le radio ancora da provare per il primo ascolto (`playFirstStation`).
     private var waitingStations: [RadioStation] = []
 
@@ -137,7 +149,6 @@ class RadioManager: NSObject, ObservableObject {
     /// La stazione fermata a prova finita: si riprende se arriva Talky Pro.
     private var stationCutShort: RadioStation?
     private let logger = Logger.shared
-    private let firebaseManager = FirebaseManager.shared
     
     @Published var isPlaying = false
     @Published var currentStation: RadioStation?
@@ -846,22 +857,33 @@ class RadioManager: NSObject, ObservableObject {
     private override init() {
         super.init()
         loadPersistedState()
-        // NOTE: do NOT activate an audio session here. AudioManager already owns
-        // the active session (.playAndRecord) for the walkie. Activating .playback
-        // at init clobbers it and triggers OSStatus -50 (paramErr) because the two
-        // categories are incompatible. We swap categories lazily at play time via
-        // `activateAudioSessionForPlayback()` and restore on stopRadio.
         setupRemoteCommandCenter()
-        setupAudioInterruptionObserver()
+        #if os(iOS)
+        // La sessione audio qui non si attiva: e' del walkie finche' una stazione non parte.
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(handleAudioInterruption(_:)),
+            name: AVAudioSession.interruptionNotification,
+            object: AVAudioSession.sharedInstance()
+        )
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(handleRouteChange(_:)),
+            name: AVAudioSession.routeChangeNotification,
+            object: AVAudioSession.sharedInstance()
+        )
+        let closing = UIApplication.willTerminateNotification
+        #else
+        let closing = NSApplication.willTerminateNotification
+        #endif
         // Un avvio nuovo non suona niente: se l'app era stata chiusa mentre
         // suonava, il widget "In onda" smette di dirlo.
         publishToWidgets()
-        // Chiusa dal selettore delle app mentre suona: senza questo il widget
-        // direbbe IN ONDA fino al lancio successivo.
+        // Chiusa mentre suona: senza questo il widget direbbe IN ONDA fino al lancio successivo.
         NotificationCenter.default.addObserver(
             self,
             selector: #selector(appWillTerminate),
-            name: UIApplication.willTerminateNotification,
+            name: closing,
             object: nil
         )
     }
@@ -876,6 +898,7 @@ class RadioManager: NSObject, ObservableObject {
         }
     }
 
+    #if os(iOS)
     /// Swap the shared `AVAudioSession` to `.playback` for radio streaming.
     /// Pure playback (no `.mixWithOthers`) so Now Playing widget works and
     /// we pause Apple Music / Spotify instead of layering on top of them.
@@ -908,15 +931,13 @@ class RadioManager: NSObject, ObservableObject {
         }
     }
 
-    /// Subscribe to audio session interruptions so the radio auto-resumes after
-    /// phone calls / Siri / alarms when the system requests it.
-    private func setupAudioInterruptionObserver() {
-        NotificationCenter.default.addObserver(
-            self,
-            selector: #selector(handleAudioInterruption(_:)),
-            name: AVAudioSession.interruptionNotification,
-            object: AVAudioSession.sharedInstance()
-        )
+    @objc private func handleRouteChange(_ notification: Notification) {
+        guard let raw = notification.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt,
+              AVAudioSession.RouteChangeReason(rawValue: raw) == .oldDeviceUnavailable else { return }
+        DispatchQueue.main.async { [weak self] in
+            guard let self, self.currentStation != nil else { return }
+            self.pauseRadio()
+        }
     }
 
     @objc private func handleAudioInterruption(_ notification: Notification) {
@@ -928,16 +949,7 @@ class RadioManager: NSObject, ObservableObject {
         case .began:
             // System paused us (phone call / Siri / alarm). Reflect this in state
             // so the LA and Now Playing widget show the paused state immediately.
-            DispatchQueue.main.async { [weak self] in
-                guard let self = self, self.isPlaying else { return }
-                self.isPlaying = false
-                if let station = self.currentStation {
-                    self.setupNowPlayingInfo(for: station)
-                    self.startOrUpdateLiveActivity(for: station)
-                }
-                self.publishToWidgets()
-                self.logger.logAudioInfo("Audio interruption began — radio paused")
-            }
+            DispatchQueue.main.async { [weak self] in if self?.isPlaying == true { self?.showStopped() } }
         case .ended:
             let optionsRaw = (info[AVAudioSessionInterruptionOptionKey] as? UInt) ?? 0
             let options = AVAudioSession.InterruptionOptions(rawValue: optionsRaw)
@@ -946,7 +958,7 @@ class RadioManager: NSObject, ObservableObject {
                 return
             }
             DispatchQueue.main.async { [weak self] in
-                guard let self = self, self.currentStation != nil, !self.isPlaying else { return }
+                guard let self = self, self.currentStation != nil, !self.isPlaying, !self.pausedByHand else { return }
                 // Reactivate the session and resume playback. Reactivation can fail
                 // if another app stole the focus permanently (rare); log and bail.
                 do {
@@ -962,7 +974,8 @@ class RadioManager: NSObject, ObservableObject {
             break
         }
     }
-    
+    #endif
+
     // MARK: - Radio Controls
     
     func playStation(_ station: RadioStation) {
@@ -982,9 +995,11 @@ class RadioManager: NSObject, ObservableObject {
         // modalita' radio, che e' l'unico punto in cui l'app mostra un
         // interstitial. E' il momento giusto per chiederlo, con tutto il tempo
         // dell'ascolto davanti per caricarsi.
+        #if os(iOS)
         Task { @MainActor in
             AdManager.shared.prepareInterstitialForRadioSession()
         }
+        #endif
 
         // Cleanup intermedio: chiamato da playStation come reset, NON come stop
         // utente. Saltiamo il resync walkie altrimenti per un frame appare la
@@ -996,14 +1011,33 @@ class RadioManager: NSObject, ObservableObject {
             return
         }
 
-        // Switch the shared audio session to .playback BEFORE creating the
-        // AVPlayer. Doing it after `player.play()` triggers a momentary
-        // interruption and the lock-screen Now Playing widget can desync.
-        activateAudioSessionForPlayback()
-
-        isBuffering = true
         currentStation = station
+        open(url, name: station.name)
+        setupNowPlayingInfo(for: station)
+        startOrUpdateLiveActivity(for: station)
+        #if os(iOS)
+        FirebaseManager.shared.trackRadioUsage(station: "\(station.name) - \(station.country)")
+        #endif
+        recordPlayedStation(station)
+        publishToWidgets()
+
+        logger.logAudioInfo("Avviata riproduzione: \(station.name) - \(station.country)")
+    }
+
+    /// Un player nuovo sulla stazione scelta. Vale anche per riprenderla dopo una caduta: fermarla e
+    /// ripartire da capo toglierebbe la Live Activity, che dal secondo piano non si riapre.
+    private func open(_ url: URL, name: String) {
+        teardownPlayer()
+        #if os(iOS)
+        // Prima del player: dopo `play()` sarebbe un'interruzione, e i comandi a schermo bloccato si sfasano.
+        activateAudioSessionForPlayback()
+        #endif
+        isBuffering = true
         trackTitle = nil
+        unavailable = false
+        pausedByHand = false
+        spent = false
+        heardSince = nil
 
         let player = AVPlayer(url: url)
         player.volume = volume
@@ -1012,7 +1046,7 @@ class RadioManager: NSObject, ObservableObject {
         player.isMuted = true
         #endif
         // La forma d'onda sullo schermo della radio.
-        RadioScope.shared.attach(url: url, player: player)
+        RadioScope.shared.attach(url: url, player: player, name: name)
 
         // KVO sul player per stato di riproduzione e sul currentItem per il fallimento
         // dello stream. AVPlayer.error NON è KVO-osservabile in modo affidabile: gli
@@ -1029,6 +1063,12 @@ class RadioManager: NSObject, ObservableObject {
             )
             NotificationCenter.default.addObserver(
                 self,
+                selector: #selector(handlePlayerItemEnded(_:)),
+                name: .AVPlayerItemDidPlayToEndTime,
+                object: item
+            )
+            NotificationCenter.default.addObserver(
+                self,
                 selector: #selector(handlePlayerItemNewErrorLogEntry(_:)),
                 name: .AVPlayerItemNewErrorLogEntry,
                 object: item
@@ -1036,26 +1076,8 @@ class RadioManager: NSObject, ObservableObject {
             listenForTrackTitle(on: item)
         }
 
-        // Reset errore precedente
-        lastError = nil
-
         player.play()
         isPlaying = true
-
-        // Configura Now Playing Info per Control Center
-        setupNowPlayingInfo(for: station)
-
-        // Avvia / aggiorna Live Activity (Dynamic Island + Lock Screen banner).
-        startOrUpdateLiveActivity(for: station)
-
-        // Traccia l'uso della radio in Firebase
-        firebaseManager.trackRadioUsage(station: "\(station.name) - \(station.country)")
-
-        // Registra come ultima stazione e nei recenti
-        recordPlayedStation(station)
-        publishToWidgets()
-
-        logger.logAudioInfo("Avviata riproduzione: \(station.name) - \(station.country)")
     }
 
     /// La prima radio di chi non ne ha mai ascoltata una. Se in otto secondi non
@@ -1142,6 +1164,9 @@ class RadioManager: NSObject, ObservableObject {
 
     func stopRadio(resyncWalkieAfter: Bool = true) {
         waitingStations = []
+        rejoin?.cancel()
+        rejoin = nil
+        rejoins = 0
         stopTasteClock()
         teardownPlayer()
         RadioScope.shared.detach()
@@ -1149,13 +1174,14 @@ class RadioManager: NSObject, ObservableObject {
         isBuffering = false
         currentStation = nil
         trackTitle = nil
-        lastError = nil
+        unavailable = false
 
         // Cancella Now Playing Info
         clearNowPlayingInfo()
         // Il reset fra una stazione e l'altra non conta: lo scrive playStation.
         if resyncWalkieAfter { publishToWidgets() }
 
+        #if os(iOS)
         // Termina la Live Activity radio se attiva. Se si tratta di uno stop
         // utente esplicito (non un reset interno fra una stazione e l'altra),
         // lascia che il walkie riconquisti la Dynamic Island se ci sono ancora
@@ -1174,36 +1200,46 @@ class RadioManager: NSObject, ObservableObject {
         if resyncWalkieAfter {
             restoreWalkieAudioSession()
         }
+        #endif
 
         logger.logAudioInfo("Radio fermata")
     }
 
     func pauseRadio() {
+        pausedByHand = true
+        rejoin?.cancel()
+        rejoin = nil
         radioPlayer?.pause()
-        isPlaying = false
-
-        // Aggiorna Now Playing Info
-        if let station = currentStation {
-            setupNowPlayingInfo(for: station)
-            startOrUpdateLiveActivity(for: station)
-        }
-        publishToWidgets()
-
+        showStopped()
         logger.logAudioInfo("Radio in pausa")
     }
 
     func resumeRadio() {
-        radioPlayer?.play()
-        isPlaying = true
+        guard let station = currentStation else { return playStation(resumeStation) }
+        rejoins = 0
+        if spent || radioPlayer == nil, let url = URL(string: station.streamURL) {
+            open(url, name: station.name)
+        } else {
+            pausedByHand = false
+            radioPlayer?.play()
+            isPlaying = true
+        }
+        setupNowPlayingInfo(for: station)
+        startOrUpdateLiveActivity(for: station)
+        publishToWidgets()
 
-        // Aggiorna Now Playing Info
+        logger.logAudioInfo("Radio ripresa")
+    }
+
+    /// Ferma, per scelta o per il sistema: lo dicono anche schermo bloccato, Live Activity e widget.
+    private func showStopped() {
+        isPlaying = false
+        isBuffering = false
         if let station = currentStation {
             setupNowPlayingInfo(for: station)
             startOrUpdateLiveActivity(for: station)
         }
         publishToWidgets()
-
-        logger.logAudioInfo("Radio ripresa")
     }
 
     // MARK: - Live Activity glue
@@ -1211,6 +1247,7 @@ class RadioManager: NSObject, ObservableObject {
     /// Avvia la LA radio se non esiste, altrimenti la aggiorna.
     /// Chiamato dai punti che già aggiornano `MPNowPlayingInfoCenter`.
     private func startOrUpdateLiveActivity(for station: RadioStation) {
+        #if os(iOS)
         guard #available(iOS 16.2, *) else { return }
         let manager = LiveActivityManager.shared
         // Il manager gestisce internamente start vs update: end+request se non c'è già
@@ -1224,6 +1261,7 @@ class RadioManager: NSObject, ObservableObject {
             isPlaying: isPlaying,
             isBuffering: isBuffering
         )
+        #endif
     }
     
     func setVolume(_ newVolume: Float) {
@@ -1243,10 +1281,8 @@ class RadioManager: NSObject, ObservableObject {
         radioStations.filter { !$0.isPro }
     }
 
-    /// Stazioni internazionali premium sbloccabili con Talky Pro.
-    var proStations: [RadioStation] {
-        radioStations.filter { $0.isPro }
-    }
+    /// Il filtro Pro del Mac.
+    var proStations: [RadioStation] { radioStations.filter(\.isPro) }
 
     /// Pool di stazioni effettivamente navigabili dall'utente:
     /// - utente Pro → tutte
@@ -1322,7 +1358,7 @@ class RadioManager: NSObject, ObservableObject {
     /// Usato per mostrare la sezione "Vicino a te" in cima al browser.
     var deviceCountry: String {
         let code: String
-        if #available(iOS 16, *) {
+        if #available(iOS 16, macOS 13, *) {
             code = Locale.current.region?.identifier ?? ""
         } else {
             code = Locale.current.regionCode ?? ""
@@ -1421,18 +1457,6 @@ class RadioManager: NSObject, ObservableObject {
 
     // MARK: - Station Selection
 
-    func getStationByFrequency(_ frequency: String) -> RadioStation? {
-        return radioStations.first { $0.frequency == frequency }
-    }
-    
-    func getStationsByCountry(_ country: String) -> [RadioStation] {
-        return radioStations.filter { $0.country == country }
-    }
-    
-    func getStationsByGenre(_ genre: String) -> [RadioStation] {
-        return radioStations.filter { $0.genre == genre }
-    }
-    
     func nextStation() {
         // Naviga solo tra le stazioni effettivamente disponibili per evitare paywall storm.
         let pool = availableStations
@@ -1481,7 +1505,11 @@ class RadioManager: NSObject, ObservableObject {
         // stazione, che e' cio' che e': su cosa trasmette quell'emittente nel
         // suo paese.
         nowPlayingInfo[MPMediaItemPropertyArtist] = "\(station.countryName) · \(station.genre)"
+        #if os(iOS)
         nowPlayingInfo[MPMediaItemPropertyAlbumTitle] = "radio.now_playing_album".localized
+        #else
+        nowPlayingInfo[MPMediaItemPropertyAlbumTitle] = "Talky · Internet Radio"
+        #endif
         nowPlayingInfo[MPMediaItemPropertyGenre] = station.genre
         nowPlayingInfo[MPNowPlayingInfoPropertyIsLiveStream] = true
         nowPlayingInfo[MPNowPlayingInfoPropertyPlaybackRate] = isPlaying ? 1.0 : 0.0
@@ -1505,7 +1533,10 @@ class RadioManager: NSObject, ObservableObject {
 
         // Play command
         commandCenter.playCommand.addTarget { [weak self] _ in
-            DispatchQueue.main.async { self?.resumeRadio() }
+            DispatchQueue.main.async {
+                // Il tasto delle cuffie a radio spenta non deve accenderla durante il walkie.
+                if self?.currentStation != nil { self?.resumeRadio() }
+            }
             return .success
         }
 
@@ -1532,26 +1563,41 @@ class RadioManager: NSObject, ObservableObject {
     
     // MARK: - Error Handling
     
-    @Published var lastError: String?
-    
-    private func handlePlaybackError(_ error: Error?) {
-        DispatchQueue.main.async { [weak self] in
-            guard let self = self else { return }
-            
-            if let error = error {
-                self.lastError = "Errore riproduzione: \(error.localizedDescription)"
-                self.logger.logAudioError(error, context: "Errore stream radio")
-            } else {
-                self.lastError = "Stream non disponibile (404 - File Not Found)"
-                self.logger.logAudioWarning("Stream radio non disponibile - URL potrebbe essere scaduto")
-            }
-            
-            self.isPlaying = false
-            self.isBuffering = false
-            self.publishToWidgets()
+    /// La stazione scelta non si sente, anche dopo averci riprovato.
+    @Published private(set) var unavailable = false
+
+    private static let rejoinAfter: [TimeInterval] = [2, 6, 15]
+
+    /// Il flusso e' caduto. Galleria, passaggio dal Wi-Fi al cellulare: a chi stava ascoltando si riprova
+    /// da soli tre volte, poi la stazione resta scelta e Play la riapre. Sul main.
+    private func dropped(_ error: Error?) {
+        logger.logAudioWarning("Stream radio caduto: \(error?.localizedDescription ?? "chiuso dal server")")
+        guard !spent else { return }
+        spent = true
+        if let heardSince, Date().timeIntervalSince(heardSince) > 30 { rejoins = 0 }
+        guard heardSince != nil || rejoins > 0, !pausedByHand, rejoins < Self.rejoinAfter.count,
+              let station = currentStation, let url = URL(string: station.streamURL) else {
+            unavailable = true
+            return showStopped()
         }
+        isPlaying = true
+        isBuffering = true
+        let retry = DispatchWorkItem { [weak self] in
+            guard let self, self.currentStation?.id == station.id else { return }
+            self.rejoin = nil
+            self.open(url, name: station.name)
+        }
+        rejoin = retry
+        DispatchQueue.main.asyncAfter(deadline: .now() + Self.rejoinAfter[rejoins], execute: retry)
+        rejoins += 1
     }
-    
+
+    #if os(iOS)
+    private static let listenSeconds = ReviewPromptManager.radioListenSeconds
+    #else
+    private static let listenSeconds = ReviewPrompt.radioListenSeconds
+    #endif
+
     /// Un ascolto conta per la richiesta di recensione solo se la stessa
     /// stazione suona ancora dopo `radioListenSeconds`: chi cambia stazione
     /// o trova un flusso che non parte non ha visto la radio funzionare.
@@ -1559,10 +1605,14 @@ class RadioManager: NSObject, ObservableObject {
         listenCheck?.cancel()
         let check = DispatchWorkItem { [weak self] in
             guard let self, self.isPlaying, self.currentStation?.id == stationID else { return }
+            #if os(iOS)
             ReviewPromptManager.shared.recordListening()
+            #else
+            ReviewPrompt.shared.recordListening()
+            #endif
         }
         listenCheck = check
-        DispatchQueue.main.asyncAfter(deadline: .now() + ReviewPromptManager.radioListenSeconds, execute: check)
+        DispatchQueue.main.asyncAfter(deadline: .now() + Self.listenSeconds, execute: check)
     }
 
     /// Uno stream puo' restare in attesa per sempre senza dare errore: la rotella gira e non si sente niente.
@@ -1593,19 +1643,20 @@ class RadioManager: NSObject, ObservableObject {
                     self.waitingStations = []
                     self.isBuffering = false
                     self.isPlaying = true
+                    self.heardSince = self.heardSince ?? Date()
                     self.startTasteClock()
                     if let id = self.currentStation?.id {
                         StationHealth.shared.played(id)
                         self.scheduleListenCheck(stationID: id)
                     }
-                    self.lastError = nil
+                    self.unavailable = false
                     if let station = self.currentStation {
                         self.startOrUpdateLiveActivity(for: station)
                     }
                 case .paused:
                     self.silenceCheck?.cancel()
-                    self.isBuffering = false
-                    self.isPlaying = false
+                    // Fermata dal sistema, per esempio staccando le cuffie. Una ripresa in attesa resta tale.
+                    if self.isPlaying, self.rejoin == nil { self.showStopped() }
                 case .waitingToPlayAtSpecifiedRate:
                     self.isBuffering = true
                     self.watchForSilence(player)
@@ -1622,11 +1673,11 @@ class RadioManager: NSObject, ObservableObject {
                 if item.status == .failed {
                     self.silenceCheck?.cancel()
                     if let station = self.currentStation {
-                        StationHealth.shared.failed(station.id)
+                        StationHealth.shared.failed(station.id, item.error)
                         Faults.shared.report(.radioFailed, station.name, item.error)
                     }
                     if self.waitingStations.isEmpty {
-                        self.handlePlaybackError(item.error)
+                        self.dropped(item.error)
                     } else {
                         self.playNextWaiting()
                     }
@@ -1636,13 +1687,20 @@ class RadioManager: NSObject, ObservableObject {
     }
 
     @objc private func handlePlayerItemFailedToPlay(_ notification: Notification) {
-        let error = notification.userInfo?[AVPlayerItemFailedToPlayToEndTimeErrorKey] as? Error
+        stoppedPlaying(notification.object, notification.userInfo?[AVPlayerItemFailedToPlayToEndTimeErrorKey] as? Error)
+    }
+
+    /// Una diretta non finisce: se il server chiude senza errore la radio tace lo stesso.
+    @objc private func handlePlayerItemEnded(_ notification: Notification) {
+        stoppedPlaying(notification.object, nil)
+    }
+
+    private func stoppedPlaying(_ item: Any?, _ error: Error?) {
+        let item = item as? AVPlayerItem
         DispatchQueue.main.async { [weak self] in
-            guard let self = self else { return }
-            if let station = self.currentStation { Faults.shared.report(.radioStopped, station.name, error) }
-            // Treat stream cutoffs as a soft failure: surface the error but keep the
-            // station context so a manual retry from the LA / Now Playing works.
-            self.handlePlaybackError(error)
+            guard let self, let item, item === self.radioPlayer?.currentItem, let station = self.currentStation else { return }
+            Faults.shared.report(.radioStopped, station.name, error)
+            self.dropped(error)
         }
     }
 
@@ -1664,6 +1722,7 @@ class RadioManager: NSObject, ObservableObject {
         if let item = player.currentItem {
             item.removeObserver(self, forKeyPath: "status")
             NotificationCenter.default.removeObserver(self, name: .AVPlayerItemFailedToPlayToEndTime, object: item)
+            NotificationCenter.default.removeObserver(self, name: .AVPlayerItemDidPlayToEndTime, object: item)
             NotificationCenter.default.removeObserver(self, name: .AVPlayerItemNewErrorLogEntry, object: item)
         }
         radioPlayer = nil
@@ -1691,6 +1750,7 @@ extension RadioManager {
         }
     }
 
+    #if os(iOS)
     /// Dal play di un widget o di un controllo: l'app puo' essere in
     /// background o appena lanciata per l'occasione. Si mette in modalita'
     /// radio, come farebbe il selettore, cosi' all'apertura l'interfaccia
@@ -1709,6 +1769,7 @@ extension RadioManager {
         if #available(iOS 16.0, *) { LiveRadio.shared.stop() }
         playStation(station)
     }
+    #endif
 
     /// Preferite e stazione in onda per i widget. Lo scaffale ricarica solo
     /// quelli il cui dato e' cambiato davvero.
@@ -1733,9 +1794,7 @@ extension RadioManager {
 
     /// Stazione Pro senza Talky Pro e senza pass di 3 ore.
     func needsPro(_ station: RadioStation) -> Bool {
-        station.isPro
-            && !UserDefaults.standard.bool(forKey: "fastboot_isProUser")
-            && !StationPassManager.shared.isUnlocked(station.id)
+        station.isPro && !UserDefaults.standard.bool(forKey: "fastboot_isProUser") && passExpiry(station) == nil
     }
 
     /// L'app sta per chiudersi: la stazione resta sul widget, ma spenta.
@@ -1747,7 +1806,16 @@ extension RadioManager {
     private func card(_ station: RadioStation) -> PresetCard {
         PresetCard(id: station.id, name: station.name, flag: station.flagEmoji,
                    dial: station.displayLabel, isPro: station.isPro,
-                   passUntil: StationPassManager.shared.expiry(for: station.id))
+                   passUntil: passExpiry(station))
+    }
+
+    /// Il pass di 3 ore si guadagna con un annuncio, e sul Mac non ce ne sono.
+    private func passExpiry(_ station: RadioStation) -> Date? {
+        #if os(iOS)
+        StationPassManager.shared.expiry(for: station.id).flatMap { $0 > Date() ? $0 : nil }
+        #else
+        nil
+        #endif
     }
 
     /// Il titolo del brano arriva dentro lo stream: ICY sugli Icecast e
@@ -1778,7 +1846,7 @@ extension RadioManager: AVPlayerItemMetadataOutputPushDelegate {
                 ?? items.first(where: { $0.commonKey == .commonKeyTitle }) else { return }
         Task { @MainActor in
             let raw: String?
-            if #available(iOS 16.0, *) {
+            if #available(iOS 16.0, macOS 13.0, *) {
                 raw = try? await item.load(.stringValue)
             } else {
                 raw = item.stringValue

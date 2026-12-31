@@ -17,7 +17,6 @@ final class SettingsManager: ObservableObject {
         static let autoStartNetwork = "mac_auto_start_network"
         static let radioVolume = "mac_radio_volume"
         static let spacebarPTT = "mac_spacebar_ptt"
-        static let receiveChime = "mac_receive_chime"
         static let backdrop = "mac_console_backdrop"
     }
 

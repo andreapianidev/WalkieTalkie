@@ -1,5 +1,5 @@
 //creato da Andrea Piani - 31/12/26 - https://www.andreapiani.com - Faults.swift
-//  Talky (iOS e Mac)
+//  Talky (iOS, Mac e Watch)
 //
 //  I guasti che non chiudono l'app: la radio che non parte, la voce che non
 //  parte o non si sente, il microfono muto. Il nome dice quale, il dettaglio
@@ -19,13 +19,19 @@ nonisolated enum Fault: String, CaseIterable, Sendable {
     /// Tasto tenuto premuto, microfono aperto, nessun suono registrato.
     case micSilent = "fault_mic_silent"
     case voiceNotSent = "fault_voice_not_sent"
+    /// Partita senza errori, ma l'altro telefono non ha risposto di averla ricevuta.
+    case voiceUnconfirmed = "fault_voice_unconfirmed"
     case voiceNotPlayed = "fault_voice_not_played"
     /// Un telefono vicino visto e mai collegato, finiti i tentativi.
     case linkGaveUp = "fault_link_gave_up"
     /// Talky non riesce a farsi vedere o a cercare gli altri.
     case searchFailed = "fault_search_failed"
+    /// Una propria trasmissione da riascoltare che non si e' salvata.
+    case recordingFailed = "fault_recording_failed"
     case liveFailed = "fault_live_failed"
     case roomFailed = "fault_room_failed"
+    /// Il Watch non riceve piu' stazioni e preferite dall'iPhone.
+    case watchLinkFailed = "fault_watch_link"
     case storeEmpty = "fault_store_empty"
     case purchaseFailed = "fault_purchase_failed"
 
@@ -33,7 +39,7 @@ nonisolated enum Fault: String, CaseIterable, Sendable {
     var needsInternet: Bool {
         switch self {
         case .radioFailed, .radioSilent, .radioStopped, .liveFailed, .roomFailed, .storeEmpty, .purchaseFailed: return true
-        case .micFailed, .micSilent, .voiceNotSent, .voiceNotPlayed, .linkGaveUp, .searchFailed: return false
+        case .micFailed, .micSilent, .voiceNotSent, .voiceUnconfirmed, .voiceNotPlayed, .linkGaveUp, .searchFailed, .watchLinkFailed, .recordingFailed: return false
         }
     }
 }
@@ -62,8 +68,10 @@ nonisolated final class Faults: @unchecked Sendable {
         network?.start(queue: DispatchQueue(label: "talky.faults"))
     }
 
-    /// Dove finiscono: Firebase su iPhone. Sul Mac, senza Firebase, da nessuna parte.
+    /// Dove finiscono: Firebase su iPhone e Mac. Il Watch li passa all'iPhone.
     func deliver(to send: @escaping Send) { lock.withLock { self.send = send } }
+
+    var isOnline: Bool { lock.withLock { online } }
 
     func set(online: Bool) { lock.withLock { self.online = online } }
 

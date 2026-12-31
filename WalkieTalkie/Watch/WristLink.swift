@@ -29,6 +29,8 @@ final class WristLink: NSObject {
     /// Il passaggio aperto dal Watch, e quando e' arrivata l'ultima voce.
     private var turn: UInt8?
     private var heardAt = Date.distantPast
+    /// Il Watch tiene premuto il PTT del walkie: se si allontana, il rilascio non arriva.
+    private var holdsPTT = false
     private var watchdog: Task<Void, Never>?
     private var filler = WristFiller()
     private let feed = WristFeed()
@@ -83,6 +85,15 @@ final class WristLink: NSObject {
                 self.roomPeers = room == nil ? 0 : audience ?? 0
                 if room == nil { self.wristListens(false) }
                 self.push()
+            }
+            .store(in: &bag)
+        // Caduta la stanza o finito il tempo di parola: chi tiene premuto sul polso deve saperlo.
+        live.$isTalking.dropFirst().removeDuplicates()
+            .receive(on: RunLoop.main)
+            .sink { [weak self] _ in
+                guard let self, let over = self.turn, !LiveRadio.shared.isTalking else { return }
+                self.endTurn()
+                self.session?.sendMessage([WristKey.turnOver: Int(over)], replyHandler: nil, errorHandler: nil)
             }
             .store(in: &bag)
         live.$talker.removeDuplicates()
@@ -197,7 +208,7 @@ final class WristLink: NSObject {
             sent = now
             log.notice("al Watch \(stations.count) stazioni, \(favorites.count) preferite, \(now.peers) collegati, \(now.roomPeers) nella stanza, \(catalog.count) byte")
         } catch {
-            log.error("contesto al Watch non mandato: \(error.localizedDescription)")
+            Faults.shared.report(.watchLinkFailed, "context", error)
         }
     }
 }
@@ -226,14 +237,29 @@ extension WristLink: WCSessionDelegate {
         }
         Task { @MainActor in
             self.log.notice("PTT dal Watch: \(down ? "premuto" : "lasciato")")
+            self.holdsPTT = down
             NotificationCenter.default.post(name: Self.pttRequest, object: down)
             replyHandler([WristKey.peers: self.peers])
         }
     }
 
     nonisolated func sessionReachabilityDidChange(_ session: WCSession) {
-        guard !session.isReachable, #available(iOS 16.0, *) else { return }
-        DispatchQueue.main.async { MainActor.assumeIsolated { self.wristListens(false) } }
+        guard !session.isReachable else { return }
+        DispatchQueue.main.async {
+            MainActor.assumeIsolated {
+                if self.holdsPTT {
+                    self.holdsPTT = false
+                    NotificationCenter.default.post(name: Self.pttRequest, object: false)
+                }
+                if #available(iOS 16.0, *) { self.wristListens(false) }
+            }
+        }
+    }
+
+    /// I guasti del Watch, gia' filtrati li': qui si passano soltanto a Firebase.
+    nonisolated func session(_ session: WCSession, didReceiveUserInfo info: [String: Any]) {
+        guard let fault = (info[WristKey.fault] as? String).flatMap(Fault.init) else { return }
+        fault.record(detail: "watch " + (info[WristKey.faultDetail] as? String ?? ""), code: info[WristKey.faultCode] as? Int ?? 0)
     }
 
     // La coda principale tiene i pacchetti nell'ordine in cui arrivano, cosa

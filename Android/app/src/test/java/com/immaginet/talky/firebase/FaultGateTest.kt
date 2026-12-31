@@ -33,9 +33,12 @@ class FaultGateTest {
 
     @Test
     fun `iPhone and Android use the same names`() {
-        val swift = File("../../Shared/RealRadio/Faults.swift").readText()
+        val swift = File("../../Shared/WidgetLink/Faults.swift").readText()
         val names = Regex("\"(fault_[a-z_]+)\"").findAll(swift).map { it.groupValues[1] }.toSet()
-        assertEquals(names, Fault.entries.map { it.event }.toSet())
+        val here = Fault.entries.map { it.event }.toSet()
+        // Il Watch c'e' solo con l'iPhone, il servizio in primo piano solo su Android.
+        assertEquals(setOf("fault_watch_link"), names - here)
+        assertEquals(setOf("fault_background_refused"), here - names)
         assertTrue(names.all { it.length <= 40 })
     }
 }

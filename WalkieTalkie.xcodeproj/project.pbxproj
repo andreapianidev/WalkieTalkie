@@ -31,6 +31,8 @@
 		7A11E0AD3000000000000004 /* TalkyWatchWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 7A11E0AD3000000000000002 /* TalkyWatchWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		8EE5D2C9F39BF0C008B81A3A /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7339E0A6FDF535107C24A532 /* Foundation.framework */; };
 		F0CDD5A6615BC718E37E644C /* WalkieActivityWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F075F67B33A8227815C8701 /* WalkieActivityWidget.swift */; };
+		7A11E0AD4000000000000002 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 7A11E0AD4000000000000001 /* FirebaseCore */; };
+		7A11E0AD4000000000000004 /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; productRef = 7A11E0AD4000000000000003 /* FirebaseCrashlytics */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -243,6 +245,20 @@
 			path = Tour;
 			sourceTree = "<group>";
 		};
+		7A11E0AD1000000000001001 /* App */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		7A11E0AD1000000000000F01 /* Walkie */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
+			path = Walkie;
+			sourceTree = "<group>";
+		};
 		7A11E0AD1000000000000E01 /* WidgetLink */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
@@ -303,6 +319,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7A11E0AD4000000000000002 /* FirebaseCore in Frameworks */,
+				7A11E0AD4000000000000004 /* FirebaseCrashlytics in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -416,6 +434,8 @@
 				7A11E0AD1000000000000A01 /* RealRadio */,
 				7A11E0AD1000000000000B01 /* Place */,
 				7A11E0AD1000000000000D01 /* Tour */,
+				7A11E0AD1000000000001001 /* App */,
+				7A11E0AD1000000000000F01 /* Walkie */,
 				7A11E0AD1000000000000E01 /* WidgetLink */,
 			);
 			path = Shared;
@@ -489,6 +509,8 @@
 				7A11E0AD1000000000000A01 /* RealRadio */,
 				7A11E0AD1000000000000B01 /* Place */,
 				7A11E0AD1000000000000D01 /* Tour */,
+				7A11E0AD1000000000001001 /* App */,
+				7A11E0AD1000000000000F01 /* Walkie */,
 				7A11E0AD1000000000000E01 /* WidgetLink */,
 			);
 			name = WalkieTalkie;
@@ -525,9 +547,15 @@
 				7A11E0AD1000000000000A01 /* RealRadio */,
 				7A11E0AD1000000000000B01 /* Place */,
 				7A11E0AD1000000000000D01 /* Tour */,
+				7A11E0AD1000000000001001 /* App */,
+				7A11E0AD1000000000000F01 /* Walkie */,
 				7A11E0AD1000000000000E01 /* WidgetLink */,
 			);
 			name = macTalky;
+			packageProductDependencies = (
+				7A11E0AD4000000000000001 /* FirebaseCore */,
+				7A11E0AD4000000000000003 /* FirebaseCrashlytics */,
+			);
 			productName = macTalky;
 			productReference = 67D60EA3301E76EF00AAD95B /* macTalky.app */;
 			productType = "com.apple.product-type.application";
@@ -903,7 +931,7 @@
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_ENTITLEMENTS = TalkyLiveActivities.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 211;
+				CURRENT_PROJECT_VERSION = 212;
 				DEVELOPMENT_TEAM = ERAK83QBBM;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = TalkyLiveActivities/Info.plist;
@@ -1058,7 +1086,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = "Talky-iOS.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 211;
+				CURRENT_PROJECT_VERSION = 212;
 				DEVELOPMENT_TEAM = ERAK83QBBM;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -1101,7 +1129,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = "Talky-iOS.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 211;
+				CURRENT_PROJECT_VERSION = 212;
 				DEVELOPMENT_TEAM = ERAK83QBBM;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -1145,7 +1173,7 @@
 				CODE_SIGN_ENTITLEMENTS = "Talky-Mac.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 211;
+				CURRENT_PROJECT_VERSION = 212;
 				DEVELOPMENT_TEAM = ERAK83QBBM;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -1188,7 +1216,7 @@
 				CODE_SIGN_ENTITLEMENTS = "Talky-Mac.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 211;
+				CURRENT_PROJECT_VERSION = 212;
 				DEVELOPMENT_TEAM = ERAK83QBBM;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -1228,7 +1256,7 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = TalkyMacWidgets.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 211;
+				CURRENT_PROJECT_VERSION = 212;
 				DEVELOPMENT_TEAM = ERAK83QBBM;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -1258,7 +1286,7 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = TalkyMacWidgets.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 211;
+				CURRENT_PROJECT_VERSION = 212;
 				DEVELOPMENT_TEAM = ERAK83QBBM;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -1288,7 +1316,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 211;
+				CURRENT_PROJECT_VERSION = 212;
 				DEVELOPMENT_TEAM = ERAK83QBBM;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -1321,7 +1349,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 211;
+				CURRENT_PROJECT_VERSION = 212;
 				DEVELOPMENT_TEAM = ERAK83QBBM;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -1353,7 +1381,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 211;
+				CURRENT_PROJECT_VERSION = 212;
 				DEVELOPMENT_TEAM = ERAK83QBBM;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "TalkyWatchWidgets-Info.plist";
@@ -1382,7 +1410,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 211;
+				CURRENT_PROJECT_VERSION = 212;
 				DEVELOPMENT_TEAM = ERAK83QBBM;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "TalkyWatchWidgets-Info.plist";
@@ -1449,7 +1477,7 @@
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_ENTITLEMENTS = TalkyLiveActivities.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 211;
+				CURRENT_PROJECT_VERSION = 212;
 				DEVELOPMENT_TEAM = ERAK83QBBM;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = TalkyLiveActivities/Info.plist;
@@ -1637,6 +1665,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 679EF8D82E27FCD4001C7A5E /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = FirebasePerformance;
+		};
+		7A11E0AD4000000000000001 /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 679EF8D82E27FCD4001C7A5E /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		7A11E0AD4000000000000003 /* FirebaseCrashlytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 679EF8D82E27FCD4001C7A5E /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCrashlytics;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

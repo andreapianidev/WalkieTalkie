@@ -60,18 +60,6 @@ final class InterstitialAdCoordinator: NSObject, ObservableObject {
         return countToday < AdConfig.FrequencyCap.interstitialDailyMax
     }
 
-    /// Come `canShowSoon`, ma rispetta anche la cadenza minima. Per i trigger
-    /// ravvicinati (cambio canale), dove la presentazione arriva pochi secondi
-    /// dopo il caricamento: se la cadenza la esclude, caricare e' uno spreco.
-    var canShowNow: Bool {
-        guard canShowSoon else { return false }
-        if let lastShownAt,
-           Date().timeIntervalSince(lastShownAt) < AdConfig.FrequencyCap.interstitialMinInterval {
-            return false
-        }
-        return true
-    }
-
     /// Vero se l'ultima richiesta e' tornata senza annuncio e il backoff non e'
     /// ancora passato.
     private var recentlyFailedToLoad: Bool {

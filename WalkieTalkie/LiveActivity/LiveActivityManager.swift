@@ -33,7 +33,6 @@ final class LiveActivityManager {
     /// scheduling work, so precedence checks (radio wins over walkie) are race-free
     /// even when a peer audio packet arrives during the radio start/end window.
     private var radioIntent: Bool = false
-    private var walkieIntent: Bool = false
 
     private var observerTokens: [NSObjectProtocol] = []
 
@@ -130,7 +129,6 @@ final class LiveActivityManager {
         // Synchronous intent: protects against a walkie sync racing in between the
         // end-walkie and Activity.request below.
         radioIntent = true
-        walkieIntent = false
         enqueue { [weak self] in
             guard let self = self else { return }
             if let existing = self.radioActivity {
@@ -205,7 +203,6 @@ final class LiveActivityManager {
     func startWalkie(connectedPeerCount: Int, peerNames: [String], channelName: String) {
         guard areActivitiesEnabled else { return }
         guard isUserEnabled else { return }
-        walkieIntent = true
         enqueue { [weak self] in
             guard let self = self else { return }
             if let existing = self.walkieActivity {
@@ -215,10 +212,7 @@ final class LiveActivityManager {
             // Defensive — if radio is concurrently being started, the radioIntent
             // flag is true and we yield. Otherwise tear down any orphan radio LA
             // so the two icons don't overlap on the Dynamic Island.
-            if self.radioIntent {
-                self.walkieIntent = false
-                return
-            }
+            if self.radioIntent { return }
             if let radio = self.radioActivity {
                 self.radioActivity = nil
                 await radio.end(nil, dismissalPolicy: .immediate)
@@ -244,13 +238,11 @@ final class LiveActivityManager {
     }
 
     /// Convenience for the walkie side — start if no activity, update otherwise.
-    /// **Precedence rule:** if a radio Live Activity is currently visible OR is
-    /// being requested, walkie updates are silently ignored. We check the
-    /// synchronous `radioIntent` flag rather than only the ivar because the ivar
-    /// is nil-ed inside the serialized lifecycle Task before `Activity.request`
-    /// returns — without the flag, walkie can sneak in during that window.
+    /// **Precedence rule:** while the radio wants the Dynamic Island, walkie updates
+    /// are ignored. Only the synchronous `radioIntent` flag counts: `radioActivity`
+    /// lags behind it, both when the radio starts and when it has just stopped.
     func startOrUpdateWalkie(connectedPeerCount: Int, peerNames: [String], channelName: String, talkerName: String?) {
-        if radioIntent || radioActivity != nil {
+        if radioIntent {
             if walkieActivity != nil { endWalkie() }
             return
         }
@@ -278,7 +270,6 @@ final class LiveActivityManager {
     }
 
     func endWalkie() {
-        walkieIntent = false
         enqueue { [weak self] in
             guard let self = self, let activity = self.walkieActivity else { return }
             self.walkieActivity = nil
@@ -293,7 +284,6 @@ final class LiveActivityManager {
     /// immediately instead of waiting for the next radio/walkie state change.
     func endAll() {
         radioIntent = false
-        walkieIntent = false
         enqueue { [weak self] in
             guard let self = self else { return }
             self.radioActivity = nil
@@ -366,7 +356,7 @@ extension LiveActivityManager {
         startOrUpdateWalkie(
             connectedPeerCount: mp.connectedPeers.count,
             peerNames: names,
-            channelName: mp.liveActivityChannelDisplayNamePublic,
+            channelName: mp.channelLabel,
             talkerName: mp.currentTalkerName
         )
     }

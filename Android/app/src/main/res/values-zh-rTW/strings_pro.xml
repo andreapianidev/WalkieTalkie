@@ -17,6 +17,5 @@
     <string name="pro_perk_themes_detail">對講機的所有色彩主題。</string>
     <string name="pro_perk_widgets_detail">傳播狀況與太陽和波段小工具，顯示真實的 SFI、Kp 和波段資料。</string>
     <string name="pro_perk_widgets_where">按住主畫面，輕觸「小工具」，搜尋 Talky</string>
-    <string name="ads_privacy_choices">隱私權選項</string>
     <string name="ads_reward_unavailable">目前沒有可播放的影片，請稍後再試。</string>
 </resources>

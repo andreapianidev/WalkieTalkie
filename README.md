@@ -162,7 +162,7 @@ If you run a KiwiSDR or a Mumble server and would rather Talky did not use it, o
 - **Radio**: the full worldwide browser (535 stations) with search, filters, favorites and recents, Media-key/Now Playing integration.
 - **Live receiver**: HF shortwave, **CB 27 MHz** (40 channels, DX 27.555, scan, squelch, typed frequency) and POC channels, on the same engine as the iPhone ([`Shared/RealRadio/`](Shared/RealRadio/)). Since 4.0 you talk on POC and in private rooms from the Mac too.
 - **Private channels**: same SHA256 password-derived channel IDs as iOS/Android (Pro).
-- **Universal purchases**: same bundle ID as the iOS app → the Talky Pro subscription and Themes Pack bought on iPhone unlock on the Mac and vice versa (StoreKit 2, no Firebase on macOS). Pro/Themes Pack also unlocks the three premium backdrops.
+- **Universal purchases**: same bundle ID as the iOS app → the Talky Pro subscription and Themes Pack bought on iPhone unlock on the Mac and vice versa (StoreKit 2; on macOS only Crashlytics, no Analytics). Pro/Themes Pack also unlocks the three premium backdrops.
 - **Build**: `xcodebuild -project WalkieTalkie.xcodeproj -scheme macTalky -configuration Release build` (sandboxed, hardened runtime; network client/server + audio-input entitlements). The `macTalky` scheme is shared, ready for an **Xcode Cloud** "Archive - macOS" workflow.
 
 ## Table of Contents
@@ -228,7 +228,7 @@ Talky for Android lives in [`Android/`](Android/) inside this same repo, under t
 - 🎙️ **Push-to-talk** on the same Wi-Fi with Android, iPhone and Mac, over the [TALKY1 protocol](docs/TALKY1.md)
 - 🔐 **Private rooms** over the internet: opening one is part of Talky Pro, joining with a code is free
 - 📡 **Live CB, HF and POC** from public receivers and voice channels
-- 📻 **535 radio stations**, the same catalogue as iOS, generated from [`RadioManager.swift`](WalkieTalkie/RadioManager.swift)
+- 📻 **535 radio stations**, the same catalogue as iOS, generated from [`RadioManager.swift`](Shared/RealRadio/RadioManager.swift)
 - ⭐ **Talky Pro** through Google Play Billing
 - 📣 **AdMob** in the free version, with **UMP consent**
 - 🔥 **Firebase** Analytics + Crashlytics. The `google-services.json` in this repo is a placeholder: an app you build from source sends nothing.
@@ -492,7 +492,6 @@ Themes are organised into 3 pluggable **packs** registered into a central `Theme
 
 Each Identity theme bundles:
 - Custom `accentColor`
-- Optional custom PostScript font (e.g. `PressStart2P-Regular` for Retro 80s) via `FontManager`
 - Optional themed sound pack (e.g. `morse`, `sonar`, `glitch`) via `ThemeSoundManager`
 
 ### 🌌 Animated Pack: included in Pro, or in the All Themes Pack (2 themes)
@@ -507,7 +506,7 @@ Rendered by `AnimatedBackgroundView` using `TimelineView` + Canvas for 60 fps.
 
 ## 💎 Pro Tier: IAP & Paywall
 
-Backed by **StoreKit 2** in [`IAP/IAPManager.swift`](WalkieTalkie/WalkieTalkie/IAP/IAPManager.swift) with product IDs declared in [`IAP/IAPProducts.swift`](WalkieTalkie/WalkieTalkie/IAP/IAPProducts.swift).
+Backed by **StoreKit 2** in [`Shared/App/IAPManager.swift`](Shared/App/IAPManager.swift) with product IDs declared in [`Shared/App/IAPProducts.swift`](Shared/App/IAPProducts.swift), one copy for iPhone and Mac.
 
 ### Subscriptions (auto-renewing)
 | Product ID | Plan |
@@ -583,7 +582,7 @@ This order is mandatory for both Apple review and AdMob eCPM (Google must see th
   - Location: no GPS. Receivers and the sun's height come from the time zone
   - The names of the devices you talk with: since build 125 they are no longer
     attached to the `device_connection` analytics events
-- **What we do collect** (iPhone and iPad only, the Mac app has neither):
+- **What we do collect** (the Mac app has only crash and fault reports):
   - Anonymous Firebase Analytics events and Crashlytics crash reports. Collection is
     on from launch, it is not gated by the consent form
   - AdMob ads for free users; personalisation only after UMP consent, the IDFA only
@@ -700,16 +699,14 @@ WalkieTalkie/                            ← Repo root (Xcode project + Android 
 │   │   ├── RewardedAdCoordinator.swift
 │   │   ├── NativeAdCoordinator.swift    ← NEW: Native Advanced loader
 │   │   ├── NativeAdCardView.swift       ← NEW: SwiftUI card UI
-│   │   └── AdViewControllerRepresentable.swift
+│   │   └── AdRootViewController.swift
 │   │
 │   ├── IAP/                             ← StoreKit 2
-│   │   ├── IAPProducts.swift            ← Subscription + theme product IDs
-│   │   ├── IAPManager.swift             ← Purchase / restore / entitlements
 │   │   └── PaywallView.swift            ← Paywall UI with trigger analytics
 │   │
 │   ├── Theme/                           ← 16-theme engine
 │   │   ├── Theme.swift                  ← enum Theme (16 cases)
-│   │   ├── ThemeMetadata.swift          ← Tier + accent + font + sound
+│   │   ├── ThemeMetadata.swift          ← Tier + accent + sound
 │   │   ├── ThemeColorPack.swift         ← 5 free themes
 │   │   ├── ThemeIdentityPack.swift      ← 9 identity themes (€0.99)
 │   │   ├── ThemeAnimatedPack.swift      ← 2 animated themes (€1.99)
@@ -717,7 +714,6 @@ WalkieTalkie/                            ← Repo root (Xcode project + Android 
 │   │   ├── ThemeSelectorView.swift      ← Theme picker
 │   │   ├── ThemePurchaseSheet.swift     ← Single-theme purchase flow
 │   │   ├── ThemeSoundManager.swift      ← Themed sound packs
-│   │   ├── FontManager.swift            ← Custom PostScript fonts
 │   │   └── AnimatedBackgroundView.swift ← GPU animated backgrounds
 │   │
 │   ├── Radio/                           ← Radio browser
@@ -737,14 +733,12 @@ WalkieTalkie/                            ← Repo root (Xcode project + Android 
 │   ├── Managers (core)/
 │   │   ├── AudioManager.swift           ← AVAudioSession + PTT pipeline
 │   │   ├── MultipeerManager.swift       ← MCSession + peer discovery
-│   │   ├── RadioManager.swift           ← AVPlayer + 535 stations
 │   │   ├── NotificationManager.swift    ← Anti-spam local notifications
 │   │   ├── SettingsManager.swift        ← UserDefaults wrapper
 │   │   ├── PowerManager.swift           ← Battery monitoring
 │   │   ├── HapticManager.swift          ← CoreHaptics
 │   │   ├── FirebaseManager.swift        ← Analytics + Crashlytics
-│   │   ├── PerformanceMonitor.swift     ← FPS / memory profiling
-│   │   └── Logger.swift                 ← Categorised logs
+│   │   └── PerformanceMonitor.swift     ← FPS / memory profiling
 │   │
 │   ├── String+Localization.swift
 │   ├── FirstTimeEventTracker.swift      ← Onboarding analytics
@@ -757,7 +751,13 @@ WalkieTalkie/                            ← Repo root (Xcode project + Android 
 │   │
 │   ├── it.lproj · en.lproj · es.lproj · ms.lproj · zh-Hant.lproj
 │   │
-│   └── Info.plist · GoogleService-Info.plist
+│   └── Info.plist
+│
+├── Shared/                              ← One copy for iPhone and Mac
+│   ├── App/                             ← Purchases, private channels, logs, Firebase plist
+│   ├── RealRadio/                       ← 535 stations, live receiver, rooms
+│   ├── Walkie/                          ← TALKY1, bridge, receipts, whose turn it is
+│   └── WidgetLink/                      ← Widgets, and Faults.swift (Watch too)
 │
 └── README.md · AppStore_Description.md · plan.md
 ```
@@ -855,7 +855,7 @@ enum FrequencyCap {
 Recommended test matrix:
 - **PTT**: 2+ physical iPhones on the same Wi-Fi → discover → connect → press-to-talk
 - **Radio**: pick a station from each of the 14 region groups, verify audio + sleep timer + favorite/unfavorite
-- **IAP**: create a StoreKit configuration file with the product IDs in [`IAPProducts.swift`](WalkieTalkie/WalkieTalkie/IAP/IAPProducts.swift), test the paywall + restore on a sandbox account
+- **IAP**: create a StoreKit configuration file with the product IDs in [`IAPProducts.swift`](Shared/App/IAPProducts.swift), test the paywall + restore on a sandbox account
 - **Ads**: launch a DEBUG build → the AdMob test creatives must appear (app-open, interstitial after 5 mode switches, native card inside station browser)
 - **Consent**: change device region to EU → UMP consent form must appear on first launch, then ATT prompt
 - **Theme purchase**: try to apply a locked theme → `ThemePurchaseSheet` should open with the correct price

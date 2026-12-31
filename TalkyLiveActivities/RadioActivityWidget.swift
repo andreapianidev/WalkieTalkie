@@ -11,7 +11,6 @@ import WidgetKit
 import SwiftUI
 import AppIntents
 
-@available(iOS 16.2, *)
 struct RadioActivityWidget: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: RadioActivityAttributes.self) { context in
@@ -68,7 +67,6 @@ struct RadioActivityWidget: Widget {
 
 // MARK: - Lock Screen
 
-@available(iOS 16.2, *)
 private struct RadioLockScreenView: View {
     let state: RadioActivityAttributes.ContentState
 
@@ -114,7 +112,6 @@ private struct RadioLockScreenView: View {
 
 // MARK: - Expanded regions
 
-@available(iOS 16.2, *)
 private struct RadioLeadingView: View {
     let state: RadioActivityAttributes.ContentState
 
@@ -138,7 +135,6 @@ private struct RadioLeadingView: View {
     }
 }
 
-@available(iOS 16.2, *)
 private struct RadioTrailingView: View {
     let state: RadioActivityAttributes.ContentState
 
@@ -160,7 +156,6 @@ private struct RadioTrailingView: View {
     }
 }
 
-@available(iOS 16.2, *)
 private struct RadioCenterView: View {
     let state: RadioActivityAttributes.ContentState
 
@@ -181,7 +176,6 @@ private struct RadioCenterView: View {
 
 // MARK: - Controls (skip prev / play-pause / skip next)
 
-@available(iOS 16.2, *)
 private struct RadioControlsView: View {
     let state: RadioActivityAttributes.ContentState
     var compact: Bool = false
@@ -203,10 +197,10 @@ private struct RadioControlsView: View {
         if #available(iOS 17.0, *) {
             Button(intent: SkipPreviousStationIntent()) { label }
                 .buttonStyle(.plain)
-                .accessibilityLabel(RadioWidgetL10n.accPrev)
+                .accessibilityLabel(WidgetL10n.accPrev)
         } else {
             Link(destination: URL(string: "talky://radio/prev")!) { label }
-                .accessibilityLabel(RadioWidgetL10n.accPrev)
+                .accessibilityLabel(WidgetL10n.accPrev)
         }
     }
 
@@ -217,10 +211,10 @@ private struct RadioControlsView: View {
         if #available(iOS 17.0, *) {
             Button(intent: PlayPauseRadioIntent()) { label }
                 .buttonStyle(.plain)
-                .accessibilityLabel(state.isPlaying ? RadioWidgetL10n.accPause : RadioWidgetL10n.accPlay)
+                .accessibilityLabel(state.isPlaying ? WidgetL10n.accPause : WidgetL10n.accPlay)
         } else {
             Link(destination: URL(string: "talky://radio/playpause")!) { label }
-                .accessibilityLabel(state.isPlaying ? RadioWidgetL10n.accPause : RadioWidgetL10n.accPlay)
+                .accessibilityLabel(state.isPlaying ? WidgetL10n.accPause : WidgetL10n.accPlay)
         }
     }
 
@@ -230,15 +224,14 @@ private struct RadioControlsView: View {
         if #available(iOS 17.0, *) {
             Button(intent: SkipNextStationIntent()) { label }
                 .buttonStyle(.plain)
-                .accessibilityLabel(RadioWidgetL10n.accNext)
+                .accessibilityLabel(WidgetL10n.accNext)
         } else {
             Link(destination: URL(string: "talky://radio/next")!) { label }
-                .accessibilityLabel(RadioWidgetL10n.accNext)
+                .accessibilityLabel(WidgetL10n.accNext)
         }
     }
 }
 
-@available(iOS 16.2, *)
 private struct ControlButtonLabel: View {
     let symbol: String
     let size: CGFloat
@@ -264,47 +257,5 @@ private struct ControlButtonLabel: View {
             // (estetica compatta), ma l'area touch effettiva è 44pt — invisibile.
             .contentShape(Rectangle())
             .frame(minWidth: 44, minHeight: 44)
-    }
-}
-
-/// Mini helper di localizzazione duplicato dal widget walkie per gli accessibility
-/// label dei controlli radio. Bersagliamo le stesse lingue del bundle app
-/// (it/en/es/ms/zh-Hant/id/pl); l'estensione non ha accesso ai Localizable.strings.
-private enum RadioWidgetL10n {
-    static let accPrev  = pick(it: "Stazione precedente", en: "Previous station", es: "Estación anterior", ms: "Stesen sebelumnya", zh: "上一頻道", id: "Stasiun sebelumnya", pl: "Poprzednia stacja", de: "Vorheriger Sender", fr: "Station précédente", ja: "前の局", ko: "이전 방송국", pt: "Estação anterior", th: "สถานีก่อนหน้า", tr: "Önceki istasyon", vi: "Đài trước", zhHans: "上一个电台")
-    static let accNext  = pick(it: "Stazione successiva", en: "Next station", es: "Siguiente estación", ms: "Stesen seterusnya", zh: "下一頻道", id: "Stasiun berikutnya", pl: "Następna stacja", de: "Nächster Sender", fr: "Station suivante", ja: "次の局", ko: "다음 방송국", pt: "Próxima estação", th: "สถานีถัดไป", tr: "Sonraki istasyon", vi: "Đài tiếp theo", zhHans: "下一个电台")
-    static let accPlay  = pick(it: "Riproduci", en: "Play", es: "Reproducir", ms: "Main", zh: "播放", id: "Putar", pl: "Odtwórz", de: "Abspielen", fr: "Lire", ja: "再生", ko: "재생", pt: "Reproduzir", th: "เล่น", tr: "Oynat", vi: "Phát", zhHans: "播放")
-    static let accPause = pick(it: "Pausa", en: "Pause", es: "Pausa", ms: "Jeda", zh: "暫停", id: "Jeda", pl: "Pauza", de: "Pause", fr: "Pause", ja: "一時停止", ko: "일시정지", pt: "Pausar", th: "หยุดชั่วคราว", tr: "Duraklat", vi: "Tạm dừng", zhHans: "暂停")
-
-    private static func pick(it: String, en: String, es: String, ms: String, zh: String, id: String, pl: String,
-                             de: String, fr: String, ja: String, ko: String, pt: String, th: String, tr: String,
-                             vi: String, zhHans: String) -> String {
-        let code: String
-        let script: String
-        if #available(iOS 16, *) {
-            code = Locale.current.language.languageCode?.identifier ?? "en"
-            script = Locale.current.language.script?.identifier ?? ""
-        } else {
-            code = Locale.current.languageCode ?? "en"
-            script = Locale.current.scriptCode ?? ""
-        }
-        switch code.lowercased() {
-        case "it": return it
-        case "es": return es
-        case "ms": return ms
-        // Il cinese semplificato prima cadeva sul tradizionale.
-        case "zh": return script == "Hans" ? zhHans : zh
-        case "id": return id
-        case "pl": return pl
-        case "de": return de
-        case "fr": return fr
-        case "ja": return ja
-        case "ko": return ko
-        case "pt": return pt
-        case "th": return th
-        case "tr": return tr
-        case "vi": return vi
-        default:   return en
-        }
     }
 }

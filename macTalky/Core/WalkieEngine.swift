@@ -14,12 +14,12 @@ import Foundation
 import Network
 import AVFoundation
 import Combine
+import AppKit
 
 final class WalkieEngine: NSObject, ObservableObject {
     static let shared = WalkieEngine()
 
     private enum Constant {
-        static let version = "TALKY1"
         static let serviceType = "_walkie-talkie._tcp."
         static let serviceDomain = "local."
         static let txtProtocolKey = "proto"
@@ -45,6 +45,8 @@ final class WalkieEngine: NSObject, ObservableObject {
         /// Oltre questa attesa una connessione uscente è considerata persa e
         /// il peer torna candidabile per un nuovo tentativo.
         static let connectAttemptTimeout: Double = 10
+        /// Annuncio o ascolto falliti: si riprova da soli dopo questo tempo.
+        static let retryAfter: Double = 5
     }
 
     struct Peer: Identifiable, Equatable {
@@ -83,7 +85,7 @@ final class WalkieEngine: NSObject, ObservableObject {
 
     private let logger = Logger.shared
     private let queue = DispatchQueue(label: "talky.mac.network", qos: .userInitiated)
-    private let uid = UUID().uuidString
+    private let uid = Ponte.shared.uidLocale
     private var deviceName: String {
         SettingsManager.shared.deviceDisplayName
     }
@@ -92,7 +94,14 @@ final class WalkieEngine: NSObject, ObservableObject {
     private var netService: NetService?
     private var browser: NetServiceBrowser?
     private var resolvingServices: [NetService] = []
+    /// Annunciati adesso, e quante volte non si e' riusciti a sapere il loro indirizzo. Sul main.
+    private var visible: Set<String> = []
+    private var unresolved: [String: Int] = [:]
     private var started = false
+    /// Chiesto dall'utente: se il collegamento cade da solo si riprova, se l'ha spento lui no.
+    private var wanted = false
+    private let path = NWPathMonitor()
+    private var lastPath: String?
     private var connections: [String: NWConnection] = [:]
 
     // Roster di discovery (tutto isolato su `queue`). Bonjour annuncia un peer
@@ -109,7 +118,7 @@ final class WalkieEngine: NSObject, ObservableObject {
     // Ponte A-B-C (tutto su `queue`): il Mac ritrasmette agli altri peer quello
     // che riceve, una tratta in meno, cosi' un Android e un iPhone che non si
     // vedono si parlano passando da qui.
-    private let ponte = Ponte()
+    private let ponte = Ponte.shared
     /// Il messaggio che sta arrivando su ogni connessione, fra AUDIO_META e la
     /// sua fine: si ritrasmette solo intero.
     private struct InArrivo {
@@ -120,16 +129,15 @@ final class WalkieEngine: NSObject, ObservableObject {
         let flusso: Bool
         let attesi: Int
         let doppione: Bool
+        /// Si sente mentre arriva (`Turno`); altrimenti si suona intero alla fine. nil prima della voce.
+        var dalVivo: Bool?
         var pcm16 = Data()
     }
     private var inArrivo: [ObjectIdentifier: InArrivo] = [:]
-    /// Tutti scartano i frame sopra 1 MB: un messaggio piu' lungo va a pezzi.
-    private static let maxFrameBytes = 1024 * 1024
+    private var turno = Turno<InArrivo>()
 
     // Audio capture
     private var captureEngine: AVAudioEngine?
-    private var captureConverter: AVAudioConverter?
-    /// 10,5 s: il frame TALKY1 arriva a 1 MB in PCM16, oltre si taglia.
     private let captureAccumulator = PCMAccumulator(seconds: VoiceMessage.longest)
     private var transmitTimer: Timer?
     private var transmitStartDate: Date?
@@ -166,13 +174,35 @@ final class WalkieEngine: NSObject, ObservableObject {
     private override init() {
         super.init()
         refreshMicPermission()
+        NotificationCenter.default.addObserver(forName: .AVAudioEngineConfigurationChange, object: nil, queue: .main) { [weak self] note in
+            let engine = note.object as AnyObject
+            MainActor.assumeIsolated { self?.audioDeviceChanged(engine) }
+        }
+        // Dopo lo stop del Mac le connessioni sembrano vive e l'annuncio non c'e' piu'.
+        NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didWakeNotification, object: nil, queue: nil) { [weak self] _ in
+            self?.queue.async { self?.restart(status: MacString.stStarting.text) }
+        }
+        path.pathUpdateHandler = { [weak self] path in self?.networkChanged(path) }
+        path.start(queue: queue)
+    }
+
+    /// Un altro Wi-Fi, o il cavo al posto del Wi-Fi: gli indirizzi risolti prima non valgono piu'. Su `queue`.
+    private func networkChanged(_ path: NWPath) {
+        guard path.status == .satisfied else { return }
+        let local = path.availableInterfaces.filter { $0.type == .wifi || $0.type == .wiredEthernet }.map(\.name)
+        let now = (local + path.gateways.map { "\($0)" }).sorted().joined(separator: " ")
+        defer { lastPath = now }
+        guard let lastPath, lastPath != now else { return }
+        restart(status: MacString.stStarting.text)
     }
 
     // MARK: - Lifecycle
 
     func start() {
         queue.async { [weak self] in
-            guard let self, !self.started else { return }
+            guard let self else { return }
+            self.wanted = true
+            guard !self.started else { return }
             self.started = true
             self.setStatus(MacString.stStarting.text)
             self.startListener()
@@ -189,7 +219,17 @@ final class WalkieEngine: NSObject, ObservableObject {
 
     func stop() {
         queue.async { [weak self] in
+            self?.wanted = false
             self?.teardown(status: MacString.stStandby.text)
+        }
+    }
+
+    /// Smonta tutto e riprova fra poco, se nel frattempo nessuno l'ha spento. Su `queue`.
+    private func restart(status: String, after: Double = 0.4) {
+        guard wanted else { return }
+        teardown(status: status)
+        queue.asyncAfter(deadline: .now() + after) { [weak self] in
+            if self?.wanted == true { self?.start() }
         }
     }
 
@@ -203,6 +243,7 @@ final class WalkieEngine: NSObject, ObservableObject {
         inArrivo.removeAll()
         discovered.removeAll()
         serviceNameToPeerID.removeAll()
+        connecting.values.forEach { $0.connection.cancel() }
         connecting.removeAll()
         reconnectTimer?.cancel()
         reconnectTimer = nil
@@ -223,6 +264,7 @@ final class WalkieEngine: NSObject, ObservableObject {
             // `resolvingServices` è toccato solo dai delegate NetService, che
             // girano sul main runloop: svuotarlo da `queue` sarebbe una race.
             self.resolvingServices.removeAll()
+            self.visible.removeAll()
             self.peers.removeAll()
             self.isNetworkActive = false
             self.endReceiving()
@@ -280,70 +322,11 @@ final class WalkieEngine: NSObject, ObservableObject {
 
         LastVoice.shared.stop()
         captureAccumulator.reset()
-
-        let engine = AVAudioEngine()
-        let input = engine.inputNode
-        guard let nativeFormat = input.micFormat else {
-            logger.logAudioError(WalkieTalkieError.invalidAudioFormat, context: "Formato input non valido")
-            return
-        }
-
-        guard let wireFormat = AVAudioFormat(commonFormat: .pcmFormatFloat32,
-                                             sampleRate: Constant.sampleRate,
-                                             channels: 1,
-                                             interleaved: false),
-              let converter = AVAudioConverter(from: nativeFormat, to: wireFormat) else {
-            logger.logAudioError(WalkieTalkieError.invalidAudioFormat, context: "Creazione converter 48k mono")
-            return
-        }
-
-        captureEngine = engine
-        captureConverter = converter
-
-        let accumulator = captureAccumulator
-        let ratio = Constant.sampleRate / nativeFormat.sampleRate
-
-        let capture: AVAudioNodeTapBlock = { [weak self] buffer, _ in
-            // Thread audio realtime: converte a 48k mono e accumula (lock-protected).
-            let outCapacity = AVAudioFrameCount(Double(buffer.frameLength) * ratio) + 64
-            guard let outBuffer = AVAudioPCMBuffer(pcmFormat: wireFormat, frameCapacity: outCapacity) else { return }
-
-            var fed = false
-            var convError: NSError?
-            converter.convert(to: outBuffer, error: &convError) { _, outStatus in
-                if fed {
-                    outStatus.pointee = .noDataNow
-                    return nil
-                }
-                fed = true
-                outStatus.pointee = .haveData
-                return buffer
-            }
-            guard convError == nil, outBuffer.frameLength > 0,
-                  let channel = outBuffer.floatChannelData?[0] else { return }
-
-            let frames = Int(outBuffer.frameLength)
-            let data = Data(bytes: channel, count: frames * MemoryLayout<Float32>.size)
-            accumulator.append(data)
-
-            // VU meter: RMS del buffer convertito.
-            var sum: Float = 0
-            for i in 0..<frames { sum += channel[i] * channel[i] }
-            let rms = sqrt(sum / Float(max(frames, 1)))
-            DispatchQueue.main.async {
-                self?.inputLevel = min(1, rms * 4)
-            }
-        }
-
         do {
-            try input.tapMic(format: nativeFormat, capture)
-            engine.prepare()
-            try engine.start()
+            try openMicrophone()
         } catch {
-            input.removeTap(onBus: 0)
-            captureEngine = nil
-            captureConverter = nil
             logger.logAudioError(error, context: "Avvio capture engine")
+            Faults.shared.report(.micFailed, "walkie", error)
             return
         }
 
@@ -351,7 +334,7 @@ final class WalkieEngine: NSObject, ObservableObject {
         transmitStartDate = Date()
         transmitElapsed = 0
         setStatus(MacString.stTransmitting.text)
-        logger.logAudioInfo("Trasmissione PTT avviata (native SR \(nativeFormat.sampleRate) → 48000 mono)")
+        logger.logAudioInfo("Trasmissione PTT avviata")
 
         transmitTimer?.invalidate()
         let timer = Timer(timeInterval: 0.1, repeats: true) { [weak self] _ in
@@ -368,6 +351,52 @@ final class WalkieEngine: NSObject, ObservableObject {
         transmitTimer = timer
     }
 
+    private func openMicrophone() throws {
+        let engine = AVAudioEngine()
+        let input = engine.inputNode
+        guard let format = input.micFormat else { throw MicProblem.noInput }
+        let resampler = VoiceResampler()
+        let accumulator = captureAccumulator
+        do {
+            try input.tapMic(format: format) { [weak self] buffer, _ in
+                let voice = resampler.pcm(from: buffer)
+                guard !voice.isEmpty else { return }
+                accumulator.append(voice)
+                let power = voice.withUnsafeBytes { $0.bindMemory(to: Float32.self).reduce(0) { $0 + $1 * $1 } }
+                let rms = sqrt(power / Float(voice.count / MemoryLayout<Float32>.size))
+                DispatchQueue.main.async { self?.inputLevel = min(1, rms * 4) }
+            }
+            engine.prepare()
+            try engine.start()
+        } catch {
+            input.removeTap(onBus: 0)
+            throw error
+        }
+        captureEngine = engine
+    }
+
+    /// Cuffie collegate o staccate: macOS ferma il motore. Si riapre senza buttare la voce gia' detta.
+    private func audioDeviceChanged(_ engine: AnyObject) {
+        if isTransmitting, engine === captureEngine {
+            captureEngine?.inputNode.removeTap(onBus: 0)
+            captureEngine?.stop()
+            do {
+                try openMicrophone()
+            } catch {
+                Faults.shared.report(.micFailed, "walkie device changed", error)
+                stopTransmitting()
+            }
+        } else if isReceiving, engine === playbackEngine {
+            do {
+                try playbackEngine?.start()
+                if playbackStarted { playbackNode?.playIfRunning() }
+            } catch {
+                Faults.shared.report(.voiceNotPlayed, "walkie device changed", error)
+                endReceiving()
+            }
+        }
+    }
+
     func stopTransmitting() {
         guard isTransmitting else { return }
 
@@ -380,13 +409,13 @@ final class WalkieEngine: NSObject, ObservableObject {
             engine.stop()
         }
         captureEngine = nil
-        captureConverter = nil
 
         isTransmitting = false
         inputLevel = 0
         setStatus(MacString.stReady.text)
 
         let floatPCM = captureAccumulator.drain()
+        if transmitElapsed >= 1, Faults.isDead(floatPCM) { Faults.shared.report(.micSilent, "walkie") }
         guard !floatPCM.isEmpty else {
             logger.logAudioInfo("Trasmissione vuota, nessun invio")
             return
@@ -400,16 +429,20 @@ final class WalkieEngine: NSObject, ObservableObject {
     func sendAudio(floatPCM data: Data) {
         queue.async { [weak self] in
             guard let self else { return }
-            guard !self.connections.isEmpty else { return }
+            guard !self.connections.isEmpty else {
+                // Se n'e' andato mentre si parlava: chi ha parlato deve saperlo.
+                self.setStatus(MacString.stNoPeers.text)
+                return
+            }
 
-            let pcm16 = self.convertFloat32ToPCM16LE(data)
+            let pcm16 = Talky1.pcm16(data)
             guard !pcm16.isEmpty else { return }
 
-            let trasmissione = Trasmissione.nuova(origine: self.uid,
-                                                  nome: self.deviceName,
-                                                  destinatari: Array(self.connections.keys))
+            var trasmissione = Trasmissione.nuova(nome: self.deviceName)
+            trasmissione.raggiunti.formUnion(self.connections.keys.map(Ponte.idCorto))
             // Se ci torna indietro da un ponte non va suonato a chi l'ha detto.
             self.ponte.segna(trasmissione.id)
+            Ricevute.shared.partito(trasmissione.id, a: self.connections.keys, via: "talky1", byte: pcm16.count)
             self.manda(pcm16, trasmissione: trasmissione, a: Array(self.connections.values))
             Task { @MainActor in ReviewPrompt.shared.recordTransmission() }
 
@@ -417,33 +450,41 @@ final class WalkieEngine: NSObject, ObservableObject {
         }
     }
 
-    /// AUDIO_META con i campi del ponte, poi l'audio: in un frame solo, o a pezzi
-    /// chiusi da AUDIO_END se non ci sta. Partono di seguito
-    /// sulla stessa coda, quindi un messaggio ritrasmesso non si infila mai in
-    /// mezzo a un altro. Su `queue`.
+    /// I frame partono di seguito sulla stessa coda, quindi un messaggio
+    /// ritrasmesso non si infila mai in mezzo a un altro. Su `queue`.
     private func manda(_ pcm16: Data, trasmissione: Trasmissione, a destinatari: [NWConnection]) {
-        var fields = trasmissione.campi
-        fields["byteCount"] = "\(pcm16.count)"
-        fields["sampleRate"] = "48000"
-        fields["channels"] = "1"
-        fields["encoding"] = "pcm_s16le"
-        let pezzi = VoiceMessage.frames(pcm16, size: Self.maxFrameBytes)
-        if pezzi.count > 1 { fields[Trasmissione.Chiave.flusso] = "1" }
-        let meta = Data(encodeLine(type: "AUDIO_META", fields: fields).utf8)
-        for connection in destinatari {
-            sendFrame(meta, on: connection)
-            pezzi.forEach { sendFrame($0, on: connection) }
-            if pezzi.count > 1 { sendFrame(Data(encodeLine(type: "AUDIO_END", fields: [:]).utf8), on: connection) }
-        }
+        let frame = Talky1.voce(pcm16, trasmissione)
+        for connection in destinatari { frame.forEach { sendFrame($0, on: connection, voice: true) } }
+    }
+
+    private func suona(_ pcm16: Data) {
+        let floatPCM = Talky1.float32(pcm16)
+        guard !floatPCM.isEmpty else { return }
+        DispatchQueue.main.async { [weak self] in self?.playReceivedAudio(floatPCM) }
+    }
+
+    /// Un messaggio e' finito, intero o no: tocca a chi aspettava. Su `queue`.
+    private func passaIlTurno(_ finito: InArrivo, da connection: NWConnection) {
+        turno.lascia(ObjectIdentifier(connection))
+        if finito.dalVivo == false { turno.aspetta(finito) }
+        suonaChiAspettava()
+    }
+
+    private func suonaChiAspettava() {
+        turno.pronte().forEach { suona($0.pcm16) }
+        guard turno.aspettaQualcuno else { return }
+        queue.asyncAfter(deadline: .now() + Turno<InArrivo>.pazienza) { [weak self] in self?.suonaChiAspettava() }
     }
 
     /// Chiude il messaggio in arrivo su questa connessione e, se ha ancora
     /// tratte da fare, lo ritrasmette a chi non l'ha gia' avuto. Su `queue`.
-    private func concludi(_ connection: NWConnection) {
+    private func concludi(_ connection: NWConnection, intero: Bool = true) {
         guard let finito = inArrivo.removeValue(forKey: ObjectIdentifier(connection)),
               !finito.doppione else { return }
         ricorda(finito)
+        passaIlTurno(finito, da: connection)
         guard let trasmissione = finito.trasmissione else { return }
+        if intero, !finito.pcm16.isEmpty { ricevuta(trasmissione, su: connection) }
         // Da qui le altre copie sono doppioni; prima no, se questa si fosse
         // interrotta una copia intera da un altro ponte doveva ancora passare.
         ponte.completa(trasmissione.id)
@@ -453,9 +494,15 @@ final class WalkieEngine: NSObject, ObservableObject {
             id != da && !trasmissione.raggiunti.contains(Ponte.idCorto(id))
         }
         guard !scelte.isEmpty else { return }
-        let uscita = trasmissione.perIlPonte(locale: uid, arrivataDa: da, destinatari: Array(scelte.keys))
+        var uscita = trasmissione.perIlPonte(arrivataDa: da)
+        uscita.raggiunti.formUnion(scelte.keys.map(Ponte.idCorto))
         manda(finito.pcm16, trasmissione: uscita, a: Array(scelte.values))
         logger.logAudioInfo("Ponte: ritrasmesso a \(scelte.count) peer (ttl \(uscita.ttl))")
+    }
+
+    private func ricevuta(_ trasmissione: Trasmissione, su connection: NWConnection) {
+        guard trasmissione.vuoleRicevuta else { return }
+        sendFrame(Talky1.riga("AUDIO_ACK", [Trasmissione.Chiave.id: trasmissione.id]), on: connection)
     }
 
     /// Connessione chiusa con un messaggio a meta': non si segna come arrivato,
@@ -464,6 +511,7 @@ final class WalkieEngine: NSObject, ObservableObject {
         guard let rimasto = inArrivo.removeValue(forKey: ObjectIdentifier(connection)),
               !rimasto.doppione else { return }
         ricorda(rimasto)
+        passaIlTurno(rimasto, da: connection)
         guard let trasmissione = rimasto.trasmissione else { return }
         ponte.abbandona(trasmissione.id)
     }
@@ -477,23 +525,11 @@ final class WalkieEngine: NSObject, ObservableObject {
         }
     }
 
-    /// TCP da solo non si accorge di chi esce dal Wi-Fi senza salutare: dopo 90 s di silenzio la connessione cade.
-    private static var parametri: NWParameters {
-        let tcp = NWProtocolTCP.Options()
-        tcp.enableKeepalive = true
-        tcp.keepaliveIdle = 30
-        tcp.keepaliveInterval = 10
-        tcp.keepaliveCount = 6
-        // Con della voce ancora senza risposta il keepalive non parte: vale questo.
-        tcp.connectionDropTime = 90
-        return NWParameters(tls: nil, tcp: tcp)
-    }
-
     // MARK: - Listener / Bonjour
 
     private func startListener() {
         do {
-            let listener = try NWListener(using: Self.parametri)
+            let listener = try NWListener(using: Talky1.connessione)
             self.listener = listener
 
             listener.newConnectionHandler = { [weak self] connection in
@@ -515,9 +551,12 @@ final class WalkieEngine: NSObject, ObservableObject {
                     }
                 case .failed(let error):
                     self.logger.logNetworkError(error, context: "TALKY1 listener failed")
-                    // Teardown completo: senza questo `started` resterebbe true e
-                    // il pulsante START LINK non potrebbe più riprovare.
-                    self.teardown(status: MacString.stListenerFailed.text)
+                    Faults.shared.report(.searchFailed, "talky1 listener", error)
+                    self.restart(status: MacString.stListenerFailed.text, after: Constant.retryAfter)
+                case .waiting:
+                    // Senza rete: riparte da solo, e a `.ready` si annuncia di nuovo.
+                    self.setStatus(MacString.stNetworkDown.text)
+                    DispatchQueue.main.async { self.isNetworkActive = false }
                 case .cancelled:
                     DispatchQueue.main.async { self.isNetworkActive = false }
                 default:
@@ -528,11 +567,13 @@ final class WalkieEngine: NSObject, ObservableObject {
             listener.start(queue: queue)
         } catch {
             logger.logNetworkError(error, context: "TALKY1 listener setup")
-            teardown(status: MacString.stNetworkDown.text)
+            Faults.shared.report(.searchFailed, "talky1 listener", error)
+            restart(status: MacString.stNetworkDown.text, after: Constant.retryAfter)
         }
     }
 
     private func publishService(port: Int) {
+        if let old = netService { DispatchQueue.main.async { old.stop() } }
         let service = NetService(
             domain: Constant.serviceDomain,
             type: Constant.serviceType,
@@ -605,7 +646,7 @@ final class WalkieEngine: NSObject, ObservableObject {
         let endpointHost = NWEndpoint.Host(peer.host)
         guard let endpointPort = NWEndpoint.Port(rawValue: UInt16(peer.port)) else { return }
 
-        let connection = NWConnection(host: endpointHost, port: endpointPort, using: Self.parametri)
+        let connection = NWConnection(host: endpointHost, port: endpointPort, using: Talky1.connessione)
         connection.stateUpdateHandler = { [weak self] state in
             guard let self else { return }
             switch state {
@@ -645,27 +686,15 @@ final class WalkieEngine: NSObject, ObservableObject {
     }
 
     private func sendHello(on connection: NWConnection) {
-        let line = encodeLine(
-            type: "HELLO",
-            fields: [
-                "uid": uid,
-                "name": deviceName,
-                "channel": currentChannelID
-            ]
-        )
-        sendFrame(Data(line.utf8), on: connection)
+        sendFrame(Talky1.riga("HELLO", ["uid": uid, "name": deviceName, "channel": currentChannelID,
+                                        Trasmissione.Chiave.ricevuta: "1"]), on: connection)
     }
 
-    private func sendFrame(_ payload: Data, on connection: NWConnection) {
-        var length = UInt32(payload.count).bigEndian
-        let header = Data(bytes: &length, count: MemoryLayout<UInt32>.size)
-        var frame = Data()
-        frame.append(header)
-        frame.append(payload)
-
-        connection.send(content: frame, completion: .contentProcessed { [weak self] error in
+    private func sendFrame(_ payload: Data, on connection: NWConnection, voice: Bool = false) {
+        connection.send(content: Talky1.frame(payload), completion: .contentProcessed { [weak self] error in
             if let error {
                 self?.logger.logNetworkError(error, context: "TALKY1 frame send")
+                if voice { Faults.shared.report(.voiceNotSent, "talky1", error) }
             }
         })
     }
@@ -674,18 +703,9 @@ final class WalkieEngine: NSObject, ObservableObject {
         connection.receive(minimumIncompleteLength: 4, maximumLength: 4) { [weak self] header, _, isComplete, error in
             guard let self else { return }
             if error != nil { return connection.cancel() }
-            guard let header, header.count == 4 else {
-                connection.cancel()
-                return
-            }
+            guard let header, let length = Talky1.lunghezza(header) else { return connection.cancel() }
 
-            let length = header.reduce(UInt32(0)) { partial, byte in
-                (partial << 8) | UInt32(byte)
-            }
-
-            guard length > 0, length <= 1024 * 1024 else { return connection.cancel() }
-
-            connection.receive(minimumIncompleteLength: Int(length), maximumLength: Int(length)) { [weak self] payload, _, payloadComplete, payloadError in
+            connection.receive(minimumIncompleteLength: length, maximumLength: length) { [weak self] payload, _, payloadComplete, payloadError in
                 guard let self else { return }
                 if payloadError != nil { return connection.cancel() }
                 if let payload {
@@ -705,22 +725,23 @@ final class WalkieEngine: NSObject, ObservableObject {
     }
 
     private func handleFrame(_ payload: Data, from connection: NWConnection) {
-        if let line = String(data: payload, encoding: .utf8),
-           let message = decodeLine(line) {
+        if let message = Talky1.messaggio(payload) {
+            // Prima ci si presenta: senza HELLO non si sa da che canale viene la voce.
+            guard message.tipo == "HELLO" || connections.contains(where: { $0.value === connection }) else { return connection.cancel() }
             handleMessage(message, from: connection)
             return
         }
+        guard connections.contains(where: { $0.value === connection }) else { return connection.cancel() }
 
         let chiave = ObjectIdentifier(connection)
         if inArrivo[chiave]?.doppione == true { return }
 
-        let floatPCM = convertPCM16LEToFloat32(payload)
-        guard !floatPCM.isEmpty else { return }
-        DispatchQueue.main.async { [weak self] in
-            self?.playReceivedAudio(floatPCM)
+        guard var corrente = inArrivo[chiave] else { return suona(payload) }
+        if corrente.dalVivo == nil { corrente.dalVivo = turno.prende(chiave) }
+        if corrente.dalVivo == true {
+            turno.parla(chiave)
+            suona(payload)
         }
-
-        guard var corrente = inArrivo[chiave] else { return }
         let spazio = VoiceMessage.pcm16Bytes - corrente.pcm16.count
         if spazio > 0 { corrente.pcm16.append(payload.prefix(spazio)) }
         inArrivo[chiave] = corrente
@@ -729,15 +750,15 @@ final class WalkieEngine: NSObject, ObservableObject {
         }
     }
 
-    private func handleMessage(_ message: (type: String, fields: [String: String]), from connection: NWConnection) {
-        switch message.type {
+    private func handleMessage(_ message: (tipo: String, campi: [String: String]), from connection: NWConnection) {
+        switch message.tipo {
         case "HELLO":
             let peer = Peer(
-                id: message.fields["uid"] ?? UUID().uuidString,
-                name: message.fields["name"] ?? "Talky device",
+                id: message.campi["uid"] ?? UUID().uuidString,
+                name: message.campi["name"] ?? "Talky device",
                 host: "tcp",
                 port: 0,
-                channel: message.fields["channel"] ?? Constant.defaultChannel
+                channel: message.campi["channel"] ?? Constant.defaultChannel
             )
             // Chi chiama da un altro canale non entra: ascolterebbe una stanza
             // privata e, con il ponte, ci farebbe passare la voce di altri.
@@ -746,6 +767,7 @@ final class WalkieEngine: NSObject, ObservableObject {
                 connection.cancel()
                 return
             }
+            if message.campi[Trasmissione.Chiave.ricevuta] == "1" { Ricevute.shared.risponde(peer.id) }
             if let existing = connections[peer.id], existing !== connection {
                 existing.cancel()
             }
@@ -763,21 +785,29 @@ final class WalkieEngine: NSObject, ObservableObject {
             break
         case "AUDIO_META":
             // Un messaggio rimasto aperto (flusso senza AUDIO_END) si chiude qui.
-            if inArrivo[ObjectIdentifier(connection)] != nil { concludi(connection) }
-            let trasmissione = Trasmissione(campi: message.fields)
+            if inArrivo[ObjectIdentifier(connection)] != nil { concludi(connection, intero: false) }
+            let trasmissione = Trasmissione(campi: message.campi)
             let doppione = trasmissione.map { !ponte.inizia($0.id) } ?? false
             inArrivo[ObjectIdentifier(connection)] = InArrivo(
                 trasmissione: trasmissione,
                 peerUID: connections.first { $0.value === connection }?.key,
-                flusso: message.fields[Trasmissione.Chiave.flusso] == "1",
-                attesi: message.fields["byteCount"].flatMap(Int.init) ?? 0,
+                flusso: message.campi[Trasmissione.Chiave.flusso] == "1",
+                attesi: message.campi["byteCount"].flatMap(Int.init) ?? 0,
                 doppione: doppione
             )
+            // Gia' qui da un'altra strada: chi l'ha mandato non deve crederlo perso.
+            if doppione, let trasmissione {
+                Ponte.shared.quandoArrivato(trasmissione.id, su: queue) { [weak self] in self?.ricevuta(trasmissione, su: connection) }
+            }
             logger.logAudioInfo(doppione ? "TALKY1 doppione scartato" : "TALKY1 audio in arrivo")
         case "AUDIO_END":
             concludi(connection)
+        case "AUDIO_ACK":
+            guard let id = message.campi[Trasmissione.Chiave.id],
+                  let peer = connections.first(where: { $0.value === connection })?.key else { return }
+            Ricevute.shared.arrivato(id, a: peer, via: "talky1")
         default:
-            logger.logNetworkDebug("TALKY1 messaggio non gestito: \(message.type)")
+            logger.logNetworkDebug("TALKY1 messaggio non gestito: \(message.tipo)")
         }
     }
 
@@ -842,6 +872,7 @@ final class WalkieEngine: NSObject, ObservableObject {
                 try engine.start()
             } catch {
                 logger.logAudioError(error, context: "Avvio playback engine")
+                Faults.shared.report(.voiceNotPlayed, "walkie engine", error)
                 return nil
             }
         }
@@ -913,42 +944,7 @@ final class WalkieEngine: NSObject, ObservableObject {
         logger.logAudioInfo("Ricezione audio conclusa")
     }
 
-    // MARK: - PCM conversion (identica a iOS)
-
-    private func convertPCM16LEToFloat32(_ data: Data) -> Data {
-        var output = Data()
-        output.reserveCapacity((data.count / 2) * MemoryLayout<Float32>.size)
-
-        var index = 0
-        while index + 1 < data.count {
-            let low = UInt16(data[index])
-            let high = UInt16(data[index + 1]) << 8
-            let sample = Int16(bitPattern: high | low)
-            var floatSample = max(-1.0, min(1.0, Float32(sample) / Float32(Int16.max)))
-            output.append(Data(bytes: &floatSample, count: MemoryLayout<Float32>.size))
-            index += 2
-        }
-
-        return output
-    }
-
-    private func convertFloat32ToPCM16LE(_ data: Data) -> Data {
-        var output = Data()
-        output.reserveCapacity((data.count / MemoryLayout<Float32>.size) * 2)
-
-        data.withUnsafeBytes { rawBuffer in
-            let samples = rawBuffer.bindMemory(to: Float32.self)
-            for sample in samples {
-                let clipped = max(-1.0, min(1.0, sample))
-                var pcm = Int16(clipped * Float32(Int16.max)).littleEndian
-                output.append(Data(bytes: &pcm, count: MemoryLayout<Int16>.size))
-            }
-        }
-
-        return output
-    }
-
-    // MARK: - Bookkeeping
+    // MARK: - Peers
 
     private func upsert(_ peer: Peer) {
         DispatchQueue.main.async {
@@ -966,6 +962,7 @@ final class WalkieEngine: NSObject, ObservableObject {
 
         for id in removedIDs {
             connections.removeValue(forKey: id)
+            Ricevute.shared.perso(id)
         }
         publishConnectionCount()
 
@@ -992,40 +989,6 @@ final class WalkieEngine: NSObject, ObservableObject {
             self.status = status
         }
     }
-
-    // MARK: - Line protocol
-
-    private func encodeLine(type: String, fields: [String: String]) -> String {
-        let encodedFields = fields
-            .map { "\(percentEncode($0.key))=\(percentEncode($0.value))" }
-            .joined(separator: "|")
-        return "\(Constant.version)|\(type)|\(encodedFields)\n"
-    }
-
-    private func decodeLine(_ rawLine: String) -> (type: String, fields: [String: String])? {
-        let line = rawLine.trimmingCharacters(in: .newlines)
-        let parts = line.split(separator: "|", omittingEmptySubsequences: false).map(String.init)
-        guard parts.count >= 2, parts[0] == Constant.version else { return nil }
-
-        var fields: [String: String] = [:]
-        for part in parts.dropFirst(2) {
-            guard let separator = part.firstIndex(of: "=") else { continue }
-            let key = String(part[..<separator])
-            let value = String(part[part.index(after: separator)...])
-            fields[percentDecode(key)] = percentDecode(value)
-        }
-        return (type: parts[1], fields: fields)
-    }
-
-    private func percentEncode(_ value: String) -> String {
-        var allowed = CharacterSet.alphanumerics
-        allowed.insert(charactersIn: "-._~")
-        return value.addingPercentEncoding(withAllowedCharacters: allowed) ?? value
-    }
-
-    private func percentDecode(_ value: String) -> String {
-        value.removingPercentEncoding ?? value
-    }
 }
 
 // MARK: - NetServiceDelegate
@@ -1039,8 +1002,11 @@ extension WalkieEngine: NetServiceDelegate {
         logger.logNetworkWarning("TALKY1 service publish failed: \(errorDict)")
         // Senza annuncio Bonjour nessuno ci trova: la lampada NET non deve
         // restare accesa come se il link fosse operativo.
-        setStatus(MacString.stPublishFailed.text)
-        DispatchQueue.main.async { self.isNetworkActive = false }
+        Faults.shared.report(.searchFailed, "talky1 publish \(errorDict[NetService.errorCode] ?? 0)")
+        queue.async { [weak self] in
+            guard let self, self.netService === sender else { return }
+            self.restart(status: MacString.stPublishFailed.text, after: Constant.retryAfter)
+        }
     }
 
     func netServiceDidResolveAddress(_ sender: NetService) {
@@ -1083,6 +1049,13 @@ extension WalkieEngine: NetServiceDelegate {
     func netService(_ sender: NetService, didNotResolve errorDict: [String: NSNumber]) {
         releaseResolved(sender)
         logger.logNetworkWarning("TALKY1 resolve failed: \(errorDict)")
+        // Bonjour lo annuncia una volta sola: senza richiederlo quel telefono resta invisibile.
+        let name = sender.name, tries = (unresolved[name] ?? 0) + 1
+        guard visible.contains(name), tries < 4 else { return }
+        unresolved[name] = tries
+        DispatchQueue.main.asyncAfter(deadline: .now() + 3) { [weak self] in
+            if self?.visible.contains(name) == true { self?.resolve(NetService(domain: sender.domain, type: sender.type, name: name)) }
+        }
     }
 }
 
@@ -1095,6 +1068,12 @@ extension WalkieEngine: NetServiceBrowserDelegate {
 
     func netServiceBrowser(_ browser: NetServiceBrowser, didFind service: NetService, moreComing: Bool) {
         guard service.name != ownServiceName else { return }
+        visible.insert(service.name)
+        unresolved[service.name] = nil
+        resolve(service)
+    }
+
+    private func resolve(_ service: NetService) {
         service.delegate = self
         resolvingServices.append(service)
         service.resolve(withTimeout: 5.0)
@@ -1104,10 +1083,11 @@ extension WalkieEngine: NetServiceBrowserDelegate {
         // Il nome del servizio Bonjour non coincide con il nome del dispositivo:
         // la rimozione passa dalla mappa serviceName → peerID.
         let serviceName = service.name
+        visible.remove(serviceName)
         queue.async { [weak self] in
             guard let self, let peerID = self.serviceNameToPeerID.removeValue(forKey: serviceName) else { return }
             self.discovered.removeValue(forKey: peerID)
-            self.connecting.removeValue(forKey: peerID)
+            self.connecting.removeValue(forKey: peerID)?.connection.cancel()
             self.connections.removeValue(forKey: peerID)?.cancel()
             self.publishConnectionCount()
             DispatchQueue.main.async {
@@ -1118,6 +1098,7 @@ extension WalkieEngine: NetServiceBrowserDelegate {
 
     func netServiceBrowser(_ browser: NetServiceBrowser, didNotSearch errorDict: [String: NSNumber]) {
         logger.logNetworkWarning("TALKY1 browser failed: \(errorDict)")
-        setStatus(MacString.stDiscovery.text)
+        Faults.shared.report(.searchFailed, "talky1 search \(errorDict[NetService.errorCode] ?? 0)")
+        queue.async { [weak self] in self?.restart(status: MacString.stDiscovery.text, after: Constant.retryAfter) }
     }
 }

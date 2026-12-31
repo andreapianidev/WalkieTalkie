@@ -8,10 +8,6 @@
     <string name="ui_previous">السابق</string>
     <string name="ui_next">التالي</string>
     <string name="ui_power">التشغيل</string>
-    <string name="ui_play">تشغيل</string>
-    <string name="ui_pause">إيقاف مؤقت</string>
-    <string name="ui_volume_up">رفع الصوت</string>
-    <string name="ui_volume_down">خفض الصوت</string>
     <string name="ui_manage_subscription_subtitle">عدّل أو ألغِ من Google Play</string>
     <string name="ui_instruction_connect">الأجهزة على شبكة Wi-Fi نفسها مع فتح Talky تجد بعضها وحدها: لا يلزم قبول أي شيء.</string>
     <string name="ui_ob_p1_title">جهاز لاسلكي وراديو العالم في هاتفك</string>

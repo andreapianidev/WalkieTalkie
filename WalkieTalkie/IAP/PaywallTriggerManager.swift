@@ -197,16 +197,6 @@ final class PaywallTriggerManager {
         request(.twentiethTransmission)
     }
 
-    /// L'utente ha provato a usare un canale privato.
-    /// Ritorna `true` se il paywall è stato presentato, così il chiamante sa che
-    /// l'azione è stata intercettata.
-    @discardableResult
-    func requestForPrivateChannel() -> Bool { request(.privateChannelAttempt) }
-
-    /// L'utente ha provato a registrare una trasmissione.
-    @discardableResult
-    func requestForRecording() -> Bool { request(.recordingAttempt) }
-
     /// L'utente ha scelto "Scopri Talky Pro" da una comodita' dell'ascolto dal
     /// vivo. `feature` dice quale (scan, background, freeTime, room): la pagina
     /// parla di quella.
@@ -362,14 +352,6 @@ final class PaywallTriggerManager {
             "selected_product": selectedProductID,
             "dismissed_total": count,
         ])
-    }
-
-    /// Fotografia dei contatori, per la voce diagnostica in Impostazioni.
-    var metrics: (shown: Int, dismissed: Int, byTrigger: [String: Int], lastProduct: String?) {
-        (defaults.integer(forKey: Keys.shownTotal),
-         defaults.integer(forKey: Keys.dismissedNoPurchase),
-         defaults.dictionary(forKey: Keys.shownByTrigger) as? [String: Int] ?? [:],
-         defaults.string(forKey: Keys.lastDismissedProduct))
     }
 
     /// Azzera contatori e traguardi, chiamato da "Ripristina impostazioni".

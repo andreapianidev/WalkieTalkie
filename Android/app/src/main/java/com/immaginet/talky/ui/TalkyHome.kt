@@ -218,7 +218,7 @@ fun TalkyHome(
         } else {
             service.stopRadio()
             service.stopLive()
-            walkie.suspendNetwork()
+            service.setWalkiePower(false)
         }
     }
 
@@ -287,7 +287,7 @@ fun TalkyHome(
     )
 
     // Spento dall'utente: un servizio ripartito da capo non deve riaccendere la rete.
-    LaunchedEffect(service) { if (walkieSwitchedOff) walkie.suspendNetwork() }
+    LaunchedEffect(service) { service.setWalkiePower(!walkieSwitchedOff) }
     LaunchedEffect(Unit) {
         // "Sono da solo": una radio del suo Paese. La CB tace finche' nessuno parla.
         if (settings.startPath == StartPath.SOLO) switchMode(AppMode.RADIO)

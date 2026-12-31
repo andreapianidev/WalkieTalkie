@@ -34,7 +34,9 @@ nonisolated final class StationHealth: @unchecked Sendable {
         return f.count >= 2 && Date().timeIntervalSince(f.last) < rest
     }
 
-    func failed(_ id: Int) {
+    /// Senza rete non suona nessuna stazione: non e' colpa sua.
+    func failed(_ id: Int, _ error: Error?) {
+        guard Faults.shared.isOnline, !(error.map(Faults.isExpected) ?? false) else { return }
         lock.lock()
         let count = (failures[id]?.count ?? 0) + 1
         failures[id] = (count, Date())

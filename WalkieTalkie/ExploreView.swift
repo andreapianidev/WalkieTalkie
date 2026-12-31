@@ -70,7 +70,6 @@ struct ExploreView: View {
     private func searchAgain() {
         if !multipeerManager.isBrowsing { multipeerManager.startBrowsing() }
         if !multipeerManager.isAdvertising { multipeerManager.startAdvertising() }
-        crossPlatformManager.start()
         multipeerManager.cercaDiNuovo()
     }
 

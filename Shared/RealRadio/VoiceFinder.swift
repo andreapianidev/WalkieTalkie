@@ -12,7 +12,7 @@ nonisolated enum HuntGround: Sendable {
     case amateur, citizens
 
     func bands(latitude: Double, longitude: Double) -> [PhoneBand] {
-        self == .citizens ? PhoneBand.citizens : PhoneBand.toTry(latitude: latitude, longitude: longitude)
+        self == .citizens ? PhoneBand.citizens : PhoneBand.toTry(longitude: longitude)
     }
 }
 
@@ -50,7 +50,7 @@ nonisolated struct PhoneBand: Sendable, Equatable {
     /// Le bande da provare, la piu' promettente per prima. Di giorno i 40 e i
     /// 20 metri, col buio gli 80 e i 40: dipende dal sole sopra il ricevitore,
     /// non dall'ora del telefono. In America la fonia sta piu' in alto.
-    static func toTry(latitude: Double, longitude: Double, at date: Date = .now) -> [PhoneBand] {
+    static func toTry(longitude: Double, at date: Date = .now) -> [PhoneBand] {
         let americas = longitude < -30 && longitude > -170
         let m80 = PhoneBand(id: "80", range: americas ? 3_800_000 ... 3_990_000 : 3_610_000 ... 3_800_000, emission: .lsb)
         let m40 = PhoneBand(id: "40", range: americas ? 7_130_000 ... 7_300_000 : 7_080_000 ... 7_200_000, emission: .lsb)

@@ -24,8 +24,17 @@ releases and from the git history, so they are less detailed than what follows.
 
 ## Talky Android
 
-### [1.8.3] (44) · not sent yet
+### [1.8.3] (45) · not sent yet
 
+- When two people talk at the same time you hear one at a time: the first live, the other in full right after. The two
+  voices used to be cut into each other.
+- Talky checks that a message really reached the other phone, when that phone has this version too.
+- Phones are found and reached on a Wi-Fi without internet as well, and one that does not answer no longer blocks the search
+  for the others.
+- The walkie you switched off stays off when Android restarts Talky in the background.
+- After a phone call the radio starts again. If the internet is missing it says so and restarts when it is back.
+- Messages and rooms do not play over a phone call, and a room is no longer silent for good after headphones are unplugged.
+- Confirming a Pro purchase with Google Play is tried again for a minute, so a bad moment of network cannot lead to a refund.
 - Problems that do not close the app no longer go unseen: when a radio stays silent, a message does not leave or cannot be heard, the microphone gives nothing or a purchase fails, Talky
   reports the kind of fault, with no names, voices or rooms. Until now only crashes were reported.
 
@@ -223,6 +232,15 @@ Analytics and Crashlytics. No Pro tier, no Live Activities, one base theme.
 ---
 
 ## macTalky (macOS)
+
+### [4.7.3] (212), with Talky iOS 4.7.3 · not sent yet
+
+- When two people talk at the same time you hear one at a time: the first live, the other in full right after. The two
+  voices used to be cut into each other.
+- Talky checks that a message really reached the other phone, when that phone has this version too.
+- A radio that sends only silence is recognised: Talky tries again and then says so.
+- The radio and the live receiver no longer play one over the other.
+- Crashes and problems that do not close the app are now reported, with no names, voices or rooms. The Mac app reported nothing.
 
 ### [4.7.2] (209), with Talky iOS 4.7.2 · replaces 4.7.1
 
@@ -552,8 +570,14 @@ Sandboxed, no ads, no tracking.
 
 ## Talky iOS
 
-### [4.7.3] (211) · not sent yet
+### [4.7.3] (212), with macTalky 4.7.3 · not sent yet
 
+- When two people talk at the same time you hear one at a time: the first live, the other in full right after. The two
+  voices used to be cut into each other.
+- Talky checks that a message really reached the other phone, when that phone has this version too.
+- A radio that sends only silence is recognised: Talky tries again and then says so, instead of showing it as playing.
+- Apple Watch: letting go of the talk button always ends the message, even if the iPhone's answer is lost on the way, and a
+  radio that falls or stays silent on the wrist says so.
 - The radio uses the phone's music output, as it should. iOS was refusing the setting at every start, and the radio stayed on
   the walkie's output, which is made for calls: Bluetooth speakers and headphones could sound worse or stay silent.
 - Problems that do not close the app no longer go unseen: when a radio stays silent, a message does not leave or cannot be heard, the microphone gives nothing or a purchase fails, Talky

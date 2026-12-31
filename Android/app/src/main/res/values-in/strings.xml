@@ -10,26 +10,14 @@
     <string name="channel_private">Privat</string>
     <string name="channel_private_caps">PRIVAT</string>
 
-    <string name="private_dialog_title">Saluran dengan kata sandi</string>
-    <string name="private_dialog_body">Pakai kata sandi yang sama di iPhone, Mac, dan Android untuk bergabung ke saluran yang sama.</string>
-    <string name="private_dialog_password">Kata sandi</string>
-    <string name="private_dialog_password_hint">Minimal %1$d karakter</string>
     <string name="private_dialog_warning">Saluran ini memisahkan perangkat di jaringan lokal, tetapi lalu lintas TALKY1 tidak dienkripsi.</string>
-    <string name="private_dialog_join">Gabung</string>
-    <string name="private_dialog_cancel">Batal</string>
 
     <string name="ptt_hint_ready">Tahan untuk bicara</string>
 
     <string name="peers_empty">Menunggu iPhone, Mac, atau Android di jaringan Wi-Fi yang sama.</string>
 
-    <string name="log_title">Log</string>
 
-    <string name="radio_select_station">Pilih stasiun</string>
     <string name="radio_buffering">Memuat…</string>
-    <string name="radio_prev">Sebelum</string>
-    <string name="radio_stop">Berhenti</string>
-    <string name="radio_next">Berikut</string>
-    <string name="radio_stations_count">Stasiun (%1$d)</string>
 
     <string name="status_advertising">Terlihat · mencari</string>
     <string name="status_stopped">Berhenti</string>

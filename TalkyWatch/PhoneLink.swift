@@ -7,6 +7,7 @@
 //  anche con l'iPhone lontano.
 
 import AVFAudio
+import Combine
 import Foundation
 import OSLog
 import WatchConnectivity
@@ -31,6 +32,10 @@ final class PhoneLink: NSObject, ObservableObject {
     private var isListening = false
     /// La radio del Watch lascia l'audio alla stanza.
     var onRoomAudio: () -> Void = {}
+
+    /// Il passaggio in corso non arriva piu' alla stanza: il tasto non deve dire "in onda".
+    let turnLost = PassthroughSubject<Void, Never>()
+    private var lostPackets = 0
 
     enum Push: Equatable {
         case sent(peers: Int)
@@ -59,6 +64,10 @@ final class PhoneLink: NSObject, ObservableObject {
         #endif
         guard WCSession.isSupported(), WCSession.default.delegate == nil else { return }
         WCSession.default.delegate = self
+        // Va in coda: arriva anche se in quel momento l'iPhone e' lontano.
+        Faults.shared.deliver { fault, detail, code in
+            WCSession.default.transferUserInfo([WristKey.fault: fault.rawValue, WristKey.faultDetail: detail, WristKey.faultCode: code])
+        }
         #if DEBUG && targetEnvironment(simulator)
         SimulatedLink.startIfAsked()
         #endif
@@ -77,6 +86,10 @@ final class PhoneLink: NSObject, ObservableObject {
             })
         }
         log.notice("PTT \(down ? "premuto" : "lasciato"): \(String(describing: result))")
+        // La risposta si e' persa, ma la pressione puo' essere arrivata: l'iPhone non resti in trasmissione.
+        if down, result == .phoneAway {
+            session.sendMessage([WristKey.ptt: false], replyHandler: { _ in }, errorHandler: nil)
+        }
         return result
     }
 
@@ -95,9 +108,12 @@ final class PhoneLink: NSObject, ObservableObject {
         onRoomAudio()
         turn &+= 1
         let mine = turn
+        lostPackets = 0
         async let answer = ask(WristPacket(.press, turn: mine))
         let started = talk.startMic { voice in
-            WCSession.default.sendMessageData(WristPacket(.voice, turn: mine, voice: voice).data, replyHandler: nil, errorHandler: nil)
+            WCSession.default.sendMessageData(WristPacket(.voice, turn: mine, voice: voice).data, replyHandler: nil) { error in
+                Task { @MainActor in PhoneLink.shared.lostPacket(of: mine, error) }
+            }
         }
         let reply = await answer
         guard started else {
@@ -119,6 +135,15 @@ final class PhoneLink: NSObject, ObservableObject {
     func releaseRoom() {
         talk.stopMic()
         send(WristPacket(.release, turn: turn))
+    }
+
+    /// Un pacchetto perso non si sente, tre vogliono dire che l'iPhone non riceve piu'.
+    private func lostPacket(of over: UInt8, _ error: Error) {
+        guard over == turn else { return }
+        lostPackets += 1
+        guard lostPackets == 3 else { return }
+        Faults.shared.report(.voiceNotSent, "room", error)
+        turnLost.send()
     }
 
     func listen(_ on: Bool) {
@@ -144,9 +169,12 @@ final class PhoneLink: NSObject, ObservableObject {
     }
 
     private func apply(_ context: [String: Any]) {
-        if let data = context[WristKey.catalog] as? Data,
-           let list = try? JSONDecoder().decode([WristStation].self, from: data) {
-            stations = list
+        if let data = context[WristKey.catalog] as? Data {
+            do {
+                stations = try JSONDecoder().decode([WristStation].self, from: data)
+            } catch {
+                Faults.shared.report(.watchLinkFailed, "catalog", error)
+            }
         }
         let ids = context[WristKey.favorites] as? [Int] ?? []
         favorites = ids.compactMap { id in stations.first { $0.id == id } }
@@ -179,6 +207,9 @@ extension PhoneLink: WCSessionDelegate {
     }
 
     nonisolated func session(_ session: WCSession, didReceiveMessage message: [String: Any]) {
+        if let over = message[WristKey.turnOver] as? Int {
+            Task { @MainActor in if over == Int(self.turn) { self.turnLost.send() } }
+        }
         guard let name = message[WristKey.talker] as? String else { return }
         Task { @MainActor in self.talker = name }
     }

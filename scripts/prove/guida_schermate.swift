@@ -40,7 +40,7 @@ final class MultipeerManager: ObservableObject {
     @Published var isReceiving = false
     var currentTalkerName: String?
     var fase: Tentativi.Fase?
-    let liveActivityChannelDisplayNamePublic = "Public"
+    let channelLabel = "Public"
     func faseCollegamento(_ p: MCPeerID) -> Tentativi.Fase? { fase }
     func riprova(_ p: MCPeerID) {}
     func invitePeer(_ p: MCPeerID) {}

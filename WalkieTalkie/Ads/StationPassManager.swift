@@ -75,12 +75,6 @@ final class StationPassManager: ObservableObject {
         return "\(max(1, Int(remaining / 60))) min"
     }
 
-    /// Numero di pass attivi. Usato dal banner riassuntivo nel browser.
-    var activePassCount: Int {
-        let now = Date().timeIntervalSince1970
-        return storedPasses().values.filter { $0 > now }.count
-    }
-
     // MARK: - Scrittura
 
     /// Concede 3 ore sulla stazione. Se un pass c'e' gia' e non e' scaduto la

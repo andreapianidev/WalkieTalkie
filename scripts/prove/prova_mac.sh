@@ -14,9 +14,9 @@ shift
 d=$(mktemp -d); trap 'kill $(jobs -p) 2>/dev/null || true; rm -rf "$d"' EXIT
 app="$d/ProvaMac.app/Contents"
 mkdir -p "$app/MacOS" "$app/Resources" "$d/src"
-# Lo scaffale dei widget dell'app vera non si tocca; i prodotti sono finti.
-for f in $(find macTalky Shared/RealRadio Shared/Place Shared/Tour Shared/WidgetLink -name '*.swift'); do
-  sed -E -e 's/^@main$//' -e 's/@State private var page = 0$/@State var page = 0/' -e 's/"group\.com\.Andrea-Piani\.WalkieTalkie"/"prova.talky.mac"/' "$f" > "$d/src/$(basename "$f")"
+# Lo scaffale dei widget dell'app vera non si tocca; i prodotti sono finti e Firebase, spento in DEBUG, non serve.
+for f in $(find macTalky Shared/App Shared/Walkie Shared/RealRadio Shared/Place Shared/Tour Shared/WidgetLink -name '*.swift'); do
+  sed -E -e 's/^@main$//' -e '/^import Firebase/d' -e 's/@State private var page = 0$/@State var page = 0/' -e 's/"group\.com\.Andrea-Piani\.WalkieTalkie"/"prova.talky.mac"/' "$f" > "$d/src/$(basename "$f")"
 done
 sed -E -i '' -e 's/: Product\?/: FakeProduct?/; s/_ product: Product/_ product: FakeProduct/; s/var iap: IAPManager/var iap: FakeIAP/' "$d/src/PaywallView.swift"
 if [ "${SOLO:-}" = ripresa ]; then

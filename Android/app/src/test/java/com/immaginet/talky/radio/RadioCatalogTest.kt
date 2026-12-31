@@ -5,7 +5,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class RadioCatalogTest {
-    private val swift = sequenceOf(File("../WalkieTalkie/RadioManager.swift"), File("../../WalkieTalkie/RadioManager.swift"))
+    private val swift = sequenceOf(File("../Shared/RealRadio/RadioManager.swift"), File("../../Shared/RealRadio/RadioManager.swift"))
         .first { it.isFile }.readText()
 
     /** La stazione di riserva di resumeStation ripete l'id 1: conta la prima. */

@@ -331,7 +331,7 @@ struct PairingGuide: View {
             } else if radios.canAskBluetooth, obstacle == .otherPhone {
                 quietButton(Tour.text("guide_bluetooth_check"), icon: "dot.radiowaves.left.and.right") { radios.checkBluetooth() }
             }
-            ready(String(format: Tour.text("guide_channel"), multipeer.liveActivityChannelDisplayNamePublic))
+            ready(String(format: Tour.text("guide_channel"), multipeer.channelLabel))
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }

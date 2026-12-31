@@ -23,6 +23,7 @@ nonisolated final class LivePlayer: @unchecked Sendable {
     private var arrivals = 0
     private let backlog = Backlog()
     private var live = false
+    private var lastTry = Date.distantPast
 
     /// Cuscino prima di partire, per assorbire il jitter di rete.
     private let preroll = AVAudioFramePosition(LivePlayer.outputRate * 0.25)
@@ -53,12 +54,29 @@ nonisolated final class LivePlayer: @unchecked Sendable {
     func start() {
         queue.async { [self] in
             live = true
-            guard !engine.isRunning else { return }
+            if !engine.isRunning { startEngine() }
+        }
+    }
+
+    @discardableResult
+    private func startEngine() -> Bool {
+        lastTry = Date()
+        do {
             #if os(iOS)
-            try? AVAudioSession.sharedInstance().setActive(true)
+            let session = AVAudioSession.sharedInstance()
+            // Con `ambient`, lasciata da altri, l'ascolto tace a schermo bloccato.
+            if session.category != .playAndRecord, session.category != .playback {
+                try session.setCategory(.playAndRecord, mode: .default,
+                                        options: [.defaultToSpeaker, .allowBluetoothHFP, .allowBluetoothA2DP])
+            }
+            try session.setActive(true)
             #endif
             engine.prepare()
-            try? engine.start()
+            try engine.start()
+            return true
+        } catch {
+            Faults.shared.report(.liveFailed, "speaker", error)
+            return false
         }
     }
 
@@ -87,7 +105,12 @@ nonisolated final class LivePlayer: @unchecked Sendable {
     func play(_ chunk: PCMChunk) {
         queue.async { [self] in
             guard live, let buf = resample(chunk) else { return }
-            if !engine.isRunning { try? engine.start() }
+            if !engine.isRunning {
+                // Fermo per una telefonata: quello che arriva intanto si perde, in coda bloccherebbe il seguito.
+                guard Date().timeIntervalSince(lastTry) > 1, startEngine() else { return }
+                player.stop()
+                reset()
+            }
             let queued = backlog.value
             if queued > ceiling { return }
 
@@ -125,11 +148,7 @@ nonisolated final class LivePlayer: @unchecked Sendable {
             guard live else { return }
             player.stop()
             reset()
-            #if os(iOS)
-            try? AVAudioSession.sharedInstance().setActive(true)
-            #endif
-            engine.prepare()
-            try? engine.start()
+            startEngine()
         }
     }
 

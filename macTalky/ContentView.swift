@@ -182,7 +182,7 @@ struct ContentView: View {
                 await proponiResta()
             }
         }
-        .onChange(of: radio.blockedByPaywall) { _, blocked in
+        .onChange(of: radio.blockedByPaywall, initial: true) { _, blocked in
             if blocked {
                 paywall = .stations
                 radio.blockedByPaywall = false

@@ -156,10 +156,11 @@ story: add fields, ignore what you do not know.
 
 | Type | Fields | Meaning |
 |---|---|---|
-| `HELLO` | `uid`, `name`, `channel` | Sent once, immediately on connect. Registers the peer. |
+| `HELLO` | `uid`, `name`, `channel`, optional `ack` | Sent once, immediately on connect. Registers the peer. `ack=1` says this instance answers `AUDIO_ACK`. |
 | `HEARTBEAT` | none | Keep-alive. Accepted and ignored by every implementation; nothing requires you to send it. |
 | `AUDIO_META` | `byteCount`, `sampleRate`, `channels`, `encoding`, optional relay fields (see *Relay*) | Announces the audio frames that follow. |
 | `AUDIO_END` | none | Marks the end of a streamed transmission. Sent by Android; since 4.0 iOS and macOS use it to close a streamed message before relaying it. |
+| `AUDIO_ACK` | `msgId` | The message with this id arrived whole. Sent only in answer to an `AUDIO_META` with `ack=1` (see *Delivery receipts*). |
 | `INVITE` / `ACCEPT` | none | **Reserved.** Declared in the Android enum, and Android answers an `INVITE` with an `ACCEPT`, but no implementation ever sends one. Do not rely on them. |
 
 A receiver must tolerate audio arriving without a preceding `AUDIO_META`, and
@@ -234,6 +235,15 @@ Rules:
 - Messages without `msgId` (older versions) are played but not forwarded: without an
   id nobody can tell whether another bridge already delivered them.
 
+### Delivery receipts (since iOS and macOS 4.7.3, Android 1.8.3)
+
+The speaker adds `ack=1` to its own `AUDIO_META`. Whoever receives the message whole, or
+already has it from another path, answers on the same connection with `AUDIO_ACK` and the
+`msgId`. A bridge never copies `ack` into what it forwards. The speaker waits only for
+peers whose `HELLO` carried `ack=1`, so older versions, which never answer, are not
+mistaken for lost messages. A missing receipt changes nothing for the user: it is
+reported as a fault, without names.
+
 On iOS the same fields also travel over MultipeerConnectivity, so an iPhone bridges
 between iPhones (Multipeer) and Android/Mac (TALKY1). Older iOS versions play every
 Multipeer message as raw Float32, so the fields sit in a header made of Float32 words
@@ -241,7 +251,8 @@ whose two high bytes are zero: `0x4B54`, `0x3152` ("TK" "R1"), the number of tex
 words (at most 2048), then the `k=v|k=v` text two bytes per word, then the Float32
 audio. Read as samples, each header word is a subnormal number below 1e-40, i.e. a
 couple of milliseconds of silence before the voice. A relay carries at most 30 s of
-audio. See `WalkieTalkie/Ponte.swift`.
+audio. See `WalkieTalkie/IntestazioneMultipeer.swift`. A receipt is
+`0x4B54`, `0x3141` ("TK" "A1") with `msgId=<id>` and no audio, sent only to a peer that asked.
 
 ### Recognising a device already accepted (iOS, Multipeer only)
 

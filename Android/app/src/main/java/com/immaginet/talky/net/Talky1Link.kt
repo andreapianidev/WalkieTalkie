@@ -10,6 +10,7 @@ import com.immaginet.talky.protocol.TalkyMessage
 import com.immaginet.talky.protocol.TalkyMessageType
 import com.immaginet.talky.protocol.TalkyProtocol
 import com.immaginet.talky.protocol.Trasmissione
+import com.immaginet.talky.protocol.Turno
 import java.io.BufferedInputStream
 import java.io.BufferedOutputStream
 import java.io.ByteArrayOutputStream
@@ -51,7 +52,9 @@ class Talky1Link(
     val uid: String,
     private val deviceName: String,
     channel: String,
-    private val listener: Listener
+    private val listener: Listener,
+    /** Prima di chiamare: su Android lega il socket al Wi-Fi, che senza internet non e' la rete predefinita. */
+    private val prepare: (Socket) -> Unit = {}
 ) : Closeable {
 
     interface Listener {
@@ -64,6 +67,8 @@ class Talky1Link(
         fun failed(peer: CrossPlatformPeer?, motivo: Motivo?)
         /** Un collegamento e' caduto mentre gli si stava parlando. */
         fun voiceLost(reason: String) = Unit
+        /** Partita senza errori, ma l'altro telefono non ha risposto di averla ricevuta. */
+        fun voiceUnconfirmed(reason: String) = Unit
         fun log(line: String)
     }
 
@@ -82,7 +87,10 @@ class Talky1Link(
     private val failures = HashMap<String, Int>()
     private val memoria = MemoriaPonte()
     private var talking: Talk? = null
+    private val turno = Turno<Voce>()
     private val waitingRelays = ArrayList<Relay>()
+    /** Chi deve ancora rispondere AUDIO_ACK, per id del messaggio. */
+    private val unconfirmed = HashMap<String, MutableSet<String>>()
 
     private class InArrivo(
         /** null = versione senza ponte: si suona e basta. */
@@ -93,7 +101,11 @@ class Talky1Link(
         val doppione: Boolean
     ) {
         val pcm = ByteArrayOutputStream()
+        /** Null finche' non arriva il primo pezzo, poi se si sente subito o quando gli altri hanno finito. */
+        var dalVivo: Boolean? = null
     }
+
+    private class Voce(val pcm: ByteArray, val talker: String)
 
     private class Relay(val trasmissione: Trasmissione, val pcm: ByteArray, val from: String, val at: Long)
 
@@ -102,7 +114,9 @@ class Talky1Link(
         val peer: CrossPlatformPeer,
         val socket: Socket,
         private val writer: TalkyFrameWriter,
-        val generation: Long
+        val generation: Long,
+        /** Le versioni fino alla 1.8.2 non rispondono AUDIO_ACK. */
+        val acks: Boolean
     ) {
         var inArrivo: InArrivo? = null
         private val outbox = LinkedBlockingQueue<Array<out ByteArray>>(OUTBOX_LIMIT)
@@ -117,6 +131,8 @@ class Talky1Link(
         }
 
         private fun lostWhileTalking(reason: String) = onNet {
+            // Chiusa da noi: non e' una voce persa.
+            if (links[peer.uid]?.contains(this) != true) return@onNet
             if (talking?.reaches(socket) == true) listener.voiceLost(reason)
             drop(this)
         }
@@ -136,6 +152,8 @@ class Talky1Link(
     /** La nostra trasmissione: stesse connessioni dal META all'AUDIO_END. */
     inner class Talk internal constructor() {
         private var targets: List<Link> = emptyList()
+        private var id = ""
+        private var bytes = 0
 
         internal fun reaches(socket: Socket) = targets.any { it.socket === socket }
 
@@ -144,6 +162,7 @@ class Talky1Link(
             val trasmissione = Trasmissione.nuova(uid, deviceName.take(NAME_LIMIT), links.keys)
             // Se ci torna indietro da un ponte non va suonato a chi l'ha detto.
             memoria.segna(trasmissione.id)
+            id = trasmissione.id
             val meta = encode(
                 TalkyMessage.audioMeta(
                     byteCount = CHUNK_BYTES,
@@ -157,17 +176,37 @@ class Talky1Link(
         }
 
         fun frame(pcm: ByteArray) {
-            if (pcm.isNotEmpty()) onNet { targets.forEach { it.send(pcm) } }
+            if (pcm.isNotEmpty()) onNet {
+                bytes += pcm.size
+                targets.forEach { it.send(pcm) }
+            }
         }
 
         fun end() = onNet {
             val end = encode(TalkyMessage.audioEnd())
             targets.forEach { it.send(end) }
             if (talking === this) talking = null
+            awaitAcks()
             val cutoff = System.nanoTime() - TimeUnit.SECONDS.toNanos(RELAY_MAX_WAIT_SECONDS)
             waitingRelays.filter { it.at >= cutoff }.forEach(::relay)
             waitingRelays.clear()
         }
+
+        private fun awaitAcks() {
+            val peers = targets.filter { it.acks && links[it.peer.uid] != null }.mapTo(HashSet()) { it.peer.uid }
+            if (bytes == 0 || peers.isEmpty()) return
+            unconfirmed[id] = peers
+            // Due minuti di voce su una rete lenta ci mettono: si aspetta in proporzione, come su iPhone.
+            net.schedule({
+                if (unconfirmed.remove(id) != null) listener.voiceUnconfirmed("no answer")
+            }, 30L + bytes / 100_000, TimeUnit.SECONDS)
+        }
+    }
+
+    private fun confirmed(id: String, peerUid: String) {
+        val missing = unconfirmed[id] ?: return
+        missing.remove(peerUid)
+        if (missing.isEmpty()) unconfirmed.remove(id)
     }
 
     /** Apre la porta di ascolto e la restituisce. [bindTo] serve alle prove su localhost. */
@@ -224,6 +263,7 @@ class Talky1Link(
         dialing.clear()
         failures.clear()
         waitingRelays.clear()
+        unconfirmed.clear()
         talking = null
         listener.failed(null, null)
         publish()
@@ -255,6 +295,7 @@ class Talky1Link(
         io.execute {
             val socket = Socket()
             try {
+                prepare(socket)
                 socket.connect(InetSocketAddress(peer.host, peer.port), HANDSHAKE_TIMEOUT_MS)
                 handshake(socket, peer)
             } catch (error: Exception) {
@@ -291,7 +332,7 @@ class Talky1Link(
             socket.soTimeout = 0
             val link = net.submit<Link?> {
                 dialed?.let { dialing.remove(it.uid) }
-                install(peer, socket, writer, generationAtStart)
+                install(peer, socket, writer, generationAtStart, acks = hello.fields[TalkyProtocol.Keys.ACK] == "1")
             }.get()
             if (link == null) socket.close() else read(link, input)
         } catch (error: Exception) {
@@ -313,10 +354,10 @@ class Talky1Link(
         }
     }
 
-    private fun install(peer: CrossPlatformPeer, socket: Socket, writer: TalkyFrameWriter, since: Long): Link? {
+    private fun install(peer: CrossPlatformPeer, socket: Socket, writer: TalkyFrameWriter, since: Long, acks: Boolean): Link? {
         val current = PeerChannelPolicy.matchesSnapshot(channel, generation, peer.channel, since)
         if (!current || peer.uid == uid || isFull(peer.uid)) return null
-        val link = Link(peer, socket, writer, since)
+        val link = Link(peer, socket, writer, since, acks)
         val alive = links.getOrPut(peer.uid) { mutableListOf() }
         // Con iPhone, Mac e Android ci si chiama a vicenda: le connessioni si
         // tengono tutte, perche' l'altro lato puo' chiuderne una qualsiasi. Si
@@ -380,16 +421,24 @@ class Talky1Link(
             }
             TalkyMessageType.AUDIO_META -> {
                 // Un messaggio rimasto aperto (flusso senza AUDIO_END) si chiude qui.
-                conclude(link)
+                conclude(link, whole = false)
                 val trasmissione = Trasmissione.daCampi(message.fields)
-                link.inArrivo = InArrivo(
+                val current = InArrivo(
                     trasmissione = trasmissione,
                     flusso = message.fields[TalkyProtocol.Keys.STREAM] == "1",
                     attesi = message.fields[TalkyProtocol.Keys.BYTE_COUNT]?.toIntOrNull() ?: 0,
                     doppione = trasmissione != null && !memoria.inizia(trasmissione.id)
                 )
+                link.inArrivo = current
+                // Gia' qui da un'altra strada: chi l'ha mandato non deve crederlo perso.
+                if (current.doppione && trasmissione != null) {
+                    if (memoria.arrivato(trasmissione.id)) ack(link, trasmissione)
+                    // L'altra copia e' a meta': se si interrompe, chi l'ha mandato non riceve un si' falso.
+                    else net.schedule({ if (memoria.arrivato(trasmissione.id)) ack(link, trasmissione) }, 10, TimeUnit.SECONDS)
+                }
             }
             TalkyMessageType.AUDIO_END -> conclude(link)
+            TalkyMessageType.AUDIO_ACK -> message.fields[TalkyProtocol.Keys.MSG_ID]?.let { confirmed(it, link.peer.uid) }
             TalkyMessageType.INVITE -> link.send(encode(TalkyMessage(TalkyMessageType.ACCEPT)))
             TalkyMessageType.HEARTBEAT, TalkyMessageType.ACCEPT -> Unit
         }
@@ -398,8 +447,12 @@ class Talky1Link(
     private fun audio(link: Link, frame: ByteArray) {
         val current = link.inArrivo
         if (current?.doppione == true) return
-        listener.voice(frame, talker(link, current))
-        if (current == null) return
+        if (current == null) return listener.voice(frame, talker(link, null))
+        val dalVivo = current.dalVivo ?: turno.prende(current).also { current.dalVivo = it }
+        if (dalVivo) {
+            turno.parla(current)
+            listener.voice(frame, talker(link, current))
+        }
         val room = TalkyProtocol.MAX_MESSAGE_BYTES - current.pcm.size()
         if (room > 0) current.pcm.write(frame, 0, minOf(room, frame.size))
         if (!current.flusso && current.pcm.size() >= current.attesi) conclude(link)
@@ -409,7 +462,11 @@ class Talky1Link(
     private fun talker(link: Link, message: InArrivo?): String =
         message?.trasmissione?.nomeOrigine?.ifEmpty { null } ?: link.peer.name
 
-    private fun conclude(link: Link) {
+    private fun ack(link: Link, trasmissione: Trasmissione?) {
+        if (trasmissione?.vuoleRicevuta == true) link.send(encode(TalkyMessage.audioAck(trasmissione.id)))
+    }
+
+    private fun conclude(link: Link, whole: Boolean = true) {
         val done = link.inArrivo ?: return
         link.inArrivo = null
         if (done.doppione || done.pcm.size() == 0) {
@@ -417,8 +474,11 @@ class Talky1Link(
             return
         }
         val pcm = done.pcm.toByteArray()
+        if (done.dalVivo == true) turno.lascia(done) else turno.aspetta(Voce(pcm, talker(link, done)))
+        passaIlTurno()
         listener.heard(talker(link, done), pcm)
         val trasmissione = done.trasmissione ?: return
+        if (whole) ack(link, trasmissione)
         // Da qui le altre copie sono doppioni; prima no, perche' se questa si
         // fosse interrotta una copia intera da un altro ponte doveva passare.
         memoria.completa(trasmissione.id)
@@ -426,6 +486,12 @@ class Talky1Link(
         val relay = Relay(trasmissione, pcm, link.peer.uid, System.nanoTime())
         // Mai dentro il nostro flusso: si aspetta che il tasto venga lasciato.
         if (talking == null) relay(relay) else waitingRelays.add(relay)
+    }
+
+    private fun passaIlTurno() {
+        turno.pronte().forEach { listener.voice(it.pcm, it.talker) }
+        // Chi ha il turno puo' sparire senza chiudere: si riguarda.
+        if (turno.aspettaQualcuno) net.schedule(::passaIlTurno, 1, TimeUnit.SECONDS)
     }
 
     private fun relay(relay: Relay) {
@@ -456,6 +522,8 @@ class Talky1Link(
     private fun abandon(link: Link) {
         val left = link.inArrivo ?: return
         link.inArrivo = null
+        turno.lascia(left)
+        passaIlTurno()
         if (!left.doppione) left.trasmissione?.let { memoria.abbandona(it.id) }
     }
 
@@ -466,6 +534,9 @@ class Talky1Link(
         link.close()
         if (alive.isNotEmpty()) return
         links.remove(link.peer.uid)
+        val waiting = unconfirmed.filterValues { link.peer.uid in it }.keys
+        waiting.forEach { confirmed(it, link.peer.uid) }
+        if (waiting.isNotEmpty()) listener.voiceUnconfirmed("left")
         listener.log("link down ${link.peer.name}")
         publish()
         // Era un collegamento vero: serie nuova.

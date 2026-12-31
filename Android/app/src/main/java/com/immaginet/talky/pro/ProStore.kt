@@ -89,6 +89,7 @@ object ProStore {
     private var deferredChange = false
     // Google Play non dice quale prodotto e' fallito: si ricorda l'ultimo chiesto.
     private var asked: Offer? = null
+    private val acknowledging = mutableSetOf<String>()
 
     /** Da chiamare una volta sola all'avvio, sul thread principale; le chiamate successive non fanno niente. */
     fun start(context: Context) {
@@ -210,7 +211,7 @@ object ProStore {
                     } else {
                         Log.w(TAG, "Billing setup: ${result.responseCode} ${result.debugMessage}")
                         counter.update { it.copy(status = ShopStatus.UNAVAILABLE) }
-                        Faults.report(Fault.STORE_EMPTY, "setup ${result.responseCode}")
+                        if (isOurs(result)) Faults.report(Fault.STORE_EMPTY, "setup ${result.responseCode}")
                     }
                 }
             }
@@ -235,7 +236,7 @@ object ProStore {
                 val params = QueryProductDetailsParams.newBuilder().setProductList(products).build()
                 billing.queryProductDetailsAsync(params) { result, response ->
                     val found = if (result.responseCode == BillingResponseCode.OK) response.productDetailsList else emptyList()
-                    if (found.size < offers.size) {
+                    if (found.size < offers.size && isOurs(result)) {
                         Faults.report(Fault.STORE_EMPTY, "$type ${offers.size - found.size} missing, code ${result.responseCode}")
                     }
                     main.post { stock(type, offers, found) }
@@ -334,7 +335,7 @@ object ProStore {
             else -> {
                 Log.w(TAG, "Purchase: ${result.responseCode} ${result.debugMessage}")
                 trackPurchase("purchase_failed", asked, mapOf("code" to result.responseCode.toString()))
-                Faults.report(Fault.PURCHASE_FAILED, "code ${result.responseCode}")
+                if (isOurs(result)) Faults.report(Fault.PURCHASE_FAILED, "code ${result.responseCode}")
                 outcome.value = Notice.FAILED
             }
         }
@@ -376,15 +377,33 @@ object ProStore {
         }
     }
 
-    // Senza conferma entro tre giorni Google Play rimborsa: se fallisce si
-    // riprova alla lettura successiva degli acquisti.
+    /** Falso se Google Play non risponde o su questo telefono non c'e': Talky non ci puo' fare niente. */
+    private fun isOurs(result: BillingResult) = result.responseCode !in setOf(
+        BillingResponseCode.SERVICE_DISCONNECTED, BillingResponseCode.SERVICE_UNAVAILABLE,
+        BillingResponseCode.NETWORK_ERROR, BillingResponseCode.BILLING_UNAVAILABLE
+    )
+
+    // Senza conferma entro tre giorni Google Play rimborsa: si insiste per un
+    // minuto, poi si riprova alla lettura successiva degli acquisti.
     private fun acknowledge(purchase: Purchase) {
         if (purchase.purchaseState != Purchase.PurchaseState.PURCHASED || purchase.isAcknowledged) return
-        val params = AcknowledgePurchaseParams.newBuilder().setPurchaseToken(purchase.purchaseToken).build()
+        if (acknowledging.add(purchase.purchaseToken)) acknowledge(purchase.purchaseToken, listOf(2L, 10L, 60L))
+    }
+
+    private fun acknowledge(token: String, waits: List<Long>) {
+        val params = AcknowledgePurchaseParams.newBuilder().setPurchaseToken(token).build()
         client?.acknowledgePurchase(params) { result ->
-            if (result.responseCode != BillingResponseCode.OK) {
-                Log.w(TAG, "Acknowledge: ${result.responseCode} ${result.debugMessage}")
-                Faults.report(Fault.PURCHASE_FAILED, "acknowledge ${result.responseCode}")
+            main.post {
+                val wait = waits.firstOrNull()
+                if (result.responseCode == BillingResponseCode.OK) {
+                    acknowledging.remove(token)
+                } else if (wait != null) {
+                    main.postDelayed({ acknowledge(token, waits.drop(1)) }, wait * 1_000)
+                } else {
+                    acknowledging.remove(token)
+                    Log.w(TAG, "Acknowledge: ${result.responseCode} ${result.debugMessage}")
+                    Faults.report(Fault.PURCHASE_FAILED, "acknowledge ${result.responseCode}")
+                }
             }
         }
     }

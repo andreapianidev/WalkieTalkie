@@ -171,6 +171,8 @@ final class AdManager: ObservableObject {
         #endif
 
         // 3. SDK init
+        // Altrimenti ogni annuncio sceglie la sessione audio per conto suo, e la voce o la radio tacciono a schermo bloccato.
+        MobileAds.shared.audioVideoManager.isAudioSessionApplicationManaged = true
         Task { _ = await MobileAds.shared.start() }
         isInitialized = true
 

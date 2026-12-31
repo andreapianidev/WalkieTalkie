@@ -29,7 +29,6 @@ import com.immaginet.talky.R
 import com.immaginet.talky.ads.AdManager
 import com.immaginet.talky.ads.RewardAdCard
 import com.immaginet.talky.contact.ContactSection
-import com.immaginet.talky.firebase.FirebaseManager
 import com.immaginet.talky.pro.Ownership
 import com.immaginet.talky.pro.ProStore
 import com.immaginet.talky.service.TalkerAlerts

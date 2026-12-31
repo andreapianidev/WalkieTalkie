@@ -8,22 +8,10 @@
     <string name="app_starting">Memulakan Talky…</string>
     <string name="channel_private">Peribadi</string>
     <string name="channel_private_caps">PERIBADI</string>
-    <string name="private_dialog_title">Saluran berkata laluan</string>
-    <string name="private_dialog_body">Gunakan kata laluan yang sama pada iPhone, Mac dan Android untuk memasuki saluran yang sama.</string>
-    <string name="private_dialog_password">Kata laluan</string>
-    <string name="private_dialog_password_hint">Sekurang-kurangnya %1$d aksara</string>
     <string name="private_dialog_warning">Saluran memisahkan peranti pada rangkaian setempat, tetapi trafik TALKY1 tidak disulitkan.</string>
-    <string name="private_dialog_join">Sertai</string>
-    <string name="private_dialog_cancel">Batal</string>
     <string name="ptt_hint_ready">Tahan untuk bercakap</string>
     <string name="peers_empty">Menunggu iPhone, Mac atau Android pada rangkaian Wi-Fi yang sama.</string>
-    <string name="log_title">Log</string>
-    <string name="radio_select_station">Pilih satu stesen</string>
     <string name="radio_buffering">Memuatkan…</string>
-    <string name="radio_prev">Sebelum</string>
-    <string name="radio_stop">Henti</string>
-    <string name="radio_next">Seterus</string>
-    <string name="radio_stations_count">Stesen (%1$d)</string>
     <string name="status_advertising">Kelihatan · sedang mencari</string>
     <string name="status_stopped">Berhenti</string>
 

@@ -14,7 +14,7 @@ import SwiftUI
 /// include i Localizable.strings dell'app, quindi mappiamo qui le poche stringhe
 /// utente-facing in base al Locale corrente del sistema. Italiano, inglese,
 /// spagnolo, malese, cinese tradizionale, indonesiano e polacco.
-enum WalkieWidgetL10n {
+enum WidgetL10n {
     static let listening    = pick(it: "In ascolto", en: "Listening", es: "Escuchando", ms: "Mendengar", zh: "正在收聽", id: "Mendengarkan", pl: "Słuchasz", de: "Hört zu", fr: "À l'écoute", ja: "受信中", ko: "수신 중", pt: "Ouvindo", th: "กำลังฟัง", tr: "Dinleniyor", vi: "Đang nghe", zhHans: "正在收听")
     static let allListening = pick(it: "Tutti in ascolto", en: "All listening", es: "Todos escuchando", ms: "Semua mendengar", zh: "全員收聽", id: "Semua mendengarkan", pl: "Wszyscy słuchają", de: "Alle hören zu", fr: "Tous à l'écoute", ja: "全員が受信中", ko: "모두 수신 중", pt: "Todos ouvindo", th: "ทุกคนกำลังฟัง", tr: "Herkes dinliyor", vi: "Mọi người đang nghe", zhHans: "全员收听")
     static func talking(_ name: String) -> String {
@@ -37,21 +37,13 @@ enum WalkieWidgetL10n {
     private static func pick(it: String, en: String, es: String, ms: String, zh: String, id: String, pl: String,
                              de: String, fr: String, ja: String, ko: String, pt: String, th: String, tr: String,
                              vi: String, zhHans: String) -> String {
-        let code: String
-        let script: String
-        if #available(iOS 16, *) {
-            code = Locale.current.language.languageCode?.identifier ?? "en"
-            script = Locale.current.language.script?.identifier ?? ""
-        } else {
-            code = Locale.current.languageCode ?? "en"
-            script = Locale.current.scriptCode ?? ""
-        }
-        switch code.lowercased() {
+        let language = Locale.current.language
+        switch language.languageCode?.identifier.lowercased() {
         case "it": return it
         case "es": return es
         case "ms": return ms
         // Il cinese semplificato prima cadeva sul tradizionale.
-        case "zh": return script == "Hans" ? zhHans : zh
+        case "zh": return language.script?.identifier == "Hans" ? zhHans : zh
         case "id": return id
         case "pl": return pl
         case "de": return de
@@ -67,7 +59,6 @@ enum WalkieWidgetL10n {
     }
 }
 
-@available(iOS 16.2, *)
 struct WalkieActivityWidget: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: WalkieActivityAttributes.self) { context in
@@ -123,7 +114,6 @@ struct WalkieActivityWidget: Widget {
 
 // MARK: - Lock Screen
 
-@available(iOS 16.2, *)
 private struct WalkieLockScreenView: View {
     let state: WalkieActivityAttributes.ContentState
 
@@ -166,7 +156,7 @@ private struct WalkieLockScreenView: View {
 
     private var peerSummary: String {
         if state.peerNames.isEmpty {
-            return WalkieWidgetL10n.peerCount(state.connectedPeerCount)
+            return WidgetL10n.peerCount(state.connectedPeerCount)
         }
         let first = state.peerNames.prefix(2).joined(separator: ", ")
         let extra = state.connectedPeerCount - min(2, state.peerNames.count)
@@ -176,7 +166,6 @@ private struct WalkieLockScreenView: View {
 
 // MARK: - Expanded regions
 
-@available(iOS 16.2, *)
 private struct WalkieLeadingView: View {
     let state: WalkieActivityAttributes.ContentState
     var body: some View {
@@ -198,7 +187,7 @@ private struct WalkieLeadingView: View {
                     .font(.system(size: 13, weight: .bold, design: .rounded))
                     .foregroundStyle(.white)
                     .lineLimit(1)
-                Text(WalkieWidgetL10n.peerCount(state.connectedPeerCount))
+                Text(WidgetL10n.peerCount(state.connectedPeerCount))
                     .font(.system(size: 10, design: .rounded))
                     .foregroundStyle(.white.opacity(0.6))
             }
@@ -206,7 +195,6 @@ private struct WalkieLeadingView: View {
     }
 }
 
-@available(iOS 16.2, *)
 private struct WalkieTrailingView: View {
     let state: WalkieActivityAttributes.ContentState
     var body: some View {
@@ -214,13 +202,12 @@ private struct WalkieTrailingView: View {
     }
 }
 
-@available(iOS 16.2, *)
 private struct WalkieCenterView: View {
     let state: WalkieActivityAttributes.ContentState
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             if state.peerNames.isEmpty {
-                Text(WalkieWidgetL10n.listening)
+                Text(WidgetL10n.listening)
                     .font(.system(size: 12, design: .rounded))
                     .foregroundStyle(.white.opacity(0.7))
             } else {
@@ -236,7 +223,7 @@ private struct WalkieCenterView: View {
                     }
                 }
                 if state.connectedPeerCount > state.peerNames.count {
-                    Text(WalkieWidgetL10n.plusOthers(state.connectedPeerCount - state.peerNames.count))
+                    Text(WidgetL10n.plusOthers(state.connectedPeerCount - state.peerNames.count))
                         .font(.system(size: 10, design: .rounded))
                         .foregroundStyle(.white.opacity(0.5))
                 }
@@ -246,7 +233,6 @@ private struct WalkieCenterView: View {
     }
 }
 
-@available(iOS 16.2, *)
 private struct WalkieBottomView: View {
     let state: WalkieActivityAttributes.ContentState
     var body: some View {
@@ -257,7 +243,7 @@ private struct WalkieBottomView: View {
                 Image(systemName: "ear")
                     .font(.system(size: 11, weight: .semibold))
                     .foregroundStyle(.green)
-                Text(WalkieWidgetL10n.allListening)
+                Text(WidgetL10n.allListening)
                     .font(.system(size: 11, weight: .semibold, design: .rounded))
                     .foregroundStyle(.white.opacity(0.7))
             }
@@ -267,7 +253,6 @@ private struct WalkieBottomView: View {
 
 // MARK: - Helpers
 
-@available(iOS 16.2, *)
 private struct ConnectionPill: View {
     let count: Int
     let talking: Bool
@@ -288,7 +273,6 @@ private struct ConnectionPill: View {
     }
 }
 
-@available(iOS 16.2, *)
 private struct TalkerBanner: View {
     let name: String
     var body: some View {
@@ -303,7 +287,7 @@ private struct TalkerBanner: View {
             }
             .font(.system(size: 12, weight: .bold))
             .foregroundStyle(.red)
-            Text(WalkieWidgetL10n.talking(name))
+            Text(WidgetL10n.talking(name))
                 .font(.system(size: 12, weight: .semibold, design: .rounded))
                 .foregroundStyle(.white)
                 .lineLimit(1)

@@ -52,7 +52,6 @@ enum Theme: String, CaseIterable, Codable, Identifiable {
     var displayName: String      { metadata.displayNameKey.localized }
     var isProLocked: Bool        { metadata.isProLocked }
     var iconName: String         { metadata.iconName }
-    var customFontName: String?  { metadata.customFontName }
     var soundPackID: String?     { metadata.soundPackID }
 
     var backgroundPrimary: Color { metadata.backgroundPrimary }
@@ -60,7 +59,6 @@ enum Theme: String, CaseIterable, Codable, Identifiable {
     var textPrimary: Color       { metadata.textPrimary }
     var textSecondary: Color     { metadata.textSecondary }
     var backgroundStyle: ThemeBackgroundStyle { metadata.backgroundStyle }
-    var cardStyle: ThemeCardStyle             { metadata.cardStyle }
     var gradientTop: Color?      { metadata.gradientTop }
     var gradientBottom: Color?   { metadata.gradientBottom }
     var accentGlow: Color?       { metadata.accentGlow }

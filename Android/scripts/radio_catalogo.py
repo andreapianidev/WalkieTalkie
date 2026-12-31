@@ -9,7 +9,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ANDROID = Path(__file__).resolve().parent.parent
-SWIFT = ANDROID.parent / "WalkieTalkie/RadioManager.swift"
+SWIFT = ANDROID.parent / "Shared/RealRadio/RadioManager.swift"
 KOTLIN = ANDROID / "app/src/main/java/com/immaginet/talky/radio/RadioCatalog.kt"
 SECURITY = ANDROID / "app/src/main/res/xml/network_security_config.xml"
 

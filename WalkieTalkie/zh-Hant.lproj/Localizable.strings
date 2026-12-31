@@ -32,8 +32,6 @@
 "disconnected_from_device" = "已與 %@ 斷開連接";
 "incoming_transmission" = "接收傳輸";
 "receiving_audio_message" = "正在接收音訊訊息";
-"background_scan" = "背景掃描";
-"scanning_for_devices" = "正在掃描附近的裝置";
 "notifications" = "通知";
 "enable_notifications" = "啟用通知";
 "disable_notifications" = "停用通知";
@@ -42,9 +40,6 @@
 "notifications_activated_message" = "您現在將收到裝置偵測和傳輸的通知";
 
 // MARK: - Battery Status
-"charging" = "充電中";
-"full" = "已充滿";
-"unplugged" = "未插電";
 
 // MARK: - Main Interface
 "radio_fm" = "世界電台";
@@ -82,7 +77,6 @@
 "connection_time" = "連接時間";
 "active_connections" = "活躍連接";
 "no_recommendations" = "目前沒有建議。性能是最佳的！";
-"too_many_connections_warning" = "連接過多 (%d) - 考慮限制在 6-8 個以獲得最佳性能";
 
 // MARK: - Radio
 "station" = "電台";
@@ -93,17 +87,14 @@
 "scanning" = "掃描中…";
 
 // MARK: - Connections View
-"connections_title" = "連接";
 "manage_connections" = "管理對講機連接";
 "connected_devices" = "已連接的裝置";
-"scanning_in_progress" = "掃描進行中…";
 "offline" = "離線";
 "online" = "線上";
 "advertising" = "廣播中";
 "browsing" = "瀏覽中";
 "on" = "開啟";
 "off" = "關閉";
-"connected_devices_count" = "已連接裝置";
 "no_devices_connected" = "無裝置連接";
 "devices_nearby_hint" = "請確認其他裝置就在附近、已開啟 App，並連到同一個 Wi-Fi 網路";
 "connected" = "已連接";
@@ -113,7 +104,6 @@
 "disconnect_confirmation" = "您確定要斷開所有裝置的連接嗎？";
 
 // MARK: - Explore View
-"explore_title" = "探索";
 "scan_nearby_devices" = "掃描附近裝置";
 "detected_devices" = "偵測到的裝置";
 "no_devices_detected" = "未偵測到裝置";
@@ -123,13 +113,10 @@
 "available" = "可用";
 "tap_plus_to_invite" = "點 + 向 iPhone 或 iPad 送出請求，對方必須接受。Mac 和 Android 會自動連線。";
 "send_connection_request" = "送出連接請求";
-"invitation_sent" = "請求已送出";
 
 // MARK: - Settings View
-"settings_title" = "設定";
 "configure_app" = "配置您的應用程式";
 "audio" = "音訊";
-"background_audio_description" = "使用期間的背景音訊";
 "haptic_feedback" = "觸覺回饋";
 "vibration_on_buttons" = "按下按鈕時震動";
 "auto_connect" = "自動連接";
@@ -159,10 +146,6 @@
 "view_performance" = "查看性能統計";
 
 // MARK: - Background Audio
-"background_playback" = "背景播放";
-"background_playback_description" = "當應用程式在背景時繼續播放電台";
-"now_playing" = "正在播放";
-"control_center_info" = "從控制中心和鎖定畫面控制播放";
 
 // MARK: - Appearance
 "appearance" = "外觀";
@@ -183,7 +166,6 @@
 "audio_transmission_error" = "音訊傳輸錯誤，請再試一次。";
 
 // MARK: - Errors
-"no_connected_peers" = "無連接的裝置";
 
 // MARK: - Onboarding
 
@@ -294,6 +276,7 @@
 
 // Private channels
 "private_channels.title" = "私人頻道";
+"channel.public" = "公共頻道";
 "private_channels.close" = "關閉";
 "private_channels.channel_fallback" = "頻道";
 "private_channels.public_state_title" = "您處於公開模式";
@@ -590,11 +573,7 @@
 "onboarding_start_title" = "你想從哪裡開始？";
 "onboarding_start_solo" = "我一個人";
 "whats_new_title" = "Talky %@ 新功能";
-"whats_new_poc" = "現在在 POC 頻道裡不只能聽，還能說話。";
-"whats_new_rooms" = "憑邀請進入的私人房間，遠方的朋友也能一起說話。需要網際網路。";
-"whats_new_widgets" = "適用於主畫面的新小工具和新控制項目。";
 "whats_new_pairing" = "連線協助：如果找不到另一支手機，Talky 會告訴你要檢查什麼以及如何邀請對方。";
-"whats_new_try" = "試試在 POC 上說話";
 
 /* Onboarding: un solo permesso, il microfono */
 "onboarding_mic_description" = "用於在對講機上講話。沒有它，CB 直播和電台也能用。";

@@ -13,6 +13,7 @@ class Talky1LinkTest {
     fun `TALKY1 conversation with scripted phones`() {
         val voice = mutableListOf<Int>()
         val heard = mutableListOf<Pair<String, Int>>()
+        val lost = mutableListOf<String>()
         val listener = object : Talky1Link.Listener {
             override fun peersChanged(visible: List<CrossPlatformPeer>, connected: Int) = Unit
             override fun voice(pcm: ByteArray, talker: String) {
@@ -24,6 +25,10 @@ class Talky1LinkTest {
             }
 
             override fun failed(peer: CrossPlatformPeer?, motivo: Motivo?) = Unit
+            override fun voiceUnconfirmed(reason: String) {
+                lost.add(reason)
+            }
+
             override fun log(line: String) = Unit
         }
         val link = Talky1Link("bbbbbbbb-kotlin", "Telefono Kotlin", "public", listener)
@@ -51,6 +56,7 @@ class Talky1LinkTest {
                     "FRAMES" -> repeat(3) { talk?.frame(ByteArray(4096) { (1 + it % 2).toByte() }) }
                     "TALK_END" -> talk?.end()
                     "CHANNEL" -> link.reset(words[2])
+                    "LOST" -> assertEquals(words[2].toInt(), lost.size)
                     "END" -> return@forEachLine
                 }
                 replies.appendLine("done")
@@ -66,11 +72,13 @@ class Talky1LinkTest {
         assertEquals(report.toString(), 0, phones.waitFor())
         // Ogni messaggio intero una volta sola: senza ponte, il doppione, quattro
         // col ponte, il flusso di tre pezzi, i due minuti, quello durante il nostro, quello intero
-        // dopo la copia interrotta.
+        // dopo la copia interrotta, e prima i due delle ricevute e i due detti insieme.
         assertEquals(
-            listOf(4096, 4096, 4096, 4096, 4096, 4096, 4096 * 3, 120 * 96_000 / 4096 * 4096, 4096, 4096 * 2),
+            listOf(4096, 4096, 4096, 4096, 4096, 4096, 4096 * 3, 120 * 96_000 / 4096 * 4096, 4096, 4096, 4096, 4096 * 2, 4096, 4096 * 2),
             heard.map { it.second }
         )
+        // Il secondo dei due insieme arriva in un pezzo solo, a turno finito.
+        assertEquals(false, 2048 in voice)
         // Chi ha parlato e' il nome d'origine, non chi ha fatto da tramite.
         assertEquals("Prova è 📻", heard[0].first)
         assertEquals("Chi parla", heard[1].first)

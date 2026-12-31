@@ -17,6 +17,5 @@
     <string name="pro_perk_themes_detail">무전기의 모든 색상 테마.</string>
     <string name="pro_perk_widgets_detail">실제 SFI, Kp, 밴드 데이터를 보여 주는 전파 상태와 태양 및 밴드 위젯.</string>
     <string name="pro_perk_widgets_where">홈 화면을 길게 누르고 위젯을 탭한 뒤 Talky를 검색하세요</string>
-    <string name="ads_privacy_choices">개인정보 보호 선택</string>
     <string name="ads_reward_unavailable">지금은 볼 수 있는 동영상이 없습니다. 나중에 다시 시도하세요.</string>
 </resources>

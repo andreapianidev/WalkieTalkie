@@ -17,6 +17,5 @@
     <string name="pro_perk_themes_detail">Все цветовые темы рации.</string>
     <string name="pro_perk_widgets_detail">Виджеты «Прохождение» и «Солнце и диапазоны» с настоящими данными SFI, Kp и диапазонов.</string>
     <string name="pro_perk_widgets_where">Удерживайте главный экран, нажмите «Виджеты» и найдите Talky</string>
-    <string name="ads_privacy_choices">Настройки конфиденциальности</string>
     <string name="ads_reward_unavailable">Сейчас нет доступного видео. Попробуйте позже.</string>
 </resources>

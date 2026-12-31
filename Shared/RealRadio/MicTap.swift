@@ -1,5 +1,9 @@
 import AVFoundation
 
+nonisolated enum MicProblem: Int, Error {
+    case noInput = 1, noEncoder
+}
+
 extension AVAudioInputNode {
     /// Quello che il microfono produce adesso. `outputFormat` puo' restare a 48 kHz mentre l'ingresso
     /// vero lavora a 16 o 24 kHz (cuffie Bluetooth) o a 44,1: aprire il tap con quello chiude l'app.

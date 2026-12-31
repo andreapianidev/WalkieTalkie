@@ -476,6 +476,9 @@ final class LiveRadio: ObservableObject {
         if let kiwi {
             if !isScanning { player.flush() }
             Task { await kiwi.tune(t) }
+        } else if case .refused = state {
+            // Caduta senza rete: cambiare canale e' un modo di riprovare.
+            connectHF(fresh: true)
         }
     }
 
@@ -918,6 +921,19 @@ final class LiveRadio: ObservableObject {
     }
 
     private func hfFailed(_ problem: LiveProblem, refused: Bool) {
+        // Senza rete fallirebbero tutti in un attimo: si aspetta, e si torna sullo stesso ricevitore.
+        if !Faults.shared.isOnline {
+            state = .connecting
+            let gen = generation
+            Task { [weak self] in
+                while !Faults.shared.isOnline {
+                    try? await Task.sleep(for: .seconds(1))
+                    guard let self, self.generation == gen else { return }
+                }
+                self?.connectHF(fresh: false)
+            }
+            return
+        }
         // La voce trovata e' caduta con il suo ricevitore: se ne cerca un'altra.
         if hunt == .voice {
             findVoice(on: huntGround)
@@ -1021,10 +1037,19 @@ final class LiveRadio: ObservableObject {
     private func openMic(systemSession: Bool) {
         guard isTalking, let sink = micFeed else { return }
         micWaiting = false
-        if !mic.start(systemSession: systemSession, bitRate: micBitRate, { sink.yield($0) }) {
-            Faults.shared.report(.micFailed, room == nil ? "poc" : "room")
-            stopTalking()
+        mic.onLost = { [weak self] error in
+            Task { @MainActor [weak self] in self?.micLost(error) }
         }
+        do {
+            try mic.start(systemSession: systemSession, bitRate: micBitRate) { sink.yield($0) }
+        } catch {
+            micLost(error)
+        }
+    }
+
+    private func micLost(_ error: Error) {
+        Faults.shared.report(.micFailed, room == nil ? "poc" : "room", error)
+        stopTalking()
     }
 
     /// iOS ha attivato la sessione audio di Push to Talk.
@@ -1172,6 +1197,15 @@ final class LiveRadio: ObservableObject {
             connectPOC()
         } else {
             start(.poc)
+        }
+    }
+
+    /// Nella stanza ma senza collegamento, finiti i tentativi: si rientra da soli appena serve.
+    func rejoinRoom() {
+        guard let room, band == .poc else { return }
+        switch state {
+        case .refused(.down), .dropped, .idle: joinRoom(room)
+        default: break
         }
     }
 

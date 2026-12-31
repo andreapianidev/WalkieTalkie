@@ -6,6 +6,9 @@
 
 import SwiftUI
 import AppKit
+import Combine
+import FirebaseCore
+import FirebaseCrashlytics
 
 /// Bootstrap di lancio: StoreKit, volume radio, permesso microfono, link di rete
 /// e auto-ripresa radio. Deve girare UNA volta per esecuzione dell'app — legarlo
@@ -19,7 +22,31 @@ final class AppBootstrap {
     /// quando l'app e' partita. Letto qui perche' AppBootstrap nasce al lancio.
     let primaSessione = !SettingsManager.shared.hasSeenOnboarding
 
+    private var bag: Set<AnyCancellable> = []
+
     private init() {}
+
+    /// Prima di tutto il resto: un crash all'avvio si deve vedere. Senza Analytics: sul Mac niente statistiche.
+    func reportCrashes() {
+        #if !DEBUG
+        // Senza, AppKit ingoia le eccezioni e Crashlytics non le vede.
+        UserDefaults.standard.register(defaults: ["NSApplicationCrashOnExceptions": true])
+        FirebaseApp.configure()
+        #endif
+        Faults.shared.deliver { $0.record(detail: $1, code: $2) }
+    }
+
+    /// Radio e ascolto dal vivo escono dalle stesse casse: chi parte ferma l'altro.
+    private func keepOneSound() {
+        let radio = RadioManager.shared
+        let live = LiveRadio.shared
+        live.$band.filter { $0 != nil }
+            .sink { _ in if radio.isPlaying { radio.pauseRadio() } }
+            .store(in: &bag)
+        radio.$isPlaying.removeDuplicates().filter { $0 }
+            .sink { _ in if live.isOn { live.stop() } }
+            .store(in: &bag)
+    }
 
     func runOnce() async {
         guard !didRun else { return }
@@ -32,14 +59,16 @@ final class AppBootstrap {
         // Ascolto dal vivo: 10 minuti gratis al giorno, SCAN compreso.
         LiveRadio.shared.proGate = { IAPManager.shared.isProUser }
         LiveRadio.shared.onSolidListen = { ReviewPrompt.shared.recordListening() }
-        await IAPManager.shared.bootstrap()
+        keepOneSound()
         radio.setVolume(settings.radioVolume)
         engine.refreshMicPermission()
+        // Prima del catalogo: i prezzi con la rete lenta ci mettono molto, il walkie non deve aspettarli.
         // Al primo avvio la rete parte a onboarding finito: la richiesta di macOS
         // sulla rete locale non deve coprire la prima pagina.
         if settings.autoStartNetwork, settings.hasSeenOnboarding {
             engine.start()
         }
+        await IAPManager.shared.bootstrap()
         // Auto-ripresa radio (impostazione utente) oppure launch argument
         // `-mac_autoplay_radio YES` (screenshot/demo).
         if settings.autoResumeRadio || UserDefaults.standard.bool(forKey: "mac_autoplay_radio") {
@@ -77,6 +106,8 @@ struct macTalkyApp: App {
     /// il pattern supportato per `MenuBarExtra(isInserted:)` (un binding a
     /// @StateObject qui non materializza la status item su macOS 26+).
     @AppStorage("mac_show_menubar_extra") private var menuBarInserted = true
+
+    init() { AppBootstrap.shared.reportCrashes() }
 
     var body: some Scene {
         WindowGroup(id: "main") {

@@ -8,22 +8,10 @@
     <string name="app_starting">Talky başlatılıyor…</string>
     <string name="channel_private">Özel</string>
     <string name="channel_private_caps">ÖZEL</string>
-    <string name="private_dialog_title">Parolalı kanal</string>
-    <string name="private_dialog_body">Aynı kanala girmek için iPhone, Mac ve Android\'de aynı parolayı kullan.</string>
-    <string name="private_dialog_password">Parola</string>
-    <string name="private_dialog_password_hint">En az %1$d karakter</string>
     <string name="private_dialog_warning">Kanal, yerel ağdaki katılımcıları ayırır ama TALKY1 trafiği şifrelenmez.</string>
-    <string name="private_dialog_join">Katıl</string>
-    <string name="private_dialog_cancel">İptal</string>
     <string name="ptt_hint_ready">Konuşmak için basılı tut</string>
     <string name="peers_empty">Aynı Wi-Fi ağında bir iPhone, Mac ya da Android bekleniyor.</string>
-    <string name="log_title">Günlük</string>
-    <string name="radio_select_station">Bir istasyon seç</string>
     <string name="radio_buffering">Yükleniyor…</string>
-    <string name="radio_prev">Önceki</string>
-    <string name="radio_stop">Durdur</string>
-    <string name="radio_next">Sonraki</string>
-    <string name="radio_stations_count">İstasyonlar (%1$d)</string>
     <string name="status_advertising">Görünür · aranıyor</string>
     <string name="status_stopped">Durduruldu</string>
 

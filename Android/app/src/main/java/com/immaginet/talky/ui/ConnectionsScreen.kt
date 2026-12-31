@@ -24,8 +24,6 @@ import com.immaginet.talky.ads.AdBanner
 import com.immaginet.talky.net.CrossPlatformPeer
 import com.immaginet.talky.ui.theme.LocalPalette
 
-private const val LOG_LINES = 20
-
 @Composable
 fun ConnectionsScreen(
     peers: List<CrossPlatformPeer>,

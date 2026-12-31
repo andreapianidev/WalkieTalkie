@@ -32,8 +32,6 @@
 "disconnected_from_device" = "Diputuskan dari %@";
 "incoming_transmission" = "Penghantaran Masuk";
 "receiving_audio_message" = "Menerima mesej audio";
-"background_scan" = "Imbasan Latar Belakang";
-"scanning_for_devices" = "Mengimbas peranti berdekatan";
 "notifications" = "Pemberitahuan";
 "enable_notifications" = "Dayakan Pemberitahuan";
 "disable_notifications" = "Lumpuhkan Pemberitahuan";
@@ -42,9 +40,6 @@
 "notifications_activated_message" = "Anda kini akan menerima pemberitahuan untuk pengesanan peranti dan penghantaran";
 
 // MARK: - Battery Status
-"charging" = "Mengecas";
-"full" = "Penuh";
-"unplugged" = "Tidak Dipasang";
 
 // MARK: - Main Interface
 "radio_fm" = "Radio Dunia";
@@ -82,7 +77,6 @@
 "connection_time" = "Masa Sambungan";
 "active_connections" = "Sambungan Aktif";
 "no_recommendations" = "Tiada cadangan pada masa ini. Prestasi adalah optimum!";
-"too_many_connections_warning" = "Terlalu banyak sambungan (%d) - Pertimbangkan untuk mengehadkan kepada 6-8 untuk prestasi optimum";
 
 // MARK: - Radio
 "station" = "Stesen";
@@ -93,17 +87,14 @@
 "scanning" = "Mengimbas...";
 
 // MARK: - Connections View
-"connections_title" = "Sambungan";
 "manage_connections" = "Urus sambungan walkie talkie";
 "connected_devices" = "Peranti yang disambung";
-"scanning_in_progress" = "Imbasan sedang berlangsung...";
 "offline" = "Luar Talian";
 "online" = "Dalam Talian";
 "advertising" = "Mengiklan";
 "browsing" = "Melayari";
 "on" = "HIDUP";
 "off" = "MATI";
-"connected_devices_count" = "Peranti Disambung";
 "no_devices_connected" = "Tiada peranti disambung";
 "devices_nearby_hint" = "Pastikan peranti lain berdekatan dengan aplikasi dibuka dan pada rangkaian Wi-Fi yang sama";
 "connected" = "Disambung";
@@ -113,7 +104,6 @@
 "disconnect_confirmation" = "Adakah anda pasti mahu memutuskan sambungan dari semua peranti?";
 
 // MARK: - Explore View
-"explore_title" = "Terokai";
 "scan_nearby_devices" = "Imbas peranti berdekatan";
 "detected_devices" = "Peranti Dikesan";
 "no_devices_detected" = "Tiada peranti dikesan";
@@ -123,13 +113,10 @@
 "available" = "Tersedia";
 "tap_plus_to_invite" = "Ketik + untuk menghantar permintaan kepada iPhone atau iPad; peranti satu lagi mesti menerimanya. Mac dan Android bersambung secara automatik.";
 "send_connection_request" = "Hantar permintaan sambungan";
-"invitation_sent" = "Permintaan dihantar";
 
 // MARK: - Settings View
-"settings_title" = "Tetapan";
 "configure_app" = "Konfigurasi aplikasi anda";
 "audio" = "Audio";
-"background_audio_description" = "Audio latar belakang semasa penggunaan";
 "haptic_feedback" = "Maklum Balas Haptik";
 "vibration_on_buttons" = "Getaran apabila menekan butang";
 "auto_connect" = "Sambung Auto";
@@ -159,10 +146,6 @@
 "view_performance" = "Lihat Statistik Prestasi";
 
 // MARK: - Background Audio
-"background_playback" = "Main Latar Belakang";
-"background_playback_description" = "Teruskan main radio apabila aplikasi di latar belakang";
-"now_playing" = "Sedang Dimainkan";
-"control_center_info" = "Kawal main dari Pusat Kawalan dan skrin kunci";
 
 // MARK: - Appearance
 "appearance" = "Penampilan";
@@ -183,7 +166,6 @@
 "audio_transmission_error" = "Ralat penghantaran audio. Sila cuba lagi.";
 
 // MARK: - Errors
-"no_connected_peers" = "Tiada peranti disambung";
 
 // MARK: - Onboarding
 
@@ -294,6 +276,7 @@
 
 // Private channels
 "private_channels.title" = "Saluran peribadi";
+"channel.public" = "Saluran awam";
 "private_channels.close" = "Tutup";
 "private_channels.channel_fallback" = "Saluran";
 "private_channels.public_state_title" = "Anda dalam mod awam";
@@ -590,11 +573,7 @@
 "onboarding_start_title" = "Anda mahu mula dari mana?";
 "onboarding_start_solo" = "Saya seorang diri";
 "whats_new_title" = "Apa yang baharu dalam Talky %@";
-"whats_new_poc" = "Di saluran POC kini anda boleh bercakap, bukan sekadar mendengar.";
-"whats_new_rooms" = "Bilik peribadi dengan jemputan, untuk bercakap dengan kawan yang jauh juga. Perlukan internet.";
-"whats_new_widgets" = "Widget baharu untuk Skrin Utama dan kawalan baharu.";
 "whats_new_pairing" = "Bantuan sambungan: jika telefon lain tidak muncul, Talky memberitahu apa yang perlu disemak dan cara menjemputnya.";
-"whats_new_try" = "Cuba bercakap di POC";
 
 /* Onboarding: un solo permesso, il microfono */
 "onboarding_mic_description" = "Diperlukan untuk bercakap melalui walkie. CB secara langsung dan radio tetap berfungsi tanpanya.";

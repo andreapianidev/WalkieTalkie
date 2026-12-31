@@ -50,13 +50,34 @@ class AudioManager: ObservableObject {
     @Published private(set) var isSounding = false
     
     private init() {
-        setupAudioSession()
         checkAudioPermission()
+        NotificationCenter.default.addObserver(forName: .AVAudioEngineConfigurationChange, object: nil, queue: .main) { [weak self] note in
+            let motore = note.object as AnyObject
+            MainActor.assumeIsolated { self?.uscitaCambiata(motore) }
+        }
+        NotificationCenter.default.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: .main) { [weak self] _ in
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { self?.chiudiSeFerma() }
+        }
+    }
+
+    /// Cuffie collegate o staccate a meta' messaggio: iOS ferma il motore, il resto si sente dall'uscita nuova.
+    private func uscitaCambiata(_ motore: AnyObject) {
+        guard let engine = playbackAudioEngine, engine === motore else { return }
+        do {
+            try engine.start()
+            if isSounding { playbackPlayerNode?.playIfRunning() }
+        } catch {
+            Faults.shared.report(.voiceNotPlayed, "walkie device changed", error)
+        }
+        chiudiSeFerma()
     }
     
     // MARK: - Audio Session Setup
     
-    private func setupAudioSession() {
+    /// Al primo telefono collegato, non all'avvio: aprire Talky fermava la musica di altre app. E non al
+    /// messaggio, che partirebbe in ritardo.
+    func prendiSessione() {
+        guard RadioManager.shared.currentStation == nil else { return }
         do {
             let audioSession = AVAudioSession.sharedInstance()
             try audioSession.setCategory(.playAndRecord, 
@@ -152,6 +173,7 @@ class AudioManager: ObservableObject {
         guard !player.isPlaying else { return }
         if Double(framesInCoda) / sampleRate >= Coda.preroll {
             avvioRitardato?.cancel()
+            avvioRitardato = nil
             player.playIfRunning()
         } else if avvioRitardato == nil {
             let avvio = DispatchWorkItem { [weak self] in
@@ -190,6 +212,7 @@ class AudioManager: ObservableObject {
         engine.mainMixerNode.outputVolume = 0
         #endif
         do {
+            try AVAudioSession.sharedInstance().setActive(true)
             try engine.start()
         } catch {
             logger.logAudioError(error, context: "Avvio engine di riproduzione")

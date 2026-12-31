@@ -8,22 +8,10 @@
     <string name="app_starting">Talky wird gestartet…</string>
     <string name="channel_private">Privat</string>
     <string name="channel_private_caps">PRIVAT</string>
-    <string name="private_dialog_title">Kanal mit Passwort</string>
-    <string name="private_dialog_body">Nutze auf iPhone, Mac und Android dasselbe Passwort, um in denselben Kanal zu kommen.</string>
-    <string name="private_dialog_password">Passwort</string>
-    <string name="private_dialog_password_hint">Mindestens %1$d Zeichen</string>
     <string name="private_dialog_warning">Der Kanal trennt die Teilnehmer im lokalen Netzwerk, der TALKY1-Verkehr ist aber nicht verschlüsselt.</string>
-    <string name="private_dialog_join">Beitreten</string>
-    <string name="private_dialog_cancel">Abbrechen</string>
     <string name="ptt_hint_ready">Zum Sprechen gedrückt halten</string>
     <string name="peers_empty">Warte auf ein iPhone, einen Mac oder ein Android im selben WLAN.</string>
-    <string name="log_title">Log</string>
-    <string name="radio_select_station">Wähle einen Sender</string>
     <string name="radio_buffering">Puffern…</string>
-    <string name="radio_prev">Zurück</string>
-    <string name="radio_stop">Stopp</string>
-    <string name="radio_next">Weiter</string>
-    <string name="radio_stations_count">Sender (%1$d)</string>
     <string name="status_advertising">Sichtbar · Suche läuft</string>
     <string name="status_stopped">Gestoppt</string>
 

@@ -1,12 +1,12 @@
 //creato da Andrea Piani - 22/05/26 - https://www.andreapiani.com - IAPManager.swift
-//  WalkieTalkie
-//
-//  Created by Andrea Piani on 22/05/26.
-//
+//  Talky (iOS e Mac)
 
 import Foundation
 import StoreKit
 import Combine
+#if os(iOS)
+import FirebaseAnalytics
+#endif
 
 /// Gestisce gli acquisti in-app (StoreKit 2) per Talky Pro e per il themes pack.
 /// Singleton @MainActor che espone lo stato dell'abbonamento e del pack temi
@@ -37,9 +37,12 @@ final class IAPManager: ObservableObject {
     /// Le View possono osservarlo per aggiornare l'UI dei badge "PRO" sui temi.
     @Published var hasThemesPack: Bool = false
 
-    /// Acquisto "per sempre" posseduto. Distinto da `isProUser` — che è vero
-    /// anche per gli abbonati — perché la paywall deve poter dire "è già tuo"
-    /// invece di riproporre un acquisto.
+    /// True se l'utente ha comprato Talky Pro una volta per sempre.
+    ///
+    /// Distinto da `isProUser` — che è vero anche per gli abbonati — perché la
+    /// paywall deve poter dire "già tuo, per sempre" invece di riproporre
+    /// l'acquisto, e perché a un abbonato ha senso mostrare il lifetime mentre
+    /// a chi l'ha già comprato no.
     @Published var hasLifetime: Bool = false
 
     // MARK: - Private
@@ -55,11 +58,11 @@ final class IAPManager: ObservableObject {
     /// per validare l'accesso senza importare IAPManager.
     private static let fastBootThemesPackKey = "fastboot_hasThemesPack"
 
-    /// Stessa chiave usata da iOS: i due target condividono il bundle id e
-    /// quindi il valore ha lo stesso significato su entrambe le piattaforme.
+    /// Bridge fast-boot per l'acquisto a vita. iPhone e Mac hanno lo stesso bundle id: le tre chiavi
+    /// vogliono dire la stessa cosa su tutti e due.
     private static let fastBootLifetimeKey = "fastboot_hasLifetime"
 
-    #if DEBUG && targetEnvironment(simulator)
+    #if DEBUG && os(iOS)
     private var debugSimulatedProOverride: Bool? = nil
     #endif
 
@@ -149,112 +152,70 @@ final class IAPManager: ObservableObject {
                 logger.logError(error, context: "IAPManager.loadMissingProducts")
             }
         }
+        let missing = ProductID.allIDs.count - products.count
+        if missing > 0 { Faults.shared.report(.storeEmpty, "\(missing) missing") }
     }
 
     // MARK: - Purchase
 
-    /// Avvia l'acquisto di una subscription. Ritorna `true` se l'acquisto
-    /// si conclude con successo (verificato), `false` se cancellato o pending.
+    /// Vero se l'acquisto si conclude ed e' verificato, falso se annullato o in attesa.
     func purchase(_ product: Product) async throws -> Bool {
-        logger.logInfo("IAPManager: purchase_initiated \(product.id)")
+        try await buy(product, event: "purchase")
+    }
 
+    func purchaseThemesPack() async throws -> Bool {
+        guard let product = products.first(where: { $0.id == ProductID.themesPackID }) else {
+            track("themes_pack_purchase_failed", ["error": "product_not_loaded"])
+            Faults.shared.report(.storeEmpty, "themes pack")
+            throw NSError(domain: "IAPManager", code: -1, userInfo: [NSLocalizedDescriptionKey: "Themes pack product not loaded"])
+        }
+        return try await buy(product, event: "themes_pack_purchase")
+    }
+
+    private func buy(_ product: Product, event: String) async throws -> Bool {
+        track(event + "_initiated", ["product_id": product.id])
         awaitsApproval = false
         isLoading = true
         defer { isLoading = false }
 
         do {
-            let result = try await product.purchase()
-
-            switch result {
-            case .success(let verification):
-                switch verification {
-                case .verified(let transaction):
-                    await record(transaction)
-
-                    logger.logInfo("IAPManager: purchase_completed \(product.id)")
-                    return true
-
-                case .unverified(_, let error):
-                    logger.logError(error, context: "IAPManager: unverified transaction")
-                    throw error
-                }
-
+            switch try await product.purchase() {
+            case .success(.verified(let transaction)):
+                await record(transaction)
+                #if os(iOS)
+                // Firebase does not see StoreKit 2 purchases by itself: without
+                // this its revenue only counts renewals.
+                Analytics.logTransaction(transaction)
+                #endif
+                track(event + "_completed", ["product_id": product.id, "revenue": NSDecimalNumber(decimal: product.price).doubleValue])
+                return true
+            case .success(.unverified(_, let error)):
+                throw error
             case .userCancelled:
-                logger.logInfo("IAPManager: utente ha annullato l'acquisto \(product.id)")
+                track(event + "_cancelled", ["product_id": product.id])
                 return false
-
             case .pending:
                 awaitsApproval = true
-                logger.logInfo("IAPManager: purchase pending per \(product.id)")
+                track(event + "_pending", ["product_id": product.id])
                 return false
-
             @unknown default:
-                logger.logWarning("IAPManager: purchase result sconosciuto per \(product.id)")
+                logger.logWarning("IAPManager: esito sconosciuto per \(product.id)")
                 return false
             }
         } catch {
+            track(event + "_failed", ["product_id": product.id, "error": error.localizedDescription])
             logger.logError(error, context: "IAPManager.purchase")
+            Faults.shared.report(.purchaseFailed, product.id, error)
             throw error
         }
     }
 
-    /// Avvia l'acquisto del themes pack (non-consumable one-shot).
-    /// Stesso flusso di `purchase(_:)` ma logga eventi Firebase dedicati
-    /// (`themes_pack_*`) e su successo flagga `hasThemesPack = true`.
-    ///
-    /// - Returns: `true` se acquisto verificato; `false` se cancellato/pending.
-    /// - Throws: errore se il prodotto non è disponibile o non verificato.
-    func purchaseThemesPack() async throws -> Bool {
-        guard let product = products.first(where: { $0.id == ProductID.themesPackID }) else {
-            let error = NSError(
-                domain: "IAPManager",
-                code: -1,
-                userInfo: [NSLocalizedDescriptionKey: "Themes pack product not loaded"]
-            )
-            logger.logError(error, context: "IAPManager.purchaseThemesPack: product not loaded")
-            throw error
-        }
-
-        logger.logInfo("IAPManager: themes_pack_purchase_initiated")
-
-        awaitsApproval = false
-        isLoading = true
-        defer { isLoading = false }
-
-        do {
-            let result = try await product.purchase()
-
-            switch result {
-            case .success(let verification):
-                switch verification {
-                case .verified(let transaction):
-                    await record(transaction)
-
-                    logger.logInfo("IAPManager: themes_pack_purchase_completed")
-                    return true
-
-                case .unverified(_, let error):
-                    logger.logError(error, context: "IAPManager.purchaseThemesPack: unverified")
-                    throw error
-                }
-
-            case .userCancelled:
-                logger.logInfo("IAPManager: utente ha annullato l'acquisto themes pack")
-                return false
-
-            case .pending:
-                awaitsApproval = true
-                logger.logInfo("IAPManager: themes pack purchase pending")
-                return false
-
-            @unknown default:
-                logger.logWarning("IAPManager: themes pack purchase result sconosciuto")
-                return false
-            }
-        } catch {
-            logger.logError(error, context: "IAPManager.purchaseThemesPack")
-            throw error
-        }
+    /// Le statistiche le ha solo l'iPhone: sul Mac resta il registro di sistema.
+    private func track(_ event: String, _ details: [String: Any]) {
+        #if os(iOS)
+        Analytics.logEvent(event, parameters: details)
+        #endif
+        logger.logInfo("IAPManager: \(event) \(details["product_id"] ?? "")")
     }
 
     // MARK: - Restore
@@ -267,13 +228,13 @@ final class IAPManager: ObservableObject {
         await updateEntitlements()
 
         if let active = activeSubscription {
-            logger.logInfo("IAPManager: subscription_restored \(active.id)")
+            track("subscription_restored", ["product_id": active.id])
         } else {
             logger.logInfo("IAPManager: restorePurchases completato (nessun abbonamento attivo)")
         }
 
         if hasThemesPack {
-            logger.logInfo("IAPManager: themes pack ripristinato")
+            track("themes_pack_restored", [:])
         }
     }
 
@@ -307,41 +268,42 @@ final class IAPManager: ObservableObject {
             }
             owned = OwnedPurchases(listed: listed, others: justBought.values.map(OwnedPurchases.Purchase.init) + latest)
         }
+        #if DEBUG && os(iOS)
+        // La scelta Free/Pro dell'avvio vale gia' qui: assegnare prima il
+        // valore vero e poi quello simulato farebbe ricaricare i widget due volte.
+        let isPro = debugSimulatedProOverride ?? owned.pro
+        #else
         let isPro = owned.pro
+        #endif
         let packOwned = owned.themes
         let lifetimeOwned = owned.lifetime
         let foundActiveProduct = products.first { $0.id == owned.subscriptionID }
+
+        // Prima i valori salvati, poi i @Published: chi ascolta `$isProUser`
+        // viene avvisato prima del cambio e legge il permesso da questi
+        // (LivePassManager.hasLiveExtras). Nell'ordine inverso la radio ferma
+        // per i minuti finiti non ripartiva subito dopo l'acquisto di Pro.
+        UserDefaults.standard.set(isPro, forKey: Self.fastBootKey)
+        UserDefaults.standard.set(packOwned, forKey: Self.fastBootThemesPackKey)
+        UserDefaults.standard.set(lifetimeOwned, forKey: Self.fastBootLifetimeKey)
 
         self.isProUser = isPro
         self.activeSubscription = foundActiveProduct
         self.hasThemesPack = packOwned
         self.hasLifetime = lifetimeOwned
 
-        UserDefaults.standard.set(isPro, forKey: Self.fastBootKey)
-        UserDefaults.standard.set(packOwned, forKey: Self.fastBootThemesPackKey)
-        UserDefaults.standard.set(lifetimeOwned, forKey: Self.fastBootLifetimeKey)
-
-        logger.logInfo("IAPManager: updateEntitlements isProUser=\(isPro) product=\(foundActiveProduct?.id ?? "nil") hasThemesPack=\(packOwned)")
-
-        #if DEBUG && targetEnvironment(simulator)
-        if let override = debugSimulatedProOverride {
-            self.isProUser = override
-            UserDefaults.standard.set(override, forKey: Self.fastBootKey)
-            logger.logInfo("IAPManager: DEBUG override applicato in updateEntitlements → isProUser=\(override)")
-        }
-        #endif
+        logger.logInfo("IAPManager: updateEntitlements isProUser=\(isPro) product=\(foundActiveProduct?.id ?? "nil") hasThemesPack=\(packOwned) hasLifetime=\(lifetimeOwned)")
     }
 
-    /// Alias di compatibilità: mantiene l'API precedente al refactor entitlements.
-    func updateSubscriptionStatus() async {
-        await updateEntitlements()
-    }
+    #if DEBUG && os(iOS)
+    /// Vero dopo la scelta Free/Pro dell'avviso di avvio: finche' l'avviso e'
+    /// su, niente fogli sopra (ContentView, foglio Novita').
+    var debugTierChosen: Bool { debugSimulatedProOverride != nil }
 
-    #if DEBUG && targetEnvironment(simulator)
     func applyDebugSimulatedTier(isPro: Bool) {
         debugSimulatedProOverride = isPro
-        self.isProUser = isPro
         UserDefaults.standard.set(isPro, forKey: Self.fastBootKey)
+        self.isProUser = isPro
         logger.logInfo("IAPManager DEBUG override: simulazione tier=\(isPro ? "PRO" : "FREE")")
     }
     #endif

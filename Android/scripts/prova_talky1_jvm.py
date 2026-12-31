@@ -44,10 +44,10 @@ def decodifica(payload):
 
 
 class Telefono:
-    def __init__(self, sock, uid, nome="Prova", canale="public"):
+    def __init__(self, sock, uid, nome="Prova", canale="public", **altro):
         self.sock, self.uid = sock, uid
         self.sock.settimeout(5)
-        self.manda(riga("HELLO", uid=uid, name=nome, channel=canale))
+        self.manda(riga("HELLO", uid=uid, name=nome, channel=canale, **altro))
         self.saluto = decodifica(self.ricevi())
 
     def manda(self, payload):
@@ -229,6 +229,64 @@ while uno.prossimo(0.5) is not None:
     pass
 while due.prossimo(0.5) is not None:
     pass
+
+# Le ricevute: chi le chiede le ha a messaggio intero e per i doppioni, chi non le chiede no.
+esito(campi.get("ack") == "1", "nell'HELLO dice di saper rispondere")
+chiesto = ponte(A, ttl="1", ack="1")
+uno.voce(pcm, **chiesto)
+r = decodifica(uno.prossimo(3) or b"")
+esito(r == ("AUDIO_ACK", {"msgId": chiesto["msgId"]}), "risponde a un messaggio intero")
+due.voce(pcm, **chiesto)
+r = decodifica(due.prossimo(3) or b"")
+esito(r == ("AUDIO_ACK", {"msgId": chiesto["msgId"]}), "risponde anche a un doppione")
+uno.voce(pcm, **ponte(A, ttl="1"))
+esito(uno.prossimo(0.7) is None, "a chi non la chiede non risponde")
+
+# Chi ha detto di saper rispondere e se ne va senza farlo: il messaggio non risulta consegnato.
+sa = chiama("5a5a5a5a-prova", ack="1")
+time.sleep(0.3)
+chiedi("TALK_BEGIN")
+chiedi("FRAMES")
+chiedi("TALK_END")
+detto = [decodifica(f) for f in iter(lambda: sa.prossimo(0.7), None)]
+metas = [m for m in detto if m and m[0] == "AUDIO_META"]
+esito(len(metas) == 1 and metas[0][1].get("ack") == "1", "nel nostro messaggio chiede la ricevuta")
+sa.manda(riga("AUDIO_ACK", msgId=metas[0][1]["msgId"]))
+time.sleep(0.3)
+sa.chiudi()
+time.sleep(0.3)
+chiedi("LOST 0")
+sa = chiama("5a5a5a5a-prova", ack="1")
+time.sleep(0.3)
+chiedi("TALK_BEGIN")
+chiedi("FRAMES")
+chiedi("TALK_END")
+sa.chiudi()
+time.sleep(0.5)
+chiedi("LOST 1")
+for t in (uno, due, tre):
+    while t.prossimo(0.5) is not None:
+        pass
+
+# Due che parlano insieme: i pezzi non si alternano, il secondo si sente intero dopo il primo.
+def inizio(telefono, origine):
+    telefono.manda(riga("AUDIO_META", byteCount="4096", sampleRate="48000", channels="1", encoding="pcm_s16le",
+                        **ponte(origine, ttl="1", stream="1")))
+
+
+inizio(uno, A)
+uno.manda(pcm)
+time.sleep(0.2)
+inizio(tre, C)
+tre.manda(pcm[:2048])
+time.sleep(0.1)
+uno.manda(pcm)
+tre.manda(pcm[:2048])
+time.sleep(0.1)
+uno.manda(riga("AUDIO_END"))
+time.sleep(0.1)
+tre.manda(riga("AUDIO_END"))
+time.sleep(0.2)
 
 # Una copia interrotta a meta' non blocca quella intera da un'altra strada.
 interrotto = ponte(C)

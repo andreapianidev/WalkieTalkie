@@ -244,7 +244,7 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
 
         // Configura Crashlytics
         Crashlytics.crashlytics().setCrashlyticsCollectionEnabled(true)
-        Faults.shared.deliver { FirebaseManager.record($0, detail: $1, code: $2) }
+        Faults.shared.deliver { $0.record(detail: $1, code: $2) }
 
         // Configura Firebase Manager e traccia l'avvio dell'app
         let firebaseManager = FirebaseManager.shared

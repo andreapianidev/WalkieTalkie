@@ -10,7 +10,6 @@ import MultipeerConnectivity
 struct ConnectionsView: View {
     @ObservedObject var multipeerManager: MultipeerManager
     @State private var showingDisconnectAlert = false
-    @State private var selectedPeer: MCPeerID?
     
     var body: some View {
         // Su iPhone 8/SE la colonna e' piu' alta dello spazio sopra la tab bar:

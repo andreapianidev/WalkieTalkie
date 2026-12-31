@@ -18,8 +18,6 @@ internal class FullScreenSlot<T : Any>(
     private var failedAt = 0L
     private var waiting: MutableList<() -> Unit>? = null
 
-    val isLoading: Boolean get() = waiting != null
-
     /** [onDone] scatta quando la richiesta torna, con o senza annuncio. */
     fun load(force: Boolean = false, onDone: () -> Unit = {}) {
         discardIfExpired()

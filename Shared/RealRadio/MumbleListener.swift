@@ -142,6 +142,7 @@ actor MumbleListener {
     /// Il canale che il custode ha dato alla stanza.
     private var roomChannel: String?
     private var inRoom = false
+    private var closed = false
 
     init(target: MumbleLiveChannel, username: String, room: TalkyRoom? = nil) {
         self.target = room?.target ?? target
@@ -159,6 +160,7 @@ actor MumbleListener {
 
     func connect() async {
         await logon()
+        guard !closed else { return }
         tasks.append(Task { [weak self] in
             while !Task.isCancelled {
                 try? await Task.sleep(for: .milliseconds(200))
@@ -168,6 +170,7 @@ actor MumbleListener {
     }
 
     func disconnect() {
+        closed = true
         tasks.forEach { $0.cancel() }
         tasks = []
         hangUp()

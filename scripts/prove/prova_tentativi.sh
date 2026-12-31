@@ -26,7 +26,7 @@ xcrun swiftc -O -o "$uscita/resta/prove" \
 mkdir "$uscita/paywall"
 cp scripts/prove/paywall_prove.swift "$uscita/paywall/main.swift"
 xcrun swiftc -O -o "$uscita/paywall/prove" \
-  WalkieTalkie/IAP/IAPProducts.swift WalkieTalkie/IAP/PianiPaywall.swift Shared/Tour/PaywallFocus.swift \
+  Shared/App/IAPProducts.swift WalkieTalkie/IAP/PianiPaywall.swift Shared/Tour/PaywallFocus.swift \
   Shared/Tour/{ProPerks,OwnedPurchases}.swift Shared/RealRadio/LiveTypes.swift \
   "$uscita/paywall/main.swift"
 "$uscita/paywall/prove"

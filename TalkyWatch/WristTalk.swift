@@ -17,6 +17,8 @@ nonisolated final class WristTalk: @unchecked Sendable {
     private var converter: AVAudioConverter?
     private var spoken: [Float] = []
     private var onVoice: ((Data) -> Void)?
+    private var recorded = 0
+    private var heardSound = false
 
     private let mouth = AVAudioEngine()
     private let player = AVAudioPlayerNode()
@@ -52,9 +54,14 @@ nonisolated final class WristTalk: @unchecked Sendable {
             let input = ear.inputNode
             let format = input.inputFormat(forBus: 0)
             guard format.sampleRate > 0, format.channelCount > 0,
-                  let converter = AVAudioConverter(from: format, to: wire) else { return false }
+                  let converter = AVAudioConverter(from: format, to: wire) else {
+                Faults.shared.report(.micFailed, "no input")
+                return false
+            }
             self.converter = converter
             spoken = []
+            recorded = 0
+            heardSound = false
             onVoice = packet
             input.removeTap(onBus: 0)
             input.installTap(onBus: 0, bufferSize: 2048, format: format) { [weak self] buffer, _ in
@@ -65,6 +72,7 @@ nonisolated final class WristTalk: @unchecked Sendable {
                 try ear.start()
                 return true
             } catch {
+                Faults.shared.report(.micFailed, "engine", error)
                 input.removeTap(onBus: 0)
                 onVoice = nil
                 return false
@@ -89,6 +97,7 @@ nonisolated final class WristTalk: @unchecked Sendable {
             if !spoken.isEmpty { onVoice?(WristVoice.pack(spoken)) }
             spoken = []
             onVoice = nil
+            if recorded > Int(WristVoice.rate), !heardSound { Faults.shared.report(.micSilent, "room") }
         }
     }
 
@@ -121,7 +130,10 @@ nonisolated final class WristTalk: @unchecked Sendable {
             return given ? nil : buffer
         }
         guard let voice = out.floatChannelData?[0] else { return }
-        spoken += UnsafeBufferPointer(start: voice, count: Int(out.frameLength))
+        let fresh = UnsafeBufferPointer(start: voice, count: Int(out.frameLength))
+        spoken += fresh
+        recorded += fresh.count
+        if !heardSound { heardSound = fresh.contains { $0 != 0 } }
         while spoken.count >= WristVoice.packetFrames {
             onVoice(WristVoice.pack(spoken.prefix(WristVoice.packetFrames)))
             spoken.removeFirst(WristVoice.packetFrames)
@@ -143,7 +155,12 @@ nonisolated final class WristTalk: @unchecked Sendable {
             if !mouth.isRunning {
                 guard takeSession() else { return }
                 mouth.prepare()
-                guard (try? mouth.start()) != nil else { return }
+                do {
+                    try mouth.start()
+                } catch {
+                    Faults.shared.report(.voiceNotPlayed, "room", error)
+                    return
+                }
             }
             arrivals += 1
             let mine = arrivals
@@ -207,6 +224,7 @@ nonisolated final class WristTalk: @unchecked Sendable {
             try session.setActive(true)
             return true
         } catch {
+            Faults.shared.report(.micFailed, "session", error)
             return false
         }
     }

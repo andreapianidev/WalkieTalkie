@@ -168,38 +168,56 @@ nonisolated final class MumbleMic: @unchecked Sendable {
     /// deve mettere, perche' con `.playback` (lasciata dalla radio) l'ingresso
     /// del microfono non ha canali.
     /// `bitRate`: quello che sta sotto la banda del server (ServerSync).
-    func start(systemSession: Bool = false, bitRate: Int = 32_000, _ packet: @escaping (Data) -> Void) -> Bool {
-        queue.sync {
+    func start(systemSession: Bool = false, bitRate: Int = 32_000, _ packet: @escaping (Data) -> Void) throws {
+        try queue.sync {
             #if os(iOS)
             let session = AVAudioSession.sharedInstance()
             if session.category != .playAndRecord {
-                try? session.setCategory(.playAndRecord, mode: .default,
-                                         options: [.defaultToSpeaker, .allowBluetoothHFP, .allowBluetoothA2DP])
+                try session.setCategory(.playAndRecord, mode: .default,
+                                        options: [.defaultToSpeaker, .allowBluetoothHFP, .allowBluetoothA2DP])
             }
-            if !systemSession { try? session.setActive(true) }
+            if !systemSession { try session.setActive(true) }
             #endif
             if encoder == nil || encoderBitRate != bitRate {
                 encoder = OpusEncoder(bitRate: bitRate)
                 encoderBitRate = bitRate
             }
-            guard encoder != nil else { return false }
-            onPacket = packet
+            guard encoder != nil else { throw MicProblem.noEncoder }
             pending = []
-            let node = engine.inputNode
-            guard let format = node.micFormat else { return false }
-            converter = AVAudioConverter(from: format, to: target)
-            do {
-                try node.tapMic(format: format) { [weak self] buffer, _ in
-                    self?.queue.async { self?.ingest(buffer) }
+            try openEngine()
+            onPacket = packet
+        }
+    }
+
+    /// Cuffie collegate o staccate mentre si parla: il motore si ferma da solo e il formato puo' cambiare.
+    /// Si riapre sul microfono nuovo; se non si riesce il passaggio si chiude, invece di restare aperto e muto.
+    var onLost: (@Sendable (Error) -> Void)?
+
+    init() {
+        NotificationCenter.default.addObserver(forName: .AVAudioEngineConfigurationChange, object: engine, queue: nil) { [weak self] _ in
+            self?.queue.async {
+                guard let self, self.onPacket != nil, !self.engine.isRunning else { return }
+                do { try self.openEngine() } catch {
+                    self.onPacket = nil
+                    self.onLost?(error)
                 }
-                engine.prepare()
-                try engine.start()
-                return true
-            } catch {
-                node.removeTap(onBus: 0)
-                onPacket = nil
-                return false
             }
+        }
+    }
+
+    private func openEngine() throws {
+        let node = engine.inputNode
+        guard let format = node.micFormat else { throw MicProblem.noInput }
+        converter = AVAudioConverter(from: format, to: target)
+        do {
+            try node.tapMic(format: format) { [weak self] buffer, _ in
+                self?.queue.async { self?.ingest(buffer) }
+            }
+            engine.prepare()
+            try engine.start()
+        } catch {
+            node.removeTap(onBus: 0)
+            throw error
         }
     }
 

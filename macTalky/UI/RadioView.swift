@@ -234,20 +234,21 @@ struct RadioView: View {
                             .foregroundStyle(Talky.amber)
                             .shadow(color: Talky.amberDeep.opacity(0.6), radius: 6)
                             .lineLimit(1)
-                        Text(radio.isBuffering
-                             ? MacString.tuning.text
+                        Text(radio.unavailable ? MacString.streamUnavailable.text
+                             : radio.isBuffering ? MacString.tuning.text
                              : "\(station.genre.uppercased()) · \(station.countryName.uppercased())")
                             .font(.vfd(9))
                             .spaziata(1.4)
-                            .foregroundStyle(Talky.dim)
+                            .foregroundStyle(radio.unavailable ? Talky.alarm : Talky.dim)
+                            .lineLimit(1)
                     } else {
                         Text(MacString.standby.text)
                             .font(.vfd(15, weight: .bold))
                             .foregroundStyle(Talky.dim)
-                        Text(radio.lastError ?? MacString.selectStation.text)
+                        Text(MacString.selectStation.text)
                             .font(.vfd(9))
                             .spaziata(1.4)
-                            .foregroundStyle(radio.lastError == nil ? Talky.dim : Talky.alarm)
+                            .foregroundStyle(Talky.dim)
                             .lineLimit(1)
                     }
                 }

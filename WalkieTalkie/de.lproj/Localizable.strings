@@ -32,8 +32,6 @@
 "disconnected_from_device" = "Von %@ getrennt";
 "incoming_transmission" = "Eingehende Übertragung";
 "receiving_audio_message" = "Audionachricht wird empfangen";
-"background_scan" = "Hintergrundsuche";
-"scanning_for_devices" = "Suche nach Geräten in der Nähe";
 "notifications" = "Mitteilungen";
 "enable_notifications" = "Mitteilungen aktivieren";
 "disable_notifications" = "Mitteilungen deaktivieren";
@@ -42,9 +40,6 @@
 "notifications_activated_message" = "Du erhältst ab jetzt Mitteilungen zu gefundenen Geräten und Übertragungen";
 
 // MARK: - Battery Status
-"charging" = "Lädt";
-"full" = "Voll";
-"unplugged" = "Nicht angeschlossen";
 
 // MARK: - Main Interface
 "radio_fm" = "Weltradio";
@@ -97,7 +92,6 @@
 "no_recommendations" = "Derzeit keine Empfehlungen. Die Leistung ist optimal!";
 "full_report" = "Vollständiger Bericht";
 "close" = "Schließen";
-"too_many_connections_warning" = "Zu viele Verbindungen (%d). Für optimale Leistung besser auf 6-8 begrenzen";
 
 // MARK: - Radio
 "station" = "Sender";
@@ -108,17 +102,14 @@
 "scanning" = "Suche…";
 
 // MARK: - Connections View
-"connections_title" = "Verbindungen";
 "manage_connections" = "Walkie-Talkie-Verbindungen verwalten";
 "connected_devices" = "Verbundene Geräte";
-"scanning_in_progress" = "Suche läuft…";
 "offline" = "Offline";
 "online" = "Online";
 "advertising" = "Sichtbar";
 "browsing" = "Suchen";
 "on" = "AN";
 "off" = "AUS";
-"connected_devices_count" = "Verbundene Geräte";
 "no_devices_connected" = "Keine Geräte verbunden";
 "devices_nearby_hint" = "Achte darauf, dass die anderen Geräte in der Nähe sind, die App offen haben und im selben WLAN sind";
 "connected" = "Verbunden";
@@ -128,7 +119,6 @@
 "disconnect_confirmation" = "Möchtest du wirklich alle Verbindungen trennen?";
 
 // MARK: - Explore View
-"explore_title" = "Entdecken";
 "scan_nearby_devices" = "Geräte in der Nähe suchen";
 "detected_devices" = "Gefundene Geräte";
 "no_devices_detected" = "Keine Geräte gefunden";
@@ -138,13 +128,10 @@
 "available" = "Verfügbar";
 "tap_plus_to_invite" = "Tippe auf +, um einem iPhone oder iPad eine Anfrage zu senden; das andere Gerät muss sie annehmen. Mac und Android verbinden sich automatisch.";
 "send_connection_request" = "Verbindungsanfrage senden";
-"invitation_sent" = "Anfrage gesendet";
 
 // MARK: - Settings View
-"settings_title" = "Einstellungen";
 "configure_app" = "App konfigurieren";
 "audio" = "Audio";
-"background_audio_description" = "Hintergrundaudio während der Nutzung";
 "haptic_feedback" = "Haptisches Feedback";
 "vibration_on_buttons" = "Vibration beim Drücken von Tasten";
 "auto_connect" = "Automatisch verbinden";
@@ -174,10 +161,6 @@
 "view_performance" = "Leistungsstatistik ansehen";
 
 // MARK: - Background Audio
-"background_playback" = "Wiedergabe im Hintergrund";
-"background_playback_description" = "Radio weiterspielen, wenn die App im Hintergrund ist";
-"now_playing" = "Läuft gerade";
-"control_center_info" = "Wiedergabe über Kontrollzentrum und Sperrbildschirm steuern";
 
 // MARK: - Appearance
 "appearance" = "Erscheinungsbild";
@@ -198,7 +181,6 @@
 "audio_transmission_error" = "Fehler bei der Audioübertragung. Bitte versuche es erneut.";
 
 // MARK: - Errors
-"no_connected_peers" = "Keine verbundenen Geräte";
 
 // MARK: - Onboarding
 
@@ -312,6 +294,7 @@
 
 // Private channels
 "private_channels.title" = "Private Kanäle";
+"channel.public" = "Öffentlicher Kanal";
 "private_channels.close" = "Schließen";
 "private_channels.channel_fallback" = "Kanal";
 "private_channels.public_state_title" = "Du bist im öffentlichen Modus";
@@ -588,11 +571,7 @@
 "onboarding_start_title" = "Womit möchtest du anfangen?";
 "onboarding_start_solo" = "Ich bin allein";
 "whats_new_title" = "Neu in Talky %@";
-"whats_new_poc" = "Auf POC-Kanälen kannst du jetzt sprechen, nicht nur zuhören.";
-"whats_new_rooms" = "Private Räume mit Einladung, um auch mit Freunden in der Ferne zu sprechen. Braucht Internet.";
-"whats_new_widgets" = "Neue Widgets für den Home-Bildschirm und neue Steuerelemente.";
 "whats_new_pairing" = "Hilfe beim Verbinden: Wenn das andere Handy nicht erscheint, sagt dir Talky, was du prüfen sollst und wie du es einlädst.";
-"whats_new_try" = "Auf POC sprechen";
 
 /* Onboarding: un solo permesso, il microfono */
 "onboarding_mic_description" = "Es wird zum Sprechen mit dem Walkie gebraucht. CB-Funk live und Radio gehen auch ohne.";

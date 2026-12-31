@@ -134,9 +134,4 @@ class SettingsManager: ObservableObject {
             PaywallTriggerManager.shared.reset()
         }
     }
-    
-    /// Sincronizza le impostazioni con UserDefaults
-    func synchronize() {
-        userDefaults.synchronize()
-    }
 }

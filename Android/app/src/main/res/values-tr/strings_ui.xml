@@ -8,10 +8,6 @@
     <string name="ui_previous">Önceki</string>
     <string name="ui_next">Sonraki</string>
     <string name="ui_power">Güç</string>
-    <string name="ui_play">Oynat</string>
-    <string name="ui_pause">Duraklat</string>
-    <string name="ui_volume_up">Sesi artır</string>
-    <string name="ui_volume_down">Sesi azalt</string>
     <string name="ui_manage_subscription_subtitle">Google Play\'den değiştir veya iptal et</string>
     <string name="ui_instruction_connect">Aynı Wi-Fi ağında Talky açık olan cihazlar birbirini kendiliğinden bulur: onaylanacak bir şey yok.</string>
     <string name="ui_ob_p1_title">Telefonunda telsiz ve dünya radyosu</string>

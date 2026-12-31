@@ -33,7 +33,6 @@ struct ProUpsellBanner: View {
         case explore
 
         var dismissKey: String { "pro_banner_dismissed_until_\(rawValue)" }
-        var analyticsTrigger: String { "banner_\(rawValue)" }
     }
 
     // MARK: - Input
@@ -77,7 +76,6 @@ struct ProUpsellBanner: View {
     private var isAppDark: Bool { settingsManager.isDarkModeEnabled }
 
     private var brand: Color { Color(red: 1.0, green: 0.8, blue: 0.0) }
-    private var brandDeep: Color { Color(red: 0.91, green: 0.71, blue: 0.0) }
 
     private var bgSubtle: Color {
         isAppDark

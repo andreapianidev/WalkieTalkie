@@ -3,9 +3,13 @@
 # Un caricamento andato male si legge nel log ma non ferma la build per lo Store.
 
 symbols="$CI_DERIVED_DATA_PATH/SourcePackages/checkouts/firebase-ios-sdk/Crashlytics/upload-symbols"
-plist="$CI_PRIMARY_REPOSITORY_PATH/WalkieTalkie/GoogleService-Info.plist"
+plist="$CI_PRIMARY_REPOSITORY_PATH/Shared/App/GoogleService-Info.plist"
 
-[ "$CI_XCODE_SCHEME" = "WalkieTalkie" ] || exit 0
+case "$CI_XCODE_SCHEME" in
+    WalkieTalkie) platform=ios ;;
+    macTalky) platform=mac ;;
+    *) exit 0 ;;
+esac
 [ -d "$CI_ARCHIVE_PATH/dSYMs" ] || exit 0
 
 if [ ! -x "$symbols" ]; then
@@ -13,5 +17,5 @@ if [ ! -x "$symbols" ]; then
     exit 0
 fi
 
-"$symbols" -gsp "$plist" -p ios "$CI_ARCHIVE_PATH/dSYMs" || echo "warning: dSYM upload failed for build $CI_BUILD_NUMBER"
+"$symbols" -gsp "$plist" -p $platform "$CI_ARCHIVE_PATH/dSYMs" || echo "warning: dSYM upload failed for build $CI_BUILD_NUMBER"
 exit 0

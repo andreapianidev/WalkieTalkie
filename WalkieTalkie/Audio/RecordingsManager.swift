@@ -152,6 +152,7 @@ final class RecordingsManager: ObservableObject {
             try data.write(to: url, options: .atomic)
         } catch {
             logger.logAudioError(error, context: "Salvataggio PCM registrazione")
+            Faults.shared.report(.recordingFailed, "save", error)
             return
         }
 

@@ -6,6 +6,8 @@ import androidx.core.content.edit
 import com.google.android.gms.tasks.Task
 import com.google.android.gms.tasks.Tasks
 import com.google.firebase.messaging.FirebaseMessaging
+import com.immaginet.talky.firebase.Fault
+import com.immaginet.talky.firebase.Faults
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 
@@ -27,7 +29,10 @@ class RoomBell(context: Context) {
         val ready = forgetting ?: Tasks.forResult(null)
         ready.continueWithTask { FirebaseMessaging.getInstance().token }
             .addOnSuccessListener(onToken)
-            .addOnFailureListener { Log.w("TalkyBell", "nessun gettone", it) }
+            .addOnFailureListener {
+                Log.w("TalkyBell", "nessun gettone", it)
+                Faults.report(Fault.ROOM_FAILED, "bell", it)
+            }
     }
 
     fun forget() {

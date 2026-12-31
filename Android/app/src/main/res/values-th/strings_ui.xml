@@ -8,10 +8,6 @@
     <string name="ui_previous">ก่อนหน้า</string>
     <string name="ui_next">ถัดไป</string>
     <string name="ui_power">เปิดปิด</string>
-    <string name="ui_play">เล่น</string>
-    <string name="ui_pause">หยุดชั่วคราว</string>
-    <string name="ui_volume_up">เพิ่มเสียง</string>
-    <string name="ui_volume_down">ลดเสียง</string>
     <string name="ui_manage_subscription_subtitle">แก้ไขหรือยกเลิกใน Google Play</string>
     <string name="ui_instruction_connect">อุปกรณ์ในเครือข่าย Wi-Fi เดียวกันที่เปิด Talky อยู่จะหากันเจอเอง ไม่ต้องกดยอมรับอะไร</string>
     <string name="ui_ob_p1_title">วิทยุสื่อสารและวิทยุทั่วโลกในโทรศัพท์ของคุณ</string>

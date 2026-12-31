@@ -21,7 +21,6 @@ enum ThemeColorPack {
             textPrimary: .white,
             textSecondary: Color.white.opacity(0.65),
             backgroundStyle: .solid,
-            cardStyle: .elevated,
             accentGlow: Color(red: 1.0, green: 0.8, blue: 0.0).opacity(0.22)
         )
 
@@ -39,7 +38,6 @@ enum ThemeColorPack {
             backgroundStyle: .gradient,
             gradientTop: Color(red: 0.02, green: 0.06, blue: 0.14),
             gradientBottom: Color(red: 0.05, green: 0.12, blue: 0.22),
-            cardStyle: .cyber,
             accentGlow: Color(red: 0.0, green: 0.6, blue: 0.9).opacity(0.20)
         )
 
@@ -57,7 +55,6 @@ enum ThemeColorPack {
             backgroundStyle: .gradient,
             gradientTop: Color(red: 0.03, green: 0.08, blue: 0.05),
             gradientBottom: Color(red: 0.06, green: 0.14, blue: 0.08),
-            cardStyle: .elevated,
             accentGlow: Color(red: 0.2, green: 0.7, blue: 0.3).opacity(0.18)
         )
 
@@ -75,7 +72,6 @@ enum ThemeColorPack {
             backgroundStyle: .gradient,
             gradientTop: Color(red: 0.12, green: 0.05, blue: 0.03),
             gradientBottom: Color(red: 0.18, green: 0.08, blue: 0.05),
-            cardStyle: .elevated,
             accentGlow: Color(red: 1.0, green: 0.4, blue: 0.2).opacity(0.20)
         )
 
@@ -93,7 +89,6 @@ enum ThemeColorPack {
             backgroundStyle: .gradient,
             gradientTop: Color(red: 0.04, green: 0.03, blue: 0.12),
             gradientBottom: Color(red: 0.08, green: 0.05, blue: 0.18),
-            cardStyle: .cyber,
             accentGlow: Color(red: 0.5, green: 0.3, blue: 0.9).opacity(0.22)
         )
     }

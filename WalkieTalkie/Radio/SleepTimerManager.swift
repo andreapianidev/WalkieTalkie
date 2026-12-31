@@ -29,7 +29,6 @@ final class SleepTimerManager: ObservableObject {
 
     @Published var isActive: Bool = false
     @Published var remainingSeconds: TimeInterval = 0
-    @Published var selectedDuration: SleepTimerDuration? = nil
 
     private var timer: Timer?
     private let logger = Logger.shared
@@ -53,7 +52,6 @@ final class SleepTimerManager: ObservableObject {
         // Annulla un eventuale timer precedente prima di avviarne uno nuovo.
         cancel()
 
-        selectedDuration = duration
         remainingSeconds = duration.seconds
         isActive = true
 
@@ -73,7 +71,6 @@ final class SleepTimerManager: ObservableObject {
         timer = nil
         isActive = false
         remainingSeconds = 0
-        selectedDuration = nil
         logger.logInfo("SleepTimer: annullato")
     }
 

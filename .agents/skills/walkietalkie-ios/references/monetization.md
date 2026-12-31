@@ -15,8 +15,8 @@ Talky ha un modello **freemium con ads + abbonamento Pro**:
 ## IAP: StoreKit 2 (iOS 15+)
 
 ### File Rilevanti
-- `IAP/IAPProducts.swift` — enum ProductID
-- `IAP/IAPManager.swift` — @MainActor purchase/restore/entitlements
+- `Shared/App/IAPProducts.swift`: enum ProductID
+- `Shared/App/IAPManager.swift`: @MainActor purchase/restore/entitlements
 - `IAP/PaywallView.swift` — UI paywall
 
 ### Product IDs (App Store Connect)
@@ -76,7 +76,7 @@ Cerca `#if DEBUG` in IAPManager per i controlli simulatore.
 - `Ads/RewardedAdCoordinator.swift` — Rewarded "1h no ads"
 - `Ads/NativeAdCoordinator.swift` — Native Advanced
 - `Ads/NativeAdCardView.swift` — SwiftUI card per native ad
-- `Ads/AdViewControllerRepresentable.swift` — UIKit → SwiftUI bridge
+- `Ads/AdRootViewController.swift`: UIKit → SwiftUI bridge
 
 ### Bootstrap Ordine (CRITICO — non cambiare)
 

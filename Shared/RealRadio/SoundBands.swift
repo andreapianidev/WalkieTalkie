@@ -9,6 +9,23 @@
 import Accelerate
 import Foundation
 
+/// L'audio arriva ma non contiene suono: la stazione trasmette silenzio, e per il player va tutto bene.
+nonisolated struct DeadAir {
+    /// Piu' lungo di ogni pausa vera fra due brani.
+    static let limit: Double = 30
+    /// -66 dB: sotto, non si sente niente nemmeno al massimo.
+    static let floor: Float = 0.0005
+    private var quiet: Double = 0
+
+    /// Vero una volta sola, quando il silenzio passa il limite.
+    mutating func passes(peak: Float, seconds: Double) -> Bool {
+        guard peak < Self.floor else { quiet = 0; return false }
+        let before = quiet
+        quiet += seconds
+        return before < Self.limit && quiet >= Self.limit
+    }
+}
+
 nonisolated final class SoundBands: @unchecked Sendable {
     static let bandCount = 24
     static let historyLength = 90
@@ -40,6 +57,11 @@ nonisolated final class SoundBands: @unchecked Sendable {
     private var lastIngest: TimeInterval = 0
     private var shown = [Float](repeating: 0, count: SoundBands.bandCount)
     private var lastShown: TimeInterval = 0
+    private var deadAir = DeadAir()
+    private var onDeadAir: (@Sendable () -> Void)?
+
+    /// Solo per la radio: su HF, CB e stanze il silenzio e' normale.
+    func whenDead(_ tell: (@Sendable () -> Void)?) { lock.withLock { onDeadAir = tell } }
 
     func reset() {
         lock.lock()
@@ -48,6 +70,7 @@ nonisolated final class SoundBands: @unchecked Sendable {
         frames = []
         shown = [Float](repeating: 0, count: Self.bandCount)
         lastIngest = 0
+        deadAir = DeadAir()
         lock.unlock()
     }
 
@@ -61,8 +84,12 @@ nonisolated final class SoundBands: @unchecked Sendable {
         while pending.count >= Self.size {
             let block = Array(pending.prefix(Self.size))
             pending.removeFirst(Self.size)
-            frames.append(Frame(time: clock, bands: analyse(block, rate: rate), peak: block.map(abs).max() ?? 0))
+            let peak = block.map(abs).max() ?? 0
+            frames.append(Frame(time: clock, bands: analyse(block, rate: rate), peak: peak))
             clock += Double(Self.size) / rate
+            if deadAir.passes(peak: peak, seconds: Double(Self.size) / rate), let onDeadAir {
+                DispatchQueue.global(qos: .utility).async(execute: onDeadAir)
+            }
         }
         if frames.count > 2400 { frames.removeFirst(frames.count - 2000) }
     }

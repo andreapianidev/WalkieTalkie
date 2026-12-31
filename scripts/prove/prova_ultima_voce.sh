@@ -5,5 +5,5 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 d=$(mktemp -d); trap 'rm -rf "$d"' EXIT
 cp scripts/prove/ultima_voce.swift "$d/main.swift"
-xcrun swiftc -suppress-warnings -o "$d/prova" Shared/Tour/LastVoice.swift "$d/main.swift"
+xcrun swiftc -suppress-warnings -o "$d/prova" Shared/WidgetLink/Faults.swift Shared/Tour/LastVoice.swift "$d/main.swift"
 "$d/prova"

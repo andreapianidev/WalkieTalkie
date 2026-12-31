@@ -13,6 +13,8 @@ import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import com.immaginet.talky.firebase.Fault
+import com.immaginet.talky.firebase.Faults
 import kotlin.concurrent.thread
 
 /**
@@ -54,11 +56,14 @@ class LastVoice(context: Context) {
             newTrack()
         } catch (refused: RuntimeException) {
             Log.w("Talky", "altoparlante non disponibile", refused)
+            Faults.report(Fault.VOICE_NOT_PLAYED, "replay", refused)
             return
         }
+        val asked = AudioFocusRequest.Builder(SystemAudio.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
+            .setAudioAttributes(speech).build()
+        if (system.requestAudioFocus(asked) != SystemAudio.AUDIOFOCUS_REQUEST_GRANTED) return voice.release()
+        focus = asked
         track = voice
-        focus = AudioFocusRequest.Builder(SystemAudio.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
-            .setAudioAttributes(speech).build().also { system.requestAudioFocus(it) }
         playing = true
         thread(name = "talky-hear-again") { play(voice, message, frames) }
     }
@@ -71,7 +76,10 @@ class LastVoice(context: Context) {
             while (track === voice && at < frames * 2) {
                 voice.setVolume(Silence.gain())
                 val written = voice.write(message, at, minOf(CHUNK_BYTES, frames * 2 - at))
-                if (written <= 0) break
+                if (written <= 0) {
+                    if (track === voice) Faults.report(Fault.VOICE_NOT_PLAYED, "replay $written")
+                    break
+                }
                 at += written
             }
             // Quello che resta nel buffer: mezzo secondo al massimo. Prima di `stop`, che riporta la posizione a zero.

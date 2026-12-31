@@ -14,7 +14,6 @@ class PerformanceMonitor: ObservableObject {
     static let shared = PerformanceMonitor()
     
     private let logger = Logger.shared
-    private var cancellables = Set<AnyCancellable>()
     private var performanceTimer: Timer?
     
     // MARK: - Performance Metrics
@@ -145,14 +144,6 @@ class PerformanceMonitor: ObservableObject {
             "connectionHistory": connectionTimes,
             "latencyHistory": latencyMeasurements
         ]
-    }
-    
-    func forceHighTrafficMode(_ enabled: Bool) {
-        isHighTrafficMode = enabled
-        if enabled {
-            logger.logNetworkInfo("Modalità traffico elevato forzata")
-            // Note: MultipeerManager optimization will be handled by the manager itself
-        }
     }
     
     // MARK: - Performance Recommendations

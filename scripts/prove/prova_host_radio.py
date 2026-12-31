@@ -5,8 +5,8 @@ import plistlib, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlparse
 
-APP = {"WalkieTalkie/RadioManager.swift": "WalkieTalkie/Info.plist",
-       "macTalky/Core/RadioManager.swift": "macTalky-Info.plist"}
+RADIO = "Shared/RealRadio/RadioManager.swift"
+APP = ["WalkieTalkie/Info.plist", "macTalky-Info.plist"]
 
 
 def passaggi(url):
@@ -17,8 +17,8 @@ def passaggi(url):
 
 errori = 0
 strade = {}
-for sorgente, plist in APP.items():
-    indirizzi = re.findall(r'RadioStation\(id: \d+,.*?streamURL: "([^"]+)', open(sorgente).read())
+for plist in APP:
+    indirizzi = re.findall(r'RadioStation\(id: \d+,.*?streamURL: "([^"]+)', open(RADIO).read())
     nuovi = [u for u in set(indirizzi) if u not in strade]
     with ThreadPoolExecutor(40) as giro:
         strade.update(zip(nuovi, giro.map(passaggi, nuovi)))

@@ -32,8 +32,6 @@
 "disconnected_from_device" = "انقطع الاتصال بـ %@";
 "incoming_transmission" = "إرسال وارد";
 "receiving_audio_message" = "جارٍ استقبال رسالة صوتية";
-"background_scan" = "بحث في الخلفية";
-"scanning_for_devices" = "جارٍ البحث عن أجهزة قريبة";
 "notifications" = "الإشعارات";
 "enable_notifications" = "تفعيل الإشعارات";
 "disable_notifications" = "إيقاف الإشعارات";
@@ -42,9 +40,6 @@
 "notifications_activated_message" = "ستتلقى الآن إشعارات عند العثور على أجهزة وعند الإرسال";
 
 // MARK: - Battery Status
-"charging" = "قيد الشحن";
-"full" = "مشحونة";
-"unplugged" = "على البطارية";
 
 // MARK: - Main Interface
 "radio_fm" = "راديو العالم";
@@ -97,7 +92,6 @@
 "no_recommendations" = "لا توجد توصيات حاليًا. الأداء ممتاز!";
 "full_report" = "التقرير الكامل";
 "close" = "إغلاق";
-"too_many_connections_warning" = "اتصالات كثيرة جدًا (%d). للحصول على أفضل أداء اكتفِ بـ 6-8";
 
 // MARK: - Radio
 "station" = "المحطة";
@@ -108,17 +102,14 @@
 "scanning" = "جارٍ البحث...";
 
 // MARK: - Connections View
-"connections_title" = "الاتصالات";
 "manage_connections" = "إدارة اتصالات اللاسلكي";
 "connected_devices" = "الأجهزة المتصلة";
-"scanning_in_progress" = "جارٍ البحث...";
 "offline" = "دون اتصال";
 "online" = "متصل بالإنترنت";
 "advertising" = "الظهور";
 "browsing" = "البحث";
 "on" = "تشغيل";
 "off" = "إيقاف";
-"connected_devices_count" = "الأجهزة المتصلة";
 "no_devices_connected" = "لا توجد أجهزة متصلة";
 "devices_nearby_hint" = "تأكد من أن الأجهزة الأخرى قريبة والتطبيق مفتوح عليها، وأنها على شبكة Wi-Fi نفسها";
 "connected" = "متصل";
@@ -128,7 +119,6 @@
 "disconnect_confirmation" = "هل تريد قطع الاتصال بجميع الأجهزة؟";
 
 // MARK: - Explore View
-"explore_title" = "استكشاف";
 "scan_nearby_devices" = "ابحث عن الأجهزة القريبة";
 "detected_devices" = "الأجهزة التي تم العثور عليها";
 "no_devices_detected" = "لم يتم العثور على أجهزة";
@@ -138,13 +128,10 @@
 "available" = "متاح";
 "tap_plus_to_invite" = "اضغط + لإرسال طلب إلى iPhone أو iPad، ويجب أن يقبله الجهاز الآخر. يتصل Mac وAndroid تلقائيًا.";
 "send_connection_request" = "إرسال طلب اتصال";
-"invitation_sent" = "تم إرسال الطلب";
 
 // MARK: - Settings View
-"settings_title" = "الإعدادات";
 "configure_app" = "اضبط التطبيق";
 "audio" = "الصوت";
-"background_audio_description" = "الصوت في الخلفية أثناء الاستخدام";
 "haptic_feedback" = "الاستجابة اللمسية";
 "vibration_on_buttons" = "اهتزاز عند الضغط على الأزرار";
 "auto_connect" = "اتصال تلقائي";
@@ -174,10 +161,6 @@
 "view_performance" = "إحصاءات الأداء";
 
 // MARK: - Background Audio
-"background_playback" = "التشغيل في الخلفية";
-"background_playback_description" = "متابعة تشغيل الراديو عندما يكون التطبيق في الخلفية";
-"now_playing" = "قيد التشغيل";
-"control_center_info" = "تحكّم في التشغيل من مركز التحكم وشاشة القفل";
 
 // MARK: - Appearance
 "appearance" = "المظهر";
@@ -198,7 +181,6 @@
 "audio_transmission_error" = "خطأ في إرسال الصوت. حاول مرة أخرى.";
 
 // MARK: - Errors
-"no_connected_peers" = "لا توجد أجهزة متصلة";
 
 // MARK: - Onboarding
 
@@ -312,6 +294,7 @@
 
 // Private channels
 "private_channels.title" = "القنوات الخاصة";
+"channel.public" = "القناة العامة";
 "private_channels.close" = "إغلاق";
 "private_channels.channel_fallback" = "قناة";
 "private_channels.public_state_title" = "أنت في الوضع العام";
@@ -588,11 +571,7 @@
 "onboarding_start_title" = "من أين تريد أن تبدأ؟";
 "onboarding_start_solo" = "أنا وحدي";
 "whats_new_title" = "الجديد في Talky %@";
-"whats_new_poc" = "في قنوات POC يمكنك الآن التحدث، وليس الاستماع فقط.";
-"whats_new_rooms" = "غرف خاصة بدعوة، للتحدث مع الأصدقاء البعيدين أيضًا. تحتاج إلى الإنترنت.";
-"whats_new_widgets" = "أدوات جديدة للشاشة الرئيسية وأزرار تحكم جديدة.";
 "whats_new_pairing" = "مساعدة في الاتصال: إن لم يظهر الهاتف الآخر يخبرك Talky بما يجب التحقق منه وكيف تدعوه.";
-"whats_new_try" = "جرّب التحدث على POC";
 
 /* Onboarding: un solo permesso, il microfono */
 "onboarding_mic_description" = "إنه للتحدث عبر اللاسلكي. CB المباشر والراديو يعملان دونه أيضًا.";

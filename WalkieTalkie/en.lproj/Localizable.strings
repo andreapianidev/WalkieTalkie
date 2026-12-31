@@ -32,8 +32,6 @@
 "disconnected_from_device" = "Disconnected from %@";
 "incoming_transmission" = "Incoming Transmission";
 "receiving_audio_message" = "Receiving audio message";
-"background_scan" = "Background Scan";
-"scanning_for_devices" = "Scanning for nearby devices";
 "notifications" = "Notifications";
 "enable_notifications" = "Enable Notifications";
 "disable_notifications" = "Disable Notifications";
@@ -42,9 +40,6 @@
 "notifications_activated_message" = "You will now receive notifications for device detection and transmissions";
 
 // MARK: - Battery Status
-"charging" = "Charging";
-"full" = "Full";
-"unplugged" = "Unplugged";
 
 // MARK: - Main Interface
 "radio_fm" = "World Radio";
@@ -97,7 +92,6 @@
 "no_recommendations" = "No recommendations at the moment. Performance is optimal!";
 "full_report" = "Full Report";
 "close" = "Close";
-"too_many_connections_warning" = "Too many connections (%d) - Consider limiting to 6-8 for optimal performance";
 
 // MARK: - Radio
 "station" = "Station";
@@ -108,17 +102,14 @@
 "scanning" = "Scanning...";
 
 // MARK: - Connections View
-"connections_title" = "Connections";
 "manage_connections" = "Manage walkie talkie connections";
 "connected_devices" = "Connected devices";
-"scanning_in_progress" = "Scanning in progress...";
 "offline" = "Offline";
 "online" = "Online";
 "advertising" = "Advertising";
 "browsing" = "Browsing";
 "on" = "ON";
 "off" = "OFF";
-"connected_devices_count" = "Connected Devices";
 "no_devices_connected" = "No devices connected";
 "devices_nearby_hint" = "Make sure other devices are nearby with the app open, and on the same Wi-Fi network";
 "connected" = "Connected";
@@ -128,7 +119,6 @@
 "disconnect_confirmation" = "Are you sure you want to disconnect from all devices?";
 
 // MARK: - Explore View
-"explore_title" = "Explore";
 "scan_nearby_devices" = "Scan nearby devices";
 "detected_devices" = "Detected Devices";
 "no_devices_detected" = "No devices detected";
@@ -138,13 +128,10 @@
 "available" = "Available";
 "tap_plus_to_invite" = "Tap + to send a request to an iPhone or iPad; the other device has to accept it. Mac and Android connect automatically.";
 "send_connection_request" = "Send connection request";
-"invitation_sent" = "Request sent";
 
 // MARK: - Settings View
-"settings_title" = "Settings";
 "configure_app" = "Configure your app";
 "audio" = "Audio";
-"background_audio_description" = "Background audio during use";
 "haptic_feedback" = "Haptic Feedback";
 "vibration_on_buttons" = "Vibration when pressing buttons";
 "auto_connect" = "Auto Connect";
@@ -174,10 +161,6 @@
 "view_performance" = "View Performance Stats";
 
 // MARK: - Background Audio
-"background_playback" = "Background Playback";
-"background_playback_description" = "Continue radio playback when app is in background";
-"now_playing" = "Now Playing";
-"control_center_info" = "Control playback from Control Center and Lock Screen";
 
 // MARK: - Appearance
 "appearance" = "Appearance";
@@ -198,7 +181,6 @@
 "audio_transmission_error" = "Audio transmission error. Please try again.";
 
 // MARK: - Errors
-"no_connected_peers" = "No connected devices";
 
 // MARK: - Onboarding
 
@@ -312,6 +294,7 @@
 
 // Private channels
 "private_channels.title" = "Private channels";
+"channel.public" = "Public channel";
 "private_channels.close" = "Close";
 "private_channels.channel_fallback" = "Channel";
 "private_channels.public_state_title" = "You're in public mode";
@@ -588,11 +571,7 @@
 "onboarding_start_title" = "Where do you want to start?";
 "onboarding_start_solo" = "I'm on my own";
 "whats_new_title" = "What's new in Talky %@";
-"whats_new_poc" = "On POC channels you can now talk, not just listen.";
-"whats_new_rooms" = "Private rooms with an invite, to talk with friends far away too. They need internet.";
-"whats_new_widgets" = "New widgets for the Home Screen and new controls.";
 "whats_new_pairing" = "Help connecting: if the other phone doesn't show up, Talky tells you what to check and how to invite it.";
-"whats_new_try" = "Try talking on POC";
 
 /* Onboarding: un solo permesso, il microfono */
 "onboarding_mic_description" = "It's for talking on the walkie. Live CB and the radio work without it too.";

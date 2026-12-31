@@ -32,8 +32,6 @@
 "disconnected_from_device" = "Отключено от %@";
 "incoming_transmission" = "Входящая передача";
 "receiving_audio_message" = "Приём голосового сообщения";
-"background_scan" = "Поиск в фоне";
-"scanning_for_devices" = "Поиск устройств поблизости";
 "notifications" = "Уведомления";
 "enable_notifications" = "Включить уведомления";
 "disable_notifications" = "Выключить уведомления";
@@ -42,9 +40,6 @@
 "notifications_activated_message" = "Теперь вы будете получать уведомления о найденных устройствах и передачах";
 
 // MARK: - Battery Status
-"charging" = "Заряжается";
-"full" = "Заряжено";
-"unplugged" = "От батареи";
 
 // MARK: - Main Interface
 "radio_fm" = "Мировое радио";
@@ -97,7 +92,6 @@
 "no_recommendations" = "Рекомендаций пока нет. Всё работает отлично!";
 "full_report" = "Полный отчёт";
 "close" = "Закрыть";
-"too_many_connections_warning" = "Слишком много соединений (%d). Для лучшей работы оставьте 6-8";
 
 // MARK: - Radio
 "station" = "Станция";
@@ -108,17 +102,14 @@
 "scanning" = "Поиск...";
 
 // MARK: - Connections View
-"connections_title" = "Связи";
 "manage_connections" = "Управление подключениями рации";
 "connected_devices" = "Подключённые устройства";
-"scanning_in_progress" = "Идёт поиск...";
 "offline" = "Офлайн";
 "online" = "Онлайн";
 "advertising" = "Видимость";
 "browsing" = "Поиск";
 "on" = "ВКЛ";
 "off" = "ВЫКЛ";
-"connected_devices_count" = "Подключённые устройства";
 "no_devices_connected" = "Нет подключённых устройств";
 "devices_nearby_hint" = "Убедитесь, что другие устройства рядом, приложение на них открыто и они в той же сети Wi-Fi";
 "connected" = "Подключено";
@@ -128,7 +119,6 @@
 "disconnect_confirmation" = "Отключиться от всех устройств?";
 
 // MARK: - Explore View
-"explore_title" = "Поиск";
 "scan_nearby_devices" = "Искать устройства рядом";
 "detected_devices" = "Найденные устройства";
 "no_devices_detected" = "Устройства не найдены";
@@ -138,13 +128,10 @@
 "available" = "Доступно";
 "tap_plus_to_invite" = "Нажмите +, чтобы отправить запрос на iPhone или iPad: другое устройство должно его принять. Mac и Android подключаются сами.";
 "send_connection_request" = "Отправить запрос на подключение";
-"invitation_sent" = "Запрос отправлен";
 
 // MARK: - Settings View
-"settings_title" = "Настройки";
 "configure_app" = "Настройте приложение";
 "audio" = "Звук";
-"background_audio_description" = "Звук в фоне во время работы";
 "haptic_feedback" = "Тактильный отклик";
 "vibration_on_buttons" = "Вибрация при нажатии кнопок";
 "auto_connect" = "Автоподключение";
@@ -174,10 +161,6 @@
 "view_performance" = "Статистика работы";
 
 // MARK: - Background Audio
-"background_playback" = "Воспроизведение в фоне";
-"background_playback_description" = "Радио продолжает играть, когда приложение в фоне";
-"now_playing" = "Сейчас играет";
-"control_center_info" = "Управляйте воспроизведением из Пункта управления и с экрана блокировки";
 
 // MARK: - Appearance
 "appearance" = "Оформление";
@@ -198,7 +181,6 @@
 "audio_transmission_error" = "Ошибка передачи звука. Попробуйте ещё раз.";
 
 // MARK: - Errors
-"no_connected_peers" = "Нет подключённых устройств";
 
 // MARK: - Onboarding
 
@@ -312,6 +294,7 @@
 
 // Private channels
 "private_channels.title" = "Приватные каналы";
+"channel.public" = "Общий канал";
 "private_channels.close" = "Закрыть";
 "private_channels.channel_fallback" = "Канал";
 "private_channels.public_state_title" = "Вы в общем режиме";
@@ -588,11 +571,7 @@
 "onboarding_start_title" = "С чего начнём?";
 "onboarding_start_solo" = "Я один";
 "whats_new_title" = "Что нового в Talky %@";
-"whats_new_poc" = "В каналах POC теперь можно говорить, а не только слушать.";
-"whats_new_rooms" = "Приватные комнаты по приглашению, чтобы говорить и с далёкими друзьями. Нужен интернет.";
-"whats_new_widgets" = "Новые виджеты для экрана «Домой» и новые элементы управления.";
 "whats_new_pairing" = "Помощь с подключением: если другой телефон не появляется, Talky подскажет, что проверить и как его пригласить.";
-"whats_new_try" = "Попробуйте поговорить в POC";
 
 /* Onboarding: un solo permesso, il microfono */
 "onboarding_mic_description" = "Он нужен, чтобы говорить по рации. CB в прямом эфире и радио работают и без него.";

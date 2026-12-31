@@ -17,6 +17,5 @@
     <string name="pro_perk_themes_detail">Todos los temas de color del walkie.</string>
     <string name="pro_perk_widgets_detail">Los widgets Propagación y Sol y bandas, con datos reales de SFI, Kp y bandas.</string>
     <string name="pro_perk_widgets_where">Mantén pulsada la pantalla de inicio, toca Widgets y busca Talky</string>
-    <string name="ads_privacy_choices">Opciones de privacidad</string>
     <string name="ads_reward_unavailable">Ahora no hay ningún vídeo disponible. Inténtalo más tarde.</string>
 </resources>

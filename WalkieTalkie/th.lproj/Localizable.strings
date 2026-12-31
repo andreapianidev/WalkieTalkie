@@ -32,8 +32,6 @@
 "disconnected_from_device" = "ตัดการเชื่อมต่อจาก %@ แล้ว";
 "incoming_transmission" = "กำลังรับสัญญาณ";
 "receiving_audio_message" = "กำลังรับข้อความเสียง";
-"background_scan" = "ค้นหาเบื้องหลัง";
-"scanning_for_devices" = "กำลังค้นหาอุปกรณ์ใกล้เคียง";
 "notifications" = "การแจ้งเตือน";
 "enable_notifications" = "เปิดการแจ้งเตือน";
 "disable_notifications" = "ปิดการแจ้งเตือน";
@@ -42,9 +40,6 @@
 "notifications_activated_message" = "จากนี้คุณจะได้รับการแจ้งเตือนเมื่อพบอุปกรณ์และเมื่อมีการส่งสัญญาณ";
 
 // MARK: - Battery Status
-"charging" = "กำลังชาร์จ";
-"full" = "เต็ม";
-"unplugged" = "ไม่ได้เสียบสายชาร์จ";
 
 // MARK: - Main Interface
 "radio_fm" = "วิทยุโลก";
@@ -97,7 +92,6 @@
 "no_recommendations" = "ยังไม่มีคำแนะนำ ประสิทธิภาพอยู่ในเกณฑ์ดีเยี่ยม!";
 "full_report" = "รายงานฉบับเต็ม";
 "close" = "ปิด";
-"too_many_connections_warning" = "การเชื่อมต่อมากเกินไป (%d) ควรจำกัดไว้ที่ 6-8 เครื่องเพื่อประสิทธิภาพที่ดีที่สุด";
 
 // MARK: - Radio
 "station" = "สถานี";
@@ -108,17 +102,14 @@
 "scanning" = "กำลังค้นหา…";
 
 // MARK: - Connections View
-"connections_title" = "การเชื่อมต่อ";
 "manage_connections" = "จัดการการเชื่อมต่อวิทยุสื่อสาร";
 "connected_devices" = "อุปกรณ์ที่เชื่อมต่อ";
-"scanning_in_progress" = "กำลังค้นหา…";
 "offline" = "ออฟไลน์";
 "online" = "ออนไลน์";
 "advertising" = "มองเห็นได้";
 "browsing" = "กำลังค้นหา";
 "on" = "เปิด";
 "off" = "ปิด";
-"connected_devices_count" = "อุปกรณ์ที่เชื่อมต่อ";
 "no_devices_connected" = "ไม่มีอุปกรณ์ที่เชื่อมต่อ";
 "devices_nearby_hint" = "ตรวจสอบว่าอุปกรณ์อื่นอยู่ใกล้ ๆ เปิดแอปอยู่ และอยู่บนเครือข่าย Wi-Fi เดียวกัน";
 "connected" = "เชื่อมต่อแล้ว";
@@ -128,7 +119,6 @@
 "disconnect_confirmation" = "แน่ใจหรือไม่ว่าต้องการตัดการเชื่อมต่อจากทุกอุปกรณ์";
 
 // MARK: - Explore View
-"explore_title" = "สำรวจ";
 "scan_nearby_devices" = "ค้นหาอุปกรณ์ใกล้เคียง";
 "detected_devices" = "อุปกรณ์ที่พบ";
 "no_devices_detected" = "ไม่พบอุปกรณ์";
@@ -138,13 +128,10 @@
 "available" = "พร้อมใช้งาน";
 "tap_plus_to_invite" = "แตะ + เพื่อส่งคำขอไปยัง iPhone หรือ iPad อีกเครื่องต้องกดยอมรับ ส่วน Mac และ Android จะเชื่อมต่อเองอัตโนมัติ";
 "send_connection_request" = "ส่งคำขอเชื่อมต่อ";
-"invitation_sent" = "ส่งคำขอแล้ว";
 
 // MARK: - Settings View
-"settings_title" = "การตั้งค่า";
 "configure_app" = "ตั้งค่าแอปของคุณ";
 "audio" = "เสียง";
-"background_audio_description" = "เสียงพื้นหลังระหว่างใช้งาน";
 "haptic_feedback" = "การตอบสนองแบบสัมผัส";
 "vibration_on_buttons" = "สั่นเมื่อกดปุ่ม";
 "auto_connect" = "เชื่อมต่ออัตโนมัติ";
@@ -174,10 +161,6 @@
 "view_performance" = "ดูสถิติประสิทธิภาพ";
 
 // MARK: - Background Audio
-"background_playback" = "เล่นเบื้องหลัง";
-"background_playback_description" = "เล่นวิทยุต่อเมื่อแอปอยู่เบื้องหลัง";
-"now_playing" = "กำลังเล่น";
-"control_center_info" = "ควบคุมการเล่นได้จากศูนย์ควบคุมและหน้าจอล็อก";
 
 // MARK: - Appearance
 "appearance" = "ลักษณะที่ปรากฏ";
@@ -198,7 +181,6 @@
 "audio_transmission_error" = "ส่งเสียงไม่สำเร็จ กรุณาลองอีกครั้ง";
 
 // MARK: - Errors
-"no_connected_peers" = "ไม่มีอุปกรณ์ที่เชื่อมต่อ";
 
 // MARK: - Onboarding
 
@@ -312,6 +294,7 @@
 
 // Private channels
 "private_channels.title" = "ช่องส่วนตัว";
+"channel.public" = "ช่องสาธารณะ";
 "private_channels.close" = "ปิด";
 "private_channels.channel_fallback" = "ช่อง";
 "private_channels.public_state_title" = "คุณอยู่ในโหมดสาธารณะ";
@@ -589,11 +572,7 @@
 "onboarding_start_title" = "อยากเริ่มจากตรงไหน?";
 "onboarding_start_solo" = "อยู่คนเดียว";
 "whats_new_title" = "มีอะไรใหม่ใน Talky %@";
-"whats_new_poc" = "ในช่อง POC ตอนนี้พูดได้แล้ว ไม่ใช่แค่ฟัง";
-"whats_new_rooms" = "ห้องส่วนตัวแบบเชิญ เพื่อคุยกับเพื่อนที่อยู่ไกลได้ด้วย ต้องใช้อินเทอร์เน็ต";
-"whats_new_widgets" = "วิดเจ็ตใหม่สำหรับหน้าจอโฮมและตัวควบคุมใหม่";
 "whats_new_pairing" = "ช่วยเชื่อมต่อ: ถ้าไม่เห็นโทรศัพท์อีกเครื่อง Talky จะบอกว่าต้องตรวจอะไรและเชิญอย่างไร";
-"whats_new_try" = "ลองพูดใน POC";
 
 /* Onboarding: un solo permesso, il microfono */
 "onboarding_mic_description" = "ใช้สำหรับพูดผ่านวอล์กกี้ ส่วน CB สดและวิทยุใช้ได้แม้ไม่อนุญาต";

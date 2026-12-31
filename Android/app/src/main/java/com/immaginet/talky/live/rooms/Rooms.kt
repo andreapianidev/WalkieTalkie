@@ -3,6 +3,7 @@ package com.immaginet.talky.live.rooms
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
+import android.media.AudioManager
 import android.os.Build
 import android.os.SystemClock
 import androidx.core.content.edit
@@ -396,7 +397,7 @@ class Rooms(
         change {
             copy(link = LinkState.CONNECTING, problem = null, audience = null, channelName = room?.display.orEmpty())
         }
-        val voice = VoicePlayer(soundBands) { level -> current.update { it.copy(level = level) } }.also { player = it }
+        val voice = VoicePlayer(appContext.getSystemService(AudioManager::class.java), soundBands) { level -> current.update { it.copy(level = level) } }.also { player = it }
         client = MumbleClient(
             server, "", manners.nickname, room, Build.VERSION.RELEASE,
             isBlocked = { manners.isBlocked(it, server.id) },

@@ -101,6 +101,8 @@ class KiwiSocket private constructor(
             if (length == 126L) length = input.readUnsignedShort().toLong()
             else if (length == 127L) length = input.readLong()
             if (length !in 0..MAX_MESSAGE || length + (parts?.size() ?: 0) > MAX_MESSAGE) throw IOException("frame too large")
+            // RFC 6455: i comandi stanno in 125 byte. Rispondere a un ping piu' lungo faceva chiudere Talky.
+            if (first and 0x08 != 0 && length > 125) throw IOException("control frame too large")
             val mask = if (second and 0x80 != 0) ByteArray(4).also(input::readFully) else null
             val payload = ByteArray(length.toInt()).also(input::readFully)
             if (mask != null) for (i in payload.indices) payload[i] = (payload[i].toInt() xor mask[i % 4].toInt()).toByte()

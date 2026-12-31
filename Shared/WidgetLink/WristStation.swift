@@ -38,4 +38,10 @@ nonisolated enum WristKey {
     static let roomPeers = "roomPeers"
     /// Messaggio dall'iPhone: chi parla nella stanza, vuoto quando ha finito.
     static let talker = "talker"
+    /// Messaggio dall'iPhone: il passaggio aperto dal Watch con questo numero e' finito da solo.
+    static let turnOver = "turnOver"
+    /// Un guasto visto dal Watch, che non ha Firebase: nome, dettaglio e codice.
+    static let fault = "fault"
+    static let faultDetail = "faultDetail"
+    static let faultCode = "faultCode"
 }

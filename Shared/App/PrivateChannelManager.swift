@@ -106,8 +106,7 @@ final class PrivateChannelManager: ObservableObject {
 
         logger.logNetworkInfo("Entrato nel canale privato '\(trimmedName)' (id: \(channelID))")
 
-        // Riavvio Multipeer con il nuovo discoveryInfo
-        MultipeerManager.shared?.restartWithCurrentChannel()
+        restartWalkie()
 
         return true
     }
@@ -122,10 +121,19 @@ final class PrivateChannelManager: ObservableObject {
 
         logger.logNetworkInfo("Uscito dal canale privato, ritorno a modalità pubblica")
 
-        MultipeerManager.shared?.restartWithCurrentChannel()
+        restartWalkie()
     }
 
     // MARK: - Helpers
+
+    /// Ci si annuncia e si cerca di nuovo, sul canale appena scelto.
+    private func restartWalkie() {
+        #if os(iOS)
+        MultipeerManager.shared?.restartWithCurrentChannel()
+        #else
+        WalkieEngine.shared.channelDidChange()
+        #endif
+    }
 
     /// SHA256 della stringa in input, ritornato come stringa esadecimale lowercase.
     private func sha256(_ string: String) -> String {

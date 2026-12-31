@@ -8,10 +8,6 @@
     <string name="ui_previous">Anterior</string>
     <string name="ui_next">Próximo</string>
     <string name="ui_power">Ligar/desligar</string>
-    <string name="ui_play">Reproduzir</string>
-    <string name="ui_pause">Pausar</string>
-    <string name="ui_volume_up">Aumentar volume</string>
-    <string name="ui_volume_down">Diminuir volume</string>
     <string name="ui_manage_subscription_subtitle">Altere ou cancele no Google Play</string>
     <string name="ui_instruction_connect">Aparelhos na mesma rede Wi-Fi com o Talky aberto se encontram sozinhos: não há nada para aceitar.</string>
     <string name="ui_ob_p1_title">Um walkie-talkie e a rádio do mundo no seu celular</string>

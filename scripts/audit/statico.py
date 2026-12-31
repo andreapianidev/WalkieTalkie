@@ -323,12 +323,13 @@ def controlla_permessi():
 # ---------------------------------------------------------------- protocollo
 
 def controlla_protocollo():
-    ios = (ROOT / "WalkieTalkie/TalkyCrossPlatformManager.swift").read_text()
-    mac = (ROOT / "macTalky/Core/WalkieEngine.swift").read_text()
+    comune = (ROOT / "Shared/Walkie/Talky1.swift").read_text()
+    ios = comune + (ROOT / "WalkieTalkie/TalkyCrossPlatformManager.swift").read_text()
+    mac = comune + (ROOT / "macTalky/Core/WalkieEngine.swift").read_text()
     kt = ROOT / "Android/app/src/main/java/com/immaginet/talky"
     andr = "".join(f.read_text() for f in [kt / "net/CrossPlatformWalkieManager.kt", *sorted((kt / "protocol").glob("*.kt"))])
     for nome, t in (("iOS", ios), ("Mac", mac), ("Android", andr)):
-        for atteso in ("TALKY1", "_walkie-talkie._tcp", "talky1", "HELLO", "AUDIO_META", "48000"):
+        for atteso in ("TALKY1", "_walkie-talkie._tcp", "talky1", "HELLO", "AUDIO_META", "AUDIO_ACK", "48000"):
             if atteso not in t:
                 err(f"protocollo {nome}: manca {atteso!r}")
     # NetService e NetServiceBrowser vivono sul run loop: creati su una coda
@@ -342,8 +343,7 @@ def controlla_protocollo():
     # tre piattaforme, altrimenti un messaggio passa da un ponte e si perde
     # (o torna indietro all'infinito).
     ponte = {
-        "iOS": (ROOT / "WalkieTalkie/Ponte.swift"),
-        "Mac": (ROOT / "macTalky/Core/Ponte.swift"),
+        "iOS e Mac": (ROOT / "Shared/Walkie/Ponte.swift"),
         "Android": (kt / "protocol/Trasmissione.kt"),
     }
     for nome, f in ponte.items():
@@ -351,7 +351,7 @@ def controlla_protocollo():
             err(f"ponte {nome}: manca {f.relative_to(ROOT)}")
             continue
         t = f.read_text() + (andr if nome == "Android" else "")
-        for chiave in ("msgId", "origin", "originName", "ttl", "reached", "stream"):
+        for chiave in ("msgId", "origin", "originName", "ttl", "reached", "stream", "ack"):
             if f'"{chiave}"' not in t:
                 err(f"ponte {nome}: manca il campo {chiave!r} di AUDIO_META")
         if not re.search(r"(ttlIniziale|TTL_INIZIALE)\s*=\s*2\b", t):
@@ -368,7 +368,7 @@ def controlla_protocollo():
             err(f"ponte {nome}: il ttl in arrivo non e' limitato alle tratte iniziali")
     # Su Multipeer le versioni vecchie suonano tutto come Float32: l'intestazione
     # deve restare nella forma "due byte alti a zero" che suona come silenzio.
-    ios_ponte = ponte["iOS"].read_text() if ponte["iOS"].exists() else ""
+    ios_ponte = (ROOT / "WalkieTalkie/IntestazioneMultipeer.swift").read_text()
     mp = (ROOT / "WalkieTalkie/MultipeerManager.swift").read_text()
     if ("0x4B54" not in ios_ponte or "0x3152" not in ios_ponte
             or "UInt8(parola >> 8), 0, 0" not in ios_ponte):
@@ -381,7 +381,7 @@ def controlla_protocollo():
         err("Multipeer: il context con l'uid deve partire solo verso i peer con il ponte")
     # Nella ricerca dei vicini non deve viaggiare niente di fisso: l'uid cambia a
     # ogni avvio, e chi e' gia' stato accettato si riconosce dal segreto della coppia.
-    if "let uidLocale = UUID().uuidString" not in ios_ponte:
+    if "let uidLocale = UUID().uuidString" not in ponte["iOS e Mac"].read_text():
         err("ponte iOS: l'uid annunciato nella ricerca deve cambiare a ogni avvio")
     if "CoppieFidate.riconosce" not in mp or "multipeer_trusted_devices\")" in mp.replace("removeObject(forKey: \"multipeer_trusted_devices\")", ""):
         err("Multipeer: l'accettazione automatica deve passare dal segreto della coppia, non da un id annunciato")
@@ -409,15 +409,14 @@ def _senza_ripiego(testo):
 
 
 def stazioni():
-    ios = ST_SWIFT.findall(_senza_ripiego((ROOT / "WalkieTalkie/RadioManager.swift").read_text()))
-    mac = ST_SWIFT.findall(_senza_ripiego((ROOT / "macTalky/Core/RadioManager.swift").read_text()))
+    apple = ST_SWIFT.findall(_senza_ripiego((ROOT / "Shared/RealRadio/RadioManager.swift").read_text()))
     andr = ST_KT.findall((ROOT / "Android/app/src/main/java/com/immaginet/talky/radio/RadioCatalog.kt").read_text())
-    return ios, mac, andr
+    return apple, andr
 
 
 def controlla_radio(prova_flussi):
-    ios, mac, andr = stazioni()
-    for nome, lista in (("iOS", ios), ("Mac", mac), ("Android", andr)):
+    ios, andr = stazioni()
+    for nome, lista in (("iPhone e Mac", ios), ("Android", andr)):
         ids = [i for i, _, _ in lista]
         doppi = [i for i, n in Counter(ids).items() if n > 1]
         if doppi:
@@ -430,7 +429,7 @@ def controlla_radio(prova_flussi):
         if http:
             warn(f"radio {nome}: {len(http)} flussi in http senza s, es. {http[:3]}")
     base = {(i, u) for i, _, u in ios}
-    for nome, lista in (("Mac", mac), ("Android", andr)):
+    for nome, lista in (("Android", andr),):
         altro = {(i, u) for i, _, u in lista}
         if base != altro:
             solo_ios = sorted(base - altro)[:5]

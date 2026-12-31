@@ -14,7 +14,6 @@ final class TalkyCrossPlatformManager: NSObject, ObservableObject {
     static let shared = TalkyCrossPlatformManager()
 
     private enum Constant {
-        static let version = "TALKY1"
         static let serviceType = "_walkie-talkie._tcp."
         static let serviceDomain = "local."
         static let txtProtocolKey = "proto"
@@ -48,6 +47,9 @@ final class TalkyCrossPlatformManager: NSObject, ObservableObject {
     /// Solo sul main: scritto anche dalla coda di rete, un riavvio veloce ne lasciava uno acceso.
     private var browser: NetServiceBrowser?
     private var resolvingServices: [NetService] = []
+    /// Annunciati adesso, e quante volte non si e' riusciti a sapere il loro indirizzo. Sul main.
+    private var visibili: Set<String> = []
+    private var nonRisolti: [String: Int] = [:]
     /// Nome Bonjour -> uid del peer. Il nome del servizio non e' il nome del
     /// dispositivo, quindi senza questa mappa un peer sparito restava in elenco.
     /// Toccata solo dai delegate NetService, sul main.
@@ -57,6 +59,8 @@ final class TalkyCrossPlatformManager: NSObject, ObservableObject {
     /// Da quando e' collegato ogni peer, su `queue`.
     private var collegatoDal: [String: Date] = [:]
     private var started = false
+    private var riprovaInAttesa = false
+    private var attesaRiprova: TimeInterval = 5
     /// Tutte le connessioni vive per peer, la piu' recente in fondo. Con il Mac
     /// e Android ci si chiama a vicenda, quindi per un peer ce ne possono essere
     /// due, e l'altro lato ne chiude una sola: tenerne una per peer voleva dire
@@ -73,11 +77,14 @@ final class TalkyCrossPlatformManager: NSObject, ObservableObject {
         let flusso: Bool
         let attesi: Int
         let doppione: Bool
+        /// Si sente mentre arriva (`Turno`); altrimenti si suona intero alla fine. nil prima della voce.
+        var dalVivo: Bool?
         var pcm16 = Data()
         /// Quanto e' arrivato: a differenza di `pcm16` conta anche le versioni senza ponte.
         var ricevuti = 0
     }
     private var inArrivo: [ObjectIdentifier: InArrivo] = [:]
+    private var turno = Turno<InArrivo>()
     /// Canale dichiarato nell'HELLO di ogni peer. Si manda e si ritrasmette solo
     /// a chi e' sul nostro canale: una connessione rimasta da prima di un cambio
     /// porterebbe la voce di una stanza privata a chi non ne fa parte.
@@ -98,9 +105,9 @@ final class TalkyCrossPlatformManager: NSObject, ObservableObject {
     /// un Android che non risponde al primo colpo si richiama, con le stesse
     /// attese del walkie fra iPhone (`Tentativi`).
     private var giriFalliti: [String: Int] = [:]
+    /// Gia' collegati in questo avvio: se poi non rispondono piu' se ne sono andati, non e' un guasto.
+    private var conosciuti: Set<String> = []
 
-    /// Oltre un frame TALKY1 nessuno legge: tutti scartano i frame sopra 1 MB.
-    private static let maxFrameBytes = 1024 * 1024
     /// Una connessione uscente che non e' pronta entro questo tempo e' persa.
     private static let connectTimeout: TimeInterval = 10
     /// `kDNSServiceErr_PolicyDenied`: il permesso Rete locale e' spento.
@@ -125,6 +132,17 @@ final class TalkyCrossPlatformManager: NSObject, ObservableObject {
             self?.ferma()
             self?.setStatus("Cross-platform stopped")
         }
+    }
+
+    /// Annuncio, ascolto o ricerca caduti: si rifa' tutto da soli, sempre piu' di rado finche' non torna. Su `queue`.
+    private func riprova() {
+        guard started, !riprovaInAttesa else { return }
+        riprovaInAttesa = true
+        queue.asyncAfter(deadline: .now() + attesaRiprova) { [weak self] in
+            self?.riprovaInAttesa = false
+            self?.riavvia()
+        }
+        attesaRiprova = min(attesaRiprova * 2, 60)
     }
 
     /// Dopo un cambio di canale: le connessioni del canale vecchio si chiudono,
@@ -154,6 +172,7 @@ final class TalkyCrossPlatformManager: NSObject, ObservableObject {
             // Rilasciate a meta' ricerca, CFNetwork le richiama quando non ci sono piu' e l'app si chiude.
             self.resolvingServices.forEach { $0.stop() }
             self.resolvingServices.removeAll()
+            self.visibili.removeAll()
             self.serviceNameToPeerID.removeAll()
             self.annunciati.removeAll()
             self.peers.removeAll()
@@ -187,23 +206,14 @@ final class TalkyCrossPlatformManager: NSObject, ObservableObject {
                 return
             }
 
-            let pcm16 = self.convertFloat32ToPCM16LE(data)
+            let pcm16 = Talky1.pcm16(data)
             guard !pcm16.isEmpty else { return }
-            // In un frame solo ci stanno 11 secondi: di piu' va a pezzi, come fa Android, e si chiude con AUDIO_END.
-            let pezzi = VoiceMessage.frames(pcm16, size: Self.maxFrameBytes)
-
-            var fields = trasmissione.campi
-            fields["byteCount"] = "\(pcm16.count)"
-            fields["sampleRate"] = "48000"
-            fields["channels"] = "1"
-            fields["encoding"] = "pcm_s16le"
-            if pezzi.count > 1 { fields[Trasmissione.Chiave.flusso] = "1" }
-            let meta = self.encodeLine(type: "AUDIO_META", fields: fields)
-
+            let frame = Talky1.voce(pcm16, trasmissione)
+            if trasmissione.vuoleRicevuta {
+                Ricevute.shared.partito(trasmissione.id, a: scelte.keys, via: "talky1", byte: pcm16.count)
+            }
             for connection in scelte.values.compactMap(\.last) {
-                self.sendFrame(Data(meta.utf8), on: connection)
-                pezzi.forEach { self.sendFrame($0, on: connection, voice: true) }
-                if pezzi.count > 1 { self.sendFrame(Data(self.encodeLine(type: "AUDIO_END", fields: [:]).utf8), on: connection) }
+                frame.forEach { self.sendFrame($0, on: connection, voice: true) }
             }
 
             self.logger.logAudioInfo("Cross-platform audio inviato: \(pcm16.count) bytes a \(scelte.count) peer")
@@ -214,21 +224,9 @@ final class TalkyCrossPlatformManager: NSObject, ObservableObject {
         UserDefaults.standard.string(forKey: "private_channel_id") ?? Constant.defaultChannel
     }
 
-    /// TCP da solo non si accorge di chi esce dal Wi-Fi senza salutare: dopo 90 s di silenzio la connessione cade.
-    private static var parametri: NWParameters {
-        let tcp = NWProtocolTCP.Options()
-        tcp.enableKeepalive = true
-        tcp.keepaliveIdle = 30
-        tcp.keepaliveInterval = 10
-        tcp.keepaliveCount = 6
-        // Con della voce ancora senza risposta il keepalive non parte: vale questo.
-        tcp.connectionDropTime = 90
-        return NWParameters(tls: nil, tcp: tcp)
-    }
-
     private func startListener() {
         do {
-            let listener = try NWListener(using: Self.parametri)
+            let listener = try NWListener(using: Talky1.connessione)
             self.listener = listener
 
             listener.newConnectionHandler = { [weak self] connection in
@@ -236,7 +234,7 @@ final class TalkyCrossPlatformManager: NSObject, ObservableObject {
             }
 
             listener.stateUpdateHandler = { [weak self] state in
-                guard let self else { return }
+                guard let self, self.listener === listener else { return }
                 switch state {
                 case .ready:
                     if let port = listener.port {
@@ -247,6 +245,7 @@ final class TalkyCrossPlatformManager: NSObject, ObservableObject {
                     self.logger.logNetworkError(error, context: "Cross-platform listener failed")
                     Faults.shared.report(.searchFailed, "talky1 listener", error)
                     self.setStatus("Cross-platform listener failed")
+                    self.riprova()
                 case .cancelled:
                     self.setStatus("Cross-platform listener cancelled")
                 default:
@@ -259,6 +258,7 @@ final class TalkyCrossPlatformManager: NSObject, ObservableObject {
             logger.logNetworkError(error, context: "Cross-platform listener setup")
             Faults.shared.report(.searchFailed, "talky1 setup", error)
             setStatus("Cross-platform unavailable")
+            riprova()
         }
     }
 
@@ -318,7 +318,7 @@ final class TalkyCrossPlatformManager: NSObject, ObservableObject {
     private func connect(to peer: Peer) {
         let endpointHost = NWEndpoint.Host(peer.host)
         guard let endpointPort = NWEndpoint.Port(rawValue: UInt16(peer.port)) else { return }
-        let connection = NWConnection(host: endpointHost, port: endpointPort, using: Self.parametri)
+        let connection = NWConnection(host: endpointHost, port: endpointPort, using: Talky1.connessione)
         // Il motivo si registra una volta sola per tentativo: `.waiting` puo'
         // ripetersi e dopo il cancel arriva comunque `.cancelled`.
         var esito: String?
@@ -327,7 +327,7 @@ final class TalkyCrossPlatformManager: NSObject, ObservableObject {
             esito = motivo
             let finito = motivo == "permission" || (giriFalliti[peer.id] ?? 0) + 1 >= Tentativi.massimo
             Funnel.log(Funnel.connectionFailed, ["reason": motivo, "transport": "talky1", "gave_up": finito ? "yes" : "no"])
-            if finito, motivo != "permission" { Faults.shared.report(.linkGaveUp, "talky1 " + motivo) }
+            if finito, motivo != "permission", !conosciuti.contains(peer.id) { Faults.shared.report(.linkGaveUp, "talky1 " + motivo) }
             richiama(peer, dopo: motivo)
         }
         connection.stateUpdateHandler = { [weak self] state in
@@ -401,25 +401,12 @@ final class TalkyCrossPlatformManager: NSObject, ObservableObject {
     }
 
     private func sendHello(on connection: NWConnection) {
-        let line = encodeLine(
-            type: "HELLO",
-            fields: [
-                "uid": uid,
-                "name": deviceName,
-                "channel": currentChannelID
-            ]
-        )
-        sendFrame(Data(line.utf8), on: connection)
+        sendFrame(Talky1.riga("HELLO", ["uid": uid, "name": deviceName, "channel": currentChannelID,
+                                        Trasmissione.Chiave.ricevuta: "1"]), on: connection)
     }
 
     private func sendFrame(_ payload: Data, on connection: NWConnection, voice: Bool = false) {
-        var length = UInt32(payload.count).bigEndian
-        let header = Data(bytes: &length, count: MemoryLayout<UInt32>.size)
-        var frame = Data()
-        frame.append(header)
-        frame.append(payload)
-
-        connection.send(content: frame, completion: .contentProcessed { [weak self] error in
+        connection.send(content: Talky1.frame(payload), completion: .contentProcessed { [weak self] error in
             if let error {
                 self?.logger.logNetworkError(error, context: "Cross-platform frame send")
                 if voice { Faults.shared.report(.voiceNotSent, "talky1", error) }
@@ -436,15 +423,9 @@ final class TalkyCrossPlatformManager: NSObject, ObservableObject {
                 return
             }
             // L'altro ha chiuso: tenerla aperta lo lasciava "collegato" per sempre, e non lo si richiamava piu'.
-            guard let header, header.count == 4 else { return connection.cancel() }
+            guard let header, let length = Talky1.lunghezza(header) else { return connection.cancel() }
 
-            let length = header.reduce(UInt32(0)) { partial, byte in
-                (partial << 8) | UInt32(byte)
-            }
-
-            guard length > 0, length <= 1024 * 1024 else { return connection.cancel() }
-
-            connection.receive(minimumIncompleteLength: Int(length), maximumLength: Int(length)) { [weak self] payload, _, payloadComplete, payloadError in
+            connection.receive(minimumIncompleteLength: length, maximumLength: length) { [weak self] payload, _, payloadComplete, payloadError in
                 guard let self else { return }
                 if let payloadError {
                     self.logger.logNetworkError(payloadError, context: "Cross-platform frame payload receive")
@@ -468,8 +449,7 @@ final class TalkyCrossPlatformManager: NSObject, ObservableObject {
     }
 
     private func handleFrame(_ payload: Data, from connection: NWConnection) {
-        if let line = String(data: payload, encoding: .utf8),
-           let message = decodeLine(line) {
+        if let message = Talky1.messaggio(payload) {
             handleMessage(message, from: connection)
             return
         }
@@ -478,15 +458,12 @@ final class TalkyCrossPlatformManager: NSObject, ObservableObject {
         if inArrivo[chiave]?.doppione == true { return }
         guard let uid = peerUID(of: connection), canalePerPeer[uid] == currentChannelID else { return }
 
-        let floatPCM = convertPCM16LEToFloat32(payload)
-        guard !floatPCM.isEmpty else { return }
-        let messaggio = inArrivo[chiave]
-        DispatchQueue.main.async { [weak self] in
-            guard let self else { return }
-            self.audioManager.playReceivedAudio(floatPCM, talker: messaggio.map { self.nome(di: $0) })
+        guard var corrente = inArrivo[chiave] else { return suona(payload, di: nil) }
+        if corrente.dalVivo == nil { corrente.dalVivo = turno.prende(chiave) }
+        if corrente.dalVivo == true {
+            turno.parla(chiave)
+            suona(payload, di: corrente)
         }
-
-        guard var corrente = inArrivo[chiave] else { return }
         corrente.ricevuti += payload.count
         let spazio = VoiceMessage.pcm16Bytes - corrente.pcm16.count
         if spazio > 0 { corrente.pcm16.append(payload.prefix(spazio)) }
@@ -496,21 +473,50 @@ final class TalkyCrossPlatformManager: NSObject, ObservableObject {
         }
     }
 
+    private func suona(_ pcm16: Data, di messaggio: InArrivo?) {
+        let floatPCM = Talky1.float32(pcm16)
+        guard !floatPCM.isEmpty else { return }
+        DispatchQueue.main.async { [weak self] in
+            guard let self else { return }
+            self.audioManager.playReceivedAudio(floatPCM, talker: messaggio.map { self.nome(di: $0) })
+        }
+    }
+
+    /// Un messaggio e' finito, intero o no: tocca a chi aspettava. Su `queue`.
+    private func passaIlTurno(_ finito: InArrivo, da connection: NWConnection) {
+        turno.lascia(ObjectIdentifier(connection))
+        if finito.dalVivo == false { turno.aspetta(finito) }
+        suonaChiAspettava()
+    }
+
+    private func suonaChiAspettava() {
+        turno.pronte().forEach { suona($0.pcm16, di: $0) }
+        guard turno.aspettaQualcuno else { return }
+        queue.asyncAfter(deadline: .now() + Turno<InArrivo>.pazienza) { [weak self] in self?.suonaChiAspettava() }
+    }
+
     /// Chiude il messaggio in arrivo su questa connessione e, se ha ancora
     /// tratte da fare, lo passa al ponte. Su `queue`.
-    private func concludi(_ connection: NWConnection) {
+    private func concludi(_ connection: NWConnection, intero: Bool = true) {
         guard let finito = inArrivo.removeValue(forKey: ObjectIdentifier(connection)), !finito.doppione else { return }
         avvisaFine(finito)
+        passaIlTurno(finito, da: connection)
         guard let trasmissione = finito.trasmissione else { return }
+        if intero, finito.ricevuti > 0 { ricevuta(trasmissione, su: connection) }
         // Da qui le altre copie sono doppioni: prima no, perche' se questa si
         // fosse interrotta una copia intera da un ponte doveva ancora passare.
         Ponte.shared.completa(trasmissione.id)
         guard trasmissione.ttl > 1, !finito.pcm16.isEmpty,
               let da = finito.peerUID, canalePerPeer[da] == currentChannelID else { return }
-        let audio = convertPCM16LEToFloat32(finito.pcm16)
+        let audio = Talky1.float32(finito.pcm16)
         DispatchQueue.main.async { [weak self] in
             self?.daInoltrare?(trasmissione, audio, da)
         }
+    }
+
+    private func ricevuta(_ trasmissione: Trasmissione, su connection: NWConnection) {
+        guard trasmissione.vuoleRicevuta else { return }
+        sendFrame(Talky1.riga("AUDIO_ACK", [Trasmissione.Chiave.id: trasmissione.id]), on: connection)
     }
 
     /// Una connessione si chiude con un messaggio a meta': non lo si segna come
@@ -518,6 +524,7 @@ final class TalkyCrossPlatformManager: NSObject, ObservableObject {
     private func abbandonaInArrivo(_ connection: NWConnection) {
         guard let rimasto = inArrivo.removeValue(forKey: ObjectIdentifier(connection)), !rimasto.doppione else { return }
         avvisaFine(rimasto)
+        passaIlTurno(rimasto, da: connection)
         guard let trasmissione = rimasto.trasmissione else { return }
         Ponte.shared.abbandona(trasmissione.id)
     }
@@ -543,15 +550,15 @@ final class TalkyCrossPlatformManager: NSObject, ObservableObject {
         connections.first { $0.value.contains { $0 === connection } }?.key
     }
 
-    private func handleMessage(_ message: (type: String, fields: [String: String]), from connection: NWConnection) {
-        switch message.type {
+    private func handleMessage(_ message: (tipo: String, campi: [String: String]), from connection: NWConnection) {
+        switch message.tipo {
         case "HELLO":
             let peer = Peer(
-                id: message.fields["uid"] ?? UUID().uuidString,
-                name: message.fields["name"] ?? "Android",
+                id: message.campi["uid"] ?? UUID().uuidString,
+                name: message.campi["name"] ?? "Android",
                 host: "tcp",
                 port: 0,
-                channel: message.fields["channel"] ?? Constant.defaultChannel
+                channel: message.campi["channel"] ?? Constant.defaultChannel
             )
             guard peer.channel == currentChannelID else {
                 logger.logNetworkInfo("Cross-platform HELLO da \(peer.name) su un altro canale: chiusa")
@@ -559,6 +566,8 @@ final class TalkyCrossPlatformManager: NSObject, ObservableObject {
                 return
             }
             canalePerPeer[peer.id] = peer.channel
+            conosciuti.insert(peer.id)
+            if message.campi[Trasmissione.Chiave.ricevuta] == "1" { Ricevute.shared.risponde(peer.id) }
             var vive = connections[peer.id] ?? []
             if !vive.contains(where: { $0 === connection }) { vive.append(connection) }
             connections[peer.id] = vive
@@ -571,17 +580,21 @@ final class TalkyCrossPlatformManager: NSObject, ObservableObject {
             break
         case "AUDIO_META":
             // Un messaggio rimasto aperto (flusso senza AUDIO_END) si chiude qui.
-            if inArrivo[ObjectIdentifier(connection)] != nil { concludi(connection) }
-            let trasmissione = Trasmissione(campi: message.fields)
+            if inArrivo[ObjectIdentifier(connection)] != nil { concludi(connection, intero: false) }
+            let trasmissione = Trasmissione(campi: message.campi)
             let doppione = trasmissione.map { !Ponte.shared.inizia($0.id) } ?? false
             let messaggio = InArrivo(
                 trasmissione: trasmissione,
                 peerUID: peerUID(of: connection),
-                flusso: message.fields[Trasmissione.Chiave.flusso] == "1",
-                attesi: message.fields["byteCount"].flatMap(Int.init) ?? 0,
+                flusso: message.campi[Trasmissione.Chiave.flusso] == "1",
+                attesi: message.campi["byteCount"].flatMap(Int.init) ?? 0,
                 doppione: doppione
             )
             inArrivo[ObjectIdentifier(connection)] = messaggio
+            // Gia' qui da un'altra strada: chi l'ha mandato non deve crederlo perso.
+            if doppione, let trasmissione {
+                Ponte.shared.quandoArrivato(trasmissione.id, su: queue) { [weak self] in self?.ricevuta(trasmissione, su: connection) }
+            }
             if !doppione, let uid = messaggio.peerUID, canalePerPeer[uid] == currentChannelID {
                 DispatchQueue.main.async { [weak self] in
                     guard let self else { return }
@@ -591,42 +604,12 @@ final class TalkyCrossPlatformManager: NSObject, ObservableObject {
             logger.logAudioInfo(doppione ? "Cross-platform doppione scartato" : "Cross-platform audio in arrivo")
         case "AUDIO_END":
             concludi(connection)
+        case "AUDIO_ACK":
+            guard let id = message.campi[Trasmissione.Chiave.id], let peer = peerUID(of: connection) else { return }
+            Ricevute.shared.arrivato(id, a: peer, via: "talky1")
         default:
-            logger.logNetworkDebug("Cross-platform messaggio non gestito: \(message.type)")
+            logger.logNetworkDebug("Cross-platform messaggio non gestito: \(message.tipo)")
         }
-    }
-
-    private func convertPCM16LEToFloat32(_ data: Data) -> Data {
-        var output = Data()
-        output.reserveCapacity((data.count / 2) * MemoryLayout<Float32>.size)
-
-        var index = 0
-        while index + 1 < data.count {
-            let low = UInt16(data[index])
-            let high = UInt16(data[index + 1]) << 8
-            let sample = Int16(bitPattern: high | low)
-            var floatSample = max(-1.0, min(1.0, Float32(sample) / Float32(Int16.max)))
-            output.append(Data(bytes: &floatSample, count: MemoryLayout<Float32>.size))
-            index += 2
-        }
-
-        return output
-    }
-
-    private func convertFloat32ToPCM16LE(_ data: Data) -> Data {
-        var output = Data()
-        output.reserveCapacity((data.count / MemoryLayout<Float32>.size) * 2)
-
-        data.withUnsafeBytes { rawBuffer in
-            let samples = rawBuffer.bindMemory(to: Float32.self)
-            for sample in samples {
-                let clipped = max(-1.0, min(1.0, sample))
-                var pcm = Int16(clipped * Float32(Int16.max)).littleEndian
-                output.append(Data(bytes: &pcm, count: MemoryLayout<Int16>.size))
-            }
-        }
-
-        return output
     }
 
     private func upsert(_ peer: Peer) {
@@ -653,6 +636,7 @@ final class TalkyCrossPlatformManager: NSObject, ObservableObject {
         guard !removedIDs.isEmpty else { return }
 
         for id in removedIDs {
+            Ricevute.shared.perso(id)
             // Un collegamento durato davvero apre una serie nuova; chi chiude appena risponde (gruppo pieno) no.
             if let dal = collegatoDal.removeValue(forKey: id), Date().timeIntervalSince(dal) > 30 { giriFalliti[id] = nil }
         }
@@ -670,6 +654,7 @@ final class TalkyCrossPlatformManager: NSObject, ObservableObject {
         let count = connections.count
         let ids = Set(connections.keys)
         DispatchQueue.main.async {
+            if count > 0, self.connectedPeerCount == 0 { self.audioManager.prendiSessione() }
             self.connectedPeerCount = count
             self.connectedPeerIDs = ids
         }
@@ -681,46 +666,17 @@ final class TalkyCrossPlatformManager: NSObject, ObservableObject {
         }
     }
 
-    private func encodeLine(type: String, fields: [String: String]) -> String {
-        let encodedFields = fields
-            .map { "\(percentEncode($0.key))=\(percentEncode($0.value))" }
-            .joined(separator: "|")
-        return "\(Constant.version)|\(type)|\(encodedFields)\n"
-    }
-
-    private func decodeLine(_ rawLine: String) -> (type: String, fields: [String: String])? {
-        let line = rawLine.trimmingCharacters(in: .newlines)
-        let parts = line.split(separator: "|", omittingEmptySubsequences: false).map(String.init)
-        guard parts.count >= 2, parts[0] == Constant.version else { return nil }
-
-        var fields: [String: String] = [:]
-        for part in parts.dropFirst(2) {
-            guard let separator = part.firstIndex(of: "=") else { continue }
-            let key = String(part[..<separator])
-            let value = String(part[part.index(after: separator)...])
-            fields[percentDecode(key)] = percentDecode(value)
-        }
-        return (type: parts[1], fields: fields)
-    }
-
-    private func percentEncode(_ value: String) -> String {
-        var allowed = CharacterSet.alphanumerics
-        allowed.insert(charactersIn: "-._~")
-        return value.addingPercentEncoding(withAllowedCharacters: allowed) ?? value
-    }
-
-    private func percentDecode(_ value: String) -> String {
-        value.removingPercentEncoding ?? value
-    }
 }
 
 extension TalkyCrossPlatformManager: NetServiceDelegate {
     func netServiceDidPublish(_ sender: NetService) {
         logger.logNetworkInfo("Cross-platform service published: \(sender.name)")
+        queue.async { self.attesaRiprova = 5 }
     }
 
     func netService(_ sender: NetService, didNotPublish errorDict: [String : NSNumber]) {
         logger.logNetworkWarning("Cross-platform service publish failed: \(errorDict)")
+        caduto("publish", errorDict)
     }
 
     func netServiceDidResolveAddress(_ sender: NetService) {
@@ -770,6 +726,13 @@ extension TalkyCrossPlatformManager: NetServiceDelegate {
     func netService(_ sender: NetService, didNotResolve errorDict: [String : NSNumber]) {
         rilascia(sender)
         logger.logNetworkWarning("Cross-platform resolve failed: \(errorDict)")
+        // Bonjour lo annuncia una volta sola: senza richiederlo quel telefono resta invisibile.
+        let nome = sender.name, fatti = (nonRisolti[nome] ?? 0) + 1
+        guard visibili.contains(nome), fatti < 4 else { return }
+        nonRisolti[nome] = fatti
+        DispatchQueue.main.asyncAfter(deadline: .now() + 3) { [weak self] in
+            if self?.visibili.contains(nome) == true { self?.risolvi(NetService(domain: sender.domain, type: sender.type, name: nome)) }
+        }
     }
 }
 
@@ -779,12 +742,19 @@ extension TalkyCrossPlatformManager: NetServiceBrowserDelegate {
     }
 
     func netServiceBrowser(_ browser: NetServiceBrowser, didFind service: NetService, moreComing: Bool) {
+        visibili.insert(service.name)
+        nonRisolti[service.name] = nil
+        risolvi(service)
+    }
+
+    private func risolvi(_ service: NetService) {
         service.delegate = self
         resolvingServices.append(service)
         service.resolve(withTimeout: 5.0)
     }
 
     func netServiceBrowser(_ browser: NetServiceBrowser, didRemove service: NetService, moreComing: Bool) {
+        visibili.remove(service.name)
         guard let peerID = serviceNameToPeerID.removeValue(forKey: service.name) else { return }
         annunciati[peerID] = nil
         DispatchQueue.main.async {
@@ -794,5 +764,14 @@ extension TalkyCrossPlatformManager: NetServiceBrowserDelegate {
 
     func netServiceBrowser(_ browser: NetServiceBrowser, didNotSearch errorDict: [String : NSNumber]) {
         logger.logNetworkWarning("Cross-platform browser failed: \(errorDict)")
+        caduto("search", errorDict)
+    }
+
+    /// Con Rete locale negata riprovare non serve: ci pensa `LocalNetworkGuard`, che lo dice a chi usa l'app.
+    private func caduto(_ passo: String, _ errore: [String: NSNumber]) {
+        let codice = errore[NetService.errorCode]?.int32Value ?? 0
+        guard codice != Self.policyDenied else { return }
+        Faults.shared.report(.searchFailed, "talky1 \(passo) \(codice)")
+        queue.async { [weak self] in self?.riprova() }
     }
 }

@@ -8,22 +8,10 @@
     <string name="app_starting">Talkyを起動中…</string>
     <string name="channel_private">プライベート</string>
     <string name="channel_private_caps">プライベート</string>
-    <string name="private_dialog_title">パスワード付きチャンネル</string>
-    <string name="private_dialog_body">iPhone、Mac、Androidで同じパスワードを使うと、同じチャンネルに入れます。</string>
-    <string name="private_dialog_password">パスワード</string>
-    <string name="private_dialog_password_hint">%1$d文字以上</string>
     <string name="private_dialog_warning">チャンネルはローカルネットワーク上で相手を分けますが、TALKY1の通信は暗号化されていません。</string>
-    <string name="private_dialog_join">参加</string>
-    <string name="private_dialog_cancel">キャンセル</string>
     <string name="ptt_hint_ready">長押しして話す</string>
     <string name="peers_empty">同じWi-Fiネットワーク上のiPhone・Mac・Androidを待っています。</string>
-    <string name="log_title">ログ</string>
-    <string name="radio_select_station">局を選んでください</string>
     <string name="radio_buffering">読み込み中…</string>
-    <string name="radio_prev">前へ</string>
-    <string name="radio_stop">停止</string>
-    <string name="radio_next">次へ</string>
-    <string name="radio_stations_count">局 (%1$d)</string>
     <string name="status_advertising">公開中 · 検索中</string>
     <string name="status_stopped">停止中</string>
 

@@ -17,13 +17,7 @@
     <string name="channel_private_caps">PRIVATE</string>
 
     <!-- Private channel dialog -->
-    <string name="private_dialog_title">Password channel</string>
-    <string name="private_dialog_body">Use the same password on iPhone, Mac and Android to join the same channel.</string>
-    <string name="private_dialog_password">Password</string>
-    <string name="private_dialog_password_hint">At least %1$d characters</string>
     <string name="private_dialog_warning">The channel separates peers on the local network, but TALKY1 traffic is not encrypted.</string>
-    <string name="private_dialog_join">Join</string>
-    <string name="private_dialog_cancel">Cancel</string>
 
     <!-- Push to talk -->
     <string name="ptt_hint_ready">Hold to talk</string>
@@ -32,15 +26,9 @@
     <string name="peers_empty">Waiting for an iPhone, Mac or Android on the same Wi-Fi network.</string>
 
     <!-- Event log -->
-    <string name="log_title">Log</string>
 
     <!-- Radio -->
-    <string name="radio_select_station">Pick a station</string>
     <string name="radio_buffering">Buffering…</string>
-    <string name="radio_prev">Prev</string>
-    <string name="radio_stop">Stop</string>
-    <string name="radio_next">Next</string>
-    <string name="radio_stations_count">Stations (%1$d)</string>
 
     <!-- Connection status -->
     <string name="status_advertising">Visible · searching</string>

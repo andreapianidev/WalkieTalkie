@@ -14,7 +14,7 @@ regole = plistlib.load(open("WalkieTalkie/Info.plist", "rb"))["NSAppTransportSec
 plistlib.dump({"CFBundleIdentifier": "prova.radio.ats", "CFBundleExecutable": "suona", "CFBundlePackageType": "APPL",
                "LSUIElement": True, "NSAppTransportSecurity": regole}, open(a + "/Info.plist", "wb"))
 subprocess.run(["codesign", "-s", "-", "--force", a.removesuffix("/Contents")], check=True, capture_output=True)
-radio = {u: (i, n) for i, n, u in re.findall(r'RadioStation\(id: (\d+), name: "([^"]*)".*?streamURL: "([^"]+)', open("WalkieTalkie/RadioManager.swift").read())}
+radio = {u: (i, n) for i, n, u in re.findall(r'RadioStation\(id: (\d+), name: "([^"]*)".*?streamURL: "([^"]+)', open("Shared/RealRadio/RadioManager.swift").read())}
 
 def mute(indirizzi, insieme):
     giri = [subprocess.Popen([a + "/MacOS/suona"] + indirizzi[i::insieme], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)

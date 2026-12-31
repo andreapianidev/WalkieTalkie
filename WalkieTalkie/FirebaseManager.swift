@@ -8,10 +8,8 @@ import Foundation
 import Combine
 import FirebaseCore
 import FirebaseAnalytics
-import FirebaseCrashlytics
-import os.log
 
-/// Gestisce l'integrazione con Firebase Analytics e Crashlytics
+/// Gestisce l'integrazione con Firebase Analytics
 class FirebaseManager: ObservableObject {
     static let shared = FirebaseManager()
     
@@ -80,17 +78,6 @@ class FirebaseManager: ObservableObject {
         logger.logInfo("Analytics: Modifica impostazioni tracciata - \(setting): \(value)")
     }
     
-    /// Un guasto che non ha chiuso l'app: evento per contarlo, errore non fatale per leggerlo in Crashlytics.
-    /// Crashlytics raggruppa per dominio e codice, quindi il dominio e' il guasto.
-    nonisolated static func record(_ fault: Fault, detail: String, code: Int) {
-        os_log("%{public}@: %{public}@", type: .error, fault.rawValue, detail)
-        #if !DEBUG
-        Analytics.logEvent(fault.rawValue, parameters: ["detail": String(detail.prefix(100))])
-        Crashlytics.crashlytics().record(error: NSError(domain: fault.rawValue, code: code,
-                                                        userInfo: [NSLocalizedDescriptionKey: detail]))
-        #endif
-    }
-
     // MARK: - User Properties
     
     /// Imposta proprietà utente per Analytics
@@ -98,29 +85,12 @@ class FirebaseManager: ObservableObject {
         Analytics.setUserProperty(value, forName: name)
         logger.logInfo("Analytics: Proprietà utente impostata - \(name): \(value ?? "nil")")
     }
-    
-    /// Imposta l'ID utente per Analytics
-    func setUserId(_ userId: String?) {
-        Analytics.setUserID(userId)
-        logger.logInfo("Analytics: ID utente impostato - \(userId ?? "nil")")
-    }
 }
 
-// MARK: - Analytics Event Names
 extension FirebaseManager {
-    struct AnalyticsEvents {
-        static let deviceConnection = "device_connection"
-        static let deviceDisconnection = "device_disconnection"
-        static let walkieTalkieUsage = "walkie_talkie_usage"
-        static let frequencyChange = "frequency_change"
-        static let radioUsage = "radio_usage"
-        static let settingsChange = "settings_change"
-    }
-    
     struct UserProperties {
         static let deviceType = "device_type"
         static let appVersion = "app_version"
         static let preferredLanguage = "preferred_language"
-        static let hapticFeedbackEnabled = "haptic_feedback_enabled"
     }
 }

@@ -17,6 +17,5 @@
     <string name="pro_perk_themes_detail">ธีมสีทั้งหมดของวิทยุสื่อสาร</string>
     <string name="pro_perk_widgets_detail">วิดเจ็ตการแพร่กระจายคลื่น และดวงอาทิตย์กับย่านความถี่ พร้อมข้อมูล SFI, Kp และย่านความถี่จริง</string>
     <string name="pro_perk_widgets_where">แตะหน้าจอหลักค้างไว้ แตะวิดเจ็ต แล้วค้นหา Talky</string>
-    <string name="ads_privacy_choices">ตัวเลือกความเป็นส่วนตัว</string>
     <string name="ads_reward_unavailable">ตอนนี้ไม่มีวิดีโอ ลองใหม่ภายหลัง</string>
 </resources>

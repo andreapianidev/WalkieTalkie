@@ -15,6 +15,8 @@ struct WalkiePage: View {
     @Environment(\.scenePhase) private var scenePhase
     @GestureState private var held = false
     @State private var pressed = false
+    /// La risposta a una pressione gia' lasciata non deve toccare quella dopo.
+    @State private var count = 0
     /// Il passaggio in corso e' in una stanza: il rilascio va dove e' andata la pressione.
     @State private var pressedInRoom = false
     /// Perche' l'ultima pressione non e' passata.
@@ -64,6 +66,11 @@ struct WalkiePage: View {
             if !open { release() }
             phone.listen(open)
         }
+        .onReceive(phone.turnLost) {
+            guard pressed, pressedInRoom else { return }
+            phone.releaseRoom()
+            fail("wr_room_wait")
+        }
     }
 
     private var title: String {
@@ -88,10 +95,14 @@ struct WalkiePage: View {
         pressed = true
         pressedInRoom = inRoom
         problem = nil
+        count += 1
+        let mine = count
         tap(.start)
         Task {
+            guard pressed, count == mine else { return }
             if pressedInRoom {
                 let result = await phone.pressRoom()
+                guard count == mine else { return }
                 switch result {
                 case .onAir: break
                 case .askedMic:
@@ -105,7 +116,9 @@ struct WalkiePage: View {
                 // Lasciato mentre l'iPhone rispondeva: il microfono non resta acceso.
                 if result == .onAir, !pressed { phone.releaseRoom() }
             } else {
-                switch await phone.ptt(true) {
+                let result = await phone.ptt(true)
+                guard pressed, count == mine else { return }
+                switch result {
                 case .phoneAway: fail("wr_phone_bring")
                 // Nessuno dall'altra parte: lo si sente subito, senza guardare.
                 case .sent(peers: 0): tap(.failure)

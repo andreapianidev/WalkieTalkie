@@ -522,7 +522,7 @@ struct ContentView: View {
             isRadioMode = newRadioMode
         }
         if newRadioMode {
-            multipeerManager.stopTransmitting()
+            if isTransmitting { stopTransmitting() }
             stopLiveBand()
             if radioManager.lastStationId == nil {
                 radioManager.playFirstStation()
@@ -1307,11 +1307,12 @@ struct ContentView: View {
         // PTT dal Watch: lo stesso tasto dello schermo, con gli stessi controlli.
         .onReceive(NotificationCenter.default.publisher(for: WristLink.pttRequest)) { note in
             if note.object as? Bool == true {
-                if !isTransmitting { startTransmitting() }
+                if walkieInHand, !isTransmitting { startTransmitting() }
             } else if isTransmitting {
                 stopTransmitting()
             }
         }
+        .onReceive(multipeerManager.microphoneLost) { if isTransmitting { stopTransmitting() } }
         // Al limite di un messaggio si manda da solo quello che si e' detto.
         .task(id: isTransmitting) {
             guard isTransmitting else { return }
@@ -1319,7 +1320,11 @@ struct ContentView: View {
             if !Task.isCancelled, isTransmitting { stopTransmitting() }
         }
         .onAppear { tellWrist() }
-        .onChange(of: connectedWalkiePeerCount) { _ in tellWrist() }
+        .onChange(of: connectedWalkiePeerCount) { _ in
+            tellWrist()
+            multipeerManager.syncWalkieLiveActivity()
+        }
+        .onChange(of: walkieInHand) { _ in tellWrist() }
         .alert("error".localized, isPresented: $showingErrorAlert) {
             Button("ok".localized) {
                 multipeerManager.lastError = nil
@@ -1727,9 +1732,7 @@ struct ContentView: View {
             
             audioManager.taci()
 
-            // Disconnetti da tutti i peer
-            multipeerManager.stopBrowsing()
-            multipeerManager.stopAdvertising()
+            multipeerManager.disconnect()
             
             // Ferma l'audio se in modalità radio
             if isRadioMode {
@@ -1806,7 +1809,6 @@ struct ContentView: View {
     #endif
 
     private func setupMultipeerConnection() {
-        TalkyCrossPlatformManager.shared.start()
         // La domanda sulla Rete locale la fa iOS alla prima ricerca vera; chiusa
         // quella, `riprendiDopoPrimoPiano` fa ripartire la ricerca da capo.
         multipeerManager.startAdvertising()
@@ -1828,9 +1830,11 @@ struct ContentView: View {
         }
     }
     
+    /// Il tasto PTT e' davvero a schermo: dal Watch valgono le stesse condizioni.
+    private var walkieInHand: Bool { isPoweredOn && !isRadioMode && walkieBand == .local }
+
     private func tellWrist() {
-        WristLink.shared.walkie(peers: connectedWalkiePeerCount,
-                                channel: multipeerManager.liveActivityChannelDisplayNamePublic)
+        WristLink.shared.walkie(peers: walkieInHand ? connectedWalkiePeerCount : 0, channel: multipeerManager.channelLabel)
     }
 
     private func startTransmitting() {

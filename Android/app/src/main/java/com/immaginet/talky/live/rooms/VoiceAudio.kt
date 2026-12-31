@@ -2,7 +2,9 @@ package com.immaginet.talky.live.rooms
 
 import android.annotation.SuppressLint
 import android.media.AudioAttributes
+import android.media.AudioFocusRequest
 import android.media.AudioFormat
+import android.media.AudioManager as SystemAudio
 import android.media.AudioRecord
 import android.media.AudioTrack
 import android.media.MediaCodec
@@ -30,26 +32,53 @@ private const val TAG = "TalkyVoice"
  * La voce degli altri: Opus decodificato da MediaCodec e suonato. Un decoder solo per tutte le
  * durate di pacchetto (da 10 a 60 ms), che Opus legge da se'. [onLevel] va da 0 a 1.
  */
-class VoicePlayer(private val bands: SoundBands, private val onLevel: (Float) -> Unit) {
+class VoicePlayer(
+    private val system: SystemAudio,
+    private val bands: SoundBands,
+    private val onLevel: (Float) -> Unit
+) {
     private val inbox = LinkedBlockingQueue<ByteArray>(QUEUE)
     @Volatile private var running = true
     @Volatile var muted = false
 
+    private val speech = AudioAttributes.Builder()
+        .setUsage(AudioAttributes.USAGE_MEDIA)
+        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+        .build()
+    /** L'audio l'ha preso qualcun altro, di solito una telefonata. */
+    @Volatile private var taken = false
+    private val focus = AudioFocusRequest.Builder(SystemAudio.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
+        .setAudioAttributes(speech)
+        .setOnAudioFocusChangeListener { change ->
+            if (change == SystemAudio.AUDIOFOCUS_GAIN) taken = false
+            else if (change != SystemAudio.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK) taken = true
+        }
+        .build()
+
     private val worker = thread(name = "mumble-play") {
         Process.setThreadPriority(Process.THREAD_PRIORITY_URGENT_AUDIO)
-        var codec: MediaCodec? = null
-        var track: AudioTrack? = null
-        try {
-            codec = decoder()
-            track = track()
-            play(codec, track)
-        } catch (e: Exception) {
-            // MediaCodec e AudioTrack falliscono con eccezioni diverse a seconda del telefono.
-            Log.e(TAG, "ascolto non disponibile", e)
-            Faults.report(Fault.VOICE_NOT_PLAYED, "room", e)
-        } finally {
-            codec?.release()
-            track?.release()
+        // Cuffie staccate o servizio audio riavviato: si riapre tutto, invece di una stanza muta fino all'uscita.
+        var failures = 0
+        while (running && failures < MAX_FAILURES) {
+            var codec: MediaCodec? = null
+            var track: AudioTrack? = null
+            val opened = System.nanoTime()
+            try {
+                codec = decoder()
+                track = track()
+                play(codec, track)
+            } catch (e: Exception) {
+                // MediaCodec e AudioTrack falliscono con eccezioni diverse a seconda del telefono.
+                // Dopo un minuto buono si riparte da capo: in una stanza si resta per ore.
+                failures = if (System.nanoTime() - opened > SETTLED_NANOS) 1 else failures + 1
+                Log.e(TAG, "ascolto non disponibile", e)
+                Faults.report(Fault.VOICE_NOT_PLAYED, "room", e)
+            } finally {
+                codec?.release()
+                track?.release()
+                system.abandonAudioFocusRequest(focus)
+            }
+            if (running) runCatching { Thread.sleep(500L * failures) }
         }
     }
 
@@ -87,12 +116,7 @@ class VoicePlayer(private val bands: SoundBands, private val onLevel: (Float) ->
     private fun track(): AudioTrack {
         val min = AudioTrack.getMinBufferSize(RATE, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT)
         return AudioTrack.Builder()
-            .setAudioAttributes(
-                AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_MEDIA)
-                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
-                    .build()
-            )
+            .setAudioAttributes(speech)
             .setAudioFormat(
                 AudioFormat.Builder()
                     .setSampleRate(RATE)
@@ -110,6 +134,7 @@ class VoicePlayer(private val bands: SoundBands, private val onLevel: (Float) ->
         val info = MediaCodec.BufferInfo()
         var timeUs = 0L
         var loud = false
+        var quietAt = 0L
         while (running) {
             val packet = try {
                 inbox.poll(10, TimeUnit.MILLISECONDS)
@@ -135,16 +160,25 @@ class VoicePlayer(private val bands: SoundBands, private val onLevel: (Float) ->
                         ByteBuffer.wrap(pcm).order(ByteOrder.nativeOrder()).asShortBuffer().get(samples)
                         bands.ingest(samples, RATE)
                         onLevel(samples.maxOf { abs(it.toInt()) } / 32768f)
-                        loud = true
-                        track.setVolume(Silence.gain())
-                        track.write(pcm, 0, pcm.size)
+                        if (!loud) {
+                            loud = true
+                            taken = system.requestAudioFocus(focus) != SystemAudio.AUDIOFOCUS_REQUEST_GRANTED
+                        }
+                        quietAt = System.nanoTime() + QUIET_NANOS
+                        track.setVolume(if (taken) 0f else Silence.gain())
+                        val written = track.write(pcm, 0, pcm.size)
+                        check(written >= 0) { "altoparlante perso: $written" }
                     }
                 }
                 out = codec.dequeueOutputBuffer(info, 0)
             }
             if (loud && packet == null && inbox.isEmpty()) {
-                loud = false
                 onLevel(0f)
+                // Non a ogni pausa fra due parole, o la musica sotto sale e scende.
+                if (System.nanoTime() > quietAt) {
+                    loud = false
+                    system.abandonAudioFocusRequest(focus)
+                }
             }
         }
     }
@@ -152,6 +186,9 @@ class VoicePlayer(private val bands: SoundBands, private val onLevel: (Float) ->
     private companion object {
         const val QUEUE = 64
         const val MAX_PACKET = 4_000
+        const val MAX_FAILURES = 5
+        const val QUIET_NANOS = 1_000_000_000L
+        const val SETTLED_NANOS = 60_000_000_000L
     }
 }
 
@@ -213,6 +250,8 @@ class MumbleMic(
         val frame = ByteArray(FRAME_BYTES)
         val info = MediaCodec.BufferInfo()
         var timeUs = 0L
+        var recorded = 0
+        var alive = false
         while (open) {
             var filled = 0
             while (filled < frame.size && open) {
@@ -221,6 +260,9 @@ class MumbleMic(
                 filled += n
             }
             if (filled < frame.size) break
+            recorded += filled
+            // Preso da una telefonata o spento dalle impostazioni rapide: gli zeri non sono un guasto di Talky.
+            alive = alive || frame.any { it != 0.toByte() } || record.activeRecordingConfiguration?.isClientSilenced == true
             val index = codec.dequeueInputBuffer(10_000)
             if (index >= 0) {
                 codec.getInputBuffer(index)!!.apply { clear() }.put(frame)
@@ -229,6 +271,7 @@ class MumbleMic(
             }
             drain(codec, info, 0)
         }
+        if (!alive && recorded > RATE * 2) Faults.report(Fault.MIC_SILENT, "room zeros")
         // Gli ultimi campioni sono ancora dentro il codificatore.
         val index = codec.dequeueInputBuffer(10_000)
         if (index >= 0) {

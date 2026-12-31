@@ -10,6 +10,35 @@ import Foundation
 import Network
 import Security
 
+@available(iOS 16.0, macOS 13.0, *)
+private nonisolated extension NWConnection {
+    /// Ritorna a collegamento pronto; `over` quando poi finisce, con l'errore se c'e'.
+    func open(on queue: DispatchQueue, timeout: Duration, ready: @escaping @Sendable () -> Void,
+              over: @escaping @Sendable (Error?) -> Void) async throws {
+        try await withCheckedThrowingContinuation { (cont: CheckedContinuation<Void, Error>) in
+            let once = Once(cont)
+            stateUpdateHandler = { state in
+                switch state {
+                case .ready:
+                    once.resume()
+                    ready()
+                case .failed(let e):
+                    once.fail(e)
+                    over(e)
+                case .waiting(let e):
+                    once.fail(e)
+                case .cancelled:
+                    once.fail(LinkError.closed(.closed))
+                    over(nil)
+                default: break
+                }
+            }
+            start(queue: queue)
+            queue.asyncAfter(deadline: .now() + timeout.seconds) { once.fail(LinkError.timeout) }
+        }
+    }
+}
+
 /// WebSocket su Network.framework, per i KiwiSDR pubblici.
 @available(iOS 16.0, macOS 13.0, *)
 nonisolated final class WebSocketLink: @unchecked Sendable {
@@ -36,27 +65,8 @@ nonisolated final class WebSocketLink: @unchecked Sendable {
 
     /// Ritorna a handshake concluso.
     func open(timeout: Duration = .seconds(10)) async throws {
-        try await withCheckedThrowingContinuation { (cont: CheckedContinuation<Void, Error>) in
-            let once = Once(cont)
-            connection.stateUpdateHandler = { [weak self] state in
-                switch state {
-                case .ready:
-                    once.resume()
-                    self?.receive()
-                case .failed(let e):
-                    once.fail(e)
-                    self?.sink.finish(throwing: e)
-                case .waiting(let e):
-                    once.fail(e)
-                case .cancelled:
-                    once.fail(LinkError.closed(.closed))
-                    self?.sink.finish()
-                default: break
-                }
-            }
-            connection.start(queue: queue)
-            queue.asyncAfter(deadline: .now() + timeout.seconds) { once.fail(LinkError.timeout) }
-        }
+        try await connection.open(on: queue, timeout: timeout, ready: { [weak self] in self?.receive() },
+                                  over: { [sink] in sink.finish(throwing: $0) })
     }
 
     func send(_ text: String) {
@@ -134,27 +144,8 @@ nonisolated final class StreamLink: @unchecked Sendable {
     }
 
     func open(timeout: Duration = .seconds(10)) async throws {
-        try await withCheckedThrowingContinuation { (cont: CheckedContinuation<Void, Error>) in
-            let once = Once(cont)
-            connection.stateUpdateHandler = { [weak self] state in
-                switch state {
-                case .ready:
-                    once.resume()
-                    self?.receive()
-                case .failed(let e):
-                    once.fail(e)
-                    self?.sink.finish(throwing: e)
-                case .waiting(let e):
-                    once.fail(e)
-                case .cancelled:
-                    once.fail(LinkError.closed(.closed))
-                    self?.sink.finish()
-                default: break
-                }
-            }
-            connection.start(queue: queue)
-            queue.asyncAfter(deadline: .now() + timeout.seconds) { once.fail(LinkError.timeout) }
-        }
+        try await connection.open(on: queue, timeout: timeout, ready: { [weak self] in self?.receive() },
+                                  over: { [sink] in sink.finish(throwing: $0) })
     }
 
     func send(_ data: Data) {

@@ -1,20 +1,9 @@
-//  AdViewControllerRepresentable.swift
+//  AdRootViewController.swift
 //  WalkieTalkie - Talky
 //
 //  Created by Andrea Piani
 
-import SwiftUI
 import UIKit
-
-struct AdViewControllerRepresentable: UIViewControllerRepresentable {
-    let viewController = UIViewController()
-
-    func makeUIViewController(context: Context) -> UIViewController {
-        viewController
-    }
-
-    func updateUIViewController(_ uiViewController: UIViewController, context: Context) {}
-}
 
 enum AdRootViewController {
     static func current() -> UIViewController? {

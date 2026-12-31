@@ -1,5 +1,5 @@
 //creato da Andrea Piani - 09/11/26 - https://www.andreapiani.com - Ponte.swift
-//  Talky
+//  Talky (iOS e Mac)
 //
 //  Il ponte fra telefoni vicini: A parla con C passando da B. Ogni telefono
 //  suona quello che riceve e lo ritrasmette ai propri peer, una tratta in meno
@@ -7,9 +7,9 @@
 //  campeggi, piste da sci.
 //
 //  La stessa intestazione viaggia su Multipeer (in testa al Float32, vedi
-//  `IntestazioneMultipeer`) e su TALKY1 (come campi in piu' di AUDIO_META), cosi'
+//  WalkieTalkie/IntestazioneMultipeer.swift) e su TALKY1 (come campi in piu' di AUDIO_META), cosi'
 //  un iPhone fa da ponte anche fra un iPhone e un Android o un Mac.
-//  Gemella del Mac in macTalky/Core/Ponte.swift, di Android in protocol/Trasmissione.kt.
+//  Gemella di Android in protocol/Trasmissione.kt.
 
 import Foundation
 
@@ -40,6 +40,8 @@ nonisolated struct Trasmissione {
     /// collegati con tutti, senza questo elenco ogni messaggio verrebbe
     /// ricopiato da ognuno a ognuno.
     var raggiunti: Set<String>
+    /// Chi l'ha mandata aspetta la ricevuta (`Ricevute`). Solo sulla prima tratta: un ponte non la chiede.
+    var vuoleRicevuta: Bool
 
     static func nuova(nome: String) -> Trasmissione {
         Trasmissione(
@@ -47,7 +49,8 @@ nonisolated struct Trasmissione {
             origine: Ponte.shared.uidLocale,
             nomeOrigine: String(nome.prefix(Limite.nome)),
             ttl: ttlIniziale,
-            raggiunti: [Ponte.idCorto(Ponte.shared.uidLocale)]
+            raggiunti: [Ponte.idCorto(Ponte.shared.uidLocale)],
+            vuoleRicevuta: true
         )
     }
 
@@ -61,16 +64,20 @@ nonisolated struct Trasmissione {
         static let raggiunti = "reached"
         /// "1" quando l'audio arriva a pezzi fino ad AUDIO_END (Android).
         static let flusso = "stream"
+        /// "1": chi riceve il messaggio intero risponde con AUDIO_ACK.
+        static let ricevuta = "ack"
     }
 
     var campi: [String: String] {
-        [
+        var campi = [
             Chiave.id: id,
             Chiave.origine: origine,
             Chiave.nomeOrigine: nomeOrigine,
             Chiave.ttl: String(ttl),
             Chiave.raggiunti: raggiunti.sorted().prefix(Limite.raggiunti).joined(separator: ",")
         ]
+        if vuoleRicevuta { campi[Chiave.ricevuta] = "1" }
+        return campi
     }
 
     /// nil se mancano id o ttl (il messaggio viene da una versione senza
@@ -86,20 +93,23 @@ nonisolated struct Trasmissione {
             .split(separator: ",")
             .prefix(Limite.raggiunti)
             .map { Ponte.idCorto(String($0)) })
+        self.vuoleRicevuta = campi[Chiave.ricevuta] == "1"
     }
 
-    private init(id: String, origine: String, nomeOrigine: String, ttl: Int, raggiunti: Set<String>) {
+    private init(id: String, origine: String, nomeOrigine: String, ttl: Int, raggiunti: Set<String>, vuoleRicevuta: Bool) {
         self.id = id
         self.origine = origine
         self.nomeOrigine = nomeOrigine
         self.ttl = ttl
         self.raggiunti = raggiunti
+        self.vuoleRicevuta = vuoleRicevuta
     }
 
     /// La copia da ritrasmettere: una tratta in meno, e chi l'aveva gia'.
     func perIlPonte(arrivataDa uid: String?) -> Trasmissione {
         var copia = self
         copia.ttl = ttl - 1
+        copia.vuoleRicevuta = false
         copia.raggiunti.insert(Ponte.idCorto(Ponte.shared.uidLocale))
         copia.raggiunti.insert(Ponte.idCorto(origine))
         if let uid { copia.raggiunti.insert(Ponte.idCorto(uid)) }
@@ -181,125 +191,20 @@ nonisolated final class Ponte: @unchecked Sendable {
         inCorso.remove(id)
     }
 
+    /// La ricevuta di un doppione parte solo se il messaggio c'e' tutto: con l'altra copia ancora a meta'
+    /// si riguarda fra poco, e se si e' interrotta chi l'ha mandato non riceve un si' falso.
+    func quandoArrivato(_ id: String, su coda: DispatchQueue, _ fatto: @escaping () -> Void) {
+        if lock.withLock({ visti.contains(id) }) { return fatto() }
+        coda.asyncAfter(deadline: .now() + 10) {
+            if self.lock.withLock({ self.visti.contains(id) }) { fatto() }
+        }
+    }
+
     private func ricordaLocked(_ id: String) {
         guard visti.insert(id).inserted else { return }
         ordine.append(id)
         if ordine.count > memoria {
             visti.remove(ordine.removeFirst())
         }
-    }
-}
-
-/// Quello che puo' viaggiare su Multipeer con l'intestazione del ponte.
-nonisolated enum MessaggioMultipeer {
-    /// Una trasmissione, con la voce dopo l'intestazione.
-    case trasmissione(Trasmissione, audio: Data)
-    /// Il segreto della coppia, mandato una volta da chi ha accettato a mano.
-    case coppia(segreto: Data)
-}
-
-/// L'intestazione del ponte su Multipeer, in testa all'audio Float32.
-///
-/// Le versioni vecchie suonano tutto il messaggio come campioni Float32, senza
-/// guardare cosa c'e' dentro. Quindi ogni parola dell'intestazione e' un Float32
-/// con i due byte alti a zero: letto come campione e' un numero subnormale sotto
-/// 1e-40, cioe' silenzio, e dura un paio di millisecondi. Subito dopo viene la
-/// voce, intatta e allineata, che le versioni vecchie suonano come sempre.
-///
-/// Parole (UInt32 little-endian, solo i 16 bit bassi usati):
-///   0x4B54 0x3152 ("TK" "R1") per una trasmissione, 0x4B54 0x3150 ("TK" "P1")
-///   per il segreto della coppia; poi il numero di parole di testo, poi il testo
-///   "k=v|k=v" due byte per parola. Il segreto parte solo verso chi annuncia il
-///   ponte: una versione vecchia non lo riceve mai.
-nonisolated enum IntestazioneMultipeer {
-    private static let firma: UInt16 = 0x4B54
-    private static let tipoTrasmissione: UInt16 = 0x3152
-    private static let tipoCoppia: UInt16 = 0x3150
-    /// 4 KB di testo bastano e avanzano: oltre, il messaggio non e' nostro.
-    private static let massimoParole = 2048
-    private static let chiaveSegreto = "s"
-
-    static func impacchetta(_ trasmissione: Trasmissione, audio: Data) -> Data {
-        intestazione(tipo: tipoTrasmissione, campi: trasmissione.campi) + audio
-    }
-
-    static func impacchettaCoppia(segreto: Data) -> Data {
-        intestazione(tipo: tipoCoppia, campi: [chiaveSegreto: segreto.base64EncodedString()])
-    }
-
-    private static func intestazione(tipo: UInt16, campi: [String: String]) -> Data {
-        let testo = Array(codificaCampi(campi).utf8.prefix(massimoParole * 2))
-        var parole: [UInt16] = []
-        parole.reserveCapacity(testo.count / 2 + 1)
-        var i = 0
-        while i < testo.count {
-            let basso = UInt16(testo[i])
-            let alto = i + 1 < testo.count ? UInt16(testo[i + 1]) : 0
-            parole.append(basso | alto << 8)
-            i += 2
-        }
-
-        var messaggio = Data()
-        messaggio.reserveCapacity((3 + parole.count) * 4)
-        for parola in [firma, tipo, UInt16(clamping: parole.count)] + parole {
-            messaggio.append(contentsOf: [UInt8(parola & 0xFF), UInt8(parola >> 8), 0, 0])
-        }
-        return messaggio
-    }
-
-    /// nil se il messaggio e' Float32 nudo di una versione vecchia.
-    static func spacchetta(_ messaggio: Data) -> MessaggioMultipeer? {
-        let byte = [UInt8](messaggio.prefix(12))
-        guard byte.count == 12 else { return nil }
-        func parola(_ n: Int, da b: [UInt8]) -> UInt16? {
-            let o = n * 4
-            guard b[o + 2] == 0, b[o + 3] == 0 else { return nil }
-            return UInt16(b[o]) | UInt16(b[o + 1]) << 8
-        }
-        guard parola(0, da: byte) == firma,
-              let tipo = parola(1, da: byte), tipo == tipoTrasmissione || tipo == tipoCoppia,
-              let quante = parola(2, da: byte), Int(quante) <= massimoParole else { return nil }
-
-        let fineTesto = 12 + Int(quante) * 4
-        guard messaggio.count >= fineTesto else { return nil }
-        let corpo = [UInt8](messaggio.subdata(in: messaggio.startIndex + 12 ..< messaggio.startIndex + fineTesto))
-        var testo: [UInt8] = []
-        testo.reserveCapacity(Int(quante) * 2)
-        for n in 0..<Int(quante) {
-            guard let p = parola(n, da: corpo) else { return nil }
-            testo.append(UInt8(p & 0xFF))
-            testo.append(UInt8(p >> 8))
-        }
-        while testo.last == 0 { testo.removeLast() }
-
-        guard let riga = String(bytes: testo, encoding: .utf8) else { return nil }
-        let campi = decodificaCampi(riga)
-        if tipo == tipoCoppia {
-            guard let s = campi[chiaveSegreto].flatMap({ Data(base64Encoded: $0) }), s.count == 32 else { return nil }
-            return .coppia(segreto: s)
-        }
-        guard let trasmissione = Trasmissione(campi: campi) else { return nil }
-        let audio = messaggio.subdata(in: messaggio.startIndex + fineTesto ..< messaggio.endIndex)
-        return .trasmissione(trasmissione, audio: audio)
-    }
-
-    // Stessa codifica dei campi TALKY1 (percent-encoding, "|" fra i campi).
-    private static func codificaCampi(_ campi: [String: String]) -> String {
-        var ammessi = CharacterSet.alphanumerics
-        ammessi.insert(charactersIn: "-._~")
-        return campi
-            .map { "\($0.key.addingPercentEncoding(withAllowedCharacters: ammessi) ?? $0.key)=\($0.value.addingPercentEncoding(withAllowedCharacters: ammessi) ?? $0.value)" }
-            .joined(separator: "|")
-    }
-
-    private static func decodificaCampi(_ riga: String) -> [String: String] {
-        var campi: [String: String] = [:]
-        for parte in riga.split(separator: "|") {
-            guard let uguale = parte.firstIndex(of: "=") else { continue }
-            let k = String(parte[..<uguale])
-            let v = String(parte[parte.index(after: uguale)...])
-            campi[k.removingPercentEncoding ?? k] = v.removingPercentEncoding ?? v
-        }
-        return campi
     }
 }

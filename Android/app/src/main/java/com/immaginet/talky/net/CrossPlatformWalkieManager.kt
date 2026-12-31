@@ -63,8 +63,8 @@ class CrossPlatformWalkieManager(
     private val nsdManager = appContext.getSystemService(NsdManager::class.java)
     private val connectivity = appContext.getSystemService(ConnectivityManager::class.java)
     private val multicastLock = appContext.getSystemService(WifiManager::class.java)
-        .createMulticastLock("talky-mdns")
-        .apply { setReferenceCounted(false) }
+        ?.createMulticastLock("talky-mdns")
+        ?.apply { setReferenceCounted(false) }
     private val main = Handler(Looper.getMainLooper())
     private val capture = Executors.newSingleThreadExecutor()
     // Sempre lo stesso: con un'identita' nuova a ogni avvio gli altri vedrebbero anche il Talky di prima
@@ -135,10 +135,14 @@ class CrossPlatformWalkieManager(
     /** Android 13 risolve un servizio per volta: gli altri aspettano qui. */
     private val resolveQueue = ArrayDeque<NsdServiceInfo>()
     private var resolving = false
+    /** Una risposta arrivata dopo la scadenza, o dopo una ricerca nuova, non conta piu'. */
+    private var resolveRound = 0
     private var restarts = 0
     private var lastRestartAt: Long? = null
     private var networkCallbackRegistered = false
     private val localNetworks = HashSet<Network>()
+    /** L'ultima del Wi-Fi, letta anche dai thread che chiamano gli altri telefoni. */
+    @Volatile private var wifi: Network? = null
 
     private val searchWatch = object : Runnable {
         override fun run() {
@@ -159,6 +163,7 @@ class CrossPlatformWalkieManager(
         override fun onAvailable(network: Network) {
             main.post {
                 val changed = localNetworks.add(network)
+                wifi = network
                 val wasOffline = !onLocalNetwork
                 onLocalNetwork = true
                 // La prima rete notificata e' quella su cui siamo gia' partiti.
@@ -169,6 +174,7 @@ class CrossPlatformWalkieManager(
         override fun onLost(network: Network) {
             main.post {
                 localNetworks.remove(network)
+                wifi = localNetworks.lastOrNull()
                 if (localNetworks.isEmpty()) {
                     onLocalNetwork = false
                     rejoin()
@@ -177,16 +183,35 @@ class CrossPlatformWalkieManager(
         }
     }
 
+    val isRunning get() = link != null
+
+    /** Partito a meta' non serve a nessuno: si richiude tutto e si racconta. */
     fun start() {
         if (link != null) return
-        multicastLock.acquire()
-        link = Talky1Link(uid, deviceName, currentChannel, linkListener()).also { port = it.start() }
+        try {
+            open()
+        } catch (refused: Exception) {
+            log("start failed ${refused.message}")
+            Faults.report(Fault.SEARCH_FAILED, "start", refused)
+            suspendNetwork()
+        }
+    }
+
+    private fun open() {
+        multicastLock?.acquire()
+        val fresh = Talky1Link(uid, deviceName, currentChannel, linkListener(), prepare = { socket ->
+            // Con una VPN che lo vieta si prova lo stesso dalla rete predefinita.
+            runCatching { wifi?.bindSocket(socket) }
+        })
+        link = fresh
+        port = fresh.start()
         status = R.string.status_advertising
         onLocalNetwork = connectivity.getNetworkCapabilities(connectivity.activeNetwork)?.let {
             it.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) ||
                 it.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET)
         } ?: false
         localNetworks.clear()
+        wifi = null
         connectivity.registerNetworkCallback(
             NetworkRequest.Builder()
                 .addTransportType(NetworkCapabilities.TRANSPORT_WIFI)
@@ -200,11 +225,6 @@ class CrossPlatformWalkieManager(
         discover()
         main.postDelayed(searchWatch, 1_000)
         log("start on channel $currentChannel")
-    }
-
-    fun restart() {
-        suspendNetwork()
-        start()
     }
 
     fun setChannel(newChannel: String) {
@@ -231,7 +251,7 @@ class CrossPlatformWalkieManager(
         }
         link?.close()
         link = null
-        if (multicastLock.isHeld) multicastLock.release()
+        if (multicastLock?.isHeld == true) multicastLock.release()
         discoveredPeers.clear()
         connectedCount = 0
         isConnected = false
@@ -318,6 +338,7 @@ class CrossPlatformWalkieManager(
         }
 
         override fun voiceLost(reason: String) = Faults.report(Fault.VOICE_NOT_SENT, "talky1 $reason")
+        override fun voiceUnconfirmed(reason: String) = Faults.report(Fault.VOICE_UNCONFIRMED, "talky1 $reason")
 
         override fun failed(peer: CrossPlatformPeer?, motivo: Motivo?) {
             if (motivo != null) Faults.report(Fault.LINK_GAVE_UP, "talky1 ${motivo.name.lowercase()}")
@@ -447,6 +468,8 @@ class CrossPlatformWalkieManager(
         registrationListener = null
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) unwatchServices()
         resolveQueue.clear()
+        resolving = false
+        resolveRound++
     }
 
     private fun resolve(info: NsdServiceInfo) {
@@ -466,6 +489,7 @@ class CrossPlatformWalkieManager(
             override fun onServiceInfoCallbackRegistrationFailed(errorCode: Int) {
                 serviceCallbacks.remove(name)
                 log("resolve failed $name $errorCode")
+                Faults.report(Fault.SEARCH_FAILED, "resolve $errorCode")
             }
 
             override fun onServiceUpdated(info: NsdServiceInfo) {
@@ -481,7 +505,10 @@ class CrossPlatformWalkieManager(
         serviceCallbacks[name] = callback
         runCatching {
             nsdManager.registerServiceInfoCallback(info, ContextCompat.getMainExecutor(appContext), callback)
-        }.onFailure { serviceCallbacks.remove(name) }
+        }.onFailure {
+            serviceCallbacks.remove(name)
+            Faults.report(Fault.SEARCH_FAILED, "resolve", it)
+        }
     }
 
     @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
@@ -497,14 +524,24 @@ class CrossPlatformWalkieManager(
         if (resolving) return
         val info = resolveQueue.removeFirstOrNull() ?: return
         resolving = true
+        val mine = ++resolveRound
+        // Android a volte non risponde affatto, e gli altri telefoni restavano in fila per sempre.
+        main.postDelayed({
+            if (resolveRound == mine && resolving) {
+                Faults.report(Fault.SEARCH_FAILED, "resolve timeout")
+                resolving = false
+                resolveNext()
+            }
+        }, RESOLVE_TIMEOUT_MS)
         nsdManager.resolveService(
             info,
             object : NsdManager.ResolveListener {
                 override fun onResolveFailed(info: NsdServiceInfo, errorCode: Int) {
                     main.post {
+                        if (resolveRound != mine) return@post
                         resolving = false
                         val again = attempt < Tentativi.MASSIMO
-                        if (again) resolveQueue.addFirst(info)
+                        if (again) resolveQueue.addFirst(info) else Faults.report(Fault.SEARCH_FAILED, "resolve $errorCode")
                         val next = if (again) attempt + 1 else 1
                         main.postDelayed({ resolveNext(next) }, Tentativi.attesaMillis(attempt + 1))
                     }
@@ -512,6 +549,7 @@ class CrossPlatformWalkieManager(
 
                 override fun onServiceResolved(info: NsdServiceInfo) {
                     main.post {
+                        if (resolveRound != mine) return@post
                         resolving = false
                         resolved(info, listOfNotNull(info.host))
                         resolveNext()
@@ -546,5 +584,6 @@ class CrossPlatformWalkieManager(
 
     private companion object {
         const val NSD_RETRY_MS = 3_000L
+        const val RESOLVE_TIMEOUT_MS = 10_000L
     }
 }

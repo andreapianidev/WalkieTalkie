@@ -19,15 +19,6 @@ class PowerManager: ObservableObject {
     @Published var batteryLevel: Float = 1.0
     @Published var batteryState: UIDevice.BatteryState = .unknown
     
-    // Configurazioni per low power mode
-    private struct LowPowerConfig {
-        static let reducedScanInterval: TimeInterval = 10.0 // Invece di 5.0
-        static let reducedHeartbeatInterval: TimeInterval = 30.0 // Invece di 15.0
-        static let reducedAudioQuality: Float = 0.6 // Riduce qualità audio
-        static let disableAnimations = true
-        static let reducedNotificationFrequency: TimeInterval = 60.0
-    }
-    
     private init() {
         setupBatteryMonitoring()
         observeSettings()
@@ -102,63 +93,9 @@ class PowerManager: ObservableObject {
     
     // MARK: - Public Methods
     
-    /// Ottiene l'intervallo di scansione ottimizzato
-    func getOptimizedScanInterval() -> TimeInterval {
-        return isLowPowerModeActive ? LowPowerConfig.reducedScanInterval : 5.0
-    }
-    
     /// Ottiene l'intervallo di heartbeat ottimizzato
     func getOptimizedHeartbeatInterval() -> TimeInterval {
-        return isLowPowerModeActive ? LowPowerConfig.reducedHeartbeatInterval : 15.0
-    }
-    
-    /// Ottiene il fattore di qualità audio ottimizzato
-    func getOptimizedAudioQuality() -> Float {
-        return isLowPowerModeActive ? LowPowerConfig.reducedAudioQuality : 1.0
-    }
-    
-    /// Verifica se le animazioni dovrebbero essere disabilitate
-    func shouldDisableAnimations() -> Bool {
-        return isLowPowerModeActive && LowPowerConfig.disableAnimations
-    }
-    
-    /// Ottiene la frequenza di notifiche ottimizzata
-    func getOptimizedNotificationFrequency() -> TimeInterval {
-        return isLowPowerModeActive ? LowPowerConfig.reducedNotificationFrequency : 30.0
-    }
-    
-    /// Verifica se dovrebbe ridurre la frequenza di aggiornamento UI
-    func shouldReduceUIUpdates() -> Bool {
-        return isLowPowerModeActive
-    }
-    
-    /// Ottiene il delay ottimizzato per operazioni non critiche
-    func getOptimizedDelay() -> TimeInterval {
-        return isLowPowerModeActive ? 2.0 : 0.5
-    }
-    
-    /// Verifica se dovrebbe limitare le operazioni in background
-    func shouldLimitBackgroundOperations() -> Bool {
-        return isLowPowerModeActive
-    }
-    
-    /// Ottiene informazioni sullo stato energetico
-    func getPowerStatus() -> String {
-        let batteryPercentage = Int(batteryLevel * 100)
-        let stateDescription: String
-        
-        switch batteryState {
-        case .charging:
-            stateDescription = "charging".localized
-        case .full:
-            stateDescription = "full".localized
-        case .unplugged:
-            stateDescription = "unplugged".localized
-        default:
-            stateDescription = "unknown".localized
-        }
-        
-        return "\(batteryPercentage)% - \(stateDescription)"
+        return isLowPowerModeActive ? 30 : 15
     }
     
     deinit {

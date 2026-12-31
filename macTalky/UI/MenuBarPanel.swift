@@ -11,7 +11,6 @@ import AppKit
 struct MenuBarPanel: View {
     @EnvironmentObject private var engine: WalkieEngine
     @EnvironmentObject private var radio: RadioManager
-    @EnvironmentObject private var settings: SettingsManager
     @StateObject private var channels = PrivateChannelManager.shared
 
     @Environment(\.openWindow) private var openWindow

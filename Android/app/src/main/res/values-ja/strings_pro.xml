@@ -17,6 +17,5 @@
     <string name="pro_perk_themes_detail">ウォーキートーキーのすべてのカラーテーマ。</string>
     <string name="pro_perk_widgets_detail">実際のSFI、Kp、バンドのデータを表示する「電波伝搬」と「太陽とバンド」のウィジェット。</string>
     <string name="pro_perk_widgets_where">ホーム画面を長押しし、「ウィジェット」をタップしてTalkyを検索</string>
-    <string name="ads_privacy_choices">プライバシーの設定</string>
     <string name="ads_reward_unavailable">現在再生できる動画がありません。あとでもう一度お試しください。</string>
 </resources>

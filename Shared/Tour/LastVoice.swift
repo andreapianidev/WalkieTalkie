@@ -30,13 +30,15 @@ final class LastVoice: NSObject, ObservableObject, AVAudioPlayerDelegate {
 
     func toggle() {
         guard !isPlaying else { return stop() }
-        guard let player = try? AVAudioPlayer(data: wav) else { return }
+        let player: AVAudioPlayer
+        do { player = try AVAudioPlayer(data: wav) } catch { return Faults.shared.report(.voiceNotPlayed, "replay", error) }
         #if targetEnvironment(simulator)
         player.volume = 0
         #endif
         player.delegate = self
         self.player = player
         isPlaying = player.play()
+        if !isPlaying { Faults.shared.report(.voiceNotPlayed, "replay") }
     }
 
     /// Anche quando arriva una voce dal vivo o si preme per parlare.

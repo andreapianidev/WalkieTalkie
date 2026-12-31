@@ -28,11 +28,14 @@ import androidx.core.content.edit
 import androidx.core.net.toUri
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.session.MediaStyleNotificationHelper
+import com.google.firebase.FirebaseApp
 import com.immaginet.talky.MainActivity
 import com.immaginet.talky.R
 import com.immaginet.talky.ads.AdManager
 import com.immaginet.talky.ads.Passes
 import com.immaginet.talky.audio.Silence
+import com.immaginet.talky.firebase.Fault
+import com.immaginet.talky.firebase.Faults
 import com.immaginet.talky.firebase.FirebaseManager
 import com.immaginet.talky.holds
 import com.immaginet.talky.live.LiveBand
@@ -73,6 +76,7 @@ class TalkyForegroundService : Service() {
         private const val EXTRA_STATION = "station_id"
         private const val PREFS = "talky_service"
         private const val CHANNEL = "walkie_channel"
+        private const val SWITCHED_OFF = "walkie_off"
         private const val WAKE_LOCK_TIMEOUT_MS = 10 * 60 * 1000L
         private const val WAKE_LOCK_REFRESH_MS = 9 * 60 * 1000L
 
@@ -112,7 +116,7 @@ class TalkyForegroundService : Service() {
         }
         updateWakeLock()
     }
-    private var walkieStarted = false
+    private val walkieStarted get() = walkieManager.isRunning
     private var appVisible = false
     private var recordingDeclared = false
     private var audioWasActive = false
@@ -189,6 +193,8 @@ class TalkyForegroundService : Service() {
 
     override fun onCreate() {
         super.onCreate()
+        // Il sistema riavvia il servizio anche senza la schermata: i guasti si devono vedere lo stesso.
+        FirebaseManager.init(FirebaseApp.getInstance())
         createNotificationChannels()
         talkerAlerts = TalkerAlerts(this)
         wakeLock = getSystemService(PowerManager::class.java)
@@ -289,30 +295,39 @@ class TalkyForegroundService : Service() {
             microphoneGranted = microphoneGranted,
             networkGranted = networkGranted
         )
-        if (permissionPolicy.canReceive && !walkieStarted) {
-            runCatching { walkieManager.start() }
-                .onSuccess { walkieStarted = true }
-        } else if (!permissionPolicy.canReceive && walkieStarted) {
+        if (permissionPolicy.canReceive && !switchedOff) {
+            walkieManager.start()
+        } else if (walkieStarted) {
             walkieManager.suspendNetwork()
-            walkieStarted = false
         }
         updateWakeLock()
         updateForegroundNotification()
     }
 
     fun setChannel(channel: String) {
-        if (resourcesClosed || isStopped || !permissionPolicy.canReceive) return
+        if (resourcesClosed || isStopped || switchedOff || !permissionPolicy.canReceive) return
         walkieManager.setChannel(channel)
         getSharedPreferences(PREFS, MODE_PRIVATE).edit { putString(CHANNEL, channel) }
-        walkieStarted = true
         updateForegroundNotification()
     }
 
+    /** Spento da chi usa Talky: ne' un permesso ne' un riavvio del sistema lo riaccendono. */
+    private var switchedOff: Boolean
+        get() = getSharedPreferences(PREFS, MODE_PRIVATE).getBoolean(SWITCHED_OFF, false)
+        set(off) = getSharedPreferences(PREFS, MODE_PRIVATE).edit { putBoolean(SWITCHED_OFF, off) }
+
+    /** Il pulsante Riavvia vale anche a walkie acceso: si chiude tutto e si ricomincia a cercare. */
     fun restartWalkie() {
-        if (resourcesClosed || isStopped || !permissionPolicy.canReceive) return
-        walkieManager.restart()
-        walkieStarted = true
-        updateForegroundNotification()
+        if (resourcesClosed || isStopped) return
+        walkieManager.suspendNetwork()
+        setWalkiePower(true)
+    }
+
+    fun setWalkiePower(on: Boolean) {
+        if (resourcesClosed || isStopped) return
+        switchedOff = !on
+        configurePermissions(permissionPolicy.microphoneGranted, permissionPolicy.networkGranted)
+        checkIdle()
     }
 
     fun startTransmitting(): TransmissionStartResult {
@@ -377,7 +392,6 @@ class TalkyForegroundService : Service() {
         if (::wakeLock.isInitialized && wakeLock.isHeld) {
             runCatching { wakeLock.release() }
         }
-        walkieStarted = false
     }
 
     private fun onAppVisible() {
@@ -579,6 +593,7 @@ class TalkyForegroundService : Service() {
         ) && recording
         if (!recordingDeclared && recording) {
             startInForeground(notification, TalkyForegroundTypePolicy.types(listening, playing, false))
+            Faults.report(Fault.BACKGROUND_REFUSED, "microphone")
         }
     }
 
@@ -588,9 +603,11 @@ class TalkyForegroundService : Service() {
         true
     } catch (refused: SecurityException) {
         Log.w("Talky", "startForeground negato", refused)
+        Faults.report(Fault.BACKGROUND_REFUSED, "type $types", refused)
         false
     } catch (refused: IllegalStateException) {
         Log.w("Talky", "startForeground dal background negato", refused)
+        Faults.report(Fault.BACKGROUND_REFUSED, "background", refused)
         false
     }
 

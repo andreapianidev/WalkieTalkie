@@ -41,10 +41,10 @@ class AudioManager(
         .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
         .build()
 
-    private val player = Thread(::playQueue, "talky-voice").apply { start() }
-
     /** Sale quando si spegne o si cambia canale: le voci di prima non si sentono piu'. */
     private val round = AtomicInteger()
+
+    private val player = Thread(::playQueue, "talky-voice").apply { start() }
 
     private class Voice(val pcm: ByteArray, val talker: String, val round: Int)
 
@@ -89,6 +89,7 @@ class AudioManager(
             val buffer = ByteArray(CHUNK_BYTES)
             var sent = 0
             var alive = false
+            var taken = false
             while (keepGoing() && sent < maxBytes) {
                 val read = recorder.read(buffer, 0, minOf(buffer.size, maxBytes - sent))
                 if (read < 0) {
@@ -98,17 +99,18 @@ class AudioManager(
                 if (read > 0) {
                     sent += read
                     alive = alive || (0 until read).any { buffer[it] != 0.toByte() }
+                    // Preso da una telefonata o spento dalle impostazioni rapide: Android da' zeri, e Talky non c'entra.
+                    if (!alive && !taken) taken = recorder.activeRecordingConfiguration?.isClientSilenced == true
                     onChunk(buffer.copyOf(read))
                 }
             }
-            // Android da' zeri quando il microfono e' spento dalle impostazioni rapide o preso da una telefonata.
-            if (!alive && sent > SAMPLE_RATE * 2) Faults.report(Fault.MIC_SILENT, "walkie zeros")
+            if (!alive && !taken && sent > SAMPLE_RATE * 2) Faults.report(Fault.MIC_SILENT, "walkie zeros")
         } finally {
             record?.release()
             if (headset) {
                 releaseBluetoothMicrophone()
             }
-            system.abandonAudioFocusRequest(focus)
+            focus?.let(system::abandonAudioFocusRequest)
         }
     }
 
@@ -152,9 +154,10 @@ class AudioManager(
         system.mode = SystemAudio.MODE_NORMAL
     }
 
-    private fun focus(gain: Int): AudioFocusRequest =
+    /** Null se l'audio e' di qualcun altro, di solito una telefonata. */
+    private fun focus(gain: Int): AudioFocusRequest? =
         AudioFocusRequest.Builder(gain).setAudioAttributes(speech).build()
-            .also { system.requestAudioFocus(it) }
+            .takeIf { system.requestAudioFocus(it) == SystemAudio.AUDIOFOCUS_REQUEST_GRANTED }
 
     private fun playQueue() {
         Process.setThreadPriority(Process.THREAD_PRIORITY_AUDIO)
@@ -186,7 +189,8 @@ class AudioManager(
                     focus = focus(SystemAudio.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
                     // Un attimo di scorta: i pezzi piccoli di Android arrivano a scatti.
                     if (chunk.size < PREROLL_BYTES) Thread.sleep(PREROLL_MS)
-                    track = newTrack()
+                    // Dentro una telefonata non si suona: il messaggio resta da riascoltare.
+                    track = if (focus == null) null else newTrack()
                 }
                 if (track == null) {
                     queuedBytes.addAndGet(-chunk.size)

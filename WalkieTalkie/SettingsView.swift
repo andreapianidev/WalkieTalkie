@@ -150,7 +150,6 @@ struct SettingsView: View {
 
     /// Brand color allineato alla paywall ("Field Radio" #FFCC00).
     private var proBrand: Color { Color(red: 1.0, green: 0.8, blue: 0.0) }
-    private var proBrandDeep: Color { Color(red: 0.91, green: 0.71, blue: 0.0) }
 
     private var proSection: some View {
         VStack(alignment: .leading, spacing: 12) {

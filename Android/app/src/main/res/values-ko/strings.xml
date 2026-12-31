@@ -8,22 +8,10 @@
     <string name="app_starting">Talky 시작 중…</string>
     <string name="channel_private">비공개</string>
     <string name="channel_private_caps">비공개</string>
-    <string name="private_dialog_title">비밀번호 채널</string>
-    <string name="private_dialog_body">iPhone, Mac, Android에서 같은 비밀번호를 쓰면 같은 채널에 들어갑니다.</string>
-    <string name="private_dialog_password">비밀번호</string>
-    <string name="private_dialog_password_hint">최소 %1$d자</string>
     <string name="private_dialog_warning">채널은 로컬 네트워크에서 상대를 구분하지만, TALKY1 트래픽은 암호화되지 않습니다.</string>
-    <string name="private_dialog_join">참여</string>
-    <string name="private_dialog_cancel">취소</string>
     <string name="ptt_hint_ready">누른 채로 말하세요</string>
     <string name="peers_empty">같은 Wi-Fi 네트워크의 iPhone, Mac 또는 Android를 기다리는 중입니다.</string>
-    <string name="log_title">로그</string>
-    <string name="radio_select_station">방송국을 고르세요</string>
     <string name="radio_buffering">불러오는 중…</string>
-    <string name="radio_prev">이전</string>
-    <string name="radio_stop">정지</string>
-    <string name="radio_next">다음</string>
-    <string name="radio_stations_count">방송국 (%1$d)</string>
     <string name="status_advertising">보이는 중 · 검색 중</string>
     <string name="status_stopped">정지됨</string>
 

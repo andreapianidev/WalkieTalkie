@@ -3,7 +3,6 @@ package com.immaginet.talky.ads
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.core.content.edit
-import com.immaginet.talky.pro.ProStore
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
@@ -32,7 +31,6 @@ object Passes {
     val stations: StateFlow<Map<Int, Long>> = stationExpiry
 
     private val liveExpiry = MutableStateFlow(0L)
-    val liveUntil: StateFlow<Long> = liveExpiry
 
     private val noAdsExpiry = MutableStateFlow(0L)
     val removeAdsUntil: StateFlow<Long> = noAdsExpiry
@@ -54,13 +52,7 @@ object Passes {
         noAdsExpiry.value = stored.getLong(REMOVE_ADS_UNTIL, 0)
     }
 
-    fun isStationUnlocked(stationId: Int): Boolean =
-        (stationExpiry.value[stationId] ?: 0) > System.currentTimeMillis()
-
     val isLiveActive: Boolean get() = liveExpiry.value > System.currentTimeMillis()
-
-    /** Pro o pass attivo. */
-    val hasLiveExtras: Boolean get() = ProStore.isPro || isLiveActive
 
     val adsRemoved: Boolean get() = noAdsExpiry.value > System.currentTimeMillis()
 
