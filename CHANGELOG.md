@@ -24,7 +24,7 @@ releases and from the git history, so they are less detailed than what follows.
 
 ## Talky Android
 
-### [1.8.6] (49) · not sent yet
+### [1.8.6] (49) · sent to Google Play on 2026-12-31, replaces 1.8.5
 
 - The Pro page opens on the three plans and their prices, without scrolling: the big antenna that pushed them down is gone.
 - The talk button reads as a sentence: "HOLD DOWN TO TALK". In twelve languages it said something like "hold, pressed, to

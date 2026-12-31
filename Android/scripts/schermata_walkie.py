@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """La prima schermata della scheda Google Play: il walkie-talkie con due telefoni collegati, in 18 lingue e tre formati.
 
-    scripts/schermata_walkie.py [lingue...]          su emulator-5580, o SERIE=<seriale>
+    scripts/schermata_walkie.py [lingue...]          su emulator-5580, o SERIE=<seriale>; FORMATO=<uno solo> per rifarne uno
 
 I due telefoni li fa questo script: parlano TALKY1 (docs/TALKY1.md) con l'app vera attraverso adb forward, perche' nella
 rete dell'emulatore Bonjour non arriva. Serve la Debug installata, col primo avvio gia' fatto.
@@ -15,6 +15,8 @@ QUI = Path(__file__).resolve().parent
 IMMAGINI = QUI.parent / "store/immagini"
 FORMATI = {"phoneScreenshots": "wm size 1080x2400; wm density 420", "sevenInchScreenshots": "wm size 1200x1920; wm density 320",
            "tenInchScreenshots": "wm size 1600x2560; wm density 320"}
+if solo := os.environ.get("FORMATO"):
+    FORMATI = {solo: FORMATI[solo]}
 VERDE = (52, 199, 89)
 
 
@@ -54,11 +56,16 @@ def telefono(uid, nome):
 
 
 def collegata(png):
-    """La spia dell'app: nella scheda in alto il punto e' verde solo con qualcuno collegato."""
+    """La spia dell'app: nella scheda in alto il punto e' verde solo con qualcuno collegato, a destra o, in arabo, a sinistra.
+    Sotto, "nessun errore" e' verde: una riga rossa ("nessuna rete Wi-Fi") non va in vetrina."""
     from PIL import Image
     foto = Image.open(png).convert("RGB")
-    fascia = foto.crop((int(foto.width * .75), int(foto.height * .1), foto.width, int(foto.height * .25))).resize((180, 180))
-    return sum(max(abs(a - b) for a, b in zip(p, VERDE)) < 30 for p in fascia.get_flattened_data()) > 15
+    scheda = foto.crop((0, int(foto.height * .1), foto.width, int(foto.height * .42)))
+    lato = scheda.width // 4
+    verdi = max(sum(max(abs(a - b) for a, b in zip(p, VERDE)) < 30 for p in scheda.crop(bordo).resize((180, 180)).get_flattened_data())
+                for bordo in ((0, 0, lato, scheda.height), (scheda.width - lato, 0, scheda.width, scheda.height)))
+    rossi = sum(r > 220 and g < 110 and b < 110 for r, g, b in scheda.get_flattened_data())
+    return verdi > 15 and rossi < 40
 
 
 lingue = sys.argv[1:] or sorted(p.stem for p in (QUI.parent / "store/testi").glob("*.json"))
