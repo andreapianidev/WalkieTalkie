@@ -131,6 +131,9 @@ final class IAPManager: ObservableObject {
         }
     }
 
+    /// C'e' almeno un piano da comprare: il pacchetto temi da solo non basta ad aprire la pagina Pro.
+    var hasPlans: Bool { products.contains { $0.id != ProductID.themesPackID } }
+
     /// Chiede allo Store i prodotti che mancano, fino a tre volte, e unisce le
     /// risposte a quelli gia' arrivati. Lo Store a volte risponde con una parte
     /// del catalogo: prima la si ricaricava solo a lista vuota, quindi una

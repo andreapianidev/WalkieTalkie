@@ -182,6 +182,7 @@ final class PaywallTriggerManager {
         Task { @MainActor in
             await AdManager.shared.waitUntilPrivacyFlowClosed()
             try? await Task.sleep(nanoseconds: settleDelay)
+            if !IAPManager.shared.hasPlans { await IAPManager.shared.loadMissingProducts() }
             request(trigger)
         }
     }
@@ -207,7 +208,6 @@ final class PaywallTriggerManager {
     /// qui si conta e si fa partire la distanza di 48 ore dal prossimo invito.
     func onboardingPaywallShown() {
         noteReactivePresentation(PaywallFocus.onboardingTrigger)
-        defaults.set(Date(), forKey: Keys.lastShown)
     }
 
     // MARK: - Decisione
@@ -218,6 +218,11 @@ final class PaywallTriggerManager {
     @discardableResult
     private func request(_ trigger: Trigger, feature: String? = nil) -> Bool {
         guard canPresent(trigger) else { return false }
+        // Interrompere per vendere quello che non si puo' comprare (niente rete, prezzi mai arrivati) non serve a nessuno.
+        if trigger.isProactive, !IAPManager.shared.hasPlans {
+            PaywallFlowLog.log("paywall \(trigger.rawValue) rimandato: nessun prezzo dall'App Store")
+            return false
+        }
         guard awaitingConfirmation == nil else {
             PaywallFlowLog.log("paywall \(trigger.rawValue) non richiesto: un'altra richiesta attende conferma")
             return false
@@ -249,6 +254,8 @@ final class PaywallTriggerManager {
     /// risulta mostrato davvero, quindi l'unico in cui il trigger si consuma.
     func paywallDidAppear(trigger: String) {
         PaywallFlowLog.log("paywall mostrato (trigger=\(trigger))")
+        // Anche quello aperto da una funzione bloccata: un invito da solo due minuti dopo sarebbe insistere.
+        defaults.set(Date(), forKey: Keys.lastShown)
         guard let pending = awaitingConfirmation, pending.rawValue == trigger else { return }
         awaitingConfirmation = nil
 
@@ -257,7 +264,6 @@ final class PaywallTriggerManager {
             fired.insert(pending.rawValue)
             defaults.set(Array(fired), forKey: Keys.firedOneShots)
         }
-        defaults.set(Date(), forKey: Keys.lastShown)
         recordShown(pending)
     }
 
