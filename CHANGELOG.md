@@ -24,6 +24,11 @@ releases and from the git history, so they are less detailed than what follows.
 
 ## Talky Android
 
+### [1.8.5] (47) · sent to Google Play on 2026-12-31, replaces 1.8.4
+
+- Whoever leaves the Google Play payment for the bank's app and comes back from the Talky icon finds the payment still
+  open. It used to close, and the purchase was lost.
+
 ### [1.8.4] (46) · sent to Google Play on 2026-12-31, replaces 1.8.3
 
 - After you open the Talky Pro page from a locked feature, Talky does not open it again by itself for two days. It could

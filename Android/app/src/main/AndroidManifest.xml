@@ -152,16 +152,26 @@
                 android:resource="@xml/recording_paths" />
         </provider>
 
+        <!-- Mai `singleTask`: un tocco sull'icona chiuderebbe quello che sta sopra, foglio di pagamento di Google Play compreso. -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:launchMode="singleTask"
+            android:launchMode="singleTop"
             android:theme="@style/Theme.WalkieTalkieAndroid">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity>
+        <activity
+            android:name=".LinkActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:theme="@android:style/Theme.NoDisplay">
             <!-- L'invito a una stanza, lo stesso di iPhone e Mac -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
@@ -171,9 +181,6 @@
 
                 <data android:scheme="talky" android:host="room" />
             </intent-filter>
-            <meta-data
-                android:name="android.app.shortcuts"
-                android:resource="@xml/shortcuts" />
         </activity>
     </application>
 

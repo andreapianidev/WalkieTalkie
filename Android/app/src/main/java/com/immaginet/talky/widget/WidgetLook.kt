@@ -74,6 +74,7 @@ internal fun readingTime(context: Context, millis: Long): String =
 
 internal fun openLink(context: Context, link: String): Action = actionStartActivity(
     Intent(context, MainActivity::class.java).setAction(Intent.ACTION_VIEW).setData(link.toUri())
+        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
 )
 
 @Composable
