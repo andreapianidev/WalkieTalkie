@@ -17,7 +17,7 @@ done
 set -a; source ~/.secrets/appstoreconnect-api.env; set +a
 out=build.noindex/store/$1; mkdir -p $out; rm -rf $out/Talky.xcarchive $out/pacchetto $out/export.plist
 key=(-allowProvisioningUpdates -authenticationKeyPath ${ASC_PRIVATE_KEY_PATH/#\~/$HOME} -authenticationKeyID $ASC_KEY_ID -authenticationKeyIssuerID $ASC_ISSUER_ID)
-xcodebuild archive -project WalkieTalkie.xcodeproj -scheme $scheme -destination $destination -configuration Release -jobs 2 \
+coda-simulatore esegui --coda compilazione --progetto Talky --stima 12 -- xcodebuild archive -project WalkieTalkie.xcodeproj -scheme $scheme -destination $destination -configuration Release -jobs 2 \
   -derivedDataPath build.noindex -archivePath $out/Talky.xcarchive $key CURRENT_PROJECT_VERSION=$number > $out/archivio.log 2>&1 \
   || { grep -E "error:|ARCHIVE" $out/archivio.log | tail -20; exit 1; }
 app=$(print -l $out/Talky.xcarchive/Products/Applications/*.app)
