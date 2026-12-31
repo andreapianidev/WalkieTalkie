@@ -24,8 +24,9 @@ releases and from the git history, so they are less detailed than what follows.
 
 ## Talky Android
 
-### [1.8.6] (48) · not sent yet
+### [1.8.6] (49) · not sent yet
 
+- The Pro page opens on the three plans and their prices, without scrolling: the big antenna that pushed them down is gone.
 - The talk button reads as a sentence: "HOLD DOWN TO TALK". In twelve languages it said something like "hold, pressed, to
   talk".
 - In Chinese, Japanese and Korean the last line of the CB and HF pages is no longer cut by the bar at the bottom.

@@ -180,9 +180,6 @@ private fun Paywall(source: String, onClose: () -> Unit) {
                 Icon(painterResource(R.drawable.ic_ui_close), stringResource(R.string.ios_paywall_close), Modifier.size(18.dp), palette.text)
             }
         }
-        Box(Modifier.size(88.dp).background(Brand, RoundedCornerShape(22.dp)), contentAlignment = Alignment.Center) {
-            Icon(painterResource(R.drawable.ic_ui_antenna), null, Modifier.size(48.dp), Color.Black)
-        }
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(
                 stringResource(R.string.ios_paywall_title), color = palette.text,
