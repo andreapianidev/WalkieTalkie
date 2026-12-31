@@ -142,7 +142,7 @@
     <string name="ios_history_paywall_message">Yayın geçmişini görmek için Talky Pro\'nun kilidini aç</string>
     <string name="ios_history_title">Yayın geçmişi</string>
     <string name="ios_history_unlock_pro">Pro\'nun kilidini aç</string>
-    <string name="ios_hold">BASILI TUT</string>
+    <string name="ios_hold">BASILI</string>
     <string name="ios_how_to_use">Uygulama nasıl kullanılır</string>
     <string name="ios_incoming_transmission">Gelen yayın</string>
     <string name="ios_instruction_1_description">Tüm cihazlarda WalkieTalkie uygulamasının açık ve etkin olduğundan emin ol.</string>
@@ -346,7 +346,7 @@
     <string name="ios_paywall_support_github">Kodu GitHub\'da gör</string>
     <string name="ios_paywall_support_title">Talky\'yi tek bir kişi yapıyor</string>
     <string name="ios_paywall_title">Talky Pro\'nun kilidini aç</string>
-    <string name="ios_pressed">BASILI</string>
+    <string name="ios_pressed">TUT</string>
     <string name="ios_private_channels_channel_fallback">Kanal</string>
     <string name="ios_private_channels_close">Kapat</string>
     <string name="ios_private_channels_form_hint">Yalnızca aynı parolayı giren cihazlar birbirini bulur ve konuşabilir.</string>
@@ -472,7 +472,7 @@
     <string name="ios_themes_pack_subtitle">Tek seferlik alım, sonsuza dek senin</string>
     <string name="ios_themes_pack_title">Tüm temaların kilidini aç</string>
     <string name="ios_to_send">GÖNDERMEK İÇİN</string>
-    <string name="ios_to_talk">KONUŞMAK İÇİN</string>
+    <string name="ios_to_talk">VE KONUŞ</string>
     <string name="ios_transmission_in_progress">YAYIN SÜRÜYOR</string>
     <string name="ios_upsell_dismiss">Kapat</string>
     <string name="ios_upsell_subtitle">Reklamsız · bağımsız bir geliştiriciyi destekle</string>

@@ -346,7 +346,7 @@
     <string name="ios_paywall_support_github">在 GitHub 上看代码</string>
     <string name="ios_paywall_support_title">Talky 是一个人做的</string>
     <string name="ios_paywall_title">解锁 Talky Pro</string>
-    <string name="ios_pressed">按下中</string>
+    <string name="ios_pressed">不放</string>
     <string name="ios_private_channels_channel_fallback">频道</string>
     <string name="ios_private_channels_close">关闭</string>
     <string name="ios_private_channels_form_hint">只有输入相同密码的设备才能互相找到并通话。</string>

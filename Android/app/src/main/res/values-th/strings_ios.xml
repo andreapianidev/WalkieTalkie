@@ -346,7 +346,7 @@
     <string name="ios_paywall_support_github">ดูโค้ดบน GitHub</string>
     <string name="ios_paywall_support_title">Talky สร้างโดยคนคนเดียว</string>
     <string name="ios_paywall_title">ปลดล็อก Talky Pro</string>
-    <string name="ios_pressed">กำลังกด</string>
+    <string name="ios_pressed">ไว้</string>
     <string name="ios_private_channels_channel_fallback">ช่อง</string>
     <string name="ios_private_channels_close">ปิด</string>
     <string name="ios_private_channels_form_hint">เฉพาะอุปกรณ์ที่ใส่รหัสผ่านเดียวกันเท่านั้นที่จะหากันเจอและคุยกันได้</string>

@@ -142,7 +142,7 @@
     <string name="ios_history_paywall_message">Schalte Talky Pro frei, um deinen Übertragungsverlauf zu sehen</string>
     <string name="ios_history_title">Übertragungsverlauf</string>
     <string name="ios_history_unlock_pro">Pro freischalten</string>
-    <string name="ios_hold">HALTEN</string>
+    <string name="ios_hold">GEDRÜCKT</string>
     <string name="ios_how_to_use">So funktioniert die App</string>
     <string name="ios_incoming_transmission">Eingehende Übertragung</string>
     <string name="ios_instruction_1_description">Achte darauf, dass auf allen Geräten die WalkieTalkie-App offen und aktiv ist.</string>
@@ -346,7 +346,7 @@
     <string name="ios_paywall_support_github">Den Code auf GitHub ansehen</string>
     <string name="ios_paywall_support_title">Talky wird von einer Person gebaut</string>
     <string name="ios_paywall_title">Talky Pro freischalten</string>
-    <string name="ios_pressed">GEDRÜCKT</string>
+    <string name="ios_pressed">HALTEN</string>
     <string name="ios_private_channels_channel_fallback">Kanal</string>
     <string name="ios_private_channels_close">Schließen</string>
     <string name="ios_private_channels_form_hint">Nur Geräte mit demselben Passwort finden sich und können miteinander sprechen.</string>

@@ -142,7 +142,7 @@
     <string name="ios_history_paywall_message">Mở khoá Talky Pro để xem lịch sử liên lạc của bạn</string>
     <string name="ios_history_title">Lịch sử liên lạc</string>
     <string name="ios_history_unlock_pro">Mở khoá Pro</string>
-    <string name="ios_hold">GIỮ</string>
+    <string name="ios_hold">NHẤN</string>
     <string name="ios_how_to_use">Cách dùng ứng dụng</string>
     <string name="ios_incoming_transmission">Đang có tín hiệu đến</string>
     <string name="ios_instruction_1_description">Hãy chắc chắn mọi thiết bị đều đang mở và chạy ứng dụng WalkieTalkie.</string>
@@ -346,7 +346,7 @@
     <string name="ios_paywall_support_github">Xem mã nguồn trên GitHub</string>
     <string name="ios_paywall_support_title">Talky do một người làm ra</string>
     <string name="ios_paywall_title">Mở khoá Talky Pro</string>
-    <string name="ios_pressed">ĐANG NHẤN</string>
+    <string name="ios_pressed">VÀ GIỮ</string>
     <string name="ios_private_channels_channel_fallback">Kênh</string>
     <string name="ios_private_channels_close">Đóng</string>
     <string name="ios_private_channels_form_hint">Chỉ những thiết bị nhập cùng một mật khẩu mới tìm thấy nhau và nói chuyện được.</string>

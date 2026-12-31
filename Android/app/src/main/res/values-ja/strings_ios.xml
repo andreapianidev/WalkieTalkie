@@ -346,7 +346,7 @@
     <string name="ios_paywall_support_github">GitHubでコードを見る</string>
     <string name="ios_paywall_support_title">Talkyは一人で作っています</string>
     <string name="ios_paywall_title">Talky Proを解放</string>
-    <string name="ios_pressed">押下中</string>
+    <string name="ios_pressed">して</string>
     <string name="ios_private_channels_channel_fallback">チャンネル</string>
     <string name="ios_private_channels_close">閉じる</string>
     <string name="ios_private_channels_form_hint">同じパスワードを入力した端末どうしだけが見つかり、話せます。</string>
@@ -472,7 +472,7 @@
     <string name="ios_themes_pack_subtitle">買い切り、ずっとあなたのもの</string>
     <string name="ios_themes_pack_title">すべてのテーマを解放</string>
     <string name="ios_to_send">と送信</string>
-    <string name="ios_to_talk">して話す</string>
+    <string name="ios_to_talk">話す</string>
     <string name="ios_transmission_in_progress">送信中</string>
     <string name="ios_upsell_dismiss">閉じる</string>
     <string name="ios_upsell_subtitle">広告なし · 個人開発者を応援</string>

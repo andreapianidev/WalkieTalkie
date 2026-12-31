@@ -346,7 +346,7 @@
     <string name="ios_paywall_support_github">Zobacz kod na GitHubie</string>
     <string name="ios_paywall_support_title">Talky tworzy jedna osoba</string>
     <string name="ios_paywall_title">Odblokuj Talky Pro</string>
-    <string name="ios_pressed">WCIŚNIĘTY</string>
+    <string name="ios_pressed">PRZYCISK</string>
     <string name="ios_private_channels_channel_fallback">Kanał</string>
     <string name="ios_private_channels_close">Zamknij</string>
     <string name="ios_private_channels_form_hint">Tylko urządzenia z tym samym hasłem znajdą się nawzajem i będą mogły rozmawiać.</string>

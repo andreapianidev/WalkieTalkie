@@ -16,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
@@ -57,7 +58,8 @@ fun TalkPage(
             wide = wide,
             tall = maxWidth >= 600.dp && maxHeight >= 860.dp,
             tiny = !wide && maxHeight < 500.dp,
-            height = maxHeight
+            // Cinese, giapponese e coreano hanno righe piu' alte: sulla stessa pagina fanno 14 dp in piu'.
+            height = maxHeight - if (LocalConfiguration.current.locales[0].language in setOf("zh", "ja", "ko")) 14.dp else 0.dp
         )
         val viewport = maxHeight
         val gap = if (room.compact) 8.dp else 12.dp

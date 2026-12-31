@@ -142,7 +142,7 @@
     <string name="ios_history_paywall_message">송수신 기록을 보려면 Talky Pro를 잠금 해제하세요</string>
     <string name="ios_history_title">송수신 기록</string>
     <string name="ios_history_unlock_pro">Pro 잠금 해제</string>
-    <string name="ios_hold">길게 누르기</string>
+    <string name="ios_hold">길게</string>
     <string name="ios_how_to_use">앱 사용법</string>
     <string name="ios_incoming_transmission">수신 중</string>
     <string name="ios_instruction_1_description">모든 기기에서 WalkieTalkie 앱이 열려 있고 실행 중인지 확인하세요.</string>
@@ -346,7 +346,7 @@
     <string name="ios_paywall_support_github">GitHub에서 코드 보기</string>
     <string name="ios_paywall_support_title">Talky는 한 사람이 만듭니다</string>
     <string name="ios_paywall_title">Talky Pro 잠금 해제</string>
-    <string name="ios_pressed">누르는 중</string>
+    <string name="ios_pressed">눌러서</string>
     <string name="ios_private_channels_channel_fallback">채널</string>
     <string name="ios_private_channels_close">닫기</string>
     <string name="ios_private_channels_form_hint">같은 비밀번호를 입력한 기기끼리만 서로를 찾고 이야기할 수 있습니다.</string>
@@ -472,7 +472,7 @@
     <string name="ios_themes_pack_subtitle">한 번 구매, 영원히 내 것</string>
     <string name="ios_themes_pack_title">모든 테마 잠금 해제</string>
     <string name="ios_to_send">보내려면</string>
-    <string name="ios_to_talk">말하려면</string>
+    <string name="ios_to_talk">말하기</string>
     <string name="ios_transmission_in_progress">송신 중</string>
     <string name="ios_upsell_dismiss">닫기</string>
     <string name="ios_upsell_subtitle">광고 없이 · 1인 개발자를 응원</string>

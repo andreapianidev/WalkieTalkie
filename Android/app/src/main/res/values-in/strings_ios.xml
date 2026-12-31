@@ -142,7 +142,7 @@
     <string name="ios_history_paywall_message">Buka Talky Pro untuk melihat riwayat transmisimu</string>
     <string name="ios_history_title">Riwayat transmisi</string>
     <string name="ios_history_unlock_pro">Buka Pro</string>
-    <string name="ios_hold">TAHAN</string>
+    <string name="ios_hold">TEKAN</string>
     <string name="ios_how_to_use">Cara Memakai Aplikasi</string>
     <string name="ios_incoming_transmission">Transmisi Masuk</string>
     <string name="ios_instruction_1_description">Pastikan aplikasi WalkieTalkie terbuka dan aktif di semua perangkat.</string>
@@ -346,7 +346,7 @@
     <string name="ios_paywall_support_github">Lihat kodenya di GitHub</string>
     <string name="ios_paywall_support_title">Talky dibuat oleh satu orang</string>
     <string name="ios_paywall_title">Buka Talky Pro</string>
-    <string name="ios_pressed">DITEKAN</string>
+    <string name="ios_pressed">DAN TAHAN</string>
     <string name="ios_private_channels_channel_fallback">Saluran</string>
     <string name="ios_private_channels_close">Tutup</string>
     <string name="ios_private_channels_form_hint">Hanya perangkat yang memasukkan kata sandi yang sama yang akan saling menemukan dan bicara.</string>
