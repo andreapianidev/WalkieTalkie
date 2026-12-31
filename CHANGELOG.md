@@ -24,6 +24,11 @@ releases and from the git history, so they are less detailed than what follows.
 
 ## Talky Android
 
+### [1.8.3] (44) · not sent yet
+
+- Problems that do not close the app no longer go unseen: when a radio stays silent, a message does not leave or cannot be heard, the microphone gives nothing or a purchase fails, Talky
+  reports the kind of fault, with no names, voices or rooms. Until now only crashes were reported.
+
 ### [1.8.2] (43) · replaces 1.8.1
 
 - Turning the phone while the ads consent form was still loading could close Talky the first time you opened it. Fixed.
@@ -547,8 +552,12 @@ Sandboxed, no ads, no tracking.
 
 ## Talky iOS
 
-### [next] (210)
+### [4.7.3] (211) · not sent yet
 
+- The radio uses the phone's music output, as it should. iOS was refusing the setting at every start, and the radio stayed on
+  the walkie's output, which is made for calls: Bluetooth speakers and headphones could sound worse or stay silent.
+- Problems that do not close the app no longer go unseen: when a radio stays silent, a message does not leave or cannot be heard, the microphone gives nothing or a purchase fails, Talky
+  reports the kind of fault, with no names, voices or rooms. Until now only crashes were reported.
 - Apple Watch: a phone call or a headphone change just as a room message starts can no longer close Talky on the wrist.
 
 ### [4.7.2] (209), with macTalky 4.7.2 · replaces 4.7.1

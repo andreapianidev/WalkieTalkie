@@ -62,6 +62,8 @@ class Talky1Link(
         /** Un messaggio e' arrivato per intero. */
         fun heard(talker: String, pcm: ByteArray)
         fun failed(peer: CrossPlatformPeer?, motivo: Motivo?)
+        /** Un collegamento e' caduto mentre gli si stava parlando. */
+        fun voiceLost(reason: String) = Unit
         fun log(line: String)
     }
 
@@ -110,13 +112,18 @@ class Talky1Link(
             } catch (_: InterruptedException) {
                 // Chiusura voluta.
             } catch (_: Exception) {
-                onNet { drop(this) }
+                lostWhileTalking("write")
             }
+        }
+
+        private fun lostWhileTalking(reason: String) = onNet {
+            if (talking?.reaches(socket) == true) listener.voiceLost(reason)
+            drop(this)
         }
 
         /** I frame di una chiamata escono di seguito: AUDIO_META resta attaccato al suo audio. */
         fun send(vararg frames: ByteArray) {
-            if (!outbox.offer(frames)) onNet { drop(this) }
+            if (!outbox.offer(frames)) lostWhileTalking("queue full")
         }
 
         fun close() {
@@ -129,6 +136,8 @@ class Talky1Link(
     /** La nostra trasmissione: stesse connessioni dal META all'AUDIO_END. */
     inner class Talk internal constructor() {
         private var targets: List<Link> = emptyList()
+
+        internal fun reaches(socket: Socket) = targets.any { it.socket === socket }
 
         internal fun open() {
             targets = links.values.map { it.last() }

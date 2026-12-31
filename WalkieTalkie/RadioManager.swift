@@ -127,6 +127,7 @@ class RadioManager: NSObject, ObservableObject {
     private var radioPlayer: AVPlayer?
     /// Controllo "ascolto vero" in sospeso, vedi `scheduleListenCheck`.
     private var listenCheck: DispatchWorkItem?
+    private var silenceCheck: DispatchWorkItem?
     /// Le radio ancora da provare per il primo ascolto (`playFirstStation`).
     private var waitingStations: [RadioStation] = []
 
@@ -879,14 +880,17 @@ class RadioManager: NSObject, ObservableObject {
     /// Pure playback (no `.mixWithOthers`) so Now Playing widget works and
     /// we pause Apple Music / Spotify instead of layering on top of them.
     /// Called from `playStation()` — never at init, to avoid clobbering the
-    /// walkie's `.playAndRecord` session (would yield OSStatus -50).
+    /// walkie's `.playAndRecord` session.
+    /// Nessuna opzione: Bluetooth A2DP e AirPlay con `.playback` ci sono gia', e chiederli fa rifiutare
+    /// tutto con -50. Fino alla 4.7.2 la radio restava cosi' nella sessione del walkie.
     private func activateAudioSessionForPlayback() {
         do {
             let audioSession = AVAudioSession.sharedInstance()
-            try audioSession.setCategory(.playback, mode: .default, options: [.allowBluetoothA2DP, .allowAirPlay])
+            try audioSession.setCategory(.playback, mode: .default)
             try audioSession.setActive(true)
             logger.logAudioInfo("Radio audio session attivata (.playback)")
         } catch {
+            Faults.shared.report(.radioFailed, "audio session", error)
             logger.logAudioError(error, context: "Attivazione radio audio session")
         }
     }
@@ -1102,9 +1106,23 @@ class RadioManager: NSObject, ObservableObject {
         DispatchQueue.main.asyncAfter(deadline: .now() + 8) { [weak self] in
             guard let self, self.isPlaying, self.currentStation?.id == station.id,
                   self.radioPlayer?.timeControlStatus != .playing else { return }
+            Faults.shared.report(.radioSilent, station.name + " first listen")
             self.playNextWaiting()
         }
     }
+
+    #if DEBUG
+    /// `-provaGuasto <indirizzo>` suona una radio rotta o muta sul telefono vero (`prova_guasti_iphone.sh`),
+    /// poi rimette l'ultima stazione e i recenti di chi lo usa.
+    func provaGuasto(_ address: String) {
+        let last = UserDefaults.standard.object(forKey: lastStationKey)
+        let recents = recentStationIds
+        playStation(RadioStation(id: -1, name: "Prova", country: "IT", frequency: "0", streamURL: address, genre: "Prova", isPro: false))
+        recentStationIds = recents
+        UserDefaults.standard.set(recents, forKey: recentsKey)
+        UserDefaults.standard.set(last, forKey: lastStationKey)
+    }
+    #endif
 
     private func recordPlayedStation(_ station: RadioStation) {
         UserDefaults.standard.set(station.id, forKey: lastStationKey)
@@ -1547,6 +1565,18 @@ class RadioManager: NSObject, ObservableObject {
         DispatchQueue.main.asyncAfter(deadline: .now() + ReviewPromptManager.radioListenSeconds, execute: check)
     }
 
+    /// Uno stream puo' restare in attesa per sempre senza dare errore: la rotella gira e non si sente niente.
+    private func watchForSilence(_ player: AVPlayer) {
+        silenceCheck?.cancel()
+        let check = DispatchWorkItem { [weak self, weak player] in
+            guard let self, let player, player === self.radioPlayer, self.isPlaying,
+                  player.timeControlStatus == .waitingToPlayAtSpecifiedRate, let station = self.currentStation else { return }
+            Faults.shared.report(.radioSilent, station.name)
+        }
+        silenceCheck = check
+        DispatchQueue.main.asyncAfter(deadline: .now() + Faults.patience, execute: check)
+    }
+
     // MARK: - KVO Observer
 
     override func observeValue(forKeyPath keyPath: String?, of object: Any?, change: [NSKeyValueChangeKey : Any]?, context: UnsafeMutableRawPointer?) {
@@ -1559,6 +1589,7 @@ class RadioManager: NSObject, ObservableObject {
                 guard let self = self, player === self.radioPlayer else { return }
                 switch player.timeControlStatus {
                 case .playing:
+                    self.silenceCheck?.cancel()
                     self.waitingStations = []
                     self.isBuffering = false
                     self.isPlaying = true
@@ -1572,10 +1603,12 @@ class RadioManager: NSObject, ObservableObject {
                         self.startOrUpdateLiveActivity(for: station)
                     }
                 case .paused:
+                    self.silenceCheck?.cancel()
                     self.isBuffering = false
                     self.isPlaying = false
                 case .waitingToPlayAtSpecifiedRate:
                     self.isBuffering = true
+                    self.watchForSilence(player)
                     if let station = self.currentStation {
                         self.startOrUpdateLiveActivity(for: station)
                     }
@@ -1587,7 +1620,11 @@ class RadioManager: NSObject, ObservableObject {
             DispatchQueue.main.async { [weak self] in
                 guard let self = self, item === self.radioPlayer?.currentItem else { return }
                 if item.status == .failed {
-                    if let id = self.currentStation?.id { StationHealth.shared.failed(id) }
+                    self.silenceCheck?.cancel()
+                    if let station = self.currentStation {
+                        StationHealth.shared.failed(station.id)
+                        Faults.shared.report(.radioFailed, station.name, item.error)
+                    }
                     if self.waitingStations.isEmpty {
                         self.handlePlaybackError(item.error)
                     } else {
@@ -1602,6 +1639,7 @@ class RadioManager: NSObject, ObservableObject {
         let error = notification.userInfo?[AVPlayerItemFailedToPlayToEndTimeErrorKey] as? Error
         DispatchQueue.main.async { [weak self] in
             guard let self = self else { return }
+            if let station = self.currentStation { Faults.shared.report(.radioStopped, station.name, error) }
             // Treat stream cutoffs as a soft failure: surface the error but keep the
             // station context so a manual retry from the LA / Now Playing works.
             self.handlePlaybackError(error)
@@ -1619,6 +1657,7 @@ class RadioManager: NSObject, ObservableObject {
     /// `removeObserver` in two places risked NSInternalInconsistencyException
     /// if a path nilled the player without removing the observer first.
     private func teardownPlayer() {
+        silenceCheck?.cancel()
         guard let player = radioPlayer else { return }
         player.pause()
         player.removeObserver(self, forKeyPath: "timeControlStatus")

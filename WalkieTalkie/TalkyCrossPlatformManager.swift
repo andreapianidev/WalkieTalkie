@@ -181,7 +181,11 @@ final class TalkyCrossPlatformManager: NSObject, ObservableObject {
             let scelte = self.connections.filter {
                 (destinatari?.contains($0.key) ?? true) && self.canalePerPeer[$0.key] == canale
             }
-            guard !scelte.isEmpty else { return }
+            guard !scelte.isEmpty else {
+                // Chi chiama l'ha contato fra i raggiunti: la voce si perde senza un errore.
+                Faults.shared.report(.voiceNotSent, "talky1 no link")
+                return
+            }
 
             let pcm16 = self.convertFloat32ToPCM16LE(data)
             guard !pcm16.isEmpty else { return }
@@ -198,7 +202,7 @@ final class TalkyCrossPlatformManager: NSObject, ObservableObject {
 
             for connection in scelte.values.compactMap(\.last) {
                 self.sendFrame(Data(meta.utf8), on: connection)
-                pezzi.forEach { self.sendFrame($0, on: connection) }
+                pezzi.forEach { self.sendFrame($0, on: connection, voice: true) }
                 if pezzi.count > 1 { self.sendFrame(Data(self.encodeLine(type: "AUDIO_END", fields: [:]).utf8), on: connection) }
             }
 
@@ -241,6 +245,7 @@ final class TalkyCrossPlatformManager: NSObject, ObservableObject {
                     }
                 case .failed(let error):
                     self.logger.logNetworkError(error, context: "Cross-platform listener failed")
+                    Faults.shared.report(.searchFailed, "talky1 listener", error)
                     self.setStatus("Cross-platform listener failed")
                 case .cancelled:
                     self.setStatus("Cross-platform listener cancelled")
@@ -252,6 +257,7 @@ final class TalkyCrossPlatformManager: NSObject, ObservableObject {
             listener.start(queue: queue)
         } catch {
             logger.logNetworkError(error, context: "Cross-platform listener setup")
+            Faults.shared.report(.searchFailed, "talky1 setup", error)
             setStatus("Cross-platform unavailable")
         }
     }
@@ -321,6 +327,7 @@ final class TalkyCrossPlatformManager: NSObject, ObservableObject {
             esito = motivo
             let finito = motivo == "permission" || (giriFalliti[peer.id] ?? 0) + 1 >= Tentativi.massimo
             Funnel.log(Funnel.connectionFailed, ["reason": motivo, "transport": "talky1", "gave_up": finito ? "yes" : "no"])
+            if finito, motivo != "permission" { Faults.shared.report(.linkGaveUp, "talky1 " + motivo) }
             richiama(peer, dopo: motivo)
         }
         connection.stateUpdateHandler = { [weak self] state in
@@ -405,7 +412,7 @@ final class TalkyCrossPlatformManager: NSObject, ObservableObject {
         sendFrame(Data(line.utf8), on: connection)
     }
 
-    private func sendFrame(_ payload: Data, on connection: NWConnection) {
+    private func sendFrame(_ payload: Data, on connection: NWConnection, voice: Bool = false) {
         var length = UInt32(payload.count).bigEndian
         let header = Data(bytes: &length, count: MemoryLayout<UInt32>.size)
         var frame = Data()
@@ -415,6 +422,7 @@ final class TalkyCrossPlatformManager: NSObject, ObservableObject {
         connection.send(content: frame, completion: .contentProcessed { [weak self] error in
             if let error {
                 self?.logger.logNetworkError(error, context: "Cross-platform frame send")
+                if voice { Faults.shared.report(.voiceNotSent, "talky1", error) }
             }
         })
     }

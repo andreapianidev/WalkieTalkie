@@ -9,6 +9,8 @@ import android.media.AudioTrack
 import android.os.Build
 import android.util.Log
 import com.immaginet.talky.audio.Silence
+import com.immaginet.talky.firebase.Fault
+import com.immaginet.talky.firebase.Faults
 import kotlin.concurrent.thread
 
 /** L'altoparlante dell'ascolto dal vivo. Tutto quello che si sente arriva dal ricevitore. */
@@ -116,6 +118,7 @@ class LivePlayer(context: Context, private val onFocusLost: () -> Unit) {
         openTrack(rate)
     } catch (refused: RuntimeException) {
         Log.w("Talky", "altoparlante non disponibile", refused)
+        Faults.report(Fault.VOICE_NOT_PLAYED, "live", refused)
         null
     }
 

@@ -632,6 +632,7 @@ final class LiveRadio: ObservableObject {
             guard !self.receivers.isEmpty else {
                 self.hunt = .nothing
                 self.state = .refused(.down)
+                Faults.shared.report(.liveFailed, "no receivers")
                 return
             }
             let show: @Sendable (KiwiReceiver, SpectrumSweep, Tuning) -> Void = { [weak self] receiver, sweep, tuning in
@@ -843,7 +844,10 @@ final class LiveRadio: ObservableObject {
             guard let self else { return }
             self.directoryTask = nil
             guard !fresh.isEmpty else {
-                if self.receivers.isEmpty, self.band?.isKiwi == true { self.state = .refused(.down) }
+                if self.receivers.isEmpty, self.band?.isKiwi == true {
+                    self.state = .refused(.down)
+                    Faults.shared.report(.liveFailed, "no receivers")
+                }
                 return
             }
             let hadNone = self.receivers.isEmpty
@@ -870,6 +874,7 @@ final class LiveRadio: ObservableObject {
         }
         guard candidates.indices.contains(candidateIndex) else {
             state = .refused(.full)
+            Faults.shared.report(.liveFailed, "\(band) full")
             return
         }
         let receiver = candidates[candidateIndex]
@@ -942,6 +947,7 @@ final class LiveRadio: ObservableObject {
         } else {
             disconnect()
             state = .refused(problem)
+            if let band { Faults.shared.report(.liveFailed, "\(band) \(problem)") }
         }
     }
 
@@ -1015,7 +1021,10 @@ final class LiveRadio: ObservableObject {
     private func openMic(systemSession: Bool) {
         guard isTalking, let sink = micFeed else { return }
         micWaiting = false
-        if !mic.start(systemSession: systemSession, bitRate: micBitRate, { sink.yield($0) }) { stopTalking() }
+        if !mic.start(systemSession: systemSession, bitRate: micBitRate, { sink.yield($0) }) {
+            Faults.shared.report(.micFailed, room == nil ? "poc" : "room")
+            stopTalking()
+        }
     }
 
     /// iOS ha attivato la sessione audio di Push to Talk.
@@ -1305,6 +1314,7 @@ final class LiveRadio: ObservableObject {
             roomRetries = 0
             disconnect()
             state = .refused(.down)
+            Faults.shared.report(.roomFailed, "\(problem)")
             return
         }
         if !refused, wasOnline, !retried {
@@ -1322,6 +1332,7 @@ final class LiveRadio: ObservableObject {
         // altro si va solo se lo sceglie chi usa Talky.
         guard let bad = currentPOC else { return }
         badServers.insert(bad.server.id)
+        Faults.shared.report(.liveFailed, "poc \(problem)")
         pocChannels.removeAll { $0.server == bad.server }
         pocIndex = nil
         disconnect()

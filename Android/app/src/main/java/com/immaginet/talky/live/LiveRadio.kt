@@ -7,6 +7,8 @@ import android.content.Context
 import android.os.Bundle
 import android.os.PowerManager
 import androidx.core.content.edit
+import com.immaginet.talky.firebase.Fault
+import com.immaginet.talky.firebase.Faults
 import com.immaginet.talky.live.rooms.ListeningDay
 import com.immaginet.talky.pro.ProStore
 import com.immaginet.talky.radio.SoundBands
@@ -402,6 +404,7 @@ class LiveRadio private constructor(context: Context) {
             if (fresh.isNotEmpty()) receivers = fresh
             if (receivers.isEmpty()) {
                 set { copy(hunt = Hunt.NOTHING, link = LinkState.Failed(LiveProblem.DOWN, refused = true)) }
+                Faults.report(Fault.LIVE_FAILED, "no receivers")
                 return@launch
             }
             val waves = VoiceHunt.waves(ground, queue.around(receivers, here), around = { queue.around(receivers, it) })
@@ -511,8 +514,12 @@ class LiveRadio private constructor(context: Context) {
             val hadNone = receivers.isEmpty()
             if (fresh.isNotEmpty()) receivers = fresh
             if (!hadNone || current.hunting || current.band == null || current.suspended || current.outOfFreeTime) return@launch
-            if (fresh.isEmpty()) set { copy(link = LinkState.Failed(LiveProblem.DOWN, refused = true)) }
-            else connect(fresh = true)
+            if (fresh.isEmpty()) {
+                set { copy(link = LinkState.Failed(LiveProblem.DOWN, refused = true)) }
+                Faults.report(Fault.LIVE_FAILED, "no receivers")
+            } else {
+                connect(fresh = true)
+            }
         }
     }
 
@@ -537,6 +544,7 @@ class LiveRadio private constructor(context: Context) {
         val receiver = queue.current
         if (receiver == null) {
             set { copy(link = LinkState.Failed(LiveProblem.FULL, refused = true)) }
+            Faults.report(Fault.LIVE_FAILED, "${band.name.lowercase()} full")
             return
         }
         wasOnline = false
@@ -645,6 +653,7 @@ class LiveRadio private constructor(context: Context) {
         } else {
             disconnect()
             set { copy(link = link) }
+            Faults.report(Fault.LIVE_FAILED, "${current.band?.name?.lowercase()} ${link.problem.name.lowercase()}")
         }
     }
 

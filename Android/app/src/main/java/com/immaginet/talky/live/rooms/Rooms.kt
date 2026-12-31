@@ -6,6 +6,8 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.SystemClock
 import androidx.core.content.edit
+import com.immaginet.talky.firebase.Fault
+import com.immaginet.talky.firebase.Faults
 import com.immaginet.talky.pro.ProStore
 import com.immaginet.talky.radio.SoundBands
 import java.io.File
@@ -454,6 +456,8 @@ class Rooms(
         }
         tries = 0
         disconnect()
+        val reason = problem.name.lowercase()
+        if (inRoom) Faults.report(Fault.ROOM_FAILED, reason) else Faults.report(Fault.LIVE_FAILED, "poc $reason")
         if (inRoom) {
             // La stanza non si sostituisce con un canale pubblico.
             change { copy(link = LinkState.FAILED, problem = LiveProblem.DOWN) }

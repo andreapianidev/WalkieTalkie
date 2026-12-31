@@ -13,6 +13,8 @@ import android.media.MediaRecorder
 import android.os.Build
 import android.os.Process
 import android.util.Log
+import com.immaginet.talky.firebase.Fault
+import com.immaginet.talky.firebase.Faults
 import com.immaginet.talky.protocol.TalkyProtocol
 import java.io.Closeable
 import java.util.concurrent.LinkedBlockingQueue
@@ -48,7 +50,10 @@ class AudioManager(
 
     fun play(pcm: ByteArray, talker: String) {
         // Oltre due messaggi dei piu' lunghi in coda, meglio perderne uno che sentirlo troppo in ritardo.
-        if (queuedBytes.get() + pcm.size > MAX_QUEUED_BYTES) return
+        if (queuedBytes.get() + pcm.size > MAX_QUEUED_BYTES) {
+            Faults.report(Fault.VOICE_NOT_PLAYED, "walkie queue full")
+            return
+        }
         queuedBytes.addAndGet(pcm.size)
         queue.add(Voice(pcm, talker, round.get()))
     }
@@ -83,14 +88,21 @@ class AudioManager(
             recorder.startRecording()
             val buffer = ByteArray(CHUNK_BYTES)
             var sent = 0
+            var alive = false
             while (keepGoing() && sent < maxBytes) {
                 val read = recorder.read(buffer, 0, minOf(buffer.size, maxBytes - sent))
-                if (read < 0) break
+                if (read < 0) {
+                    Faults.report(Fault.MIC_FAILED, "walkie read $read")
+                    break
+                }
                 if (read > 0) {
                     sent += read
+                    alive = alive || (0 until read).any { buffer[it] != 0.toByte() }
                     onChunk(buffer.copyOf(read))
                 }
             }
+            // Android da' zeri quando il microfono e' spento dalle impostazioni rapide o preso da una telefonata.
+            if (!alive && sent > SAMPLE_RATE * 2) Faults.report(Fault.MIC_SILENT, "walkie zeros")
         } finally {
             record?.release()
             if (headset) {
@@ -186,6 +198,7 @@ class AudioManager(
                 val healthy = write(track, voice)
                 queuedBytes.addAndGet(-chunk.size)
                 if (!healthy) {
+                    Faults.report(Fault.VOICE_NOT_PLAYED, "walkie speaker lost")
                     // L'altoparlante e' cambiato sotto (cuffie, servizio audio riavviato): il prossimo pezzo ne apre uno nuovo.
                     track.release()
                     track = null
@@ -219,6 +232,7 @@ class AudioManager(
         openTrack()
     } catch (refused: RuntimeException) {
         Log.w("Talky", "altoparlante non disponibile", refused)
+        Faults.report(Fault.VOICE_NOT_PLAYED, "walkie speaker", refused)
         null
     }
 

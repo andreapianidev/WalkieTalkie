@@ -23,6 +23,7 @@ object FirebaseManager {
         // Le nostre prove non sono clienti: ne' le build di prova ne' gli emulatori.
         analytics?.setAnalyticsCollectionEnabled(!BuildConfig.DEBUG && Build.HARDWARE !in EMULATORS)
         FirebaseCrashlytics.getInstance().setCrashlyticsCollectionEnabled(true)
+        Faults.start(app.applicationContext)
     }
 
     fun trackEvent(eventName: String, params: Map<String, Any> = emptyMap()) {
@@ -40,9 +41,5 @@ object FirebaseManager {
         if (prefs.getBoolean(eventName, false)) return
         prefs.edit { putBoolean(eventName, true) }
         trackEvent(eventName, params)
-    }
-
-    fun recordNonFatal(error: Throwable) {
-        FirebaseCrashlytics.getInstance().recordException(error)
     }
 }

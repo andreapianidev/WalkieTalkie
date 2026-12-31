@@ -80,42 +80,17 @@ class FirebaseManager: ObservableObject {
         logger.logInfo("Analytics: Modifica impostazioni tracciata - \(setting): \(value)")
     }
     
-    /// Traccia errori dell'app
-    func trackAppError(error: Error, context: String) {
-        Analytics.logEvent("app_error", parameters: [
-            "error_description": error.localizedDescription,
-            "error_context": context,
-            "timestamp": Date().timeIntervalSince1970
-        ])
-        
-        // Registra anche in Crashlytics come errore non fatale
-        recordNonFatalError(error, context: context)
-        
-        logger.logInfo("Analytics: Errore app tracciato - \(context): \(error.localizedDescription)")
+    /// Un guasto che non ha chiuso l'app: evento per contarlo, errore non fatale per leggerlo in Crashlytics.
+    /// Crashlytics raggruppa per dominio e codice, quindi il dominio e' il guasto.
+    nonisolated static func record(_ fault: Fault, detail: String, code: Int) {
+        os_log("%{public}@: %{public}@", type: .error, fault.rawValue, detail)
+        #if !DEBUG
+        Analytics.logEvent(fault.rawValue, parameters: ["detail": String(detail.prefix(100))])
+        Crashlytics.crashlytics().record(error: NSError(domain: fault.rawValue, code: code,
+                                                        userInfo: [NSLocalizedDescriptionKey: detail]))
+        #endif
     }
-    
-    // MARK: - Crashlytics
-    
-    /// Registra un errore non fatale in Crashlytics
-    func recordNonFatalError(_ error: Error, context: String) {
-        Crashlytics.crashlytics().record(error: error)
-        Crashlytics.crashlytics().setCustomValue(context, forKey: "error_context")
-        Crashlytics.crashlytics().setCustomValue(Date().timeIntervalSince1970, forKey: "timestamp")
-        logger.logError(error, context: "Crashlytics - \(context)")
-    }
-    
-    /// Registra un log personalizzato in Crashlytics
-    func logCustomMessage(_ message: String) {
-        Crashlytics.crashlytics().log(message)
-        logger.logInfo("Crashlytics: Log personalizzato - \(message)")
-    }
-    
-    /// Imposta una chiave personalizzata per il debug
-    func setCustomKey(_ key: String, value: Any) {
-        Crashlytics.crashlytics().setCustomValue(value, forKey: key)
-        logger.logInfo("Crashlytics: Chiave personalizzata impostata - \(key): \(value)")
-    }
-    
+
     // MARK: - User Properties
     
     /// Imposta proprietà utente per Analytics
@@ -140,7 +115,6 @@ extension FirebaseManager {
         static let frequencyChange = "frequency_change"
         static let radioUsage = "radio_usage"
         static let settingsChange = "settings_change"
-        static let appError = "app_error"
     }
     
     struct UserProperties {

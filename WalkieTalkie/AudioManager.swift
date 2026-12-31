@@ -118,6 +118,7 @@ class AudioManager: ObservableObject {
         let frameCount = min(data.count / MemoryLayout<Float32>.size, Int(sampleRate * VoiceMessage.longest), spazio)
         guard frameCount > 0 else {
             logger.logAudioWarning("Coda di riproduzione piena: messaggio da \(data.count) bytes scartato")
+            Faults.shared.report(.voiceNotPlayed, data.isEmpty ? "walkie empty" : "walkie queue full")
             return
         }
         guard let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(frameCount)) else {
@@ -192,6 +193,7 @@ class AudioManager: ObservableObject {
             try engine.start()
         } catch {
             logger.logAudioError(error, context: "Avvio engine di riproduzione")
+            Faults.shared.report(.voiceNotPlayed, "walkie engine", error)
             return nil
         }
         playbackAudioEngine = engine

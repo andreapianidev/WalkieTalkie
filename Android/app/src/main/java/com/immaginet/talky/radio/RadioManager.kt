@@ -35,6 +35,8 @@ import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
 import com.immaginet.talky.R
 import com.immaginet.talky.audio.Silence
+import com.immaginet.talky.firebase.Fault
+import com.immaginet.talky.firebase.Faults
 import com.immaginet.talky.pro.ProStore
 import java.io.Closeable
 import java.nio.ByteBuffer
@@ -103,9 +105,20 @@ class RadioManager(context: Context) : Closeable {
     /** Alcuni indirizzi mentono sul formato: si riprova una volta con l'altro. */
     private var forcedMime: String? = null
     private val retry = Runnable { reload() }
+    /** L'ultimo errore del player, per dire perche' la stazione non e' partita. */
+    private var lastFailure: PlaybackException? = null
+    private val stillSilent = Runnable {
+        val station = station
+        if (station != null && player.playWhenReady && !player.isPlaying) Faults.report(Fault.RADIO_SILENT, station.name)
+    }
     /** Le radio ancora da provare per il primo ascolto. */
     private var toTry: List<RadioStation> = emptyList()
-    private val tooSlow = Runnable { if (!player.isPlaying && player.playWhenReady) tryNext(toTry) }
+    private val tooSlow = Runnable {
+        if (!player.isPlaying && player.playWhenReady) {
+            station?.let { Faults.report(Fault.RADIO_SILENT, "${it.name} first listen") }
+            tryNext(toTry)
+        }
+    }
 
     private val player: ExoPlayer = ExoPlayer.Builder(appContext, renderers())
         .setMediaSourceFactory(
@@ -196,6 +209,7 @@ class RadioManager(context: Context) : Closeable {
         this.station = station
         forcedMime = null
         reconnect.newStation()
+        lastFailure = null
         library.recordPlay(station.id)
         load()
     }
@@ -266,6 +280,7 @@ class RadioManager(context: Context) : Closeable {
         SleepTimer.shared.cancel()
         scope.cancel()
         connectivity.unregisterNetworkCallback(networkCallback)
+        handler.removeCallbacks(stillSilent)
         session.release()
         player.release()
         RadioEqualizer.release()
@@ -319,7 +334,11 @@ class RadioManager(context: Context) : Closeable {
 
     private fun streamLost() {
         val station = station ?: return
-        if (toTry.isNotEmpty() && connectivity.activeNetwork != null) return tryNext(toTry)
+        handler.removeCallbacks(stillSilent)
+        if (toTry.isNotEmpty() && connectivity.activeNetwork != null) {
+            Faults.report(Fault.RADIO_FAILED, "${station.name} ${lastFailure?.errorCodeName ?: "ended"}")
+            return tryNext(toTry)
+        }
         if (connectivity.activeNetwork == null) {
             waitingForNetwork = true
             error = R.string.radio_error_offline
@@ -330,6 +349,10 @@ class RadioManager(context: Context) : Closeable {
                 handler.postDelayed(retry, wait)
             } else {
                 if (!reconnect.hasPlayed) library.failedToStart(station.id)
+                Faults.report(
+                    if (reconnect.hasPlayed) Fault.RADIO_STOPPED else Fault.RADIO_FAILED,
+                    "${station.name} ${lastFailure?.errorCodeName ?: "ended"}"
+                )
                 error = R.string.radio_error_stream
             }
         }
@@ -367,6 +390,9 @@ class RadioManager(context: Context) : Closeable {
         }
 
         override fun onPlaybackStateChanged(playbackState: Int) {
+            // Uno stream puo' restare in attesa per sempre senza dare errore.
+            handler.removeCallbacks(stillSilent)
+            if (playbackState == Player.STATE_BUFFERING) handler.postDelayed(stillSilent, Faults.PATIENCE_MS)
             // Una diretta non finisce: se il server chiude, e' caduta.
             if (playbackState == Player.STATE_ENDED) streamLost() else publish()
         }
@@ -378,6 +404,7 @@ class RadioManager(context: Context) : Closeable {
         }
 
         override fun onPlayerError(error: PlaybackException) {
+            lastFailure = error
             when {
                 error.errorCode == PlaybackException.ERROR_CODE_BEHIND_LIVE_WINDOW -> {
                     player.seekToDefaultPosition()

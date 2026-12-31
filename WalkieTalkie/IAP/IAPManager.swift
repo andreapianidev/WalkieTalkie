@@ -151,6 +151,8 @@ final class IAPManager: ObservableObject {
                 logger.logError(error, context: "IAPManager.loadMissingProducts")
             }
         }
+        let missing = ProductID.allIDs.count - products.count
+        if missing > 0 { Faults.shared.report(.storeEmpty, "\(missing) missing") }
     }
 
     // MARK: - Purchase
@@ -213,6 +215,7 @@ final class IAPManager: ObservableObject {
                 "error": error.localizedDescription
             ])
             logger.logError(error, context: "IAPManager.purchase")
+            Faults.shared.report(.purchaseFailed, product.id, error)
             throw error
         }
     }
@@ -290,6 +293,7 @@ final class IAPManager: ObservableObject {
                 "error": error.localizedDescription
             ])
             logger.logError(error, context: "IAPManager.purchaseThemesPack")
+            Faults.shared.report(.purchaseFailed, product.id, error)
             throw error
         }
     }

@@ -670,6 +670,7 @@ class MultipeerManager: NSObject, ObservableObject {
         } catch {
             let walkieError = WalkieTalkieError.audioSetupFailed(underlying: error)
             logger.logAudioError(walkieError, context: "Setup audio")
+            if transmissionStartTime != nil { micFailed("audio session", error) }
             DispatchQueue.main.async {
                 self.lastError = walkieError
             }
@@ -721,6 +722,7 @@ class MultipeerManager: NSObject, ObservableObject {
             guard let mic = inputNode.micFormat else {
                 let error = WalkieTalkieError.invalidAudioFormat
                 logger.logAudioError(error, context: "Il microfono non ha canali")
+                micFailed("no input")
                 DispatchQueue.main.async {
                     self.lastError = error
                 }
@@ -735,8 +737,15 @@ class MultipeerManager: NSObject, ObservableObject {
             try audioEngine.start()
             logger.logAudioInfo("Trasmissione audio avviata.")
         } catch {
+            micFailed("engine", error)
             lastError = WalkieTalkieError.audioTransmissionFailed(underlying: error)
         }
+    }
+
+    /// Senza ora d'inizio il rilascio del tasto non racconta lo stesso guasto una seconda volta.
+    private func micFailed(_ step: String, _ error: Error? = nil) {
+        transmissionStartTime = nil
+        Faults.shared.report(.micFailed, "walkie " + step, error)
     }
 
     func stopTransmitting() {
@@ -790,6 +799,10 @@ class MultipeerManager: NSObject, ObservableObject {
 
     private func sendAccumulatedAudio() {
         let audio = recorded.drain()
+        // Un tocco breve puo' non registrare niente; un secondo di silenzio perfetto no.
+        if let start = transmissionStartTime, Date().timeIntervalSince(start) > 1, Faults.isDead(audio) {
+            Faults.shared.report(.micSilent, audio.isEmpty ? "walkie empty" : "walkie zeros")
+        }
         guard !audio.isEmpty else {
             logger.logAudioDebug("Nessun audio da inviare")
             return
@@ -803,9 +816,12 @@ class MultipeerManager: NSObject, ObservableObject {
         if let errore = invio.errore {
             lastError = WalkieTalkieError.audioTransmissionFailed(underlying: errore)
             logger.logAudioError(lastError!, context: "Errore invio audio accumulato")
+            Faults.shared.report(.voiceNotSent, "multipeer", errore)
         }
         guard invio.mandati > 0 || invio.errore != nil else {
             logger.logAudioDebug("Nessun peer connesso per l'invio audio accumulato")
+            // Il tasto si apre solo con qualcuno collegato: se n'e' andato mentre si parlava.
+            Faults.shared.report(.voiceNotSent, "nobody left")
             return
         }
         if invio.mandati > 0 {
@@ -981,6 +997,7 @@ extension MultipeerManager {
         var finito = false
         if case .arrenditi = decisione { finito = true }
         Funnel.log(Funnel.connectionFailed, ["reason": motivo.rawValue, "transport": "multipeer", "gave_up": finito ? "yes" : "no"])
+        if finito, motivo.siRiprova { Faults.shared.report(.linkGaveUp, "multipeer " + motivo.rawValue) }
         switch decisione {
         case .riprova(let numero, let fra):
             logger.logNetworkInfo("\(peer.displayName): \(motivo.rawValue), tentativo \(numero) fra \(Int(fra)) s")
@@ -1467,6 +1484,7 @@ extension MultipeerManager: MCNearbyServiceAdvertiserDelegate {
     
     func advertiser(_ advertiser: MCNearbyServiceAdvertiser, didNotStartAdvertisingPeer error: Error) {
         logger.logNetworkError(error, context: "Errore avvio advertising")
+        Faults.shared.report(.searchFailed, "multipeer advertise", error)
         DispatchQueue.main.async {
             self.lastError = WalkieTalkieError.networkConnectionFailed(underlying: error)
             self.connectionStatus = "check_wifi_bluetooth".localized
@@ -1532,6 +1550,7 @@ extension MultipeerManager: MCNearbyServiceBrowserDelegate {
     
     func browser(_ browser: MCNearbyServiceBrowser, didNotStartBrowsingForPeers error: Error) {
         logger.logNetworkError(error, context: "Errore avvio browsing")
+        Faults.shared.report(.searchFailed, "multipeer browse", error)
         DispatchQueue.main.async {
             self.lastError = WalkieTalkieError.networkConnectionFailed(underlying: error)
             self.connectionStatus = "check_wifi_bluetooth".localized

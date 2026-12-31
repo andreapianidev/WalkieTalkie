@@ -11,6 +11,8 @@ import android.media.MediaRecorder
 import android.os.Process
 import android.util.Log
 import com.immaginet.talky.audio.Silence
+import com.immaginet.talky.firebase.Fault
+import com.immaginet.talky.firebase.Faults
 import com.immaginet.talky.radio.SoundBands
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -44,6 +46,7 @@ class VoicePlayer(private val bands: SoundBands, private val onLevel: (Float) ->
         } catch (e: Exception) {
             // MediaCodec e AudioTrack falliscono con eccezioni diverse a seconda del telefono.
             Log.e(TAG, "ascolto non disponibile", e)
+            Faults.report(Fault.VOICE_NOT_PLAYED, "room", e)
         } finally {
             codec?.release()
             track?.release()
@@ -183,6 +186,7 @@ class MumbleMic(
             capture(record, codec)
         } catch (e: Exception) {
             Log.e(TAG, "microfono non disponibile", e)
+            Faults.report(Fault.MIC_FAILED, "room", e)
             failed = true
         } finally {
             record?.release()

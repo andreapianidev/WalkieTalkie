@@ -82,6 +82,7 @@ struct WalkieTalkieApp: App {
                 // Se la scelta Free/Pro e' arrivata prima che gli acquisti
                 // fossero letti, la si rimette: il bootstrap non deve annullarla.
                 if let isPro = debugTierIsPro { iapManager.applyDebugSimulatedTier(isPro: isPro) }
+                if let address = UserDefaults.standard.string(forKey: "provaGuasto") { RadioManager.shared.provaGuasto(address) }
                 #endif
                 #if DEBUG && targetEnvironment(simulator)
                 // `-screenshotMode YES`: schermate per lo Store e il README,
@@ -243,6 +244,7 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
 
         // Configura Crashlytics
         Crashlytics.crashlytics().setCrashlyticsCollectionEnabled(true)
+        Faults.shared.deliver { FirebaseManager.record($0, detail: $1, code: $2) }
 
         // Configura Firebase Manager e traccia l'avvio dell'app
         let firebaseManager = FirebaseManager.shared

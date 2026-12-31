@@ -29,6 +29,8 @@ import com.immaginet.talky.audio.AudioManager
 import com.immaginet.talky.audio.LastVoice
 import com.immaginet.talky.audio.RemoteAudioPolicy
 import com.immaginet.talky.channels.PrivateChannels
+import com.immaginet.talky.firebase.Fault
+import com.immaginet.talky.firebase.Faults
 import com.immaginet.talky.history.TransmissionLog
 import com.immaginet.talky.pro.ProStore
 import com.immaginet.talky.protocol.TalkyProtocol
@@ -260,6 +262,8 @@ class CrossPlatformWalkieManager(
         onTransmissionStateChanged?.invoke(true)
         capture.execute {
             val talk = link.talk()
+            // Il tasto si apre solo con qualcuno collegato: se n'e' andato in quell'istante.
+            if (talk == null) Faults.report(Fault.VOICE_NOT_SENT, "nobody left")
             val own = ByteArrayOutputStream().takeIf { ProStore.isPro }
             try {
                 if (talk != null) {
@@ -270,6 +274,7 @@ class CrossPlatformWalkieManager(
                 }
             } catch (error: Exception) {
                 main.post { log("microphone: ${error.message}") }
+                Faults.report(Fault.MIC_FAILED, "walkie", error)
             } finally {
                 talk?.end()
                 // Limite di durata o microfono perso: il tasto risulta lasciato.
@@ -312,7 +317,10 @@ class CrossPlatformWalkieManager(
             main.post { lastVoice.keep(pcm, talker) }
         }
 
+        override fun voiceLost(reason: String) = Faults.report(Fault.VOICE_NOT_SENT, "talky1 $reason")
+
         override fun failed(peer: CrossPlatformPeer?, motivo: Motivo?) {
+            if (motivo != null) Faults.report(Fault.LINK_GAVE_UP, "talky1 ${motivo.name.lowercase()}")
             main.post {
                 if (peer != null && motivo != null) {
                     failedPeer = peer to motivo
@@ -377,6 +385,7 @@ class CrossPlatformWalkieManager(
                 main.post {
                     if (registrationListener !== this) return@post
                     log("publish failed $errorCode")
+                    Faults.report(Fault.SEARCH_FAILED, "publish $errorCode")
                     registrationListener = null
                     main.postDelayed({
                         if (link != null && registrationListener == null) register()
@@ -386,7 +395,10 @@ class CrossPlatformWalkieManager(
         }
         registrationListener = listener
         runCatching { nsdManager.registerService(info, NsdManager.PROTOCOL_DNS_SD, listener) }
-            .onFailure { log("publish failed ${it.message}") }
+            .onFailure {
+                log("publish failed ${it.message}")
+                Faults.report(Fault.SEARCH_FAILED, "publish", it)
+            }
     }
 
     private fun discover() {
@@ -411,6 +423,7 @@ class CrossPlatformWalkieManager(
                 main.post {
                     if (discoveryListener !== this) return@post
                     log("search failed $errorCode")
+                    Faults.report(Fault.SEARCH_FAILED, "search $errorCode")
                     discoveryListener = null
                     main.postDelayed({
                         if (link != null && discoveryListener == null) discover()
@@ -421,7 +434,10 @@ class CrossPlatformWalkieManager(
         discoveryListener = listener
         runCatching {
             nsdManager.discoverServices(TalkyProtocol.SERVICE_TYPE, NsdManager.PROTOCOL_DNS_SD, listener)
-        }.onFailure { log("search failed ${it.message}") }
+        }.onFailure {
+            log("search failed ${it.message}")
+            Faults.report(Fault.SEARCH_FAILED, "search", it)
+        }
     }
 
     private fun stopSearch() {

@@ -20,6 +20,8 @@ import com.android.billingclient.api.ProductDetails
 import com.android.billingclient.api.Purchase
 import com.android.billingclient.api.QueryProductDetailsParams
 import com.android.billingclient.api.QueryPurchasesParams
+import com.immaginet.talky.firebase.Fault
+import com.immaginet.talky.firebase.Faults
 import com.immaginet.talky.firebase.FirebaseManager
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -208,6 +210,7 @@ object ProStore {
                     } else {
                         Log.w(TAG, "Billing setup: ${result.responseCode} ${result.debugMessage}")
                         counter.update { it.copy(status = ShopStatus.UNAVAILABLE) }
+                        Faults.report(Fault.STORE_EMPTY, "setup ${result.responseCode}")
                     }
                 }
             }
@@ -232,6 +235,9 @@ object ProStore {
                 val params = QueryProductDetailsParams.newBuilder().setProductList(products).build()
                 billing.queryProductDetailsAsync(params) { result, response ->
                     val found = if (result.responseCode == BillingResponseCode.OK) response.productDetailsList else emptyList()
+                    if (found.size < offers.size) {
+                        Faults.report(Fault.STORE_EMPTY, "$type ${offers.size - found.size} missing, code ${result.responseCode}")
+                    }
                     main.post { stock(type, offers, found) }
                 }
             }
@@ -328,6 +334,7 @@ object ProStore {
             else -> {
                 Log.w(TAG, "Purchase: ${result.responseCode} ${result.debugMessage}")
                 trackPurchase("purchase_failed", asked, mapOf("code" to result.responseCode.toString()))
+                Faults.report(Fault.PURCHASE_FAILED, "code ${result.responseCode}")
                 outcome.value = Notice.FAILED
             }
         }
@@ -377,7 +384,7 @@ object ProStore {
         client?.acknowledgePurchase(params) { result ->
             if (result.responseCode != BillingResponseCode.OK) {
                 Log.w(TAG, "Acknowledge: ${result.responseCode} ${result.debugMessage}")
-                FirebaseManager.recordNonFatal(IllegalStateException("Acknowledge ${result.responseCode}"))
+                Faults.report(Fault.PURCHASE_FAILED, "acknowledge ${result.responseCode}")
             }
         }
     }
