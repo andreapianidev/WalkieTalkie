@@ -24,7 +24,7 @@ releases and from the git history, so they are less detailed than what follows.
 
 ## Talky Android
 
-### [1.8.4] (46) · replaces 1.8.3
+### [1.8.4] (46) · sent to Google Play on 2026-12-31, replaces 1.8.3
 
 - After you open the Talky Pro page from a locked feature, Talky does not open it again by itself for two days. It could
   come back a couple of minutes later, on the next start.
