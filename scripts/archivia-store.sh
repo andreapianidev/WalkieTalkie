@@ -33,8 +33,8 @@ plutil -insert manageAppVersionAndBuildNumber -bool NO $out/export.plist
 xcodebuild -exportArchive -archivePath $out/Talky.xcarchive -exportOptionsPlist $out/export.plist -exportPath $out/pacchetto $key \
   > $out/export.log 2>&1 || { grep -E "error" $out/export.log | tail -20; exit 1; }
 tail -2 $out/export.log
-# Senza dSYM Crashlytics non legge i crash di iPhone.
-if [[ $1 == ios && $where == upload ]]; then
+# Senza dSYM Crashlytics non legge i crash.
+if [[ $where == upload ]]; then
   CI_XCODE_SCHEME=$scheme CI_DERIVED_DATA_PATH=$PWD/build.noindex CI_PRIMARY_REPOSITORY_PATH=$PWD \
     CI_ARCHIVE_PATH=$PWD/$out/Talky.xcarchive CI_BUILD_NUMBER=$number ci_scripts/ci_post_xcodebuild.sh | tail -1
 fi

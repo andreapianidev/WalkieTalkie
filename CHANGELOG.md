@@ -24,7 +24,7 @@ releases and from the git history, so they are less detailed than what follows.
 
 ## Talky Android
 
-### [1.8.3] (45) · not sent yet
+### [1.8.3] (45) · sent to Google Play on 2026-12-31, replaces 1.8.2
 
 - When two people talk at the same time you hear one at a time: the first live, the other in full right after. The two
   voices used to be cut into each other.
@@ -233,7 +233,7 @@ Analytics and Crashlytics. No Pro tier, no Live Activities, one base theme.
 
 ## macTalky (macOS)
 
-### [4.7.3] (212), with Talky iOS 4.7.3 · not sent yet
+### [4.7.3] (213, App Store build 309), with Talky iOS 4.7.3 · sent for review on 2026-12-31, replaces 4.7.2
 
 - When two people talk at the same time you hear one at a time: the first live, the other in full right after. The two
   voices used to be cut into each other.
@@ -570,7 +570,7 @@ Sandboxed, no ads, no tracking.
 
 ## Talky iOS
 
-### [4.7.3] (212), with macTalky 4.7.3 · not sent yet
+### [4.7.3] (212, App Store build 308), with macTalky 4.7.3 · sent for review on 2026-12-31, replaces 4.7.2
 
 - When two people talk at the same time you hear one at a time: the first live, the other in full right after. The two
   voices used to be cut into each other.

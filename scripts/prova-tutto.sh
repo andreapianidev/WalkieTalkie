@@ -23,5 +23,5 @@ printf '%s\n' statico guasti ricevute apertura_paywall chiave_stanze guida guida
   onboarding passaggio_breve prima_stazione stanza_guidata streamtap tentativi ultima_voce altoparlante_polso voce_polso voce_registrata \
   voce_stanze mac mac_lungo finestra_android | xargs -P 3 -I{} bash -c 'una {}' | tee "$OUT_PROVE/esito.txt"
 ok=$(grep -c '^OK' "$OUT_PROVE/esito.txt"); no=$(grep -c '^NO' "$OUT_PROVE/esito.txt")
-echo "$ok passate, $no fallite, saltate perche' vogliono un apparecchio o durano troppo: android, iphone, watch, simulatore, radio_suonano, trova_voci, lingue"
+echo "$ok passate, $no fallite, saltate perche' vogliono un apparecchio o durano troppo: android, iphone, watch, simulatore, avvii_mac (vuole la Release), radio_suonano, trova_voci, lingue"
 [ "$no" = 0 ]

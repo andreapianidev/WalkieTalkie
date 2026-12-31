@@ -26,7 +26,7 @@ final class AppBootstrap {
 
     private init() {}
 
-    /// Prima di tutto il resto: un crash all'avvio si deve vedere. Senza Analytics: sul Mac niente statistiche.
+    /// Senza Analytics: sul Mac niente statistiche.
     func reportCrashes() {
         #if !DEBUG
         // Senza, AppKit ingoia le eccezioni e Crashlytics non le vede.
@@ -95,6 +95,14 @@ final class AppBootstrap {
     }
 }
 
+/// Crashlytics si accende ad avvio finito. Nell'init dell'App i suoi thread arrivavano
+/// alla coda degli eventi prima del main, e AppKit chiudeva Talky 6 volte su 7.
+final class Launch: NSObject, NSApplicationDelegate {
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        AppBootstrap.shared.reportCrashes()
+    }
+}
+
 @main
 struct macTalkyApp: App {
     @StateObject private var engine = WalkieEngine.shared
@@ -107,7 +115,7 @@ struct macTalkyApp: App {
     /// @StateObject qui non materializza la status item su macOS 26+).
     @AppStorage("mac_show_menubar_extra") private var menuBarInserted = true
 
-    init() { AppBootstrap.shared.reportCrashes() }
+    @NSApplicationDelegateAdaptor(Launch.self) private var launch
 
     var body: some Scene {
         WindowGroup(id: "main") {
