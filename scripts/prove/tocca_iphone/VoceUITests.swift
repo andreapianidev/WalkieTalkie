@@ -176,6 +176,39 @@ final class VoceUITests: XCTestCase {
         app.terminate()
     }
 
+    /// La pagina Pro da chi e' gratis: prezzi veri,
+    /// poi al nuovo avvio non deve riaprirsi da sola.
+    func testPaginaPro() throws {
+        let chiudi = app.buttons["Chiudi"].firstMatch
+        func avvia() {
+            app.launchArguments = ["-AppleLanguages", "(it)", "-isOnboardingComplete", "YES", "-talky_is_radio_mode", "NO"]
+            app.launch()
+            let gratis = app.alerts.buttons["Free"]
+            if gratis.waitForExistence(timeout: 15) { gratis.tap() }
+        }
+        avvia()
+        if chiudi.waitForExistence(timeout: 15) { scrivi("aperta-da-sola"); chiudi.tap(); sleep(2) }
+        scrivi("casa")
+        app.buttons.matching(identifier: "Impostazioni").allElementsBoundByIndex.last?.tap()
+        let sblocca = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Sblocca Talky Pro")).firstMatch
+        XCTAssertTrue(sblocca.waitForExistence(timeout: 8), "manca la riga di Pro")
+        sblocca.tap()
+        XCTAssertTrue(chiudi.waitForExistence(timeout: 8), "la pagina Pro non si apre")
+        sleep(6)
+        scrivi("pagina")
+        chiudi.tap()
+        sleep(1)
+        app.terminate()
+        avvia()
+        let riaperta = chiudi.waitForExistence(timeout: 25)
+        scrivi("secondo-avvio")
+        // Finche' il consenso alla pubblicita' e' aperto l'invito aspetta: il silenzio non prova niente.
+        let consenso = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'richiede il consenso'")).firstMatch.exists
+        app.terminate()
+        XCTAssertFalse(riaperta, "la pagina Pro si e' riaperta da sola")
+        try XCTSkipIf(consenso, "consenso aperto: le 48 ore non sono provate")
+    }
+
     private func scrivi(_ nome: String) {
         let foto = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         foto.name = nome
