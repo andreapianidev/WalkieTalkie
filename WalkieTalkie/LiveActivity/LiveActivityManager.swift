@@ -77,6 +77,10 @@ final class LiveActivityManager {
         // not `.first` — also covers the edge case where ActivityKit delivered
         // duplicates after a process crash + relaunch.
         enqueue { [weak self] in
+            // At process start the system still answers with an empty list: it fills up within half a second.
+            for _ in 0..<10 where Activity<RadioActivityAttributes>.activities.isEmpty && Activity<WalkieActivityAttributes>.activities.isEmpty {
+                try? await Task.sleep(nanoseconds: 100_000_000)
+            }
             for activity in Activity<RadioActivityAttributes>.activities {
                 await activity.end(nil, dismissalPolicy: .immediate)
             }
