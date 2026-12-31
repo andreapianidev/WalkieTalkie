@@ -1394,6 +1394,10 @@ struct ContentView: View {
         }) { opening in
             PaywallView(trigger: opening.trigger, feature: opening.feature)
         }
+        #if DEBUG
+        // `-proof paywall`: i piani con i prezzi veri, per la foto sul telefono.
+        .task { if UserDefaults.standard.string(forKey: "proof") == "paywall" { paywall = PaywallOpening(trigger: "proof") } }
+        #endif
         .onChange(of: isRadioMode) { radio in
             // La radio partita da un widget mette l'app in modalita' radio
             // senza passare dal selettore: la banda torna quella locale,

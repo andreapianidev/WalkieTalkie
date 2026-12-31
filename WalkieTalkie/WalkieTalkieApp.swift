@@ -35,7 +35,7 @@ struct WalkieTalkieApp: App {
     #if DEBUG
     // Build Debug (simulatore e iPhone di Andrea): all'avvio si sceglie se
     // provare Talky gratis o Pro. La Release di Xcode Cloud non lo vede.
-    @State private var showDebugTierAlert = !UserDefaults.standard.bool(forKey: "screenshotMode")
+    @State private var showDebugTierAlert = !UserDefaults.standard.bool(forKey: "screenshotMode") && UserDefaults.standard.string(forKey: "proof") == nil
     /// La scelta fatta, da riapplicare se il bootstrap degli acquisti arriva dopo.
     @State private var debugTierIsPro: Bool?
     #endif

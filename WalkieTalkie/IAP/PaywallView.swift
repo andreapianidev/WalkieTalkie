@@ -202,38 +202,36 @@ struct PaywallView: View {
         ZStack {
             backgroundLayer
 
-            // Titolo, tre vantaggi, piani e bottone stanno tutti sopra la piega;
-            // gli altri vantaggi e la nota seguono, per chi vuole leggere.
-            GeometryReader { geo in
-                ScrollView(showsIndicators: false) {
-                    VStack(alignment: .leading, spacing: 20) {
-                        topBar
-                        heroSection(showIcon: geo.size.height >= 830)
-                        perkRows(focus.perks)
-                        // Chi ha gia' il per sempre non trova niente da
-                        // comprare: un tocco sull'annuale preselezionato lo
-                        // abbonerebbe a quello che ha gia'.
-                        if !iap.hasLifetime {
-                            planRows
-                            yearlyComparisonLine
-                            freeTrialBadge
-                            ctaButton
-                        }
-                        lifetimeOwned
-                        hairlineDivider
-                        perkRows(ProPerk.here.filter { !focus.perks.contains($0) })
-                        hairlineDivider
-                        supporterNote
-                        rewardedSecondaryCTA
-                        appleLegalFooter
-                        footerLinks
-                        Spacer(minLength: 24)
+            // Titolo e piani per primi: i tre prezzi e il bottone si vedono senza
+            // scorrere, i vantaggi seguono.
+            ScrollView(showsIndicators: false) {
+                VStack(alignment: .leading, spacing: 20) {
+                    topBar
+                    heroSection
+                    // Chi ha gia' il per sempre non trova niente da
+                    // comprare: un tocco sull'annuale preselezionato lo
+                    // abbonerebbe a quello che ha gia'.
+                    if !iap.hasLifetime {
+                        planRows
+                        yearlyComparisonLine
+                        freeTrialBadge
+                        ctaButton
                     }
-                    .padding(.horizontal, 20)
-                    .padding(.top, 8)
-                    .padding(.bottom, 24)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                    lifetimeOwned
+                    hairlineDivider
+                    perkRows(focus.perks)
+                    perkRows(ProPerk.here.filter { !focus.perks.contains($0) })
+                    hairlineDivider
+                    supporterNote
+                    rewardedSecondaryCTA
+                    appleLegalFooter
+                    footerLinks
+                    Spacer(minLength: 24)
                 }
+                .padding(.horizontal, 20)
+                .padding(.top, 8)
+                .padding(.bottom, 24)
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
         .overlay {
@@ -341,62 +339,27 @@ struct PaywallView: View {
 
     // MARK: - Hero
 
-    /// L'icona solo sugli iPhone piu' alti (Plus, Pro Max): altrove sono 110
-    /// punti che spingono il bottone sotto la piega.
-    private func heroSection(showIcon: Bool) -> some View {
-        VStack(alignment: .leading, spacing: 14) {
-            if showIcon {
-                heroIcon
-                    .scaleEffect(heroAppeared ? 1.0 : 0.85)
-                    .opacity(heroAppeared ? 1.0 : 0.0)
-            }
+    private var heroSection: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(title)
+                .font(.system(size: 30, weight: .bold, design: .rounded))
+                .foregroundColor(ink)
+                .lineSpacing(-2)
+                .multilineTextAlignment(.leading)
 
-            VStack(alignment: .leading, spacing: 6) {
-                Text(title)
-                    .font(.system(size: 30, weight: .bold, design: .rounded))
-                    .foregroundColor(ink)
-                    .lineSpacing(-2)
-                    .multilineTextAlignment(.leading)
-
-                Text(subtitle)
-                    .font(.system(size: 15))
-                    .foregroundColor(inkSecondary)
-                    .multilineTextAlignment(.leading)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            .opacity(heroAppeared ? 1.0 : 0.0)
-            .offset(y: heroAppeared ? 0 : 8)
+            Text(subtitle)
+                .font(.system(size: 15))
+                .foregroundColor(inkSecondary)
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
         }
+        .opacity(heroAppeared ? 1.0 : 0.0)
+        .offset(y: heroAppeared ? 0 : 8)
         .padding(.top, 4)
     }
 
     private var title: String { focus.title ?? "paywall.title".localized }
     private var subtitle: String { focus.subtitle ?? "paywall.subtitle".localized }
-
-    private var heroIcon: some View {
-        ZStack {
-            // Halo: glow solo in dark, ring sottile in light.
-            if isAppDark {
-                RoundedRectangle(cornerRadius: 24, style: .continuous)
-                    .fill(brand.opacity(0.0))
-                    .frame(width: 110, height: 110)
-                    .shadow(color: brand.opacity(0.35), radius: 28, x: 0, y: 0)
-            } else {
-                Circle()
-                    .stroke(brand.opacity(0.20), lineWidth: 8)
-                    .blur(radius: 12)
-                    .frame(width: 110, height: 110)
-            }
-
-            RoundedRectangle(cornerRadius: 22, style: .continuous)
-                .fill(brand)
-                .frame(width: 88, height: 88)
-
-            Image(systemName: "antenna.radiowaves.left.and.right")
-                .font(.system(size: 40, weight: .bold))
-                .foregroundColor(.black)
-        }
-    }
 
     // MARK: - Features
 

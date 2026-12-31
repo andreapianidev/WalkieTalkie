@@ -68,12 +68,10 @@ struct PaywallView: View {
 
                     // Chi e' gia' Pro vede tutta la lista, con cosa fa ogni voce e
                     // dove si trova: la paywall diventa la pagina del suo Pro. Gli
-                    // altri vedono prima i tre vantaggi che c'entrano con quello che
-                    // stavano facendo, poi i prezzi, poi il resto.
+                    // altri vedono prima i prezzi, poi i tre vantaggi che c'entrano
+                    // con quello che stavano facendo, poi il resto.
                     if iap.isProUser {
                         perksPanel(ProPerk.here, title: Tour.text("tour.yourpro.title"), detailed: true)
-                    } else {
-                        perksPanel(focus.perks)
                     }
 
                     if iap.isProUser {
@@ -148,6 +146,7 @@ struct PaywallView: View {
                     }
 
                     if !iap.isProUser {
+                        perksPanel(focus.perks)
                         perksPanel(ProPerk.here.filter { !focus.perks.contains($0) })
                         supporterNote
                             .frame(width: 380)
