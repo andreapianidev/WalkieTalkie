@@ -222,3 +222,7 @@
 "voice_live_body" = "Một người chơi vô tuyến nghiệp dư đang nói, thu từ máy thu cách bạn khoảng %d km. Khi họ ngừng, Talky tìm người khác.";
 "hunt_cb_live" = "Đang nói trên %1$@, thu từ máy thu cách bạn khoảng %2$d km. Khi họ ngừng, Talky tìm người khác.";
 "purchase.pending" = "Giao dịch mua đang chờ phê duyệt. Sẽ tự mở khóa ngay khi được xác nhận.";
+"tour.perk.live.title.norooms" = "HF và CB không giới hạn mỗi ngày";
+"paywall.focus.live.subtitle.norooms" = "Không có Pro, CB và sóng ngắn trực tiếp dừng sau %d phút mỗi ngày. Có Pro thì không bao giờ dừng.";
+"paywall.focus.background.subtitle.norooms" = "Cứ cất điện thoại vào túi: có Pro, CB và sóng ngắn trực tiếp vẫn phát tiếp.";
+"hunt_news.norooms" = "Mới trên CB: chạm Nghe ai đang nói, Talky sẽ tự tìm kênh có giọng nói, bằng bất kỳ ngôn ngữ nào. HF và CB giờ có hướng dẫn động.";

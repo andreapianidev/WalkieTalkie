@@ -85,7 +85,7 @@ struct WalkiePage: View {
             if !phone.talker.isEmpty { return phone.talker }
             return phone.roomPeers == 0 ? "wr_room_empty".wrist : String(format: "wr_peers".wrist, phone.roomPeers)
         }
-        if phone.peers == 0 { return "wr_room_how".wrist }
+        if phone.peers == 0, phone.roomsOpen { return "wr_room_how".wrist }
         if pressed { return "wr_phone_mic".wrist }
         return String(format: "wr_peers".wrist, phone.peers)
     }

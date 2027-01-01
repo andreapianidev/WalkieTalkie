@@ -51,10 +51,13 @@ struct BandSelectorRow: View {
     let selected: WalkieBand
     let enabled: Bool
     let onSelect: (WalkieBand) -> Void
+    @ObservedObject private var shop = HomeShop.shared
+
+    private var bands: [WalkieBand] { WalkieBand.allCases.filter { $0 != .poc || shop.roomsOpen } }
 
     var body: some View {
         HStack(spacing: 8) {
-            ForEach(WalkieBand.allCases, id: \.self) { band in
+            ForEach(bands, id: \.self) { band in
                 Button(action: { onSelect(band) }) {
                     HStack(spacing: 5) {
                         Image(systemName: band.icon)
@@ -411,7 +414,7 @@ struct LiveSecondaryRow: View {
     private func message(for prompt: LiveRadio.ProPrompt) -> String {
         switch prompt {
         case .scan: return "live_pro_scan_message".localized
-        case .background: return "live_pro_background_message".localized
+        case .background: return HomeShop.shared.key("live_pro_background_message").localized
         case .freeTime: return String(format: "live_pro_free_message".localized, FreeListening.secondsPerDay / 60)
         case .room: return "live_pro_room_message".localized
         }

@@ -277,7 +277,7 @@ struct SettingsPane: View {
                 Link(MacString.rateTalky.text, destination: URL(string: "macappstore://apps.apple.com/app/id6748584483?action=write-review")!)
             }
             Section {
-                ForEach(Thanks.all) { entry in
+                ForEach(Thanks.shown) { entry in
                     VStack(alignment: .leading, spacing: 2) {
                         if let link = entry.link {
                             Link(entry.who, destination: link).fontWeight(.semibold)

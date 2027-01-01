@@ -612,3 +612,5 @@
 "error.network" = "Talky 现在无法使用 Wi-Fi 或蓝牙。请检查两者是否已打开。";
 "error.no_peers" = "还没有连接任何手机。打开“探索”，轻点另一部手机旁边的 +。";
 "error.invalid_peer" = "来自其他频道的设备尝试连接，已被忽略。";
+"live_pro_background_message.norooms" = "离开 Talky 后，HF 和 CB 收听就停了。用 Talky Pro，关屏也能继续听。看一段短视频，可免费试用 3 小时。";
+"pairing_range_note.norooms" = "没有互联网时，手机之间通过 Wi-Fi 和蓝牙直接通话：户外几十米，隔墙会更近。";

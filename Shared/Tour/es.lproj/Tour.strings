@@ -222,3 +222,7 @@
 "voice_live_body" = "Un radioaficionado que habla ahora mismo, captado por un receptor a unos %d km de ti. Cuando pare, Talky busca otro.";
 "hunt_cb_live" = "Hablando ahora mismo en %1$@, captado por un receptor a unos %2$d km de ti. Cuando pare, Talky busca otro.";
 "purchase.pending" = "La compra está pendiente de aprobación. Se desbloquea sola en cuanto se confirme.";
+"tour.perk.live.title.norooms" = "HF y CB sin límite diario";
+"paywall.focus.live.subtitle.norooms" = "Sin Pro, CB y onda corta en directo se paran a los %d minutos al día. Con Pro no se paran nunca.";
+"paywall.focus.background.subtitle.norooms" = "Guarda el móvil en el bolsillo: con Pro, CB y onda corta en directo siguen sonando.";
+"hunt_news.norooms" = "Novedad en CB: toca Oye quién habla ahora y Talky encuentra solo un canal con una voz, en cualquier idioma. HF y CB ya tienen una guía animada.";

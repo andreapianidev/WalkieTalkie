@@ -25,6 +25,7 @@ struct OnboardingView: View {
     /// Vero dal primo "Ascolta adesso": da li' il tasto pieno e' "Continua".
     @State private var hasListened = false
 
+    @ObservedObject private var shop = HomeShop.shared
     private let choicePage = 4
 
     /// Solo Debug sul simulatore: `-screenshotOnboardingPage N` apre la pagina
@@ -45,7 +46,7 @@ struct OnboardingView: View {
 
     /// Le stanze private vogliono iOS 16, come l'ascolto dal vivo.
     private var pages: [Int] {
-        if #available(iOS 16.0, *) { return [0, 1, 2, 3, choicePage] }
+        if #available(iOS 16.0, *) { return shop.roomsOpen ? [0, 1, 2, 3, choicePage] : [0, 1, 2, choicePage] }
         return [1, 2, choicePage]
     }
 
@@ -79,7 +80,7 @@ struct OnboardingView: View {
                     }
                     ScrollableOnboardingPage { TwoTalkyPage(isCurrent: currentPage == 1) }.tag(1)
                     ScrollableOnboardingPage { BridgePage(isCurrent: currentPage == 2) }.tag(2)
-                    if #available(iOS 16.0, *) {
+                    if #available(iOS 16.0, *), shop.roomsOpen {
                         ScrollableOnboardingPage { FamilyPage(isCurrent: currentPage == 3) }.tag(3)
                     }
                     ScrollableOnboardingPage { StartChoicePage(choose: choose) }.tag(choicePage)
@@ -95,6 +96,7 @@ struct OnboardingView: View {
         }
         .onAppear { trackPageView(currentPage) }
         .onChange(of: currentPage) { trackPageView($0) }
+        .onChange(of: shop.roomsOpen) { open in if !open, currentPage == 3 { currentPage = choicePage } }
         .sheet(isPresented: $showingPermissions) {
             PermissionsView { finish(.friend) }
                 .interactiveDismissDisabled()

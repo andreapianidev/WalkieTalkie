@@ -57,6 +57,8 @@ final class AppBootstrap {
         let engine = WalkieEngine.shared
 
         // Ascolto dal vivo: 10 minuti gratis al giorno, SCAN compreso.
+        HomeShop.shared.follow()
+        HomeShop.shared.$roomsOpen.sink { LiveRadio.shared.roomsOpen = $0 }.store(in: &bag)
         LiveRadio.shared.proGate = { IAPManager.shared.isProUser }
         LiveRadio.shared.onSolidListen = { ReviewPrompt.shared.recordListening() }
         keepOneSound()

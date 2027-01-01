@@ -16,8 +16,8 @@ adatta < WalkieTalkie/Pairing/PairingTroubleCard.swift > "$d/Card.swift"
 # Gli @State privati partono dallo stato da disegnare.
 adatta < WalkieTalkie/Pairing/PairingGuide.swift | sed -E 's/(var otherIsReady = )false/\1Inizio.pronto/; s/(var hasSpoken = )false/\1Inizio.parlato/
 s/(var hasHeard = )false/\1Inizio.sentito/; s/(var searchingSince = Date\()\)/\1timeIntervalSinceNow: -Inizio.cercaDa)/' > "$d/Guida.swift"
-xcrun swiftc -suppress-warnings -parse-as-library -o "$app/MacOS/Prova" "$d"/*.swift scripts/prove/guida_schermate.swift \
-  WalkieTalkie/OnboardingStrings.swift WalkieTalkie/Pairing/{PairingSteps,Tentativi}.swift Shared/RealRadio/HoldToTalk.swift Shared/Tour/TuningStage.swift Shared/Tour/ProPerks.swift
+xcrun swiftc -suppress-warnings -parse-as-library -default-isolation MainActor -o "$app/MacOS/Prova" "$d"/*.swift scripts/prove/guida_schermate.swift \
+  WalkieTalkie/OnboardingStrings.swift WalkieTalkie/Pairing/{PairingSteps,Tentativi}.swift Shared/RealRadio/HoldToTalk.swift Shared/Tour/TuningStage.swift Shared/Tour/ProPerks.swift Shared/App/HomeShop.swift
 for l in WalkieTalkie/*.lproj; do
   mkdir -p "$app/Resources/$(basename "$l")"
   cp "$l/Localizable.strings" "Shared/Tour/$(basename "$l")/Tour.strings" "$app/Resources/$(basename "$l")/" 2>/dev/null || true

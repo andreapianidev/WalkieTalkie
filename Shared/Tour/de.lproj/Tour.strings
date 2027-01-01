@@ -222,3 +222,7 @@
 "voice_live_body" = "Ein Funkamateur, der gerade spricht, aufgefangen von einem Empfänger etwa %d km von dir. Wenn er aufhört, sucht Talky jemand anderen.";
 "hunt_cb_live" = "Spricht gerade auf %1$@, aufgefangen von einem Empfänger etwa %2$d km von dir. Wird es still, sucht Talky jemand anderen.";
 "purchase.pending" = "Der Kauf wartet auf Genehmigung. Er wird automatisch freigeschaltet, sobald er bestätigt ist.";
+"tour.perk.live.title.norooms" = "HF und CB ohne Tageslimit";
+"paywall.focus.live.subtitle.norooms" = "Ohne Pro stoppen CB und Kurzwelle live nach %d Minuten am Tag. Mit Pro stoppen sie nie.";
+"paywall.focus.background.subtitle.norooms" = "Steck das Handy ein: Mit Pro laufen CB und Kurzwelle live weiter.";
+"hunt_news.norooms" = "Neu auf CB: Tippe auf Hör, wer jetzt spricht, und Talky findet selbst einen Kanal mit einer Stimme, in jeder Sprache. HF und CB haben jetzt eine animierte Anleitung.";

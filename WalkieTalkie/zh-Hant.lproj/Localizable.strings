@@ -613,3 +613,5 @@
 "error.network" = "Talky 現在無法使用 Wi-Fi 或藍牙。請檢查兩者是否已開啟。";
 "error.no_peers" = "還沒有連線任何手機。開啟「探索」，點一下另一支手機旁邊的 +。";
 "error.invalid_peer" = "來自其他頻道的裝置嘗試連線，已被忽略。";
+"live_pro_background_message.norooms" = "離開 Talky 後，HF 和 CB 收聽就停止了。有了 Talky Pro，螢幕關閉時也能繼續聽。觀看一段短影片，就能免費試用 3 小時。";
+"pairing_range_note.norooms" = "沒有網際網路時，手機之間直接用 Wi-Fi 和藍牙通話：戶外幾十公尺，隔牆會更短。";

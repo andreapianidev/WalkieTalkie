@@ -47,13 +47,15 @@ struct WhatsNewSheet: View {
 
                     // Le stanze vogliono iOS 16, l'aiuto al collegamento c'e' ovunque.
                     if #available(iOS 16.0, *) {
-                        row("person.wave.2.fill", Tour.text("hunt_news"))
+                        row("person.wave.2.fill", Tour.text(HomeShop.shared.key("hunt_news")))
                         row("gobackward", Tour.text("hear_news"))
-                        row("text.bubble", Tour.text("chat_news"))
-                        row("list.number", Tour.text("guide_news"))
-                        row("applewatch.radiowaves.left.and.right", Tour.text("family_watch"))
-                        row("lock.fill", Tour.text("family_body"))
-                        row("star.fill", Tour.text("family_free"))
+                        if HomeShop.shared.roomsOpen {
+                            row("text.bubble", Tour.text("chat_news"))
+                            row("list.number", Tour.text("guide_news"))
+                            row("applewatch.radiowaves.left.and.right", Tour.text("family_watch"))
+                            row("lock.fill", Tour.text("family_body"))
+                            row("star.fill", Tour.text("family_free"))
+                        }
                     }
                     row("questionmark.circle", "whats_new_pairing".localized)
                 }

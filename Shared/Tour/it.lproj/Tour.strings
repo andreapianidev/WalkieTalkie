@@ -222,3 +222,9 @@
 "band_poc_fact_private" = "Non dire nome completo, indirizzo o telefono: chiunque può ascoltare.";
 "band_poc_fact_mic" = "La prima volta ti viene chiesto il permesso per il microfono.";
 "band_poc_fact_listen" = "In alcuni canali si può solo ascoltare: te lo scrive Talky.";
+
+/* Le stesse frasi dove stanze e POC non ci sono (HomeShop) */
+"tour.perk.live.title.norooms" = "HF e CB senza limite giornaliero";
+"paywall.focus.live.subtitle.norooms" = "Senza Pro, CB e onde corte dal vivo si fermano dopo %d minuti al giorno. Con Pro non si fermano mai.";
+"paywall.focus.background.subtitle.norooms" = "Metti il telefono in tasca: con Pro CB e onde corte dal vivo continuano.";
+"hunt_news.norooms" = "Novità sulla CB: tocca Senti chi parla adesso e Talky trova da solo un canale dove c'è una voce, in qualunque lingua. HF e CB ora hanno una guida animata.";

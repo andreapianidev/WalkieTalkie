@@ -274,7 +274,7 @@ private struct ThanksSheet: View {
         NavigationView {
             List {
                 Section {
-                    ForEach(Thanks.all) { entry in
+                    ForEach(Thanks.shown) { entry in
                         VStack(alignment: .leading, spacing: 4) {
                             if let link = entry.link {
                                 Link(entry.who, destination: link).font(.headline)

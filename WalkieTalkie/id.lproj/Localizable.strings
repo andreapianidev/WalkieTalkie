@@ -611,3 +611,5 @@
 "error.network" = "Talky tidak bisa memakai Wi-Fi atau Bluetooth saat ini. Pastikan keduanya menyala.";
 "error.no_peers" = "Belum ada ponsel yang terhubung. Buka Jelajahi dan ketuk + di samping ponsel lain.";
 "error.invalid_peer" = "Perangkat dari saluran lain mencoba terhubung dan diabaikan.";
+"live_pro_background_message.norooms" = "Mendengar HF dan CB berhenti saat kamu keluar dari Talky. Dengan Talky Pro, tetap jalan saat layar mati. Bisa coba gratis 3 jam dengan menonton video singkat.";
+"pairing_range_note.norooms" = "Tanpa internet, ponsel bicara langsung lewat Wi-Fi dan Bluetooth: beberapa puluh meter di luar ruangan, kurang jika terhalang tembok.";

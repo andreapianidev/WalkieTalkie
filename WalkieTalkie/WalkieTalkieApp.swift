@@ -4,6 +4,7 @@
 //  Created by Andrea Piani on 12/07/25.
 //
 
+import Combine
 import SwiftUI
 import UserNotifications
 import FirebaseCore
@@ -221,6 +222,8 @@ struct WalkieTalkieApp: App {
 
 
 class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
+    private var watchers: Set<AnyCancellable> = []
+
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         // Bootstrap Live Activity observers BEFORE any URL or scene processing.
         // Cold-launch from a talky:// Live Activity button (iOS 16.x fallback)
@@ -258,7 +261,9 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
         // Configura il delegate per le notifiche
         UNUserNotificationCenter.current().delegate = self
 
+        HomeShop.shared.follow()
         if #available(iOS 16.0, *) {
+            HomeShop.shared.$roomsOpen.sink { LiveRadio.shared.roomsOpen = $0 }.store(in: &watchers)
             LiveRadio.shared.proGate = { LivePassManager.shared.hasLiveExtras }
             LiveRadio.shared.onSolidListen = { ReviewPromptManager.shared.recordListening() }
             // Segnalazioni dei canali POC: server e motivo, mai nomi di persone.

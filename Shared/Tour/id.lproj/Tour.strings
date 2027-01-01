@@ -222,3 +222,7 @@
 "voice_live_body" = "Seorang radio amatir lagi bicara sekarang, ditangkap penerima sekitar %d km darimu. Kalau dia berhenti, Talky cari yang lain.";
 "hunt_cb_live" = "Lagi bicara sekarang di %1$@, ditangkap penerima sekitar %2$d km darimu. Kalau dia berhenti, Talky cari yang lain.";
 "purchase.pending" = "Pembelian lagi menunggu persetujuan. Bakal kebuka sendiri begitu dikonfirmasi.";
+"tour.perk.live.title.norooms" = "HF dan CB tanpa batas harian";
+"paywall.focus.live.subtitle.norooms" = "Tanpa Pro, CB dan gelombang pendek langsung berhenti setelah %d menit sehari. Dengan Pro tak pernah berhenti.";
+"paywall.focus.background.subtitle.norooms" = "Kantongi ponselmu: dengan Pro, CB dan gelombang pendek langsung tetap bunyi.";
+"hunt_news.norooms" = "Baru di CB: ketuk Dengar yang lagi bicara dan Talky cari sendiri kanal yang ada suaranya, dalam bahasa apa pun. HF dan CB kini punya panduan animasi.";

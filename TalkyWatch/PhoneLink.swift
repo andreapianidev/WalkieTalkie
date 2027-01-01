@@ -23,6 +23,7 @@ final class PhoneLink: NSObject, ObservableObject {
     @Published private(set) var channel = ""
     /// La stanza privata aperta sull'iPhone, vuota se non c'e'.
     @Published private(set) var room = ""
+    @Published private(set) var roomsOpen = true
     @Published private(set) var roomPeers = 0
     @Published private(set) var talker = ""
 
@@ -184,6 +185,7 @@ final class PhoneLink: NSObject, ObservableObject {
         let before = room
         room = context[WristKey.room] as? String ?? ""
         roomPeers = context[WristKey.roomPeers] as? Int ?? 0
+        roomsOpen = context[WristKey.roomsOpen] as? Bool ?? true
         // Stanza aperta con la pagina gia' davanti: l'iPhone non sa ancora
         // che la voce si vuole qui.
         if room != before, !room.isEmpty, isListening { listen(true) }

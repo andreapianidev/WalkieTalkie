@@ -7,7 +7,7 @@ cd "$(dirname "$0")/../.."
 export USCITA="$(mkdir -p "$1" && cd "$1" && pwd)"
 d=$(mktemp -d); trap 'rm -rf "$d"' EXIT
 app="$d/Prova.app/Contents"; mkdir -p "$app/MacOS" "$app/Resources"
-xcrun swiftc -suppress-warnings -parse-as-library -o "$app/MacOS/Prova" scripts/prove/stanza_guidata.swift Shared/Tour/{RoomGuide,ProPerks}.swift \
+xcrun swiftc -suppress-warnings -parse-as-library -default-isolation MainActor -o "$app/MacOS/Prova" scripts/prove/stanza_guidata.swift Shared/Tour/{RoomGuide,ProPerks}.swift Shared/App/HomeShop.swift \
   Shared/RealRadio/{MumbleTalk,ClosedDoors,MumbleWire,MumbleListener,LiveTypes,KiwiSDR,CitizensBand,MicTap,Panorama,LiveLinks}.swift
 for l in Shared/Tour/*.lproj; do mkdir -p "$app/Resources/$(basename "$l")"; cp "$l/Tour.strings" "$app/Resources/$(basename "$l")/"; done
 plutil -create xml1 "$app/Info.plist"

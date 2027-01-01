@@ -222,3 +222,9 @@
 "band_poc_fact_private" = "Don't say your full name, address or phone number: anyone can be listening.";
 "band_poc_fact_mic" = "The first time, you're asked for permission to use the microphone.";
 "band_poc_fact_listen" = "On some channels you can only listen: Talky tells you when that's the case.";
+
+/* Le stesse frasi dove stanze e POC non ci sono (HomeShop) */
+"tour.perk.live.title.norooms" = "HF and CB with no daily limit";
+"paywall.focus.live.subtitle.norooms" = "Without Pro, live CB and shortwave stop after %d minutes a day. With Pro they never stop.";
+"paywall.focus.background.subtitle.norooms" = "Put the phone in your pocket: with Pro, live CB and shortwave keep playing.";
+"hunt_news.norooms" = "New on CB: tap Hear who's talking now and Talky finds a channel with a voice on its own, in any language. HF and CB now have an animated guide.";

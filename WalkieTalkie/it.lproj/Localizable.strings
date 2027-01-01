@@ -613,3 +613,7 @@
 "error.invalid_peer" = "Un dispositivo su un altro canale ha provato a collegarsi ed è stato ignorato.";
 
 // MARK: - Ascolto nell'onboarding, walkie senza nessuno vicino, paywall per argomento
+
+/* Le stesse frasi dove stanze e POC non ci sono (HomeShop) */
+"live_pro_background_message.norooms" = "L'ascolto HF e CB si è fermato quando sei uscito da Talky. Con Talky Pro continua anche a schermo spento. Puoi provarlo gratis per 3 ore guardando un breve video.";
+"pairing_range_note.norooms" = "Senza internet i telefoni si parlano direttamente via Wi-Fi e Bluetooth: qualche decina di metri all'aperto, meno attraverso i muri.";

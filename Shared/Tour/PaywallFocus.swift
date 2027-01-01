@@ -39,7 +39,8 @@ enum PaywallFocus: String, CaseIterable, Identifiable {
 
     var subtitle: String? {
         guard self != .everything else { return nil }
-        let text = Tour.text("paywall.focus.\(rawValue).subtitle")
+        let key = "paywall.focus.\(rawValue).subtitle"
+        let text = Tour.text(self == .live || self == .background ? HomeShop.shared.key(key) : key)
         // I minuti di prova stanno in un posto solo, FreeListening.
         return text.contains("%d") ? String(format: text, FreeListening.secondsPerDay / 60) : text
     }

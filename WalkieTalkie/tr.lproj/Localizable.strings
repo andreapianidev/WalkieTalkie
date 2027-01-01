@@ -611,3 +611,5 @@
 "error.network" = "Talky şu anda Wi-Fi veya Bluetooth kullanamıyor. İkisinin de açık olduğunu kontrol et.";
 "error.no_peers" = "Henüz bağlı telefon yok. Keşfet'i aç ve diğer telefonun yanındaki + simgesine dokun.";
 "error.invalid_peer" = "Başka bir kanaldaki bir cihaz bağlanmaya çalıştı ve yok sayıldı.";
+"live_pro_background_message.norooms" = "Talky'den çıkınca HF ve CB dinleme durdu. Talky Pro ile ekran kapalıyken de devam eder. Kısa bir video izleyerek 3 saat ücretsiz deneyebilirsin.";
+"pairing_range_note.norooms" = "İnternet yokken telefonlar doğrudan Wi-Fi ve Bluetooth ile konuşur: açık havada birkaç on metre, duvarlar arasında daha az.";

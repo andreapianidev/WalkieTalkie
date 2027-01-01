@@ -311,7 +311,10 @@ struct OnboardingView: View {
 
     @ObservedObject private var live = LiveRadio.shared
     @State private var page = 0
+    @ObservedObject private var shop = HomeShop.shared
     private let pageCount = 6
+    /// La pagina delle stanze private si salta dove le stanze non ci sono.
+    private var pages: [Int] { (0 ..< pageCount).filter { $0 != 2 || shop.roomsOpen } }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -344,7 +347,7 @@ struct OnboardingView: View {
 
             // Dots
             HStack(spacing: 8) {
-                ForEach(0..<pageCount, id: \.self) { i in
+                ForEach(pages, id: \.self) { i in
                     Circle()
                         .fill(i == page ? Talky.amber : Talky.dim.opacity(0.3))
                         .frame(width: 7, height: 7)
@@ -367,7 +370,7 @@ struct OnboardingView: View {
 
                 if page > 0 {
                     Button(OBString.back.text) {
-                        withAnimation(.easeOut(duration: 0.18)) { page -= 1 }
+                        withAnimation(.easeOut(duration: 0.18)) { page = pages.last { $0 < page } ?? 0 }
                     }
                     .buttonStyle(ChipButtonStyle(accent: Talky.dim))
                 }
@@ -411,10 +414,10 @@ struct OnboardingView: View {
     }
 
     private func step() {
-        if page == pageCount - 1 {
+        if page == pages.last {
             finish()
         } else {
-            withAnimation(.easeOut(duration: 0.18)) { page += 1 }
+            withAnimation(.easeOut(duration: 0.18)) { page = pages.first { $0 > page } ?? page }
         }
     }
 

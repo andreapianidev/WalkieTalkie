@@ -222,3 +222,7 @@
 "voice_live_body" = "Krótkofalowiec mówi właśnie teraz, słychać go z odbiornika ok. %d km od ciebie. Gdy skończy, Talky znajdzie kogoś innego.";
 "hunt_cb_live" = "Ktoś mówi teraz na %1$@, słychać to z odbiornika ok. %2$d km od ciebie. Gdy skończy, Talky znajdzie kogoś innego.";
 "purchase.pending" = "Zakup czeka na zatwierdzenie. Odblokuje się sam, gdy tylko zostanie potwierdzony.";
+"tour.perk.live.title.norooms" = "HF i CB bez limitu dziennego";
+"paywall.focus.live.subtitle.norooms" = "Bez Pro CB i fale krótkie na żywo milkną po %d min dziennie. Z Pro grają bez przerwy.";
+"paywall.focus.background.subtitle.norooms" = "Schowaj telefon do kieszeni: z Pro CB i fale krótkie na żywo grają dalej.";
+"hunt_news.norooms" = "Nowość na CB: stuknij „Posłuchaj, kto mówi”, a Talky sam znajdzie kanał, na którym słychać głos, w dowolnym języku. HF i CB mają teraz animowany przewodnik.";

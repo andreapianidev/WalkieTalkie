@@ -169,7 +169,7 @@ extension RoomPushToTalk: PTChannelManagerDelegate {
             self.joined = channelUUID
             if self.joining == channelUUID { self.joining = nil }
             // Rilanciata da una notifica o dopo un riavvio: si rientra nella stanza.
-            if RadioManager.shared.currentStation != nil {
+            if RadioManager.shared.currentStation != nil || !self.live.roomsOpen {
                 // Riaperta dal widget della radio: la stanza non parla sopra la musica.
                 channelManager.leaveChannel(channelUUID: channelUUID)
                 return

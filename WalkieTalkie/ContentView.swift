@@ -46,6 +46,7 @@ struct ContentView: View {
     /// Canale locale fra telefoni vicini, oppure ascolto dal vivo HF o POC.
     /// Le 19 "frequenze" di prima suonavano clip registrate: tolte nella 3.0.
     @State private var walkieBand: WalkieBand = .local
+    @ObservedObject private var shop = HomeShop.shared
     @State private var showLiveChannels = false
     @State private var selectedTab: Int = {
         #if DEBUG && targetEnvironment(simulator)
@@ -358,7 +359,7 @@ struct ContentView: View {
     /// Dalla guida al collegamento, per chi e' lontano: banda POC con l'elenco
     /// aperto, dove ci sono le stanze private via internet.
     private var roomsAction: (() -> Void)? {
-        guard #available(iOS 16.0, *) else { return nil }
+        guard #available(iOS 16.0, *), shop.roomsOpen else { return nil }
         return {
             selectedTab = 0
             if isRadioMode { switchMode(toRadio: false) }
@@ -1266,6 +1267,9 @@ struct ContentView: View {
         .onChange(of: walkieBand) { band in
             if band == .local, !walkieCanWait { openWalkie() }
         }
+        .onChange(of: shop.roomsOpen) { open in
+            if !open, walkieBand == .poc { stopLiveBand() }
+        }
         .fullScreenCover(item: $pairingGuide, onDismiss: {
             if !walkieCanWait { openWalkie() }
             // Una richiesta arrivata mentre la guida si chiudeva aspetta ancora risposta.
@@ -1613,7 +1617,7 @@ struct ContentView: View {
         }
         // talky://room/K7P2QX9A, dal link d'invito a una stanza privata.
         if url.host?.lowercased() == "room" {
-            guard #available(iOS 16.0, *), let room = TalkyRoom(code: url.lastPathComponent) else { return }
+            guard #available(iOS 16.0, *), shop.roomsOpen, let room = TalkyRoom(code: url.lastPathComponent) else { return }
             // Chi arriva da un invito vuole la stanza, le novita' possono aspettare.
             showWhatsNew = false
             skipModeHintThisSession = true

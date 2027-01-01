@@ -222,3 +222,7 @@
 "voice_live_body" = "지금 말하고 있는 아마추어 무선사예요. 약 %d km 떨어진 수신기에서 잡았어요. 말이 끝나면 Talky가 다른 사람을 찾아요.";
 "hunt_cb_live" = "지금 %1$@에서 말하는 중이에요. 약 %2$d km 떨어진 수신기에서 잡았어요. 말이 끝나면 Talky가 다른 사람을 찾아요.";
 "purchase.pending" = "구매가 승인 대기 중이에요. 확인되면 바로 저절로 잠금 해제돼요.";
+"tour.perk.live.title.norooms" = "HF·CB 하루 제한 없이";
+"paywall.focus.live.subtitle.norooms" = "Pro 없이는 CB와 단파 실시간이 하루 %d분 후 멈춰요. Pro면 안 멈춰요.";
+"paywall.focus.background.subtitle.norooms" = "폰을 주머니에 넣어도 Pro면 CB와 단파 실시간이 계속 나와요.";
+"hunt_news.norooms" = "CB 새 기능: '지금 말하는 사람 듣기'를 누르면 Talky가 언어에 상관없이 목소리가 나오는 채널을 알아서 찾아요. 이제 HF와 CB에 움직이는 가이드도 있어요.";

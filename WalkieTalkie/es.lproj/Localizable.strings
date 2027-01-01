@@ -617,3 +617,5 @@
 "error.network" = "Talky no puede usar el Wi-Fi ni el Bluetooth ahora. Comprueba que estén activados.";
 "error.no_peers" = "Todavía no hay ningún teléfono conectado. Abre Explorar y toca + junto al otro teléfono.";
 "error.invalid_peer" = "Un dispositivo de otro canal intentó conectarse y se ignoró.";
+"live_pro_background_message.norooms" = "La escucha HF y CB se paró al salir de Talky. Con Talky Pro sigue con la pantalla apagada. Puedes probarlo gratis 3 horas viendo un vídeo corto.";
+"pairing_range_note.norooms" = "Sin internet los teléfonos hablan directamente por Wi-Fi y Bluetooth: unas decenas de metros al aire libre, menos a través de paredes.";

@@ -66,6 +66,61 @@ struct Schermate {
             app.run()
         }
 
+        // SOLO=negozio: sull'App Store cinese niente stanze ne' POC, altrove tutto come prima.
+        if ambiente["SOLO"] == "negozio" {
+            Task { @MainActor in
+                var rotte = 0
+                func dico(_ cosa: String, _ vero: Bool) { print("\(vero ? "OK" : "NO") \(cosa)"); if !vero { rotte += 1 } }
+                let suite = "prova.talky.negozio", mie = UserDefaults(suiteName: suite)!
+                mie.removePersistentDomain(forName: suite)
+                dico("prima della risposta vale la regione", !HomeShop(defaults: mie, region: "CN").roomsOpen && HomeShop(defaults: mie, region: "IT").roomsOpen)
+                let altro = HomeShop(defaults: mie, region: "IT")
+                altro.take(country: "CHN")
+                altro.take(country: nil)
+                dico("lo Store cinese chiude, e resta chiuso senza rete", !altro.roomsOpen && !HomeShop(defaults: mie, region: "IT").roomsOpen)
+                for paese in ["HKG", "MAC", "TWN", "USA"] {
+                    altro.take(country: paese)
+                    dico("\(paese) resta aperto", altro.roomsOpen && HomeShop(defaults: mie, region: "CN").roomsOpen)
+                }
+                mie.removePersistentDomain(forName: suite)
+
+                let live = LiveRadio.shared, stanza = TalkyRoom.make()
+                let ferro = HomeShop.shared.$roomsOpen.sink { live.roomsOpen = $0 }
+                defer { ferro.cancel() }
+                HomeShop.shared.take(country: "USA")
+                live.joinRoom(stanza)
+                for _ in 0..<40 where !live.inRoom { try? await Task.sleep(for: .milliseconds(500)) }
+                dico("fuori dalla Cina nella stanza si entra", live.inRoom && live.band == .poc)
+                let pagine = { [("finestra", apri(ContentView().frame(width: 1100, height: 700))), ("ascolto", apri(LiveView(paywall: .constant(nil)).frame(width: 880, height: 640).background(Talky.coal))),
+                                ("presentazione", apri(OnboardingView(onFinish: {}, page: 1))),
+                                ("pro", apri(PaywallView(focus: .live)))] }
+                var viste = pagine()
+                try? await Task.sleep(for: .seconds(1))
+                for (quale, finestra) in viste { scatta("negozio-USA-\(quale)", finestra) }
+                HomeShop.shared.take(country: "CHN")
+                try? await Task.sleep(for: .seconds(1))
+                dico("passando allo Store cinese si esce dalla stanza", live.room == nil && !live.isOn)
+                live.joinRoom(stanza)
+                live.createRoom()
+                live.start(.poc)
+                dico("in Cina non si entra da nessuna parte", live.room == nil && live.band == nil && live.pocChannels.isEmpty)
+                let nascoste = ["thanks.pilot51", "thanks.mumble"]
+                dico("i ringraziamenti non parlano di POC", !Thanks.shown.contains { nascoste.contains($0.key) })
+                let detti = [ProPerk.live.title(stations: 0), PaywallFocus.live.subtitle ?? "", PaywallFocus.background.subtitle ?? ""]
+                dico("Talky Pro non promette il POC: \(detti[0])", !detti.contains { $0.contains("POC") || $0.hasSuffix(".norooms") })
+                viste = pagine()
+                try? await Task.sleep(for: .seconds(1))
+                for (quale, finestra) in viste { scatta("negozio-CHN-\(quale)", finestra) }
+                dico("la barra del Mac non nomina il POC", !ConsoleSection.live.title.contains("POC"))
+                live.start(.hf)
+                for _ in 0..<40 where live.state != .online { try? await Task.sleep(for: .milliseconds(500)) }
+                dico("le onde corte in Cina si aprono ancora", live.band == .hf && live.state == .online)
+                live.stop()
+                exit(rotte == 0 ? 0 : 1)
+            }
+            app.run()
+        }
+
         // SOLO=cb: la ricerca di una voce sulla CB, dai ricevitori veri e a volume zero.
         if ambiente["SOLO"] == "cb" {
             Task { @MainActor in

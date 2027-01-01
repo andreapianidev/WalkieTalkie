@@ -19,7 +19,7 @@ enum ConsoleSection: String, CaseIterable, Identifiable {
         switch self {
         case .walkie: return "Walkie"
         case .radio: return MacString.radio.text
-        case .live: return "Live HF · CB · POC"
+        case .live: return HomeShop.shared.roomsOpen ? "Live HF · CB · POC" : "Live HF · CB"
         }
     }
 
@@ -33,6 +33,7 @@ enum ConsoleSection: String, CaseIterable, Identifiable {
 }
 
 struct ContentView: View {
+    @ObservedObject private var shop = HomeShop.shared
     @EnvironmentObject private var engine: WalkieEngine
     @EnvironmentObject private var radio: RadioManager
     @EnvironmentObject private var iap: IAPManager
@@ -86,7 +87,7 @@ struct ContentView: View {
         }
         // talky://room/K7P2QX9A, dal link d'invito a una stanza privata.
         if url.host?.lowercased() == "room" {
-            guard let room = TalkyRoom(code: url.lastPathComponent) else { return }
+            guard HomeShop.shared.roomsOpen, let room = TalkyRoom(code: url.lastPathComponent) else { return }
             section = .live
             LiveRadio.shared.joinRoom(room)
             return

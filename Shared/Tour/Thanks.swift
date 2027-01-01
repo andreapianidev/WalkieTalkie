@@ -34,6 +34,11 @@ nonisolated struct Thanks: Identifiable {
                link: URL(string: "https://github.com/andreapianidev/WalkieTalkie/issues")),
     ]
 
+    /// Senza i canali POC chi li gestisce non dice niente a chi legge.
+    @MainActor static var shown: [Thanks] {
+        HomeShop.shared.roomsOpen ? all : all.filter { !["thanks.pilot51", "thanks.mumble"].contains($0.key) }
+    }
+
     private static func text(_ key: String) -> String {
         Bundle.main.localizedString(forKey: key, value: nil, table: "Tour")
     }

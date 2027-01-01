@@ -78,6 +78,16 @@ final class LiveRadio: ObservableObject {
     /// Ogni app imposta il suo controllo all'avvio.
     var proGate: () -> Bool = { true }
 
+    /// Falso sull'App Store cinese (HomeShop): niente canali POC ne' stanze,
+    /// da qualunque parte li si chieda.
+    var roomsOpen = true {
+        didSet {
+            guard !roomsOpen else { return }
+            room = nil
+            if band == .poc { stop() }
+        }
+    }
+
     @Published private(set) var band: Band?
     @Published private(set) var hfIndex = 0
     @Published private(set) var tuning: Tuning = HFChannel.all[0].tuning
@@ -277,7 +287,7 @@ final class LiveRadio: ObservableObject {
     // MARK: comandi
 
     func start(_ band: Band) {
-        guard self.band != band else { return }
+        guard self.band != band, band != .poc || roomsOpen else { return }
         stopScan()
         disconnect()
         hunt = nil
@@ -1184,6 +1194,7 @@ final class LiveRadio: ObservableObject {
     }
 
     func joinRoom(_ r: TalkyRoom) {
+        guard roomsOpen else { return }
         stopScan()
         scoutTask?.cancel()
         scoutTask = nil

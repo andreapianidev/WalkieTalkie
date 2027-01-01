@@ -222,3 +222,7 @@
 "voice_live_body" = "Şu an konuşan bir radyo amatörü, senden yaklaşık %d km uzaktaki bir alıcıdan. Susunca Talky başka birini bulur.";
 "hunt_cb_live" = "%1$@ üzerinde şu an konuşuyor, senden yaklaşık %2$d km uzaktaki bir alıcıdan. Susunca Talky başka birini bulur.";
 "purchase.pending" = "Satın alma onay bekliyor. Onaylanır onaylanmaz kendiliğinden açılır.";
+"tour.perk.live.title.norooms" = "HF ve CB'de günlük sınır yok";
+"paywall.focus.live.subtitle.norooms" = "Pro olmadan canlı CB ve kısa dalga günde %d dakika sonra durur. Pro ile hiç durmaz.";
+"paywall.focus.background.subtitle.norooms" = "Telefonu cebine koy: Pro ile canlı CB ve kısa dalga çalmaya devam eder.";
+"hunt_news.norooms" = "CB'de yenilik: Şu an konuşanı duy'a dokun, Talky ses olan bir kanalı kendi bulsun, hangi dilde olursa olsun. HF ve CB'de artık animasyonlu rehber var.";

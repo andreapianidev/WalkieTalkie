@@ -51,7 +51,8 @@ enum ProPerk: String, CaseIterable, Identifiable {
     }
 
     func title(stations: Int) -> String {
-        let text = Tour.text("tour.perk.\(key).title")
+        let title = "tour.perk.\(key).title"
+        let text = Tour.text(self == .live ? HomeShop.shared.key(title) : title)
         return self == .stations ? String(format: text, stations) : text
     }
 

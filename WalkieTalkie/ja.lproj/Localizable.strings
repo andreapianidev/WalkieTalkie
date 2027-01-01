@@ -612,3 +612,5 @@
 "error.network" = "TalkyがいまWi-FiまたはBluetoothを使えません。両方がオンになっているか確認してください。";
 "error.no_peers" = "まだ接続された端末がありません。「さがす」を開き、相手の端末の横の＋をタップしてください。";
 "error.invalid_peer" = "別のチャンネルのデバイスが接続しようとしたため、無視しました。";
+"live_pro_background_message.norooms" = "Talkyを離れたのでHFとCBの受信は停止しました。Talky Proなら画面がオフでも聴き続けられます。短い動画を見ると3時間無料で試せます。";
+"pairing_range_note.norooms" = "インターネットがない場合、端末同士はWi-FiとBluetoothで直接通信します。届く距離は屋外で数十メートル、壁があるともっと短くなります。";

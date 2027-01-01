@@ -222,3 +222,7 @@
 "voice_live_body" = "一位業餘無線電玩家正在說話，由距離你約 %d 公里的接收器收到。對方說完後，Talky 會再找下一位。";
 "hunt_cb_live" = "現在正在 %1$@ 上說話，由距離你約 %2$d 公里的接收器收到。對方說完後，Talky 會再找下一位。";
 "purchase.pending" = "購買正在等待核准。一經確認就會自動解鎖。";
+"tour.perk.live.title.norooms" = "HF 和 CB 每天不限時";
+"paywall.focus.live.subtitle.norooms" = "沒有 Pro，CB 和短波直播每天 %d 分鐘後就會停止。有了 Pro 永不中斷。";
+"paywall.focus.background.subtitle.norooms" = "把手機放進口袋：有了 Pro，CB 和短波直播照樣播放。";
+"hunt_news.norooms" = "CB 新功能：點一下「聽聽誰在說話」，Talky 就會自己找到有人聲的頻道，任何語言都行。HF 和 CB 現在還有動畫指南。";

@@ -174,7 +174,7 @@ struct PairingChecklist: View {
                 }
             }
             Label {
-                Text("pairing_range_note".localized)
+                Text(HomeShop.shared.key("pairing_range_note").localized)
                     .font(.footnote)
                     .foregroundColor(Color("PrimaryTextColor").opacity(0.75))
                     .fixedSize(horizontal: false, vertical: true)

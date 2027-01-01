@@ -10,6 +10,7 @@ import SwiftUI
 struct LiveView: View {
     @ObservedObject private var live = LiveRadio.shared
     @ObservedObject private var iap = IAPManager.shared
+    @ObservedObject private var shop = HomeShop.shared
     @Binding var paywall: PaywallFocus?
     @State private var band: LiveRadio.Band = .hf
     @State private var typedFrequency = ""
@@ -57,6 +58,7 @@ struct LiveView: View {
         // widget (talky://live/cb), la vista non deve restare sulla lista HF.
         .onAppear { if let current = live.band { band = current } }
         .onChange(of: live.band) { _, current in if let current { band = current } }
+        .onChange(of: shop.roomsOpen) { _, open in if !open, band == .poc { band = .hf } }
     }
 
     // MARK: - Header
@@ -67,7 +69,7 @@ struct LiveView: View {
             Spacer()
             Button { guide = band } label: { Label(Tour.text("band_guide_open"), systemImage: "questionmark.circle") }
                 .buttonStyle(ChipButtonStyle(accent: Talky.teal))
-            ForEach([LiveRadio.Band.hf, .cb, .poc], id: \.self) { b in
+            ForEach(shop.roomsOpen ? [LiveRadio.Band.hf, .cb, .poc] : [.hf, .cb], id: \.self) { b in
                 Button(b == .hf ? MacString.bandHF.text : b == .cb ? "CB 27 MHZ" : MacString.bandPOC.text) {
                     band = b
                     if live.isOn { live.start(b) }

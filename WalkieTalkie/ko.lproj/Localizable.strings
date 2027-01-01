@@ -612,3 +612,5 @@
 "error.network" = "지금 Talky가 Wi-Fi 또는 블루투스를 사용할 수 없습니다. 둘 다 켜져 있는지 확인하세요.";
 "error.no_peers" = "아직 연결된 휴대폰이 없습니다. 탐색을 열고 상대 휴대폰 옆의 +를 누르세요.";
 "error.invalid_peer" = "다른 채널의 기기가 연결을 시도해 무시했습니다.";
+"live_pro_background_message.norooms" = "Talky를 벗어나서 HF와 CB 듣기가 멈췄습니다. Talky Pro라면 화면이 꺼져도 계속 들을 수 있습니다. 짧은 동영상을 보고 3시간 동안 무료로 체험해 보세요.";
+"pairing_range_note.norooms" = "인터넷이 없으면 휴대폰끼리 Wi-Fi와 Bluetooth로 직접 대화합니다. 야외에서는 수십 미터, 벽이 있으면 더 짧아집니다.";

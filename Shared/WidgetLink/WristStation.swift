@@ -34,6 +34,8 @@ nonisolated enum WristKey {
     static let ptt = "ptt"
     /// La stanza privata aperta sull'iPhone, com'e' scritta li' ("K7P2-QX9A"); vuota se non c'e'.
     static let room = "room"
+    /// Falso dove le stanze private non ci sono (HomeShop).
+    static let roomsOpen = "roomsOpen"
     /// Quante altre persone ci sono nella stanza.
     static let roomPeers = "roomPeers"
     /// Messaggio dall'iPhone: chi parla nella stanza, vuoto quando ha finito.

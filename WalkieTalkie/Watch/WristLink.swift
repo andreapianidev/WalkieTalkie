@@ -47,6 +47,7 @@ final class WristLink: NSObject {
         let channel: String
         let room: String
         let roomPeers: Int
+        let roomsOpen: Bool
     }
 
     private var session: WCSession? { WCSession.isSupported() ? WCSession.default : nil }
@@ -64,6 +65,8 @@ final class WristLink: NSObject {
         RadioManager.shared.$favoriteStationIds.dropFirst().receive(on: RunLoop.main)
             .sink { [weak self] _ in self?.push() }.store(in: &bag)
         IAPManager.shared.$isProUser.dropFirst().removeDuplicates().receive(on: RunLoop.main)
+            .sink { [weak self] _ in self?.push() }.store(in: &bag)
+        HomeShop.shared.$roomsOpen.dropFirst().receive(on: RunLoop.main)
             .sink { [weak self] _ in self?.push() }.store(in: &bag)
         if #available(iOS 16.0, *) { followRoom() }
     }
@@ -193,7 +196,7 @@ final class WristLink: NSObject {
         guard let catalog = try? encoder.encode(stations) else { return }
         let favorites = radio.radioStations.map(\.id).filter { radio.favoriteStationIds.contains($0) }
         let now = Snapshot(catalog: catalog, favorites: favorites, pro: IAPManager.shared.isProUser,
-                           peers: peers, channel: channel, room: room, roomPeers: roomPeers)
+                           peers: peers, channel: channel, room: room, roomPeers: roomPeers, roomsOpen: HomeShop.shared.roomsOpen)
         guard now != sent else { return }
         do {
             try session.updateApplicationContext([
@@ -204,6 +207,7 @@ final class WristLink: NSObject {
                 WristKey.channel: now.channel,
                 WristKey.room: now.room,
                 WristKey.roomPeers: now.roomPeers,
+                WristKey.roomsOpen: now.roomsOpen,
             ])
             sent = now
             log.notice("al Watch \(stations.count) stazioni, \(favorites.count) preferite, \(now.peers) collegati, \(now.roomPeers) nella stanza, \(catalog.count) byte")
