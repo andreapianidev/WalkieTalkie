@@ -12,7 +12,7 @@ app="$d/Prova.app/Contents"; mkdir -p "$app/MacOS" "$app/Resources"
 # La pagina iniziale e' privata nell'app: qui si sceglie quale disegnare.
 sed 's/@State private var index = 0/@State var index = 0/' Shared/Tour/BandGuide.swift > "$d/BandGuide.swift"
 xcrun swiftc -suppress-warnings -parse-as-library -o "$app/MacOS/Prova" "$d/BandGuide.swift" Shared/Tour/BandStage.swift \
-  scripts/prove/guida_bande.swift Shared/RealRadio/{LiveTypes,CitizensBand,VoiceFinder,Panorama,KiwiSDR,LiveLinks,MumbleWire,MumbleListener,MumbleTalk,MicTap}.swift
+  scripts/prove/guida_bande.swift Shared/RealRadio/{LiveTypes,CitizensBand,VoiceFinder,Panorama,KiwiSDR,LiveLinks,MumbleWire,MumbleListener,MumbleTalk,ClosedDoors,MicTap}.swift
 for l in Shared/Tour/*.lproj; do
   mkdir -p "$app/Resources/$(basename "$l")"; cp "$l/Tour.strings" "$app/Resources/$(basename "$l")/"
 done

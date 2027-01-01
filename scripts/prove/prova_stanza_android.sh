@@ -8,7 +8,7 @@ cd "$(dirname "$0")/../.."
 sdk=${ANDROID_HOME:-$HOME/Library/Android/sdk}; adb="$sdk/platform-tools/adb"; app=com.immaginet.talky.android
 out=${OUT:-$(mktemp -d)}; mkdir -p "$out"
 swiftc -suppress-warnings -parse-as-library -o "$out/amico" scripts/prove/stanza_watch.swift \
-  Shared/RealRadio/{KiwiSDR,LiveLinks,LiveTypes,CitizensBand,Panorama,MumbleWire,MumbleListener,MumbleTalk,MicTap}.swift
+  Shared/RealRadio/{KiwiSDR,LiveLinks,LiveTypes,CitizensBand,Panorama,MumbleWire,MumbleListener,MumbleTalk,ClosedDoors,MicTap}.swift
 codice=$("$out/amico")
 "$sdk/emulator/emulator" -avd talky -no-window -no-audio -no-boot-anim -no-snapshot -read-only -memory 2048 -cores 2 > "$out/emulatore.log" 2>&1 &
 trap '"$adb" emu kill >/dev/null 2>&1 || true; kill $(jobs -p) 2>/dev/null || true' EXIT

@@ -7,7 +7,7 @@ cd "$(dirname "$0")/../.."
 out=$1; mkdir -p "$out"; rm -f "$out"/*.wav
 d=$(mktemp -d); trap 'rm -rf "$d"' EXIT
 swiftc -parse-as-library -o "$d/prova" scripts/prove/trova_voci.swift \
-  Shared/RealRadio/{VoiceHunt,VoiceFinder,KiwiSDR,LiveLinks,LiveTypes,CitizensBand,Panorama,MumbleWire,MumbleListener,MumbleTalk,MicTap}.swift
+  Shared/RealRadio/{VoiceHunt,VoiceFinder,KiwiSDR,LiveLinks,LiveTypes,CitizensBand,Panorama,MumbleWire,MumbleListener,MumbleTalk,ClosedDoors,MicTap}.swift
 "$d/prova" "$@"
 m=~/.local/share/whisper-models
 [ -f "$m/ggml-large-v3-turbo.bin" ] || exit 0

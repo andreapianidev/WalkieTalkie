@@ -19,7 +19,7 @@ fi
 finito() { kill $(jobs -p) 2>/dev/null || true; xcrun simctl shutdown "$watch" 2>/dev/null || true; xcrun simctl shutdown "$iphone" 2>/dev/null || true; }
 trap finito EXIT
 swiftc -parse-as-library -o "$out/amico" scripts/prove/stanza_watch.swift \
-  Shared/RealRadio/{KiwiSDR,LiveLinks,LiveTypes,CitizensBand,Panorama,MumbleWire,MumbleListener,MumbleTalk,MicTap}.swift
+  Shared/RealRadio/{KiwiSDR,LiveLinks,LiveTypes,CitizensBand,Panorama,MumbleWire,MumbleListener,MumbleTalk,ClosedDoors,MicTap}.swift
 codice=$("$out/amico"); echo "stanza di prova pronta"
 # Uno alla volta, e si misura solo a Mac calmo: accesi insieme portano un Air M2 a un carico di 400.
 calmo() { for _ in $(seq 60); do [ "$(sysctl -n vm.loadavg | awk '{print int($2)}')" -lt "${CARICO:-40}" ] && return; sleep 5; done; echo "Mac ancora carico: $(sysctl -n vm.loadavg)"; }

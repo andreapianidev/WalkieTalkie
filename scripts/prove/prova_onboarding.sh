@@ -24,7 +24,7 @@ adatta < WalkieTalkie/IAP/PaywallView.swift > "$d/Paywall.swift"
 xcrun swiftc -suppress-warnings -parse-as-library -o "$app/MacOS/Prova" "$d/Pagine.swift" "$d/Paywall.swift" \
   scripts/prove/onboarding_schermate.swift WalkieTalkie/OnboardingStrings.swift \
   Shared/App/IAPProducts.swift WalkieTalkie/IAP/PianiPaywall.swift Shared/Tour/{PaywallFocus,TuningStage,BridgeStage,FamilyStage,ProPerks,Spaziatura,LegalPage}.swift \
-  Shared/RealRadio/{VoicePage,PanoramaView,Panorama,LiveTypes,KiwiSDR,LiveLinks,CitizensBand,MumbleWire,MumbleListener,MumbleTalk,MicTap}.swift
+  Shared/RealRadio/{VoicePage,PanoramaView,Panorama,LiveTypes,KiwiSDR,LiveLinks,CitizensBand,MumbleWire,MumbleListener,MumbleTalk,ClosedDoors,MicTap}.swift
 for l in WalkieTalkie/*.lproj; do
   mkdir -p "$app/Resources/$(basename "$l")"
   cp "$l/Localizable.strings" "Shared/Tour/$(basename "$l")/Tour.strings" "$app/Resources/$(basename "$l")/" 2>/dev/null || true

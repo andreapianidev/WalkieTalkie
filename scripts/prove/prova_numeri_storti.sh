@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 d=$(mktemp -d); server=; trap 'kill $server 2>/dev/null; rm -rf "$d"' EXIT
 swiftc -suppress-warnings -parse-as-library -o "$d/prova" scripts/prove/numeri_storti.swift \
-  Shared/RealRadio/{KiwiSDR,LiveLinks,LiveTypes,CitizensBand,Panorama,MumbleWire,MumbleListener,MumbleTalk,MicTap,StreamTap,SoundBands,CompressedAudioStream}.swift
+  Shared/RealRadio/{KiwiSDR,LiveLinks,LiveTypes,CitizensBand,Panorama,MumbleWire,MumbleListener,MumbleTalk,ClosedDoors,MicTap,StreamTap,SoundBands,CompressedAudioStream}.swift
 python3 - "$d/porta" <<'PY' &
 import base64, hashlib, re, socket, sys
 s = socket.socket(); s.bind(("127.0.0.1", 0)); s.listen()

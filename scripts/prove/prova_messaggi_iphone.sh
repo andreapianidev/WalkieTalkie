@@ -19,7 +19,7 @@ iphone=${IPHONE:-$(xcrun devicectl list devices 2>/dev/null | awk '/physical/ &&
 out=${OUT:-$(mktemp -d)}; mkdir -p "$out"
 trap 'kill $(jobs -p) 2>/dev/null || true; [ -z "${SIMULATORE:-}" ] || xcrun simctl shutdown "$iphone" 2>/dev/null || true' EXIT
 swiftc -suppress-warnings -parse-as-library -o "$out/amico" scripts/prove/amico_in_stanza.swift \
-  Shared/RealRadio/{KiwiSDR,LiveLinks,LiveTypes,CitizensBand,Panorama,MumbleWire,MumbleListener,MumbleTalk,MicTap}.swift
+  Shared/RealRadio/{KiwiSDR,LiveLinks,LiveTypes,CitizensBand,Panorama,MumbleWire,MumbleListener,MumbleTalk,ClosedDoors,MicTap}.swift
 codice=$("$out/amico")
 [ -z "${SIMULATORE:-}" ] || { xcrun simctl boot "$iphone"; xcrun simctl bootstatus "$iphone" >/dev/null; }
 # L'amico scrive una volta sola: aspetta che Talky sia nella stanza.
