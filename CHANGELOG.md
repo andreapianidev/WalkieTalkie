@@ -24,7 +24,7 @@ releases and from the git history, so they are less detailed than what follows.
 
 ## Talky Android
 
-### [1.8.7] (50) · not sent yet, follows 1.8.6
+### [1.8.7] (50) · sent to Google Play on 2027-01-01, replaces 1.8.6
 
 - A public POC channel that only lets in people with a certificate is no longer offered again at every search. Talky has none,
   so it was refused each time: now it finds out once and leaves that channel out of the list for thirty days.
