@@ -268,18 +268,21 @@ object AdManager {
             return
         }
         if (requestGate.tryOpen(consentInformationRequested, canRequestAds)) {
-            MobileAds.initialize(context.applicationContext) {
-                scope.launch {
-                    mobileAdsInitialized = true
-                    preload()
-                    // Avvio a freddo: l'annuncio di apertura, se arriva e il momento lo permette.
-                    if (!appOpenBlocked && !ProStore.isPro && !Passes.adsRemoved) {
-                        appOpen.load { screen.get()?.let(::showAppOpen) }
-                    }
-                }
+            // Aspetta Google Play Services: sul filo principale, con Play Services lento, Android chiude Talky.
+            scope.launch(Dispatchers.IO) {
+                MobileAds.initialize(context.applicationContext) { adsReady() }
             }
         } else {
             preload()
+        }
+    }
+
+    private fun adsReady() = scope.launch {
+        mobileAdsInitialized = true
+        preload()
+        // Avvio a freddo: l'annuncio di apertura, se arriva e il momento lo permette.
+        if (!appOpenBlocked && !ProStore.isPro && !Passes.adsRemoved) {
+            appOpen.load { screen.get()?.let(::showAppOpen) }
         }
     }
 

@@ -270,6 +270,7 @@ nonisolated enum MumbleManners {
     private static let nickKey = "mumble_nickname"
     private static let blockedKey = "mumble_blocked"
     private static let hiddenKey = "mumble_hidden_servers"
+    private static let closedKey = "mumble_closed_servers"
 
     static var rulesAccepted: Bool {
         get { defaults.bool(forKey: rulesKey) }
@@ -339,6 +340,15 @@ nonisolated enum MumbleManners {
         h.insert(server)
         defaults.set(Array(h), forKey: hiddenKey)
     }
+
+    /// Chiusi a chi non ha un certificato, dagli ultimi rifiuti.
+    static var closedServers: Set<String> { ClosedDoors.closed(doors, today: ClosedDoors.today()) }
+
+    static func rememberClosed(server: String) {
+        defaults.set(ClosedDoors.adding(server, to: doors, today: ClosedDoors.today()), forKey: closedKey)
+    }
+
+    private static var doors: [String: Int] { defaults.dictionary(forKey: closedKey) as? [String: Int] ?? [:] }
 
     private static var blocked: Set<String> { Set(defaults.stringArray(forKey: blockedKey) ?? []) }
     private static func key(_ name: String, _ server: String) -> String { "\(server)|\(name.lowercased())" }

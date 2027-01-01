@@ -11,6 +11,7 @@ una() {
     statico) python3 scripts/audit/statico.py > "$OUT_PROVE/$nome.log" 2>&1 ;;
     guida_bande|guida_schermate|onboarding|stanza_guidata|mac)
       bash "scripts/prove/prova_$nome.sh" "$OUT_PROVE/$nome" > "$OUT_PROVE/$nome.log" 2>&1 ;;
+    porte_chiuse) ANDROID=no bash scripts/prove/prova_porte_chiuse.sh > "$OUT_PROVE/$nome.log" 2>&1 ;;
     *) bash "scripts/prove/prova_$nome.sh" > "$OUT_PROVE/$nome.log" 2>&1 ;;
   esac
   esito=$?
@@ -20,7 +21,7 @@ una() {
 }
 export -f una
 printf '%s\n' statico guasti ricevute apertura_paywall chiave_stanze guida guida_bande guida_schermate kiwi_muto microfono numeri_storti \
-  onboarding passaggio_breve prima_stazione stanza_guidata streamtap tentativi ultima_voce altoparlante_polso voce_polso voce_registrata \
+  onboarding passaggio_breve porte_chiuse prima_stazione stanza_guidata streamtap tentativi ultima_voce altoparlante_polso voce_polso voce_registrata \
   voce_stanze mac mac_lungo finestra_android | xargs -P 3 -I{} bash -c 'una {}' | tee "$OUT_PROVE/esito.txt"
 ok=$(grep -c '^OK' "$OUT_PROVE/esito.txt"); no=$(grep -c '^NO' "$OUT_PROVE/esito.txt")
 echo "$ok passate, $no fallite, saltate perche' vogliono un apparecchio o durano troppo: android, iphone, watch, simulatore, avvii_mac (vuole la Release), radio_suonano, trova_voci, lingue"

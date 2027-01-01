@@ -1249,7 +1249,7 @@ final class LiveRadio: ObservableObject {
         scoutTask = Task { [weak self] in
             var servers = MumbleDirectory.cached()
             if let fresh = try? await MumbleDirectory.fetch() { servers = fresh }
-            let hidden = MumbleManners.hiddenServers
+            let hidden = MumbleManners.hiddenServers.union(MumbleManners.closedServers)
             let ordered = Self.order(servers.filter { !hidden.contains($0.id) })
             var found: [MumbleLiveChannel] = []
             var offset = 0
@@ -1366,7 +1366,12 @@ final class LiveRadio: ObservableObject {
         // altro si va solo se lo sceglie chi usa Talky.
         guard let bad = currentPOC else { return }
         badServers.insert(bad.server.id)
-        Faults.shared.report(.liveFailed, "poc \(problem)")
+        if problem == .needsCertificate {
+            // Ha detto no per regola sua: non e' un guasto, e non si ripropone.
+            MumbleManners.rememberClosed(server: bad.server.id)
+        } else {
+            Faults.shared.report(.liveFailed, "poc \(problem)")
+        }
         pocChannels.removeAll { $0.server == bad.server }
         pocIndex = nil
         disconnect()

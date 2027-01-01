@@ -9,6 +9,7 @@ import android.os.SystemClock
 import androidx.core.content.edit
 import com.immaginet.talky.firebase.Fault
 import com.immaginet.talky.firebase.Faults
+import com.immaginet.talky.firebase.FirebaseManager
 import com.immaginet.talky.pro.ProStore
 import com.immaginet.talky.radio.SoundBands
 import java.io.File
@@ -458,7 +459,9 @@ class Rooms(
         tries = 0
         disconnect()
         val reason = problem.name.lowercase()
-        if (inRoom) Faults.report(Fault.ROOM_FAILED, reason) else Faults.report(Fault.LIVE_FAILED, "poc $reason")
+        if (inRoom) Faults.report(Fault.ROOM_FAILED, reason)
+        // Chi vuole un certificato ha detto no per regola sua: non e' un guasto.
+        else if (problem != LiveProblem.NEEDS_CERTIFICATE) Faults.report(Fault.LIVE_FAILED, "poc $reason")
         if (inRoom) {
             // La stanza non si sostituisce con un canale pubblico.
             change { copy(link = LinkState.FAILED, problem = LiveProblem.DOWN) }
@@ -467,6 +470,10 @@ class Rooms(
         // Il server esce dalla lista; su un altro si va solo se lo sceglie chi usa Talky.
         val bad = value.chosen ?: return
         badServers += bad.id
+        if (problem == LiveProblem.NEEDS_CERTIFICATE) {
+            manners.rememberClosed(bad.id)
+            FirebaseManager.trackEvent("poc_needs_certificate")
+        }
         change {
             copy(servers = servers.filterNot { it.server == bad }, chosen = null, link = LinkState.FAILED, problem = problem)
         }
@@ -526,7 +533,7 @@ class Rooms(
         change { copy(scouting = true, link = if (client == null) LinkState.CONNECTING else link, problem = null) }
         scout = scope.launch {
             val ordered = withContext(Dispatchers.IO) {
-                val hidden = manners.hiddenServers
+                val hidden = manners.hiddenServers + manners.closedServers
                 MumbleDirectory.order(
                     MumbleDirectory.fetch(directoryCache).filter { it.id !in hidden },
                     Locale.getDefault().country

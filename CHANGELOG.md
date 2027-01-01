@@ -24,6 +24,12 @@ releases and from the git history, so they are less detailed than what follows.
 
 ## Talky Android
 
+### [1.8.7] (50) · not sent yet, follows 1.8.6
+
+- A public POC channel that only lets in people with a certificate is no longer offered again at every search. Talky has none,
+  so it was refused each time: now it finds out once and leaves that channel out of the list for thirty days.
+- Talky no longer risks freezing at the start on a phone where Google Play Services is slow to answer.
+
 ### [1.8.6] (49) · sent to Google Play on 2026-12-31, replaces 1.8.5
 
 - The Pro page opens on the three plans and their prices, without scrolling: the big antenna that pushed them down is gone.
@@ -252,6 +258,11 @@ Analytics and Crashlytics. No Pro tier, no Live Activities, one base theme.
 ---
 
 ## macTalky (macOS)
+
+### [4.7.5] (220), with Talky iOS 4.7.5 · not sent yet, follows 4.7.4
+
+- A public POC channel that only lets in people with a certificate is no longer offered again at every search. Talky has none,
+  so it was refused each time: now it finds out once and leaves that channel out of the list for thirty days.
 
 ### [4.7.3] (213, App Store build 309), with Talky iOS 4.7.3 · sent for review on 2026-12-31, replaces 4.7.2
 
@@ -589,6 +600,11 @@ Sandboxed, no ads, no tracking.
 ---
 
 ## Talky iOS
+
+### [4.7.5] (220), with macTalky 4.7.5 · not sent yet, follows 4.7.4
+
+- A public POC channel that only lets in people with a certificate is no longer offered again at every search. Talky has none,
+  so it was refused each time: now it finds out once and leaves that channel out of the list for thirty days.
 
 ### [4.7.3] (212, App Store build 308), with macTalky 4.7.3 · sent for review on 2026-12-31, replaces 4.7.2
 

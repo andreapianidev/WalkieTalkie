@@ -2,6 +2,7 @@ package com.immaginet.talky.live.rooms
 
 import android.content.SharedPreferences
 import androidx.core.content.edit
+import java.time.LocalDate
 
 /**
  * Quello che serve a un'app dove si parla con sconosciuti: regole accettate prima di parlare, chi
@@ -26,6 +27,14 @@ class MumbleManners(private val prefs: SharedPreferences) {
 
     fun hide(serverId: String) = prefs.edit { putStringSet(HIDDEN, hiddenServers + serverId) }
 
+    /** Chiusi a chi non ha un certificato, dagli ultimi rifiuti. */
+    val closedServers: Set<String> get() = ClosedDoors.closed(doors, LocalDate.now().toEpochDay())
+
+    fun rememberClosed(serverId: String) =
+        prefs.edit { putStringSet(CLOSED, ClosedDoors.adding(serverId, doors, LocalDate.now().toEpochDay())) }
+
+    private val doors: Set<String> get() = prefs.getStringSet(CLOSED, null).orEmpty()
+
     fun isBlocked(name: String, serverId: String) = key(name, serverId) in blocked
 
     fun block(name: String, serverId: String) = prefs.edit { putStringSet(BLOCKED, blocked + key(name, serverId)) }
@@ -40,6 +49,7 @@ class MumbleManners(private val prefs: SharedPreferences) {
         private const val LAST_ROOM = "mumble_last_room"
         private const val BLOCKED = "mumble_blocked"
         private const val HIDDEN = "mumble_hidden_servers"
+        private const val CLOSED = "mumble_closed_servers"
         const val REPORT_ADDRESS = "andreapiani.dev@gmail.com"
 
         private val MARKS = setOf(
