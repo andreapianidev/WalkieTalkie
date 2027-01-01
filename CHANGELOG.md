@@ -259,7 +259,7 @@ Analytics and Crashlytics. No Pro tier, no Live Activities, one base theme.
 
 ## macTalky (macOS)
 
-### [4.7.5] (220), with Talky iOS 4.7.5 · not sent yet, follows 4.7.4
+### [4.7.5] (220, App Store build 313), with Talky iOS 4.7.5 · sent for review on 2027-01-01, replaces 4.7.4
 
 - A public POC channel that only lets in people with a certificate is no longer offered again at every search. Talky has none,
   so it was refused each time: now it finds out once and leaves that channel out of the list for thirty days.
@@ -601,7 +601,7 @@ Sandboxed, no ads, no tracking.
 
 ## Talky iOS
 
-### [4.7.5] (220), with macTalky 4.7.5 · not sent yet, follows 4.7.4
+### [4.7.5] (220, App Store build 312), with macTalky 4.7.5 · sent for review on 2027-01-01, replaces 4.7.4
 
 - A public POC channel that only lets in people with a certificate is no longer offered again at every search. Talky has none,
   so it was refused each time: now it finds out once and leaves that channel out of the list for thirty days.
